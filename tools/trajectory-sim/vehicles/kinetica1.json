@@ -1,0 +1,246 @@
+{
+ "id": "kinetica1",
+ "name": "Kinetica-1 (Lijian-1, CAS Space; 4 solid stages)",
+ "timeline": true,
+ "cd": {
+  "value": null,
+  "note": "aero only: LM-3B family fitted Cd transferred, see fixed_params; ASSUMPTION"
+ },
+ "glow_kg": {
+  "value": 134900,
+  "src": "https://sat.huijiwiki.com/wiki/力箭一号",
+  "note": "134.9 t (huijiwiki infobox; en.wikipedia gives 135 t); CHECK only (sim GLOW reported in mass_budget)"
+ },
+ "stages": [
+  {
+   "name": "Stage 1 (SP70 solid)",
+   "diameter_m": {
+    "value": 2.65,
+    "src": "https://sat.huijiwiki.com/wiki/力箭一号"
+   },
+   "propellant_kg": {
+    "value": 70740,
+    "src": "https://sat.huijiwiki.com/wiki/力箭一号",
+    "note": "装药量70.74吨; same figure on https://zh.wikipedia.org/wiki/力箭一号运载火箭 citing Yang et al., Aerospace China 2022 23(4)"
+   },
+   "dry_kg": {
+    "value": 6151,
+    "derived": "70740 x (1/0.92 - 1); huijiwiki SP70 质量比 0.92 (motor mass ratio) applied to the whole stage = ASSUMPTION"
+   },
+   "thrust_sl_N": {
+    "value": 2066800,
+    "src": "https://sat.huijiwiki.com/wiki/力箭一号",
+    "note": "2066.8 kN published without SL/vac label; used at both ends (Ae=0) = ASSUMPTION"
+   },
+   "thrust_vac_N": {
+    "value": 2066800,
+    "src": "https://sat.huijiwiki.com/wiki/力箭一号"
+   },
+   "isp_vac_s": {
+    "value": 254,
+    "src": "https://sat.huijiwiki.com/wiki/力箭一号",
+    "note": "SP70 比冲 254 s (huijiwiki, unlabelled SL/vac); mdot = 2066.8 kN/(254 s g0) = 829.7 kg/s burns 69.5 t by cutoff, consistent with the 70.74 t load"
+   },
+   "ignition_s": {
+    "value": 0,
+    "src": "https://sat.huijiwiki.com/wiki/力箭一号"
+   },
+   "cutoff_s": {
+    "value": 83.81,
+    "assumption": "1 s before the published S1/S2 separation 84.810 s (typical sequence); solid burnout time unpublished"
+   },
+   "separation_s": {
+    "value": 84.81,
+    "src": "https://sat.huijiwiki.com/wiki/力箭一号",
+    "note": "'一二级分离 84.810 s', typical flight sequence (huijiwiki ref 12: Kinetica-1 maiden-flight documentary)"
+   }
+  },
+  {
+   "name": "Stage 2 (solid)",
+   "diameter_m": {
+    "value": 2.65,
+    "src": "https://sat.huijiwiki.com/wiki/力箭一号"
+   },
+   "propellant_kg": {
+    "value": 35090,
+    "src": "https://sat.huijiwiki.com/wiki/力箭一号",
+    "note": "装药量35.09吨"
+   },
+   "dry_kg": {
+    "value": 3051,
+    "derived": "35090 x (1/0.92 - 1); S1 mass ratio 0.92 borrowed = ASSUMPTION"
+   },
+   "thrust_vac_N": {
+    "value": 1081200,
+    "src": "https://sat.huijiwiki.com/wiki/力箭一号"
+   },
+   "thrust_sl_N": {
+    "value": 1081200,
+    "src": "https://sat.huijiwiki.com/wiki/力箭一号",
+    "note": "unlabelled; used at both ends = ASSUMPTION"
+   },
+   "isp_vac_s": {
+    "value": 290,
+    "assumption": "unpublished; 290 s generic HTPB upper-stage vacuum Isp ASSUMED. Gives a 92.3 s burn that ends before the published 180.430 s S2/S3 separation"
+   },
+   "ignition_s": {
+    "value": 85.81,
+    "assumption": "1 s after the published S1/S2 separation"
+   },
+   "cutoff_s": {
+    "value": 178.11,
+    "derived": "ignition 85.81 + 35090 kg / mdot 380.2 kg/s (1081.2 kN / (290 s g0)) = 178.11 s (burn to depletion)"
+   },
+   "separation_s": {
+    "value": 180.43,
+    "src": "https://sat.huijiwiki.com/wiki/力箭一号",
+    "note": "'二三级分离 180.430 s'"
+   }
+  },
+  {
+   "name": "Stage 3 (solid)",
+   "diameter_m": {
+    "value": 2.0,
+    "src": "https://sat.huijiwiki.com/wiki/力箭一号"
+   },
+   "propellant_kg": {
+    "value": 9990,
+    "src": "https://sat.huijiwiki.com/wiki/力箭一号",
+    "note": "装药量9.99吨"
+   },
+   "dry_kg": {
+    "value": 869,
+    "derived": "9990 x (1/0.92 - 1) = ASSUMPTION (S1 ratio)"
+   },
+   "thrust_vac_N": {
+    "value": 439300,
+    "src": "https://sat.huijiwiki.com/wiki/力箭一号"
+   },
+   "thrust_sl_N": {
+    "value": 439300,
+    "src": "https://sat.huijiwiki.com/wiki/力箭一号"
+   },
+   "isp_vac_s": {
+    "value": 290,
+    "assumption": "unpublished; 290 s ASSUMED (same as S2)"
+   },
+   "ignition_s": {
+    "value": 225.43,
+    "src": "https://sat.huijiwiki.com/wiki/力箭一号",
+    "note": "'三级发动机点火 225.430 s'"
+   },
+   "cutoff_s": {
+    "value": 290.1,
+    "derived": "225.43 + 9990 kg / 154.5 kg/s (439.3 kN/(290 s g0)) = 290.1 s"
+   },
+   "separation_s": {
+    "value": 304.865,
+    "src": "https://sat.huijiwiki.com/wiki/力箭一号",
+    "note": "'三四级分离 304.865 s'"
+   }
+  },
+  {
+   "name": "Stage 4 (spherical solid motor)",
+   "diameter_m": {
+    "value": 1.32,
+    "src": "https://sat.huijiwiki.com/wiki/力箭一号"
+   },
+   "propellant_kg": {
+    "value": 1990,
+    "src": "https://sat.huijiwiki.com/wiki/力箭一号",
+    "note": "装药量1.99吨"
+   },
+   "dry_kg": {
+    "value": 197,
+    "derived": "1990 x (1/0.91 - 1); huijiwiki S4 motor 质量比 0.91 applied to whole stage = ASSUMPTION (liquid trim/attitude system 末修姿控 not modelled)"
+   },
+   "thrust_vac_N": {
+    "value": 78000,
+    "src": "https://sat.huijiwiki.com/wiki/力箭一号"
+   },
+   "thrust_sl_N": {
+    "value": 78000,
+    "src": "https://sat.huijiwiki.com/wiki/力箭一号"
+   },
+   "isp_vac_s": {
+    "value": 290,
+    "assumption": "unpublished; 290 s ASSUMED"
+   },
+   "ignition_s": {
+    "value": 605.335,
+    "src": "https://sat.huijiwiki.com/wiki/力箭一号",
+    "note": "'四级发动机点火 605.335 s'"
+   },
+   "cutoff_s": {
+    "value": 677.89,
+    "derived": "605.335 + 1990 kg / 27.43 kg/s (78 kN/(290 s g0)) = 677.89 s; main payload separation 743.565 s (published) follows"
+   }
+  }
+ ],
+ "fairing": {
+  "mass_kg": {
+   "value": 1000,
+   "assumption": "not published (2.65 m and 3.35 m fairings offered, huijiwiki); 1000 kg ASSUMED"
+  },
+  "jettison_time_s": {
+   "value": 205.43,
+   "src": "https://sat.huijiwiki.com/wiki/力箭一号",
+   "note": "'抛整流罩 205.430 s'"
+  }
+ },
+ "guidance": {
+  "kick_duration_s": {
+   "value": 10,
+   "assumption": "not published"
+  },
+  "linear_tangent_from_stage": 1
+ },
+ "fixed_params": {
+  "vertical_rise_s": {
+   "value": null,
+   "derived": "FITTED LM-3B family value transferred; ASSUMPTION (Kinetica-1 programme-turn time unpublished)"
+  },
+  "cd": {
+   "value": null,
+   "derived": "FITTED LM-3B value transferred (aero only); ASSUMPTION"
+  }
+ },
+ "fit": {
+  "kick_deg": {
+   "x0": 3,
+   "bounds": [
+    0.3,
+    15
+   ],
+   "basis": "ASSUMPTION bound"
+  },
+  "payload_kg": {
+   "x0": 800,
+   "bounds": [
+    100,
+    2000
+   ],
+   "basis": "upper bound 2000 kg LEO capability (huijiwiki/en.wikipedia); 1500 kg to 500 km SSO published"
+  },
+  "tan0": {
+   "x0": 0.4,
+   "bounds": [
+    -2,
+    5
+   ],
+   "basis": "guidance law"
+  },
+  "tan_rate": {
+   "x0": 0.001,
+   "bounds": [
+    -0.05,
+    0.05
+   ],
+   "basis": "guidance law"
+  }
+ },
+ "header_notes": [
+  "Kinetica-1 TIMELINE mode: loads, thrusts, diameters, GLOW, SP70 Isp/mass ratio, S4 mass ratio and the TYPICAL flight sequence (S1/S2 sep 84.810, S2/S3 sep 180.430, fairing 205.430, S3 ign 225.430, S3/S4 sep 304.865, S4 ign 605.335, main payload sep 743.565 s) from https://sat.huijiwiki.com/wiki/力箭一号 (sequence cited there to the maiden-flight documentary). S2-S4 Isp 290 s, dry masses beyond the published motor mass ratios, fairing mass and burnout times are ASSUMED/DERIVED. Typical sequence is NOT flight-specific; first sea launch. UNTUNED: no altitude/range knots published; LOW confidence."
+ ],
+ "family_from": "lm3b"
+}

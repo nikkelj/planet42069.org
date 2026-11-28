@@ -1,0 +1,146 @@
+{
+ "slug": "kinetica1-sea-2026-12-01",
+ "title": "Kinetica-1 / Unknown Payload (South China Sea sea launch, Haiyang Oriental Spaceport location 4)",
+ "vehicle": "kinetica1",
+ "t0_utc": "2026-12-01T01:45:00Z",
+ "pad": {
+  "lat": 21.133333,
+  "lon": 112.683333,
+  "alt_m": 0,
+  "src": "https://ll.thespacedevs.com/2.3.0/launches/8b46d360-6b3b-423f-9036-d5568e485624/",
+  "note": "LL2 pad 'South China Sea (launch location 4)', Haiyang Oriental Spaceport; sea platform (barge), position is LL2's nominal point, not a surveyed pad. en.wikipedia lists the barge 'Dong Fang Hang Tian Gang' and 'offshore waters of Haiyang Port' (name/location wording conflict with the South China Sea coordinates; the NOTAM debris areas fit the South China Sea point)."
+ },
+ "azimuth_deg": {
+  "value": 193.6,
+  "src": "https://space-notices.com/entry/launch-kinetica-1-unknown-payload-8b46d360",
+  "note": "Commanded inertial azimuth TUNED so that vacuum-ballistic impact points of the sim's spent stages line up with the NOTAM debris corridor: with 188.0 deg the sim's S2/S3 impacts fell at ground bearings 189.44/189.16 deg (bearing offset +1.4 deg from Earth rotation), so 193.6 deg is chosen to put them on the WSJC A3590/A3591 (195.07/195.04 deg) and YMMM F4755/26 (194.68 deg) bearings. Result: sim S2/S3 vacuum-ballistic impacts at ground bearings 194.92/194.69 deg (NOTAM 195.07/194.68) but at ranges 1331/5579 km vs NOTAM ~1706/~7041 km (sim too lofted, ranges NOT matched); sim insertion i=100.19 deg (pre-run estimate cos i = sin(az) cos(lat) gave ~102.7 deg), i.e. NOT the 97.4 deg of a 500 km SSO (SSO would need ~188 deg). ASSUMPTION; dogleg steering not modelled."
+ },
+ "payload_kg": {
+  "fit": true,
+  "value": null,
+  "note": "FITTED to reach the assumed orbit at the derived S4 burnout; payload unannounced (LL2 'Unknown Payload'); fitted value is NOT an estimate"
+ },
+ "target": {
+  "insertion_alt_km": {
+   "value": 500,
+   "assumption": "orbit unpublished (LL2 N/A; en.wikipedia table says SSO). 500 km circular ASSUMED = CAS Space's published SSO reference orbit (1.5 t to 500 km SSO, huijiwiki/en.wikipedia)"
+  },
+  "cutoff": "energy",
+  "sma_sigma_km": 5
+ },
+ "header_notes": [
+  "ILLUSTRATIVE. PRE-FLIGHT. Kinetica-1, unknown payload, first sea launch of Kinetica-1 (en.wikipedia launch table), South China Sea. LL2 id 8b46d360-6b3b-423f-9036-d5568e485624 status Go, NET 2026-12-01T01:45:00Z (Mon 30 Nov 6:45 p.m. MST), window 01:38-02:03Z, last_updated 2026-11-23T15:39:32Z ('NET December 1 UTC per new NOTAMs'). No CAS Space / Xinhua confirmation found.",
+  "Hazard areas (space-notices / FAA NOTAM copies): WSJC A3590/26 (1 Dec 01:41-02:28Z) and A3591/26 (01:40-02:13Z) 'unburned debris expected to fall', Natuna Sea, centroids 6.34N 108.73E and 6.20N 108.70E (1699/1714 km, ground bearing 195.07/195.04 deg from pad); YMMM F4755/26 (1 Dec 01:42-02:30Z) centred 40.47S 95.30E (7082 km, bearing 194.68 deg). Earlier multi-day NOTAMs A3532/A3533/E4399 (29 Nov-1 Dec 01:00-04:00Z) are the same corridor."
+ ],
+ "fitted": {
+  "status": "FITTED",
+  "method": "scipy least_squares (TRF, bounded) vs published knots + target orbit",
+  "params": {
+   "kick_deg": {
+    "value": 5.143283,
+    "bounds": [
+     0.3,
+     15
+    ],
+    "basis": "ASSUMPTION bound"
+   },
+   "payload_kg": {
+    "value": 1857.869941,
+    "bounds": [
+     100,
+     2000
+    ],
+    "basis": "upper bound 2000 kg LEO capability (huijiwiki/en.wikipedia); 1500 kg to 500 km SSO published"
+   },
+   "tan0": {
+    "value": 0.481501,
+    "bounds": [
+     -2,
+     5
+    ],
+    "basis": "guidance law"
+   },
+   "tan_rate": {
+    "value": 0.000915,
+    "bounds": [
+     -0.05,
+     0.05
+    ],
+    "basis": "guidance law"
+   }
+  },
+  "fixed": {
+   "vertical_rise_s": 8.79153,
+   "cd": 0.66658
+  },
+  "knot_residuals": [],
+  "final": {
+   "alt_km": 500.0000000041425,
+   "fpa_deg": -5.065170670041375e-11,
+   "sma_err_km": 5.481019616127014e-08,
+   "mass_kg": 2054.9
+  },
+  "cost": 6.917651876658425e-17,
+  "mass_budget": {
+   "stages": [
+    {
+     "name": "Stage 1 (SP70 solid)",
+     "loaded_kg": 70740,
+     "burned_kg": 69541,
+     "residual_kg": 1199,
+     "dry_kg": 6151,
+     "flag": null
+    },
+    {
+     "name": "Stage 2 (solid)",
+     "loaded_kg": 35090,
+     "burned_kg": 35090,
+     "residual_kg": 0,
+     "dry_kg": 3051,
+     "flag": "published load 35090 kg < burned 35090 kg; load raised to burned"
+    },
+    {
+     "name": "Stage 3 (solid)",
+     "loaded_kg": 9990,
+     "burned_kg": 9990,
+     "residual_kg": 0,
+     "dry_kg": 869,
+     "flag": null
+    },
+    {
+     "name": "Stage 4 (spherical solid motor)",
+     "loaded_kg": 1990,
+     "burned_kg": 1990,
+     "residual_kg": 0,
+     "dry_kg": 197,
+     "flag": null
+    }
+   ],
+   "glow_kg": 130936
+  }
+ },
+ "post_cutoff": {
+  "deploy": {
+   "t_s": {
+    "value": 743.565,
+    "src": "https://sat.huijiwiki.com/wiki/力箭一号 typical sequence '主星分离 743.565 s' (secondary payloads 767.565 s)"
+   },
+   "src": "CAS Space TYPICAL Kinetica-1 sequence via huijiwiki: main payload separation T+743.565 s (TYPICAL, not flight-specific; no restart burn: Kinetica-1 S4 is a single-burn solid motor)",
+   "label": "Main payload separation (typical sequence)"
+  },
+  "drag": {
+   "cd": {
+    "value": 2.2,
+    "assumption": "free-molecular Cd 2.2, same as other post-cutoff blocks"
+   },
+   "area_m2": {
+    "value": 1.368,
+    "derived": "pi*(1.32 m/2)^2, Stage 4 diameter (huijiwiki)"
+   }
+  },
+  "notes": [
+   "No provider restart/kick burn: S4 is a single-burn solid; the liquid trim/attitude system (末修姿控) is not modelled.",
+   "Secondary payload separation at typical T+767.565 s is not separately placemarked."
+  ]
+ }
+}
