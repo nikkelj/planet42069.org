@@ -2,7 +2,7 @@
  "slug": "cygnus-ng25-2026-11-29",
  "title": "Falcon 9 Cygnus NG-25 (SLC-40)",
  "vehicle": "falcon9",
- "t0_utc": "2026-11-29T15:47:00Z",
+ "t0_utc": "2026-11-29T15:47:23Z",
  "pad": {
   "lat": 28.56194122,
   "lon": -80.57735736,
@@ -210,5 +210,8 @@
    ],
    "glow_kg": 557000
   }
- }
+ },
+ "retime_log": [
+  "FLOWN 2026-11-29. T0 is the liftoff 2026-11-29T15:47:23Z (+23 s from the file's pre-flight 15:47:00Z): LL2 d74afbc7 net 15:47:23Z (second precision, 'Tweaked T-0' 28 Nov, 'Liftoff.' 15:47Z), status Payload Deployed ('Spacecraft separation.' 16:03Z). SpaceX on X 16:04:48Z: 'Cygnus XL separation confirmed', ISS capture Tue 1 Dec 2:35 a.m. ET (https://x.com/SpaceX/status/2127071288443244762). SpaceX/Spaceflight Now give liftoff as 10:47 a.m. ET (minute only). B1096 landed at LZ-40 (LL2 landing success). UTC columns and KML when tags shifted; elapsed times and ECEF unchanged. Sim not re-run: SpaceX ng25 timeline now reads SES-1 2:25, fairing 2:53, SECO-1 8:33, Cygnus deploy 14:39 (sim used 2:24 / 8:32 / 14:35). ILLUSTRATIVE."
+ ]
 }

@@ -1,0 +1,144 @@
+{
+ "slug": "kz11-jiuquan-2026-12-02",
+ "title": "Kuaizhou-11 / Unknown Payload (Jiuquan LA-95A)",
+ "vehicle": "kz11",
+ "t0_utc": "2026-12-02T11:55:00Z",
+ "t0_note": "LL2 e2523821-9760-4cb4-ad1f-7ce2e30419bd, Go for Launch, NET 2026-12-02T11:55:00Z (Wed 2 Dec 3:55 a.m. PST), window 11:48-12:33Z, hour precision, last_updated 2026-11-27T05:58:50Z ('NET December 2 per new NOTAMs'). Not a liftoff.",
+ "pad": {
+  "lat": 40.969117,
+  "lon": 100.343333,
+  "alt_m": 0,
+  "src": "https://ll.thespacedevs.com/2.3.0/launches/e2523821-9760-4cb4-ad1f-7ce2e30419bd/",
+  "note": "LL2 'Launch Area 95A', Jiuquan; KZ-11 launches from a mobile launcher (LP-43/95A per huijiwiki). Elevation ASSUMED 0 m."
+ },
+ "azimuth_deg": {
+  "value": 95.9,
+  "src": "https://space-notices.com/notice/notam-ZSHA-A6234%2F26",
+  "note": "Commanded inertial azimuth TUNED so the sim's spent Stage 2 vacuum-ballistic impact lies on the bearing of NOTAM ZSHA A6234/26 (98.04 deg from the pad, centroid 36.35N 122.25E, 1906-2025 km): first pass at 98.04 deg put the S2 impact on 100.13 deg (Earth-rotation offset ~+2.1 deg), so 95.9 deg is used. Result: S2 impact bearing 98.22 deg (+0.18 deg) at 1497 km vs ~1965 km (range NOT matched, ~470 km short; sim lofted). Which stage the area belongs to is INFERRED (S2 assumed). Insertion 493.0 x 507.0 km, i=41.163 deg (deploy_coast). ASSUMPTION; no dogleg modelled."
+ },
+ "payload_kg": {
+  "fit": true,
+  "value": null,
+  "note": "FITTED to reach the assumed orbit at the assumed S4 cutoff; payload unannounced (LL2 'Unknown Payload'); fitted value is NOT an estimate"
+ },
+ "target": {
+  "insertion_alt_km": {
+   "value": 500,
+   "assumption": "orbit unpublished (LL2 'Unknown'). 500 km circular ASSUMED (inside KZ-11's published 400-1500 km mission range, huijiwiki)"
+  },
+  "cutoff": "energy",
+  "sma_sigma_km": 5
+ },
+ "header_notes": [
+  "ILLUSTRATIVE. PRE-FLIGHT. Kuaizhou-11, unknown payload, Jiuquan LA-95A. LL2 id e2523821-9760-4cb4-ad1f-7ce2e30419bd status Go, NET 2026-12-02T11:55:00Z (Wed 2 Dec 3:55 a.m. PST), window 11:48-12:33Z, 'NET December 2 per new NOTAMs'. No ExPace/Xinhua confirmation found 2026-11-29.",
+  "Hazard area: ZSHA A6234/26 (FAA NOTAM copy via space-notices), 'temporary danger area' SFC-UNL, 2 Dec 11:48-12:33Z (exactly LL2's KZ-11 window), Yellow Sea quadrilateral 36-22N 121-34E / 36-44N 121-44E / 36-18N 122-57E / 35-59N 122-46E; centroid 36.35N 122.25E, 1965 km from the pad at initial great-circle bearing 98.04 deg; its long axis (112.4 deg) matches the great-circle course there (111.8 deg). INFERRED to be a KZ-11 spent-stage impact area: space-notices does not tie it to KZ-11 (it lists it under 'Chinese unknown'); the Pacific NOTAMs it does attach to KZ-11 (NTTT A1516, NZZO B5511, NSFA P0555, NCRG P0556) are space-debris-return notices with different dates/times and were not used. A constant ground bearing of 98.04 deg implies i~41.6 deg (non-rotating)."
+ ],
+ "post_cutoff": {
+  "deploy": {
+   "t_s": null,
+   "src": "No KZ-11 flight sequence or payload-separation time is published (ExPace, huijiwiki, LL2 checked 2026-11-29).",
+   "label": "inferred insertion orbit, +2 revs (deploy time unpublished)",
+   "note": "deploy.t_s null: deploy_coast.py propagates two revolutions on the inferred insertion orbit."
+  },
+  "drag": {
+   "cd": {
+    "value": 2.2,
+    "assumption": "free-molecular Cd 2.2, same as other post-cutoff blocks"
+   },
+   "area_m2": {
+    "value": 1.539,
+    "derived": "pi*(1.4 m/2)^2, ASSUMED S4 diameter"
+   }
+  },
+  "notes": [
+   "No provider restart/kick burn published; S4 liquid upper modelled as a single burn ending at the assumed cutoff."
+  ]
+ },
+ "fitted": {
+  "status": "FITTED",
+  "method": "scipy least_squares (TRF, bounded) vs published knots + target orbit",
+  "params": {
+   "kick_deg": {
+    "value": 4.006763,
+    "bounds": [
+     4,
+     15
+    ],
+    "basis": "ASSUMPTION bound"
+   },
+   "payload_kg": {
+    "value": 645.821324,
+    "bounds": [
+     100,
+     1500
+    ],
+    "basis": "upper bound 1500 kg LEO capability (huijiwiki; Gunter's Space Page says 1000 kg LEO / 700 kg SSO, conflict noted)"
+   },
+   "tan0": {
+    "value": 0.424929,
+    "bounds": [
+     -2,
+     5
+    ],
+    "basis": "guidance law"
+   },
+   "tan_rate": {
+    "value": 0.003198,
+    "bounds": [
+     -0.05,
+     0.05
+    ],
+    "basis": "guidance law"
+   }
+  },
+  "fixed": {
+   "vertical_rise_s": 8.79153,
+   "cd": 0.66658
+  },
+  "knot_residuals": [],
+  "final": {
+   "alt_km": 499.99999992316214,
+   "fpa_deg": 1.6182378428050297e-08,
+   "sma_err_km": -1.186084933578968e-06,
+   "mass_kg": 1045.8
+  },
+  "cost": 8.346185036189024e-14,
+  "mass_budget": {
+   "stages": [
+    {
+     "name": "Stage 1 (2.2 m carbon-composite solid motor)",
+     "loaded_kg": 45000,
+     "burned_kg": 45000,
+     "residual_kg": 0,
+     "dry_kg": 3913,
+     "flag": "published load 45000 kg < burned 45000 kg; load raised to burned"
+    },
+    {
+     "name": "Stage 2 (solid)",
+     "loaded_kg": 18000,
+     "burned_kg": 18000,
+     "residual_kg": 0,
+     "dry_kg": 1565,
+     "flag": "published load 18000 kg < burned 18000 kg; load raised to burned"
+    },
+    {
+     "name": "Stage 3 (solid)",
+     "loaded_kg": 5900,
+     "burned_kg": 5900,
+     "residual_kg": 0,
+     "dry_kg": 513,
+     "flag": null
+    },
+    {
+     "name": "Stage 4 (liquid upper stage with integrated attitude-control propulsion)",
+     "loaded_kg": 500,
+     "burned_kg": 500,
+     "residual_kg": 0,
+     "dry_kg": 400,
+     "flag": null
+    }
+   ],
+   "glow_kg": 76937
+  }
+ }
+}
