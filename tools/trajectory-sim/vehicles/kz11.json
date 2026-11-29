@@ -1,0 +1,237 @@
+{
+ "id": "kz11",
+ "name": "Kuaizhou-11 (KZ-11, ExPace; 3 solid stages + liquid upper stage)",
+ "timeline": true,
+ "cd": {
+  "value": null,
+  "note": "aero only: LM-3B family fitted Cd transferred, see fixed_params; ASSUMPTION"
+ },
+ "glow_kg": {
+  "value": 78000,
+  "src": "https://sat.huijiwiki.com/wiki/快舟十一号",
+  "note": "78 t (huijiwiki infobox; zh.wikipedia, Gunter's Space Page, Tencent/QQ 2022-12-08 agree); CHECK only (sim GLOW reported in mass_budget)"
+ },
+ "stages": [
+  {
+   "name": "Stage 1 (2.2 m carbon-composite solid motor)",
+   "diameter_m": {
+    "value": 2.2,
+    "src": "https://www.corrdata.org.cn/news/industry/2016-10-08/147350.html",
+    "note": "直径2.2 m, 总长9.7 m"
+   },
+   "propellant_kg": {
+    "value": 45000,
+    "src": "https://www.corrdata.org.cn/news/industry/2016-10-08/147350.html",
+    "note": "装药量45 t (2016-09-22 ground test report; same on huijiwiki and Tencent/QQ 2022-12-08)"
+   },
+   "dry_kg": {
+    "value": 3913,
+    "derived": "45000 x (1/0.92 - 1); 'high mass ratio' published without a number, 0.92 ASSUMED (Kinetica-1 SP70 value) applied to whole stage"
+   },
+   "thrust_sl_N": {
+    "value": 1765197,
+    "src": "https://news.qq.com/rain/a/20221208A0AUZG00",
+    "note": "起飞推力180吨 = 180 tf x g0 = 1765.2 kN (T/W 2.31 at 78 t published); used at both ends (Ae=0) = ASSUMPTION"
+   },
+   "thrust_vac_N": {
+    "value": 1765197,
+    "src": "https://news.qq.com/rain/a/20221208A0AUZG00"
+   },
+   "isp_vac_s": {
+    "value": 270,
+    "assumption": "unpublished ('high specific impulse' only); 270 s effective ASSUMED"
+   },
+   "ignition_s": {
+    "value": 0,
+    "src": "https://sat.huijiwiki.com/wiki/快舟十一号"
+   },
+   "cutoff_s": {
+    "value": 67.5,
+    "derived": "45000 kg / mdot 666.7 kg/s (1765.2 kN / (270 s g0)) = 67.50 s (burn to depletion); no KZ-11 flight sequence is published"
+   },
+   "separation_s": {
+    "value": 69.0,
+    "assumption": "cutoff + 1.5 s ASSUMED"
+   }
+  },
+  {
+   "name": "Stage 2 (solid)",
+   "diameter_m": {
+    "value": 2.2,
+    "src": "https://www.cnsa.gov.cn/n6758823/n6758838/c6796718/content.html",
+    "note": "2017-02 S2 ground test: 'motor diameter 2.2 m'"
+   },
+   "propellant_kg": {
+    "value": 18000,
+    "assumption": "unpublished; 18 t ASSUMED so S1+S2+S3+S4+fairing+payload ~ published 78 t GLOW"
+   },
+   "dry_kg": {
+    "value": 1565,
+    "derived": "18000 x (1/0.92 - 1) ASSUMED mass ratio"
+   },
+   "thrust_vac_N": {
+    "value": 700000.0,
+    "assumption": "unpublished; 700 kN ASSUMED"
+   },
+   "thrust_sl_N": {
+    "value": 700000.0,
+    "assumption": "used at both ends = ASSUMPTION"
+   },
+   "isp_vac_s": {
+    "value": 290,
+    "assumption": "unpublished; 290 s generic HTPB upper-stage vacuum Isp ASSUMED"
+   },
+   "ignition_s": {
+    "value": 70.0,
+    "assumption": "S1/S2 separation + 1 s ASSUMED"
+   },
+   "cutoff_s": {
+    "value": 143.13,
+    "derived": "70.0 + 18000 / 246.1 kg/s = 143.13 s"
+   },
+   "separation_s": {
+    "value": 144.63,
+    "assumption": "cutoff + 1.5 s ASSUMED"
+   }
+  },
+  {
+   "name": "Stage 3 (solid)",
+   "diameter_m": {
+    "value": 1.4,
+    "assumption": "unpublished; 1.4 m ASSUMED"
+   },
+   "propellant_kg": {
+    "value": 5900,
+    "assumption": "unpublished; 5.9 t ASSUMED"
+   },
+   "dry_kg": {
+    "value": 513,
+    "derived": "5900 x (1/0.92 - 1) ASSUMED mass ratio"
+   },
+   "thrust_vac_N": {
+    "value": 180000.0,
+    "assumption": "unpublished; 180 kN ASSUMED"
+   },
+   "thrust_sl_N": {
+    "value": 180000.0,
+    "assumption": "used at both ends = ASSUMPTION"
+   },
+   "isp_vac_s": {
+    "value": 292,
+    "assumption": "unpublished; 292 s ASSUMED"
+   },
+   "ignition_s": {
+    "value": 145.63,
+    "assumption": "S2/S3 separation + 1 s ASSUMED"
+   },
+   "cutoff_s": {
+    "value": 239.49,
+    "derived": "145.63 + 5900 / 62.86 kg/s = 239.49 s"
+   },
+   "separation_s": {
+    "value": 240.99,
+    "assumption": "cutoff + 1.5 s ASSUMED"
+   }
+  },
+  {
+   "name": "Stage 4 (liquid upper stage with integrated attitude-control propulsion)",
+   "diameter_m": {
+    "value": 1.4,
+    "assumption": "unpublished; 1.4 m ASSUMED"
+   },
+   "propellant_kg": {
+    "value": 500,
+    "assumption": "unpublished; 500 kg ASSUMED (huijiwiki: liquid upper stage with integrated liquid attitude-control system)"
+   },
+   "dry_kg": {
+    "value": 400,
+    "assumption": "unpublished; 400 kg ASSUMED (includes avionics/attitude control)"
+   },
+   "thrust_vac_N": {
+    "value": 8000.0,
+    "assumption": "unpublished; 8 kN ASSUMED"
+   },
+   "thrust_sl_N": {
+    "value": 8000.0,
+    "assumption": "vacuum only"
+   },
+   "isp_vac_s": {
+    "value": 300,
+    "assumption": "unpublished; 300 s storable-bipropellant ASSUMED"
+   },
+   "ignition_s": {
+    "value": 360.0,
+    "assumption": "unpublished; S4 ignition near apogee of the S3 burnout trajectory ASSUMED, chosen so S4 circularises at the assumed altitude"
+   },
+   "cutoff_s": {
+    "value": 543.87,
+    "derived": "360.0 + 500 / 2.719 kg/s = 543.87 s"
+   }
+  }
+ ],
+ "fairing": {
+  "mass_kg": {
+   "value": 500,
+   "assumption": "unpublished (2.2/2.65/3.2 m fairings offered, huijiwiki); 500 kg ASSUMED"
+  },
+  "jettison_time_s": {
+   "value": 160,
+   "assumption": "unpublished; 160 s ASSUMED (after S2/S3 separation, above ~110 km)"
+  }
+ },
+ "guidance": {
+  "kick_duration_s": {
+   "value": 10,
+   "assumption": "not published"
+  },
+  "linear_tangent_from_stage": 1
+ },
+ "fixed_params": {
+  "vertical_rise_s": {
+   "value": null,
+   "derived": "FITTED LM-3B family value transferred; ASSUMPTION"
+  },
+  "cd": {
+   "value": null,
+   "derived": "FITTED LM-3B value transferred (aero only); ASSUMPTION"
+  }
+ },
+ "fit": {
+  "kick_deg": {
+   "x0": 6,
+   "bounds": [
+    4,
+    15
+   ],
+   "basis": "ASSUMPTION bound; lower bound 4 deg because with 0.3 deg the fit flew S1 near-vertical (S1 impact 8 km from the pad); the fit still pins at 4 deg (lofted solid ascent)"
+  },
+  "payload_kg": {
+   "x0": 900,
+   "bounds": [
+    100,
+    1500
+   ],
+   "basis": "upper bound 1500 kg LEO capability (huijiwiki; Gunter's Space Page says 1000 kg LEO / 700 kg SSO, conflict noted)"
+  },
+  "tan0": {
+   "x0": 0.4,
+   "bounds": [
+    -2,
+    5
+   ],
+   "basis": "guidance law"
+  },
+  "tan_rate": {
+   "x0": 0.001,
+   "bounds": [
+    -0.05,
+    0.05
+   ],
+   "basis": "guidance law"
+  }
+ },
+ "header_notes": [
+  "Kuaizhou-11 TIMELINE mode, LOW confidence. Published: GLOW 78 t, 2.2 m diameter, 4 stages (3 solid + liquid upper with integrated attitude control), S1 2.2 m x 9.7 m carbon-composite motor with 45 t propellant, 180 tf liftoff thrust (T/W 2.31), 1.5 t LEO / 1.0 t 700 km SSO (huijiwiki, corrdata 2016-10-08, Tencent/QQ 2022-12-08). EVERYTHING ELSE (S2-S4 loads, thrusts, Isp, dry masses, fairing mass, all event times) is ASSUMED/DERIVED: no KZ-11 flight sequence or stage table is published. Y1 (2020) reportedly failed at ~140 km altitude when S3 broke up (huijiwiki), not used as a knot."
+ ],
+ "family_from": "lm3b"
+}

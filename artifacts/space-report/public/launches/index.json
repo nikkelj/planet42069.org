@@ -1215,6 +1215,66 @@
       "id": "wp-kinetica1",
       "title": "Wikipedia: Kinetica 1 (launch table; first sea launch 1 Dec 2026)",
       "url": "https://en.wikipedia.org/wiki/Kinetica_1"
+    },
+    {
+      "id": "sfn-ussf380-scrub",
+      "title": "Spaceflight Now: SpaceX scrubs launch for U.S. Space Force's data network (USSF-380), update 8:43 p.m. EST 28 Nov 2026; new window 0226 UTC 30 Nov",
+      "url": "https://spaceflightnow.com/2026/11/28/live-coverage-spacex-to-launch-satellites-for-u-s-space-forces-data-network/"
+    },
+    {
+      "id": "faa-r7-ussf380",
+      "title": "FAA operations advisory SpaceX R-7, Vandenberg (copy via space-notices): primary 11/30/26 0226Z-0709Z, backup 12/01/26 0213Z-0656Z",
+      "url": "https://space-notices.com/notice/infopage-faa-operations-advisory-spacex-r-7"
+    },
+    {
+      "id": "xinhua-lm6c-y3",
+      "title": "Xinhua: 一箭四星 长征六号丙遥三运载火箭发射成功 (29 Nov 2026 11:53 Beijing, 4 satellites to planned orbit, Long March flight 683)",
+      "url": "https://www.news.cn/20261129/efa8d9a2f59249778c752d2d56373b84/c.html"
+    },
+    {
+      "id": "spacex-ng25-sep-x",
+      "title": "SpaceX on X: Cygnus XL separation confirmed; ISS capture Tue 1 Dec 2:35 a.m. ET (2026-11-29 16:04:48Z)",
+      "url": "https://x.com/SpaceX/status/2127071288443244762"
+    },
+    {
+      "id": "ll2-kz11-1202",
+      "title": "Launch Library 2: Kuaizhou 11 | Unknown Payload, Jiuquan LA-95A, NET 2026-12-02T11:55Z",
+      "url": "https://ll.thespacedevs.com/2.3.0/launches/e2523821-9760-4cb4-ad1f-7ce2e30419bd/"
+    },
+    {
+      "id": "notam-zsha-a6234",
+      "title": "NOTAM ZSHA A6234/26 (FAA copy via space-notices): Yellow Sea temporary danger area SFC-UNL, 2 Dec 2026 11:48-12:33Z",
+      "url": "https://space-notices.com/notice/notam-ZSHA-A6234%2F26"
+    },
+    {
+      "id": "huiji-kz11",
+      "title": "卫星百科 (huijiwiki): 快舟十一号 (GLOW 78 t, 2.2 m, 4 stages, S1 45 t / 180 tf, 1.5 t LEO, 1.0 t 700 km SSO)",
+      "url": "https://sat.huijiwiki.com/wiki/快舟十一号"
+    },
+    {
+      "id": "qq-kz11-tw",
+      "title": "Tencent News 2022-12-08: 推重比达到2.31！快舟十一号 (78 t GLOW, 180 t liftoff thrust, S1 45 t)",
+      "url": "https://news.qq.com/rain/a/20221208A0AUZG00"
+    },
+    {
+      "id": "corrdata-kz11-s1",
+      "title": "corrdata 2016-10-08: 快舟十一号一级发动机地面试车 (2.2 m x 9.7 m, 45 t propellant)",
+      "url": "https://www.corrdata.org.cn/news/industry/2016-10-08/147350.html"
+    },
+    {
+      "id": "zhwp-kz11",
+      "title": "zh.wikipedia: 快舟十一号运载火箭",
+      "url": "https://zh.wikipedia.org/wiki/快舟十一号运载火箭"
+    },
+    {
+      "id": "gunter-kz11",
+      "title": "Gunter's Space Page: Kuaizhou-11 (KZ-11)",
+      "url": "https://space.skyrocket.de/doc_lau/kuaizhou-11.htm"
+    },
+    {
+      "id": "look2space-kz11",
+      "title": "LookToSpace on X: Kuaizhou 11 from Jiuquan Wednesday 6:55 a.m. ET (3:55 a.m. PT), undisclosed payload",
+      "url": "https://x.com/Look2Space/status/2127024825562530066"
     }
   ],
   "launches": [
@@ -2242,14 +2302,14 @@
     },
     {
       "slug": "lm6c-taiyuan-2026-11-29",
-      "name": "Unknown Payload (Long March 6C, Taiyuan LC-9A)",
+      "name": "Tianji Cloud Tech Verification 01/02 + Zhongke 12/13 (Long March 6C Y3, Taiyuan)",
       "vehicle": "Long March 6C",
-      "t0_utc": "2026-11-29T03:50:00Z",
-      "t0_kind": "net",
+      "t0_utc": "2026-11-29T03:53:00Z",
+      "t0_kind": "actual",
       "window_open_utc": "2026-11-29T03:46:00Z",
       "window_close_utc": "2026-11-29T04:15:00Z",
-      "status": "Go",
-      "phase": "upcoming",
+      "status": "Success",
+      "phase": "flown",
       "files": {
         "csv": "/launches/lm6c-taiyuan-2026-11-29/lm6c-taiyuan-2026-11-29_2026-11-29_trajectory.csv",
         "kml": "/launches/lm6c-taiyuan-2026-11-29/lm6c-taiyuan-2026-11-29_2026-11-29_trajectory.kml",
@@ -2265,11 +2325,12 @@
         "https://en.wikipedia.org/wiki/Long_March_6",
         "https://en.wikipedia.org/wiki/Long_March_8",
         "http://www.georing.biz/usefull/LM-3A%20Series%20Launch%20Vehicles%20User's%20Manual%20Issue%202011.pdf",
-        "https://spacenews.com/china-launches-first-long-march-6c-rocket/"
+        "https://spacenews.com/china-launches-first-long-march-6c-rocket/",
+        "https://www.news.cn/20261129/efa8d9a2f59249778c752d2d56373b84/c.html"
       ],
       "method": {
-        "csv": "event-surrogate parametric: the same CALT LM-3B typical GTO loft as lm8a-hainan (2011 manual Tables 3-5/3-6; cut at Stage-3 first shutdown T+615.7 s, 202.5 km, 2466.2 km), laid on a constant-azimuth spherical rhumb (R=6371.0088 km) at 189.52 deg. Family stand-in: no LM-6C time/altitude table is published, and LM-6C has no third stage. Azimuth 189.52 deg is an ASSUMPTION (no hazard polygon found): the non-rotating southbound azimuth for a 500 km SSO, i=97.402 deg, from LC-9A. ILLUSTRATIVE",
-        "csv_sim": "first-principles 3DOF sim, energy-cutoff mode (no published LM-6C timeline): vehicles/lm6c.json; Cd 0.667 from the LM-3B fit (aero only); TARGET ASSUMED 500 km circular; payload 1000 kg ASSUMED and not fitted; azimuth 189.52 deg ASSUMED SSO southbound; vertical rise until 60 m/s (32.5 s on this run), pitch kick 0.041 deg over 10 s, tan(theta)=0.2583-0.002789*(t-t_ign); insertion T+485.5 s, geodetic alt 500.0 km, FPA -0.001 deg, osculating 495.6 x 548.5 km (apogee 48 km above the circular target: the energy-cutoff cost matches altitude and flight-path angle, and the 0.5 s step crossed the target energy), i=96.649 deg vs 97.402 deg for the assumed 500 km SSO; pad->insertion bearing 192.65 deg vs commanded 189.52 deg (+3.13 deg); deploy unpublished (deploy.t_s null), so +2 revs on the inferred insertion orbit, file ends T+11894 s at 495.6 x 548.5 km, i=96.649 deg; ILLUSTRATIVE"
+        "csv": "event-surrogate parametric: the same CALT LM-3B typical GTO loft as lm8a-hainan (2011 manual Tables 3-5/3-6; cut at Stage-3 first shutdown T+615.7 s, 202.5 km, 2466.2 km), laid on a constant-azimuth spherical rhumb (R=6371.0088 km) at 189.52 deg. Family stand-in: no LM-6C time/altitude table is published, and LM-6C has no third stage. Azimuth 189.52 deg is an ASSUMPTION (no hazard polygon found): the non-rotating southbound azimuth for a 500 km SSO, i=97.402 deg, from LC-9A. ILLUSTRATIVE; FLOWN, retimed to liftoff 2026-11-29T03:53:00Z (Xinhua) by utc shift only (+180 s)",
+        "csv_sim": "first-principles 3DOF sim, energy-cutoff mode (no published LM-6C timeline): vehicles/lm6c.json; Cd 0.667 from the LM-3B fit (aero only); TARGET ASSUMED 500 km circular; payload 1000 kg ASSUMED and not fitted; azimuth 189.52 deg ASSUMED SSO southbound; vertical rise until 60 m/s (32.5 s on this run), pitch kick 0.041 deg over 10 s, tan(theta)=0.2583-0.002789*(t-t_ign); insertion T+485.5 s, geodetic alt 500.0 km, FPA -0.001 deg, osculating 495.6 x 548.5 km (apogee 48 km above the circular target: the energy-cutoff cost matches altitude and flight-path angle, and the 0.5 s step crossed the target energy), i=96.649 deg vs 97.402 deg for the assumed 500 km SSO; pad->insertion bearing 192.65 deg vs commanded 189.52 deg (+3.13 deg); deploy unpublished (deploy.t_s null), so +2 revs on the inferred insertion orbit, file ends T+11894 s at 495.6 x 548.5 km, i=96.649 deg; ILLUSTRATIVE; FLOWN, retimed to liftoff 2026-11-29T03:53:00Z (Xinhua) by utc shift only (+180 s)"
       },
       "reference_ids": [
         "ll2-lm6c",
@@ -2278,7 +2339,8 @@
         "wp-lm8",
         "calt-lm3a",
         "ll2",
-        "kml"
+        "kml",
+        "xinhua-lm6c-y3"
       ],
       "assumptions": [
         "AZIMUTH ASSUMED: 189.52 deg, southbound. No Taiyuan hazard polygon for 29 Nov 03:46-04:15Z was applied. The 21 Nov 03:46-04:15Z search found none (space-notices has no Long March 6C entry; public NOTAM pages and X posts checked 2026-11-18 did not give coordinates). The LL2 / NOTAM delay to 29 Nov did not include new coordinates. Non-rotating azimuth for i=97.402 deg (500 km SSO) from LC-9A 38.8583N: sin(az)=cos(i)/cos(lat). Prior LM-6C flights from LA-9A (7 May 2024 and 25 Aug 2026, Wikipedia) were SSO. This repo's LM-6A from the same pad point used an assumed 190 deg. Not retuned after the sim.",
@@ -2289,9 +2351,10 @@
         "Surrogate loft is the CALT LM-3B typical GTO table, the same family stand-in as lm8a-hainan, not an LM-6C profile. It ends at stage-3 first shutdown (T+615.7 s, 202.5 km), not at the assumed 500 km orbit. LM-6C has no third stage. The one horizontal assumption is that the published ground range lies on this flight's constant-azimuth rhumb.",
         "Pad elevation 0 m. LL2 Launch Complex 9A gives 38.8583N 111.5802E and no elevation. That is the same pad point as the lm6a-yaogan50-03 config, and it is not the LC-9 point (38.863128N 111.589567E) used for the 18 Nov LM-2D.",
         "No payload-deploy time is published. deploy.t_s is null, and the sim coasts two revolutions on the inferred insertion orbit. Post-cutoff drag Cd 2.2 is ASSUMED (free-molecular, same as the other Long March coasts). Area 6.605 m2 is pi*(2.9/2)^2 from the published second-stage diameter. Residual venting after cutoff is not modelled.",
-        "Sim track bias left in place: pad->insertion bearing 192.65 deg versus commanded 189.52 deg (+3.13 deg). Achieved inclination 96.649 deg versus 97.402 deg for the assumed 500 km SSO. Osculating insertion is 495.6 x 548.5 km rather than a 500 km circle."
+        "Sim track bias left in place: pad->insertion bearing 192.65 deg versus commanded 189.52 deg (+3.13 deg). Achieved inclination 96.649 deg versus 97.402 deg for the assumed 500 km SSO. Osculating insertion is 495.6 x 548.5 km rather than a 500 km circle.",
+        "T0 is the ACTUAL liftoff 2026-11-29T03:53:00Z (Xinhua 11:53 Beijing; LL2). Pad position NOT moved to LL2's new LC-16 point (1.2 km); azimuth/orbit remain pre-flight assumptions, not flight data."
       ],
-      "note": "Pre-flight ILLUSTRATIVE. Long March 6C, unknown payload, Taiyuan LC-9A. LL2 id 13270554-4bdb-42ae-916f-1bb54492204f, status Go, NET 2026-11-29T03:50:00Z (Sat 28 Nov 7:50 p.m. PST), window 03:46-04:15Z, orbit Unknown (net precision Hour), last_updated 2026-11-20T17:17:02Z. LL2 update text: Delayed to November 29 per new NOTAMs. The date is LL2 / NOTAM-based. There is no Xinhua, CCTV, or CASC confirmation. RETIMED from 2026-11-21T03:50:00Z by +691200 s (exactly 8 days); utc tags shifted; ECEF geometry unchanged; sim not re-run. No new hazard-area coordinates were applied, so azimuth 189.52 deg, the 500 km circular target, and the stage-mass assumptions stay ASSUMED. Payload 1000 kg is ASSUMED. Sim insertion T+485.5 s: geodetic 500.0 km, FPA -0.001 deg, osculating 495.6 x 548.5 km, i=96.649 deg; pad->insertion bearing 192.65 deg vs commanded 189.52 deg. No deploy time, so the sim ends two revolutions later (T+11894 s). ILLUSTRATIVE."
+      "note": "FLOWN 2026-11-29: Long March 6C Y3 lifted off 2026-11-29T03:53:00Z (11:53 Beijing; Sat 28 Nov 7:53 p.m. PST). Xinhua: Tianji Cloud Technology Verification 01/02 (天基云技术验证01/02) and Zhongke 12/13 (中科卫星12/13) reached the planned orbit; Long March flight 683. LL2 Launch Successful, SSO. Files utc-shifted +180 s from NET 03:50Z; geometry unchanged. LL2 now gives the pad as 'Launch Complex 16 CZ-6C Pad' 38.86913N 111.57956E (first use of a new pad per press); files still start at LC-9A 38.8583N 111.5802E (1.2 km south). Orbit elements unpublished; 500 km SSO stays ASSUMED. Previous note: Pre-flight ILLUSTRATIVE. Long March 6C, unknown payload, Taiyuan LC-9A. LL2 id 13270554-4bdb-42ae-916f-1bb54492204f, status Go, NET 2026-11-29T03:50:00Z (Sat 28 Nov 7:50 p.m. PST), window 03:46-04:15Z, orbit Unknown (net precision Hour), last_updated 2026-11-20T17:17:02Z. LL2 update text: Delayed to November 29 per new NOTAMs. The date is LL2 / NOTAM-based. There is no Xinhua, CCTV, or CASC confirmation. RETIMED from 2026-11-21T03:50:00Z by +691200 s (exactly 8 days); utc tags shifted; ECEF geometry unchanged; sim not re-run. No new hazard-area coordinates were applied, so azimuth 189.52 deg, the 500 km circular target, and the stage-mass assumptions stay ASSUMED. Payload 1000 kg is ASSUMED. Sim insertion T+485.5 s: geodetic 500.0 km, FPA -0.001 deg, osculating 495.6 x 548.5 km, i=96.649 deg; pad->insertion bearing 192.65 deg vs commanded 189.52 deg. No deploy time, so the sim ends two revolutions later (T+11894 s). ILLUSTRATIVE."
     },
     {
       "slug": "nrol-136",
@@ -2871,18 +2934,18 @@
       "slug": "ussf-380-2026-11-29",
       "name": "USSF-380",
       "vehicle": "Falcon 9 Block 5",
-      "t0_utc": "2026-11-29T04:39:00Z",
+      "t0_utc": "2026-11-30T02:26:00Z",
       "t0_kind": "window_open",
-      "window_open_utc": "2026-11-29T04:39:00Z",
-      "window_close_utc": "2026-11-29T08:39:00Z",
-      "backup_utc": "2026-11-30T02:26:00Z",
+      "window_open_utc": "2026-11-30T02:26:00Z",
+      "window_close_utc": "2026-11-30T06:26:00Z",
+      "backup_utc": "2026-12-01T03:57:00Z",
       "status": "Go",
       "phase": "upcoming",
       "files": {
-        "csv": "/launches/ussf-380-2026-11-29/ussf-380-2026-11-29_2026-11-29_trajectory.csv",
-        "kml": "/launches/ussf-380-2026-11-29/ussf-380-2026-11-29_2026-11-29_trajectory.kml",
-        "csv_sim": "/launches/ussf-380-2026-11-29/ussf-380-2026-11-29_2026-11-29_trajectory_sim.csv",
-        "kml_sim": "/launches/ussf-380-2026-11-29/ussf-380-2026-11-29_2026-11-29_trajectory_sim.kml",
+        "csv": "/launches/ussf-380-2026-11-29/ussf-380-2026-11-29_2026-11-30_trajectory.csv",
+        "kml": "/launches/ussf-380-2026-11-29/ussf-380-2026-11-29_2026-11-30_trajectory.kml",
+        "csv_sim": "/launches/ussf-380-2026-11-29/ussf-380-2026-11-29_2026-11-30_trajectory_sim.csv",
+        "kml_sim": "/launches/ussf-380-2026-11-29/ussf-380-2026-11-29_2026-11-30_trajectory_sim.kml",
         "track_lite": "/launches/ussf-380-2026-11-29/track_lite.json"
       },
       "illustrative": true,
@@ -2894,11 +2957,13 @@
         "https://github.com/shahar603/Telemetry-Data/tree/master/Iridium%20NEXT%207",
         "https://www.spacex.com/launches/sl-15-16",
         "https://en.wikipedia.org/wiki/Falcon_9",
-        "https://en.wikipedia.org/wiki/Falcon_9_Block_5"
+        "https://en.wikipedia.org/wiki/Falcon_9_Block_5",
+        "https://spaceflightnow.com/2026/11/28/live-coverage-spacex-to-launch-satellites-for-u-s-space-forces-data-network/",
+        "https://space-notices.com/notice/infopage-faa-operations-advisory-spacex-r-7"
       ],
       "method": {
-        "csv": "event-surrogate: Falcon 9 family webcast telemetry loft (Iridium NEXT-7 altitude and downrange, the same rows as USSF-266 / USSF-317), laid on a constant-azimuth rhumb at 153.18 deg. SpaceX ussf380 times: MECO 2:26 and SES-1 2:36 match the family samples. Fairing on that page is T+177 s; the family loft samples fairing at T+176 s. File ends at T+508 s (telemetry end) because SECO is unpublished. Azimuth 153.18 deg is the bearing from SLC-4E to the midpoint of the downrange edge of NAVAREA XII 836/26 Area A (32-05.00N 119-08.00W to 32-30.00N 119-18.00W; unrounded 153.184 deg, 290.6 km). T0 is the window open 2026-11-29T04:39:00Z. ILLUSTRATIVE",
-        "csv_sim": "first-principles 3DOF sim, TIMELINE mode: SpaceX ussf380 MECO 146 s, sep 149 s, SES-1 156 s, fairing 177 s as hard events. SECO-1 519 s and the 177.3 x 266.2 km parking orbit are ASSUMED, borrowed from the USSF-317 / Starlink Group 15 config (LL2 says the drop zones match previous Group 15 launches), not USSF-380 sources. Azimuth 153.18 deg from NAVAREA XII 836/26 Area A, non-rotating inclination 68.21 deg, not retuned. Areas B and C (centroid bearings about 154.32 and 155.11 deg) were not used. No ZLA CARF polygon for 29 Nov was retrieved. Fit cost 21.438. Geodetic alt 177.28 km, FPA -0.0002 deg, SMA error -0.034 km. Osculating at cutoff 174.5 x 268.6 km, i=68.016 deg versus 68.21 deg non-rotating. Pad->insertion bearing 158.61 deg versus commanded 153.18 deg (+5.43 deg). Course from T+30 s to T+60 s is 159.94 deg (+6.76 deg). Family-knot residuals: MECO alt 63.98 vs 66.64 km, range 58.6 vs 85.5 km; SES-1 alt 73.78 vs 76.70 km, range 74.8 vs 107.4 km; fairing sample is T+176 s and the hard event is T+177 s, alt 91.15 vs 95.79 km, range 108.7 vs 154.4 km. Fitted payload 16,868 kg is not an estimate. Steering: vertical rise 9.635 s, kick 3.459 deg over 10 s, tan(theta)=0.5410-0.001321*(t-t_ign). Deploy unpublished (deploy.t_s null), so +2 revs, file ends T+11191 s at 174.5 x 268.8 km, i=68.016 deg. Booster entry and the OCISLY landing are not modelled. ILLUSTRATIVE"
+        "csv": "event-surrogate: Falcon 9 family webcast telemetry loft (Iridium NEXT-7 altitude and downrange, the same rows as USSF-266 / USSF-317), laid on a constant-azimuth rhumb at 153.18 deg. SpaceX ussf380 times: MECO 2:26 and SES-1 2:36 match the family samples. Fairing on that page is T+177 s; the family loft samples fairing at T+176 s. File ends at T+508 s (telemetry end) because SECO is unpublished. Azimuth 153.18 deg is the bearing from SLC-4E to the midpoint of the downrange edge of NAVAREA XII 836/26 Area A (32-05.00N 119-08.00W to 32-30.00N 119-18.00W; unrounded 153.184 deg, 290.6 km). T0 is the window open 2026-11-29T04:39:00Z. ILLUSTRATIVE; RETIMED 2026-11-29: SpaceX scrubbed the 28 Nov 04:39Z window (no reason given; Spaceflight Now). New T0 = window open 2026-11-30T02:26:00Z (Sun 29 Nov 6:26 p.m. PST): SpaceX ussf380 'four-hour launch window opens at 6:26 p.m. PT' Sun 29 Nov; LL2 'Now targeting Nov 30 at 02:26 UTC', window 02:26-06:26Z; FAA ops advisory R-7 primary 0226Z-0709Z. (utc shift only)",
+        "csv_sim": "first-principles 3DOF sim, TIMELINE mode: SpaceX ussf380 MECO 146 s, sep 149 s, SES-1 156 s, fairing 177 s as hard events. SECO-1 519 s and the 177.3 x 266.2 km parking orbit are ASSUMED, borrowed from the USSF-317 / Starlink Group 15 config (LL2 says the drop zones match previous Group 15 launches), not USSF-380 sources. Azimuth 153.18 deg from NAVAREA XII 836/26 Area A, non-rotating inclination 68.21 deg, not retuned. Areas B and C (centroid bearings about 154.32 and 155.11 deg) were not used. No ZLA CARF polygon for 29 Nov was retrieved. Fit cost 21.438. Geodetic alt 177.28 km, FPA -0.0002 deg, SMA error -0.034 km. Osculating at cutoff 174.5 x 268.6 km, i=68.016 deg versus 68.21 deg non-rotating. Pad->insertion bearing 158.61 deg versus commanded 153.18 deg (+5.43 deg). Course from T+30 s to T+60 s is 159.94 deg (+6.76 deg). Family-knot residuals: MECO alt 63.98 vs 66.64 km, range 58.6 vs 85.5 km; SES-1 alt 73.78 vs 76.70 km, range 74.8 vs 107.4 km; fairing sample is T+176 s and the hard event is T+177 s, alt 91.15 vs 95.79 km, range 108.7 vs 154.4 km. Fitted payload 16,868 kg is not an estimate. Steering: vertical rise 9.635 s, kick 3.459 deg over 10 s, tan(theta)=0.5410-0.001321*(t-t_ign). Deploy unpublished (deploy.t_s null), so +2 revs, file ends T+11191 s at 174.5 x 268.8 km, i=68.016 deg. Booster entry and the OCISLY landing are not modelled. ILLUSTRATIVE; RETIMED 2026-11-29 to T0 2026-11-30T02:26:00Z by utc shift only (+78420 s), sim not re-run"
       },
       "reference_ids": [
         "spacex-ussf380",
@@ -2909,31 +2974,33 @@
         "wp-falcon9",
         "wp-falcon9-b5",
         "ll2",
-        "kml"
+        "kml",
+        "sfn-ussf380-scrub",
+        "faa-r7-ussf380"
       ],
       "assumptions": [
-        "T0 is the window open 2026-11-29T04:39:00Z (Sat 28 Nov 8:39 p.m. PT). SpaceX ussf380 page header is 28 Nov 23:39 ET to 29 Nov 03:39 ET, which is 04:39Z to 08:39Z, so window_close_utc is that published close, not a close derived by adding four hours to an open-only sentence. The page also says the four-hour window opens at 8:39 p.m. PT. Backup Sunday 29 Nov at 6:26 p.m. PT is 2026-11-30T02:26:00Z. LL2 id b0d27def-0a88-44c3-a947-1fd5b8503e2c is Go, NET 2026-11-29T04:39:00Z, window 04:39-08:39Z, minute precision, last_updated 2026-11-26T11:45:38Z. NAVAREA XII 836/26 Area A primary period is 29 Nov 04:39-09:02Z, which starts at this open and runs past 08:39Z.",
         "AZIMUTH 153.18 deg is sourced, not assumed. Great-circle bearing from the LL2 pad (34.632N, 120.611W) to the midpoint of the downrange edge of NAVAREA XII 836/26 Area A. Edge 32-05.00N 119-08.00W to 32-30.00N 119-18.00W. Midpoint 32.2917N 119.2167W. Unrounded bearing 153.184 deg, rounded to 153.18. Distance 290.6 km. Non-rotating inclination 68.21 deg. Areas B and C of the same notice are further downrange. Their centroid bearings are about 154.32 deg (530.9 km) and 155.11 deg (667.0 km). They were not used, the same rule as keeping the near ascent box's far edge. No FAA/ZLA CARF polygon covering 29 Nov 04:39-08:39Z was retrieved. This Area A polygon is the same shape USSF-317 recorded for NAVAREA XII 785/26 and did not use (that flight used a tighter ZLA box at 153.56 deg). It is used here because it is the notice in force. Not retuned after the sim.",
         "SECO-1 T+519 s and parking orbit 177.3 x 266.2 km are BORROWED from the USSF-317 config, itself the Starlink Group 15 analog (sl-15-16 SECO-1 T+8:39). USSF-380 publishes neither. LL2's mission text says the drop zones match previous Starlink Group 15 launches and that the payload is possibly a Starshield batch. That sentence is why the Group 15 parking orbit was borrowed. It is not a satellite count, and no count is used. Inclination was not tuned to anything.",
         "PAYLOAD mass FITTED at 16,868 kg inside the Falcon 9 config bounds 13.0-21.6 t so the borrowed SECO time can reach the borrowed parking altitude. Those bounds are a Starlink V2 mini band, not a USSF-380 mass. The fitted number is not an estimate. SpaceX does not name the booster. LL2's launcher record says B1082 on its 27th flight, landing on OCISLY. That serial is LL2's record, not a quotation from the SpaceX page, and it is not used as a mass.",
         "Family Iridium NEXT-7 webcast telemetry is the surrogate loft and the comparison knots (not this flight). MECO T+146 s and SES-1 T+156 s match this page. Fairing on this page is T+177 s, one second later than the family sample at T+176 s. The hard event is 177 s. The knot stays at 176 s. The surrogate ends at T+508 s, the telemetry end.",
         "No deploy time is published. deploy.t_s is null. The sim coasts two revolutions on the inferred insertion orbit and ends at T+11191 s. Post-cutoff Cd 0.4 and area 10.75 m2 are the Falcon 9 vehicle-config assumptions. Entry burn, landing burn, and the droneship are not modelled. The unburned stage-1 residual stands in for that propellant.",
         "Pad elevation 0 m. LL2 SLC-4E gives 34.632N 120.611W and no height. Same pad point as USSF-266 and USSF-317.",
-        "Sim track bias left in place. Pad->insertion bearing 158.61 deg versus commanded 153.18 deg (+5.43 deg). Course from T+30 s to T+60 s is 159.94 deg (+6.76 deg). Achieved inclination 68.016 deg versus 68.21 deg non-rotating from the azimuth. Osculating insertion 174.5 x 268.6 km versus the borrowed 177.3 x 266.2 km. Geodetic altitude 177.28 km, flight-path angle -0.0002 deg, SMA error -0.034 km. Azimuth kept on the hazard edge."
+        "Sim track bias left in place. Pad->insertion bearing 158.61 deg versus commanded 153.18 deg (+5.43 deg). Course from T+30 s to T+60 s is 159.94 deg (+6.76 deg). Achieved inclination 68.016 deg versus 68.21 deg non-rotating from the azimuth. Osculating insertion 174.5 x 268.6 km versus the borrowed 177.3 x 266.2 km. Geodetic altitude 177.28 km, flight-path angle -0.0002 deg, SMA error -0.034 km. Azimuth kept on the hazard edge.",
+        "T0 is the window open 2026-11-30T02:26:00Z (SpaceX ussf380 page: four-hour window opens Sun 29 Nov 6:26 p.m. PT; LL2 02:26-06:26Z; FAA R-7 primary 0226Z-0709Z). window_close_utc 06:26Z = LL2 close (SpaceX says four hours). Retimed from 2026-11-29T04:39:00Z after the 28 Nov scrub. Azimuth still from NAVAREA XII 836/26 Area A (issued for the original dates); ZLA CARF 11/379-380 Area B/A for the later backup date were seen but not used to re-derive azimuth."
       ],
-      "note": "Pre-flight ILLUSTRATIVE. Falcon 9 USSF-380 from SLC-4E. T0 is the window open 2026-11-29T04:39:00Z (Sat 28 Nov 8:39 p.m. PT). SpaceX page header: 28 Nov 23:39 ET to 29 Nov 03:39 ET (04:39-08:39Z). Backup Sun 29 Nov 6:26 p.m. PT (2026-11-30T02:26:00Z). 27th flight, landing on Of Course I Still Love You. LL2 id b0d27def-0a88-44c3-a947-1fd5b8503e2c is Go at 04:39Z, window 04:39-08:39Z, last_updated 2026-11-26T11:45:38Z. Payload is classified. No satellite count. Azimuth 153.18 deg is the bearing to the downrange edge of NAVAREA XII 836/26 Area A. Non-rotating inclination 68.21 deg. SECO and the 177.3 x 266.2 km orbit are borrowed from the Group 15 / USSF-317 config because LL2 says the drop zones match Group 15. Sim at cutoff T+519 s: geodetic 177.28 km, FPA -0.0002 deg, SMA error -0.034 km, osculating 174.5 x 268.6 km, i=68.016 deg. Pad->insertion bearing 158.61 deg versus commanded 153.18 deg. Fitted payload 16,868 kg is not an estimate. No deploy time, so the sim ends two revolutions later (T+11191 s). ILLUSTRATIVE."
+      "note": "RETIMED 2026-11-29: SpaceX scrubbed the 28 Nov 04:39Z window (no reason given; Spaceflight Now). New T0 = window open 2026-11-30T02:26:00Z (Sun 29 Nov 6:26 p.m. PST): SpaceX ussf380 'four-hour launch window opens at 6:26 p.m. PT' Sun 29 Nov; LL2 'Now targeting Nov 30 at 02:26 UTC', window 02:26-06:26Z; FAA ops advisory R-7 primary 0226Z-0709Z. UTC tags shifted +78420 s; ECEF geometry unchanged (sim integrates in ECI aligned to ECEF at T0). Backup: SpaceX page says 'Monday, November 20 at 7:57 p.m. PT' (typo for Mon 30 Nov = 2026-12-01T03:57:00Z); FAA advisory backup 12/01 0213Z-0656Z (Mon 6:13 p.m. PST) and ZLA CARF 11/379-380 (2 Dec 03:57-08:21Z) disagree; backup_utc uses the SpaceX time. SpaceX page fairing now T+2:56 (sim hard event 177 s, not re-run). Previous note: Pre-flight ILLUSTRATIVE. Falcon 9 USSF-380 from SLC-4E. T0 is the window open 2026-11-29T04:39:00Z (Sat 28 Nov 8:39 p.m. PT). SpaceX page header: 28 Nov 23:39 ET to 29 Nov 03:39 ET (04:39-08:39Z). Backup Sun 29 Nov 6:26 p.m. PT (2026-11-30T02:26:00Z). 27th flight, landing on Of Course I Still Love You. LL2 id b0d27def-0a88-44c3-a947-1fd5b8503e2c is Go at 04:39Z, window 04:39-08:39Z, last_updated 2026-11-26T11:45:38Z. Payload is classified. No satellite count. Azimuth 153.18 deg is the bearing to the downrange edge of NAVAREA XII 836/26 Area A. Non-rotating inclination 68.21 deg. SECO and the 177.3 x 266.2 km orbit are borrowed from the Group 15 / USSF-317 config because LL2 says the drop zones match Group 15. Sim at cutoff T+519 s: geodetic 177.28 km, FPA -0.0002 deg, SMA error -0.034 km, osculating 174.5 x 268.6 km, i=68.016 deg. Pad->insertion bearing 158.61 deg versus commanded 153.18 deg. Fitted payload 16,868 kg is not an estimate. No deploy time, so the sim ends two revolutions later (T+11191 s). ILLUSTRATIVE."
     },
     {
       "slug": "cygnus-ng25-2026-11-29",
       "name": "Cygnus NG-25 (S.S. Jim Lovell)",
       "vehicle": "Falcon 9 Block 5",
-      "t0_utc": "2026-11-29T15:47:00Z",
-      "t0_kind": "net",
+      "t0_utc": "2026-11-29T15:47:23Z",
+      "t0_kind": "actual",
       "window_open_utc": "2026-11-29T15:40:00Z",
       "window_close_utc": "2026-11-29T16:00:00Z",
       "backup_utc": "2026-11-30T15:24:00Z",
-      "status": "Go",
-      "phase": "upcoming",
+      "status": "Payload Deployed",
+      "phase": "flown",
       "files": {
         "csv": "/launches/cygnus-ng25-2026-11-29/cygnus-ng25-2026-11-29_2026-11-29_trajectory.csv",
         "kml": "/launches/cygnus-ng25-2026-11-29/cygnus-ng25-2026-11-29_2026-11-29_trajectory.kml",
@@ -2953,11 +3020,12 @@
         "https://github.com/shahar603/Telemetry-Data/tree/master/Iridium%20NEXT%207",
         "https://en.wikipedia.org/wiki/Falcon_9",
         "https://en.wikipedia.org/wiki/Falcon_9_Block_5",
-        "https://spaceflightnow.com/2026/11/23/as-it-happened-ng-25-preview-news-teleconference/"
+        "https://spaceflightnow.com/2026/11/23/as-it-happened-ng-25-preview-news-teleconference/",
+        "https://x.com/SpaceX/status/2127071288443244762"
       ],
       "method": {
-        "csv": "event-surrogate: Falcon 9 family webcast telemetry loft (Iridium NEXT-7 altitude and downrange), laid on a constant-azimuth rhumb at 46.36 deg. That loft's MECO is T+146 s; this flight's published MECO is T+133 s (LZ-40). The loft is a family stand-in. File ends at T+508 s (telemetry end), before the published SECO-1 at T+512 s. Azimuth 46.36 deg is the bearing from SLC-40 to the far-edge midpoint of NAVAREA IV 1141/26 Area B (31-57.00N 076-28.00W to 31-51.00N 076-17.00W; unrounded 46.364 deg, 548.3 km). T0 is 2026-11-29T15:47:00Z. SOURCE CONFLICT: SpaceX page header window is 10:40-11:00 ET (15:40-16:00Z); the prose and LL2 are the instant 15:47Z. Spaceflight Now (23 Nov 2026) is also 15:47Z. ILLUSTRATIVE",
-        "csv_sim": "first-principles 3DOF sim, TIMELINE mode: SpaceX ng25 MECO 133 s, sep 137 s, SES-1 144 s, fairing 173 s, SECO-1 512 s as hard events. Target 245 x 245 km is the Northrop Grumman factsheet initial orbit (51.64 deg printed there). Azimuth 46.36 deg from NAVAREA IV 1141/26 Area B, non-rotating inclination 50.53 deg, not retuned to 51.64 deg or to 51.6 deg. Area A (near-shore, downrange-edge bearing about 52.04 deg) was not used. Payload fixed at the factsheet launch mass 10,500 kg, not fitted. Steering: vertical rise 8.802 s, kick 1.819 deg over 10 s, tan(theta)=0.1867-0.000127*(t-t_ign). Cutoff T+512 s: geodetic 244.98 km, FPA +0.001 deg, SMA error +0.017 km, osculating 238.2 x 251.6 km, i=47.177 deg versus 50.53 deg non-rotating and versus the factsheet 51.64 deg. Pad->insertion bearing 50.24 deg versus commanded 46.36 deg (+3.88 deg). Course from T+30 s to T+60 s is 59.71 deg (+13.35 deg). Family-knot residuals, droneship loft against this RTLS profile: MECO alt 51.65 vs 75.48 km, range 39.84 vs 23.9 km; SES-1 alt 62.04 vs 92.89 km, range 55.15 vs 31.6 km; fairing alt 88.64 vs 134.02 km, range 102.55 vs 54.9 km. Deploy is the published Cygnus XL separation T+875 s (14:35). No second burn is on the SpaceX timeline, so the coast is ballistic. At deploy, geodetic 249.54 km, osculating 237.3 x 245.2 km, i=47.162 deg. File ends at T+875 s. Cost 30.424. Boostback, entry, and the LZ-40 landing are not modelled. ILLUSTRATIVE"
+        "csv": "event-surrogate: Falcon 9 family webcast telemetry loft (Iridium NEXT-7 altitude and downrange), laid on a constant-azimuth rhumb at 46.36 deg. That loft's MECO is T+146 s; this flight's published MECO is T+133 s (LZ-40). The loft is a family stand-in. File ends at T+508 s (telemetry end), before the published SECO-1 at T+512 s. Azimuth 46.36 deg is the bearing from SLC-40 to the far-edge midpoint of NAVAREA IV 1141/26 Area B (31-57.00N 076-28.00W to 31-51.00N 076-17.00W; unrounded 46.364 deg, 548.3 km). T0 is 2026-11-29T15:47:00Z. SOURCE CONFLICT: SpaceX page header window is 10:40-11:00 ET (15:40-16:00Z); the prose and LL2 are the instant 15:47Z. Spaceflight Now (23 Nov 2026) is also 15:47Z. ILLUSTRATIVE; FLOWN, retimed to liftoff 2026-11-29T15:47:23Z (LL2) by utc shift only (+23 s)",
+        "csv_sim": "first-principles 3DOF sim, TIMELINE mode: SpaceX ng25 MECO 133 s, sep 137 s, SES-1 144 s, fairing 173 s, SECO-1 512 s as hard events. Target 245 x 245 km is the Northrop Grumman factsheet initial orbit (51.64 deg printed there). Azimuth 46.36 deg from NAVAREA IV 1141/26 Area B, non-rotating inclination 50.53 deg, not retuned to 51.64 deg or to 51.6 deg. Area A (near-shore, downrange-edge bearing about 52.04 deg) was not used. Payload fixed at the factsheet launch mass 10,500 kg, not fitted. Steering: vertical rise 8.802 s, kick 1.819 deg over 10 s, tan(theta)=0.1867-0.000127*(t-t_ign). Cutoff T+512 s: geodetic 244.98 km, FPA +0.001 deg, SMA error +0.017 km, osculating 238.2 x 251.6 km, i=47.177 deg versus 50.53 deg non-rotating and versus the factsheet 51.64 deg. Pad->insertion bearing 50.24 deg versus commanded 46.36 deg (+3.88 deg). Course from T+30 s to T+60 s is 59.71 deg (+13.35 deg). Family-knot residuals, droneship loft against this RTLS profile: MECO alt 51.65 vs 75.48 km, range 39.84 vs 23.9 km; SES-1 alt 62.04 vs 92.89 km, range 55.15 vs 31.6 km; fairing alt 88.64 vs 134.02 km, range 102.55 vs 54.9 km. Deploy is the published Cygnus XL separation T+875 s (14:35). No second burn is on the SpaceX timeline, so the coast is ballistic. At deploy, geodetic 249.54 km, osculating 237.3 x 245.2 km, i=47.162 deg. File ends at T+875 s. Cost 30.424. Boostback, entry, and the LZ-40 landing are not modelled. ILLUSTRATIVE; FLOWN, retimed to liftoff 2026-11-29T15:47:23Z (LL2) by utc shift only (+23 s)"
       },
       "reference_ids": [
         "spacex-ng25",
@@ -2971,19 +3039,20 @@
         "wp-falcon9-b5",
         "ll2",
         "kml",
-        "sfn-ng25"
+        "sfn-ng25",
+        "spacex-ng25-sep-x"
       ],
       "assumptions": [
-        "T0 is 2026-11-29T15:47:00Z. LL2 id d74afbc7-0de5-491c-be05-4e9c31f736ac is Go, NET 2026-11-29T15:47:00Z, minute precision, window_start and window_end both 2026-11-29T15:47:00Z, last_updated 2026-11-26T11:44:54Z. SpaceX ng25 prose: liftoff is targeted for 10:47 a.m. ET, which is the same instant. SOURCE CONFLICT, recorded: the same page's header is the window 29 Nov 10:40-11:00 ET (15:40-16:00Z). window_open_utc and window_close_utc are that header. T0 is the 15:47Z instant inside it, not the window open. Backup Monday 30 Nov at 10:24 a.m. ET is 2026-11-30T15:24:00Z. NAVAREA IV 1141/26 primary period is 29 Nov 15:40-16:43Z, which starts at the header open and runs past the header close. The 30 Nov alternate on that notice is 15:14-16:18Z, which contains the backup. Spaceflight Now (23 Nov 2026, NG-25 preview teleconference) schedules 10:47 a.m. EST / 1547 UTC on 29 Nov, agreeing with this T0 and with LL2. It does not agree with the SpaceX header window. T0 was not moved.",
         "AZIMUTH 46.36 deg is sourced, not assumed. Great-circle bearing from the LL2 SLC-40 pad (28.561941N, 80.577357W) to the midpoint of the far edge of NAVAREA IV 1141/26 Area B. Vertices 31-57.00N 076-28.00W and 31-51.00N 076-17.00W. Midpoint 31.9000N 76.3750W. Unrounded bearing 46.364 deg, rounded to 46.36. Distance 548.3 km. Non-rotating inclination 50.53 deg. Area A of the same notice is a near-shore box within about 49 km of the pad and includes a vertex northwest of the pad. Its downrange-edge bearing is about 52.04 deg. It was not used as the orbital heading. The northeast heading for 51.6 deg from this pad is 45.01 deg. That convention was not used, because Area B is a published downrange hazard. Not retuned after the sim.",
         "TARGET ORBIT is the Northrop Grumman NG-25 factsheet (G26-22496-FS, public release NG26-1913): initial orbit 245 km x 245 km, inclination 51.64 deg. The factsheet was retrieved at the sky-brokers.com copy of that PDF. Wikipedia lists 51.66 deg and gives no altitude. 51.66 deg was not used as a heading or as a replacement altitude. The azimuth was not retuned to 51.64 deg. The ISS altitude is not the insertion orbit. Berthing is not modelled. NASA (24 Nov 2026) says the Unity Earth-facing port and names the spacecraft for James A. Lovell Jr. The factsheet names it S.S. Jim Lovell.",
         "PAYLOAD 10,500 kg is the factsheet line 'Cygnus XL Launch Mass: 10,500 kg', fixed, not fitted. The same sheet lists ascent cargo 'up to 5,000 kg' on a separate line. That capacity was not added on top of 10,500 kg. NASA's 'about 11,000 pounds' is the cargo, not the spacecraft launch mass, and was not used as the sim mass. The Starlink fit bounds 13.0-21.6 t were not applied.",
         "DEPLOY T+875 s is published. SpaceX ng25: Cygnus XL Deploys at T+14:35. SECO-1 is T+8:32 on the same table. No SES-2 is listed between them, so no coast burn is modelled. deploy.t_s is 875, not null.",
         "EVENT KNOT altitudes are the Iridium NEXT-7 family loft interpolated at this flight's MECO, SES-1 and fairing times. That flight was a droneship profile with MECO at T+146 s. This flight is RTLS with MECO at T+133 s. The knot misses (MECO about +24 km high and short on range, fairing about +45 km high) are that mismatch. They were not retuned, and the family loft was not replaced.",
         "Pad elevation 0 m. LL2 SLC-40 gives 28.56194122N 80.57735736W and no height. Post-cutoff Cd 0.4 and area 10.75 m2 are the Falcon 9 vehicle-config assumptions. The drag reference stays that area after fairing jettison. Boostback, entry, and the LZ-40 landing are not modelled. SpaceX does not name the booster. LL2's launcher record says B1096 on its 9th flight, landing at LZ-40. That serial is LL2's record and is not used as a mass.",
-        "Sim track bias left in place. Pad->insertion bearing 50.24 deg versus commanded 46.36 deg (+3.88 deg). Course from T+30 s to T+60 s is 59.71 deg (+13.35 deg). Achieved inclination 47.177 deg versus 50.53 deg non-rotating from the azimuth and versus the factsheet 51.64 deg. Osculating at cutoff 238.2 x 251.6 km versus the factsheet 245 km circle. Geodetic altitude 244.98 km, flight-path angle +0.001 deg, SMA error +0.017 km. At the published deploy, geodetic 249.54 km, osculating 237.3 x 245.2 km, i=47.162 deg. Azimuth kept on Area B."
+        "Sim track bias left in place. Pad->insertion bearing 50.24 deg versus commanded 46.36 deg (+3.88 deg). Course from T+30 s to T+60 s is 59.71 deg (+13.35 deg). Achieved inclination 47.177 deg versus 50.53 deg non-rotating from the azimuth and versus the factsheet 51.64 deg. Osculating at cutoff 238.2 x 251.6 km versus the factsheet 245 km circle. Geodetic altitude 244.98 km, flight-path angle +0.001 deg, SMA error +0.017 km. At the published deploy, geodetic 249.54 km, osculating 237.3 x 245.2 km, i=47.162 deg. Azimuth kept on Area B.",
+        "T0 is the liftoff 2026-11-29T15:47:23Z (LL2 second-precision NET after 'Tweaked T-0'; SpaceX gives 10:47 a.m. ET). Separation confirmed by SpaceX (X, 16:04:48Z). Event times in the sim are SpaceX's earlier timeline (deploy 14:35); the page now says 14:39 (+4 s, not re-run)."
       ],
-      "note": "Pre-flight ILLUSTRATIVE. Falcon 9 Cygnus XL NG-25 (S.S. Jim Lovell) from SLC-40 to the ISS. T0 is 2026-11-29T15:47:00Z (Sun 29 Nov 7:47 a.m. PST; 10:47 a.m. ET). LL2 id d74afbc7-0de5-491c-be05-4e9c31f736ac is Go at 15:47Z, and its window fields are both 15:47Z, last_updated 2026-11-26T11:44:54Z. SpaceX prose also targets 10:47 a.m. ET. SOURCE CONFLICT: the SpaceX page header is the window 10:40-11:00 ET (15:40-16:00Z). That window is recorded. T0 is the 15:47Z instant inside it. Backup Mon 30 Nov 10:24 a.m. ET (2026-11-30T15:24:00Z). Ninth flight, landing at LZ-40. Azimuth 46.36 deg is the bearing to the far edge of NAVAREA IV 1141/26 Area B. Non-rotating inclination 50.53 deg. The factsheet initial orbit is 245 x 245 km at 51.64 deg. The azimuth was not retuned to that inclination. Sim at SECO-1 T+512 s: geodetic 244.98 km, FPA +0.001 deg, SMA error +0.017 km, osculating 238.2 x 251.6 km, i=47.177 deg. Pad->insertion bearing 50.24 deg versus commanded 46.36 deg. SpaceX publishes Cygnus XL deployment at T+14:35, so the sim ends there (T+875 s), not after two revolutions.  Spaceflight Now's 23 Nov 2026 NG-25 preview schedules liftoff for 10:47 a.m. EST / 1547 UTC on 29 Nov, the same instant as LL2 and the SpaceX prose. That conflicts with the SpaceX page header window 10:40-11:00 ET (15:40-16:00Z). T0 stays 2026-11-29T15:47:00Z. ILLUSTRATIVE."
+      "note": "FLOWN 2026-11-29: Falcon 9 lifted off from SLC-40 at 2026-11-29T15:47:23Z (7:47:23 a.m. PST; LL2 second precision; SpaceX/Spaceflight Now '10:47 a.m. ET'). SpaceX on X 16:04:48Z: 'Cygnus XL separation confirmed', ISS capture Tue 1 Dec 2:35 a.m. ET; LL2 Payload Deployed (separation 16:03Z); B1096 landed at LZ-40 (LL2). Files utc-shifted +23 s; geometry unchanged. Not re-tuned: SpaceX's ng25 timeline now reads SES-1 2:25, fairing 2:53, SECO-1 8:33, Cygnus deploy 14:39 (the sim used SES-1 2:24, SECO-1 8:32, deploy 14:35). Previous note: Pre-flight ILLUSTRATIVE. Falcon 9 Cygnus XL NG-25 (S.S. Jim Lovell) from SLC-40 to the ISS. T0 is 2026-11-29T15:47:00Z (Sun 29 Nov 7:47 a.m. PST; 10:47 a.m. ET). LL2 id d74afbc7-0de5-491c-be05-4e9c31f736ac is Go at 15:47Z, and its window fields are both 15:47Z, last_updated 2026-11-26T11:44:54Z. SpaceX prose also targets 10:47 a.m. ET. SOURCE CONFLICT: the SpaceX page header is the window 10:40-11:00 ET (15:40-16:00Z). That window is recorded. T0 is the 15:47Z instant inside it. Backup Mon 30 Nov 10:24 a.m. ET (2026-11-30T15:24:00Z). Ninth flight, landing at LZ-40. Azimuth 46.36 deg is the bearing to the far edge of NAVAREA IV 1141/26 Area B. Non-rotating inclination 50.53 deg. The factsheet initial orbit is 245 x 245 km at 51.64 deg. The azimuth was not retuned to that inclination. Sim at SECO-1 T+512 s: geodetic 244.98 km, FPA +0.001 deg, SMA error +0.017 km, osculating 238.2 x 251.6 km, i=47.177 deg. Pad->insertion bearing 50.24 deg versus commanded 46.36 deg. SpaceX publishes Cygnus XL deployment at T+14:35, so the sim ends there (T+875 s), not after two revolutions.  Spaceflight Now's 23 Nov 2026 NG-25 preview schedules liftoff for 10:47 a.m. EST / 1547 UTC on 29 Nov, the same instant as LL2 and the SpaceX prose. That conflicts with the SpaceX page header window 10:40-11:00 ET (15:40-16:00Z). T0 stays 2026-11-29T15:47:00Z. ILLUSTRATIVE."
     },
     {
       "slug": "kinetica1-sea-2026-12-01",
@@ -3036,6 +3105,61 @@
         "T0: LL2 NET 2026-12-01T01:45:00Z ('NET December 1 UTC per new NOTAMs', last_updated 2026-11-23T15:39:32Z); no CAS Space/Xinhua confirmation found 2026-11-28."
       ],
       "note": "Pre-flight ILLUSTRATIVE. Kinetica-1 first sea launch from the South China Sea (LL2 'Haiyang Oriental Spaceport, launch location 4'; en.wikipedia says barge Dong Fang Hang Tian Gang, 'offshore waters of Haiyang Port'). LL2 id 8b46d360-6b3b-423f-9036-d5568e485624, Go, NET 2026-12-01T01:45:00Z (Mon 30 Nov 6:45 p.m. MST), window 01:38-02:03Z. Debris NOTAMs WSJC A3590/A3591 (Natuna Sea, 1 Dec 01:40-02:28Z) and YMMM F4755 (40.5S 95.3E, 01:42-02:30Z). Payload and orbit unannounced."
+    },
+    {
+      "slug": "kz11-jiuquan-2026-12-02",
+      "name": "Unknown Payload (Kuaizhou-11, Jiuquan LA-95A)",
+      "vehicle": "Kuaizhou-11 (KZ-11)",
+      "t0_utc": "2026-12-02T11:55:00Z",
+      "t0_kind": "net",
+      "window_open_utc": "2026-12-02T11:48:00Z",
+      "window_close_utc": "2026-12-02T12:33:00Z",
+      "status": "Go",
+      "phase": "upcoming",
+      "files": {
+        "csv": "/launches/kz11-jiuquan-2026-12-02/kz11-jiuquan-2026-12-02_2026-12-02_trajectory.csv",
+        "kml": "/launches/kz11-jiuquan-2026-12-02/kz11-jiuquan-2026-12-02_2026-12-02_trajectory.kml",
+        "csv_sim": "/launches/kz11-jiuquan-2026-12-02/kz11-jiuquan-2026-12-02_2026-12-02_trajectory_sim.csv",
+        "kml_sim": "/launches/kz11-jiuquan-2026-12-02/kz11-jiuquan-2026-12-02_2026-12-02_trajectory_sim.kml",
+        "track_lite": "/launches/kz11-jiuquan-2026-12-02/track_lite.json"
+      },
+      "illustrative": true,
+      "confidence": "low",
+      "sources": [
+        "https://ll.thespacedevs.com/2.3.0/launches/e2523821-9760-4cb4-ad1f-7ce2e30419bd/",
+        "https://space-notices.com/notice/notam-ZSHA-A6234%2F26",
+        "https://sat.huijiwiki.com/wiki/快舟十一号",
+        "https://news.qq.com/rain/a/20221208A0AUZG00",
+        "https://www.corrdata.org.cn/news/industry/2016-10-08/147350.html",
+        "https://zh.wikipedia.org/wiki/快舟十一号运载火箭",
+        "https://space.skyrocket.de/doc_lau/kuaizhou-11.htm",
+        "https://x.com/Look2Space/status/2127024825562530066"
+      ],
+      "method": {
+        "csv": "event-surrogate parametric: NO KZ-11 flight sequence or altitude table is published; knot times are this board's DERIVED/ASSUMED stage events (S1 burnout 67.5 s from the published 45 t load and 180 tf thrust with ASSUMED 270 s Isp; S2 sep 144.63, fairing 160.0, S3 sep 240.99, S4 ignition 360.0, S4 cutoff 543.87 s, all ASSUMED/DERIVED); knot altitudes ASSUMED from this board's sim; 500 km final altitude ASSUMED; constant ground azimuth 98.04 deg = initial great-circle bearing to the centroid of NOTAM ZSHA A6234/26 (Yellow Sea, 2 Dec 11:48-12:33Z, 1965 km; link to KZ-11 INFERRED from the matching window); UNTUNED; ILLUSTRATIVE",
+        "csv_sim": "first-principles 3DOF sim, TIMELINE mode (vehicles/kz11.json): published GLOW 78 t, 2.2 m diameter, S1 45 t load and 180 tf thrust; S1 Isp 270 s, S2/S3/S4 loads, thrusts, Isp, dry masses, fairing 500 kg and ALL event times ASSUMED/DERIVED (no stage table or sequence published); Cd and vertical rise from LM-3B fit; kick lower bound raised to 4 deg (fit pins there: lofted solid ascent, S1 impact ~32 km downrange); commanded azimuth 95.9 deg TUNED so the vacuum-ballistic S2 impact lies on the ZSHA A6234/26 bearing (98.22 vs 98.04 deg; range 1497 vs ~1965 km NOT matched); target 500 km circular ASSUMED; S4 cutoff T+543.87 s at 500.0 km, FPA 0.000 deg, osculating 493.0 x 507.0 km, i=41.163 deg; payload fitted 646 kg (NOT an estimate); modelled GLOW 76.9 t vs published 78 t (-1.4%); deploy time unpublished, so deploy_coast propagates 2 revs on the inferred insertion orbit (ends T+11898 s); ILLUSTRATIVE"
+      },
+      "reference_ids": [
+        "ll2-kz11-1202",
+        "notam-zsha-a6234",
+        "huiji-kz11",
+        "qq-kz11-tw",
+        "corrdata-kz11-s1",
+        "zhwp-kz11",
+        "gunter-kz11",
+        "look2space-kz11",
+        "wp-lm3b",
+        "ll2",
+        "kml"
+      ],
+      "assumptions": [
+        "AZIMUTH / HAZARD AREA INFERRED: the only notice found matching LL2's KZ-11 window (11:48-12:33Z) is NOTAM ZSHA A6234/26, a Yellow Sea strip 1906-2025 km ESE of the pad. Its long axis (112.4 deg) matches the great-circle course from Jiuquan at that point (111.8 deg), consistent with a spent-stage impact area, but space-notices does not link it to KZ-11 and it could belong to another launch (e.g. an unlisted Yellow Sea sea launch). Space-notices' KZ-11 entry lists only Pacific space-debris-return NOTAMs (NTTT A1516, NZZO B5511, NSFA P0555, NCRG P0556) with other dates/times; not used. Domestic Jiuquan-area NOTAMs were not found.",
+        "ORBIT ASSUMED: 500 km circular; the azimuth implies i~41 deg (sim 41.16 deg), not SSO. LL2 orbit 'Unknown'; payload unannounced. Prior KZ-11 flights went to both SSO and LEO (zh.wikipedia/Gunter).",
+        "VEHICLE: only GLOW 78 t, 2.2 m diameter, 4 stages (3 solid + liquid upper), S1 45 t load / 180 tf thrust and 1.5 t LEO / 1.0 t SSO capacity are published (huijiwiki, corrdata, Tencent/QQ). Gunter's Space Page instead gives 1000 kg LEO / 700 kg SSO and calls it three-stage (conflict noted). Everything else is ASSUMED; payload fitted 646 kg is NOT an estimate.",
+        "TIMES: every event time is DERIVED from assumed burns or ASSUMED; S4 ignition 360 s chosen from three trial values (360/400/450 s) because it converged (cost ~0) with a 4 deg kick bound; 0.3 deg bound gave a near-vertical S1 (impact 8 km from pad).",
+        "T0: LL2 NET 2026-12-02T11:55:00Z, hour precision ('NET December 2 per new NOTAMs', last_updated 2026-11-27T05:58:50Z). No ExPace/Xinhua confirmation found 2026-11-29."
+      ],
+      "note": "Pre-flight ILLUSTRATIVE. Kuaizhou-11 from Jiuquan LA-95A, LL2 id e2523821-9760-4cb4-ad1f-7ce2e30419bd, Go, NET 2026-12-02T11:55:00Z (Wed 2 Dec 3:55 a.m. PST), window 11:48-12:33Z. Payload and orbit unannounced. Azimuth from a Yellow Sea NOTAM (ZSHA A6234/26) whose window matches exactly; the link is inferred. Vehicle data mostly assumed; LOW confidence."
     }
   ],
   "globe": {

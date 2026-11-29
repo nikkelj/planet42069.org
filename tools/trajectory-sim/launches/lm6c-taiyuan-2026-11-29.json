@@ -2,7 +2,7 @@
   "slug": "lm6c-taiyuan-2026-11-29",
   "title": "Long March 6C / Unknown Payload (Taiyuan LC-9A)",
   "vehicle": "lm6c",
-  "t0_utc": "2026-11-29T03:50:00Z",
+  "t0_utc": "2026-11-29T03:53:00Z",
   "pad": {
     "lat": 38.8583,
     "lon": 111.5802,
@@ -50,5 +50,8 @@
       "Upper-stage residual venting after cutoff is not modelled."
     ]
   },
-  "t0_note": "NET 2026-11-29T03:50:00Z per LL2 id 13270554-4bdb-42ae-916f-1bb54492204f (Go, window 03:46:00Z-04:15:00Z, hour precision, last_updated 2026-11-20T17:17:02Z). Update text: Delayed to November 29 per new NOTAMs. Date is LL2 / NOTAM-based; no Xinhua, CCTV, or CASC confirmation."
+  "t0_note": "NET 2026-11-29T03:50:00Z per LL2 id 13270554-4bdb-42ae-916f-1bb54492204f (Go, window 03:46:00Z-04:15:00Z, hour precision, last_updated 2026-11-20T17:17:02Z). Update text: Delayed to November 29 per new NOTAMs. Date is LL2 / NOTAM-based; no Xinhua, CCTV, or CASC confirmation.",
+  "retime_log": [
+    "FLOWN 2026-11-29. T0 is the actual liftoff 2026-11-29T03:53:00Z (+180 s from the pre-flight NET 03:50:00Z). Xinhua (29 Nov 2026 12:32): 11:53 Beijing liftoff of Long March 6C Y3 from Taiyuan; Tianji Cloud Technology Verification 01/02 and Zhongke 12/13 reached the planned orbit; Long March flight 683 (https://www.news.cn/20261129/efa8d9a2f59249778c752d2d56373b84/c.html). LL2 13270554 Launch Successful, net 03:53:00Z, SSO, pad 'Launch Complex 16 CZ-6C Pad' 38.86913N 111.57956E (files use LC-9A 38.8583N 111.5802E, 1.2 km south; geometry NOT moved). UTC columns and KML when tags shifted; elapsed times and ECEF unchanged. Sim not re-run. ILLUSTRATIVE."
+  ]
 }
