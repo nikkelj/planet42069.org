@@ -15,6 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Crosshair, Loader2, ChevronDown, ChevronRight, Radio, Search, ArrowUp, ArrowDown } from "lucide-react";
 import { Link } from "wouter";
 import { countryLabel, countryName } from "@/lib/countries";
+import { participantLabel } from "@/lib/rpod-participant-label";
 
 /** Deep link into the satcat explorer; catalog.tsx reads ?sat= and auto-expands the row. */
 const catalogHref = (norad: number) => `/catalog?sat=${norad}`;
@@ -652,10 +653,10 @@ export default function Rpod() {
                             <Link
                               href={catalogHref(m.norad)}
                               className="hover:underline underline-offset-2 hover:text-primary"
-                              title="Open in satcat explorer"
+                              title={`${participantLabel(m)} — Open in satcat explorer`}
                               onClick={(e) => e.stopPropagation()}
                             >
-                              {m.name ?? `#${m.norad}`}
+                              {participantLabel(m)}
                             </Link>
                             {m.state && (
                               <span className="text-[10px] text-accent/80"> [{countryLabel(m.state)}]</span>
