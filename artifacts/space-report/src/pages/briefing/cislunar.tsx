@@ -87,6 +87,23 @@ const SPATIOGRAPHY: [string, string, string][] = [
   ["Earth's Hill sphere", "3.90 lunar distances", "210.88-day orbit; the outer Earth-bound border"],
 ];
 
+
+const DISTANCE_KEY: [string, string][] = [
+  ["GEO", "35,786 km · 1.0 xGEO (briefing). Plotted just inside the Laplace line; the briefing already notes rL sits just outside GEO. No lunar-distance figure is given."],
+  ["Laplace rL", "0.13 lunar distances · 7.7 Earth radii · 1.24-day orbit (primer eq. 99 / Table 1). Lunisolar torques overtake Earth's oblateness."],
+  ["5:1 lunar resonance", "0.34 LD · 5.47 d (Table 1). Start of resonant cislunar space."],
+  ["2:1 · TESS", "0.63 LD · 13.67 d (Table 1: orbit of TESS)."],
+  ["3:2 · DRO-B", "0.76 LD · 18.23 d (Table 1: orbit of DRO-B). The primer treats the DRO family as distinct from the L1/L2 gateway families."],
+  ["L1 / Moon / L2", "0.84 / 1.00 / 1.16 LD (Table 1). Moon also 384,400 km in this briefing. L2 also 448,900 km · 10.7 xGEO."],
+  ["NRHOs", "Near-rectilinear halo orbits: inclination-limiting members of the L2 family, in the circumlunar gateway (primer)."],
+  ["L3 / L4 / L5", "Near lunar distance. L4/L5 sit 60 degrees off the Earth–Moon line; L3 is anti-lunar. System equilibria, not cis or trans (primer)."],
+  ["Earth SOI", "2.41 LD · 102.41 d. Laplace's patched-conic sphere of influence (Table 1)."],
+  ["Hill sphere", "3.90 LD · 210.88 d (Table 1) · about 1.5M km (briefing). Outer Earth-bound border; heliocentric beyond."],
+  ["Tidal parity", "1.17 LD (Table 1), just outside L2. Left off the axis to avoid colliding with L2."],
+  ["LEO / MEO", "LEO (Cisterran-adjacent) 180–2,000 km; MEO (Cis-GEO, mid-shelf) 2,000–35,780 km (briefing). LEO is a sliver at the far left of the terrestrial precinct on this log axis."],
+  ["ITU deep space", "Starts at 2,000,000 km (briefing). Lies outside this frame."],
+];
+
 const HISTORY_SOURCES = [
   ["OED: cis-lunar", "https://www.oed.com/dictionary/cis-lunar_adj"],
   ["Merriam-Webster: cislunar", "https://www.merriam-webster.com/dictionary/cislunar"],
@@ -206,7 +223,7 @@ export default function CislunarBriefing() {
 
       <header className="space-y-3">
         <div className="font-mono text-[11px] uppercase tracking-widest text-sky-300/80 flex items-center gap-2">
-          <Moon className="w-3 h-3" /> Bureau Briefing · CASE #CISLUNAR-0001 · Oct 23, 2026 · Addendum 30 Nov 2026
+          <Moon className="w-3 h-3" /> Bureau Briefing · CASE #CISLUNAR-0001 · Oct 23, 2026 · Addenda 30 Nov 2026
         </div>
         <h1 className="text-3xl font-bold tracking-tight">Bureau Briefing: The Cislunar Situation</h1>
         <p className="text-muted-foreground">{PAGE_DESCRIPTION}</p>
@@ -287,6 +304,29 @@ export default function CislunarBriefing() {
           <span className="font-mono text-xs uppercase tracking-widest text-primary">Bureau addendum. </span>
           If your RFI says "cislunar" and you mean all of that, you have assigned one patrol unit to every precinct between the Laplace line and the Hill sphere. Specify the province.
         </div>
+      </Section>
+
+
+      <Section heading="Addendum to the addendum, 30 Nov 2026">
+        <p>
+          The Bureau regrets filing a six-row table where a map was clearly required. Apologies to visual learners, and to anyone who has had to brief "cislunar" without a scale bar. What follows is the Bureau's own schematic: a superset of the terms already on this page and in Rosengren, Rawat, Kumar, and Ross (<Ext href="https://arxiv.org/abs/2606.26367">arXiv:2606.26367</Ext>). Policy and usage brackets sit above; the primer's dynamical precincts sit on the axis. Distance is logarithmic. Schematic, not to scale. If two brackets disagree, that is the exhibit.
+        </p>
+        <figure className="space-y-3">
+          <div className="overflow-x-auto border border-border bg-[#050914]">
+            <img
+              src="/briefing/cislunar-precincts.svg"
+              alt="Log-distance schematic of circumterrestrial space from Earth to the Hill sphere at 3.90 lunar distances. Overlapping usage brackets — dictionary cislunar, US Code, Breaking Defense, ExoAnalytic, White House NSTC, the AFRL primer, xGEO, positional cislunar, and Ehricke's circumterrestrial umbrella — sit above a distance axis marked with GEO, the Laplace radius, the 5:1 lunar resonance, TESS at the 2:1, DRO-B at the 3:2, Earth–Moon L1, the Moon, L2, Earth's sphere of influence, and the Hill sphere. Colored precincts along the axis are terrestrial, secular cislunar, resonant cislunar, the circumlunar gateway, and translunar. Schematic, not to scale."
+              width={1600}
+              height={750}
+              className="w-full h-auto"
+            />
+          </div>
+          <figcaption className="font-mono text-xs text-muted-foreground">
+            Log-distance schematic of circumterrestrial precincts, Earth to the Hill sphere (3.90 lunar distances). Tick values are from Rosengren et al. (2026) or this briefing. Schematic, not to scale.
+          </figcaption>
+        </figure>
+        <p className="font-mono text-xs uppercase tracking-widest text-primary">Distance key</p>
+        <Grid columns={["Mark", "As published"]} rows={DISTANCE_KEY} />
       </Section>
 
       <Section heading="4. Does saying it make you sound relevant?">
