@@ -78,6 +78,15 @@ const VERDICTS: [string, string, string, Tone][] = [
   ["No, if", "you use it for anything in LEO without a straight face.", "Buzzword", "danger"],
 ];
 
+const SPATIOGRAPHY: [string, string, string][] = [
+  ["Laplace line (onset)", "0.13 lunar distances, ≈ 7.7 Earth radii", "1.24-day orbit; lunisolar torques ≈ Earth's oblateness"],
+  ["Secular cislunar", "0.13–0.34 lunar distances", "1.24–5.47 d; slow von Zeipel–Lidov–Kozai traffic; 110 cataloged objects with a valid epoch"],
+  ["Resonant cislunar", "From the 5:1 at 0.34 lunar distances", "Interior lunar resonances, from a 5.47-day beat; 54 cataloged objects with a valid epoch"],
+  ["Circumlunar gateway", "L1 at 0.84 to L2 at 1.16 lunar distances", "A distinct lunar enclave, not just more Earth-centered traffic"],
+  ["Translunar", "Beyond L2", "Mixed lunisolar resonant web; few residents, more transients"],
+  ["Earth's Hill sphere", "3.90 lunar distances", "210.88-day orbit; the outer Earth-bound border"],
+];
+
 const HISTORY_SOURCES = [
   ["OED: cis-lunar", "https://www.oed.com/dictionary/cis-lunar_adj"],
   ["Merriam-Webster: cislunar", "https://www.merriam-webster.com/dictionary/cislunar"],
@@ -94,6 +103,7 @@ const SOURCES = [
   { title: "Aspirations in Cislunar Space (quotes 42 USC 18302)", site: "Aerospace CSPS", date: "Oct 2024", href: "https://csps.aerospace.org/sites/default/files/2024-10/06d_Moonstruck_Bukley-Stover_20241022_0.pdf" },
   { title: "42 USC 18302: Definitions", site: "uscode.house.gov", href: "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section18302&num=0&edition=prelim" },
   { title: "A Primer on Cislunar Space", site: "AFRL", date: "2021", href: "https://www.afrl.af.mil/Portals/90/Documents/RV/A%20Primer%20on%20Cislunar%20Space_Dist%20A_PA2021-1271.pdf" },
+  { title: "The Astrodynamics Primer on Cislunar and Translunar Space", site: "arXiv:2606.26367", date: "Jun 24, 2026", href: "https://arxiv.org/abs/2606.26367" },
   { title: "Distinct orbit families in the cislunar domain (xGEO)", site: "AMOS 2021", href: "https://amostech.com/TechnicalPapers/2021/Poster/Cunio.pdf" },
   { title: "Outer space: regions near Earth (Hill sphere, L2, ITU deep space, orbit bands)", site: "Wikipedia", href: "https://en.wikipedia.org/wiki/Outer_space" },
   { title: "cis- etymology", site: "Etymonline", href: "https://www.etymonline.com/word/cis-" },
@@ -196,7 +206,7 @@ export default function CislunarBriefing() {
 
       <header className="space-y-3">
         <div className="font-mono text-[11px] uppercase tracking-widest text-sky-300/80 flex items-center gap-2">
-          <Moon className="w-3 h-3" /> Bureau Briefing · CASE #CISLUNAR-0001 · Oct 23, 2026
+          <Moon className="w-3 h-3" /> Bureau Briefing · CASE #CISLUNAR-0001 · Oct 23, 2026 · Addendum 30 Nov 2026
         </div>
         <h1 className="text-3xl font-bold tracking-tight">Bureau Briefing: The Cislunar Situation</h1>
         <p className="text-muted-foreground">{PAGE_DESCRIPTION}</p>
@@ -262,6 +272,20 @@ export default function CislunarBriefing() {
         <div className="border border-primary/40 bg-primary/5 p-4">
           <span className="font-mono text-xs uppercase tracking-widest text-primary">Bureau ruling. </span>
           Under the 2022 strategy, cislunar is xGEO with a Moon in it. Under the US Code, it is everything, including LEO. Pick one before you put it in an RFI.
+        </div>
+      </Section>
+
+      <Section heading="Addendum, 30 Nov 2026. The physics department filed a subdivision plat">
+        <p>
+          The Bureau already cited Rosengren, Rawat, Kumar, and Ross (<Ext href="https://arxiv.org/abs/2606.26367">arXiv:2606.26367</Ext>, 24 Jun 2026) for the word's 1870s paperwork. Their primer is not just a dictionary. It argues that treating the Earth–Moon environment as one vast beyond-GEO "cislunar" shell is dynamically imprecise: the region is a stratified geography, and stability, transport, and catalog work are all precinct-dependent.
+        </p>
+        <Grid columns={["Precinct", "Where", "What the filing says"]} rows={SPATIOGRAPHY} />
+        <p>
+          Just outside GEO, the Laplace radius is where lunisolar torques overtake Earth's oblateness and J2 stops running the beat. Inward of the 5:1 lunar resonance, the secular zone is slow von Zeipel–Lidov–Kozai traffic. Beyond it, interior lunar mean-motion resonances organize the corridors — TESS sits on the 2:1. Near the Moon the authors carve out a separate circumlunar enclave at the L1 and L2 gateways. Past L2, the Moon becomes an interior perturber, the Sun stays an exterior one, and sticky residence and organized escape compete in a mixed resonant web. The catalog has only a small resident population out there, plus a larger set of transients cutting through.
+        </p>
+        <div className="border border-primary/40 bg-primary/5 p-4">
+          <span className="font-mono text-xs uppercase tracking-widest text-primary">Bureau addendum. </span>
+          If your RFI says "cislunar" and you mean all of that, you have assigned one patrol unit to every precinct between the Laplace line and the Hill sphere. Specify the province.
         </div>
       </Section>
 
