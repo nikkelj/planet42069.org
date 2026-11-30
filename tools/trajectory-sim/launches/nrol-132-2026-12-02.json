@@ -1,0 +1,218 @@
+{
+ "slug": "nrol-132-2026-12-02",
+ "title": "Falcon 9 NROL-132 (SLC-4E)",
+ "vehicle": "falcon9",
+ "t0_utc": "2026-12-02T20:30:00Z",
+ "pad": {
+  "lat": 34.632,
+  "lon": -120.611,
+  "alt_m": 0,
+  "src": "https://ll.thespacedevs.com/2.3.0/launches/5591cfa3-6336-41ab-a37a-7c57aa28ab5f/ (SLC-4E, Vandenberg SFB)"
+ },
+ "azimuth_deg": {
+  "value": 153.18,
+  "derived": "Great-circle bearing from the LL2 SLC-4E pad (34.632N 120.611W) to the midpoint of the downrange edge of NAVAREA XII 847/26 Area A (hazardous operations, rocket launching, 02 Dec 2030Z-2353Z with alternates to 08 Dec). Edge vertices 32-05.00N 119-08.00W and 32-30.00N 119-18.00W; midpoint 32.2917N 119.2167W; unrounded 153.184 deg, 290.6 km. Non-rotating inclination 68.21 deg. Area A of 847/26 has the SAME vertices as NAVAREA XII 836/26 Area A used for USSF-380, so the azimuth is identical. Areas B and C of 847/26 and NOTAM MMFR B5029/26 (stage-1 reentry, 28.2-31.7N 117.2-119.1W) are further downrange and were not used. The 847/26 notice does not name the mission; it is matched to NROL-132 by its windows, which equal the FAA advisory/MMFR B5029/26 windows.",
+  "src": "https://www.sealagom.com/navarea/12/message/26220/847-26-north-pacific/"
+ },
+ "payload_kg": {
+  "fit": true,
+  "value": null,
+  "note": "FITTED inside the shared Falcon 9 config bounds (13.0-21.6 t, a Starlink V2 mini band) so the BORROWED SECO-1 time reaches the BORROWED orbit. NROL-132 mass and satellite count are unpublished (classified). The fitted number is NOT an estimate."
+ },
+ "target": {
+  "insertion_alt_km": {
+   "value": 310,
+   "assumption": "NROL-132 elements are unpublished. Wikipedia lists NROL-132 as an NRO Proliferated Architecture (Starshield) mission (https://en.wikipedia.org/wiki/List_of_NRO_launches, citing Next Spaceflight). 310 km perigee is borrowed from prior proliferated batches, same as the NROL-136 config: Langbroek NROL-146 310 x 311 km at 69.72 deg (https://sattrackcam.blogspot.com/2024/05/the-nrol-146-payloads-observing-train.html) and Wikipedia's 425 x 310 km at 69.7 deg (https://en.wikipedia.org/wiki/NRO_Proliferated_Architecture_Mission). Not NROL-132 elements."
+  },
+  "apoapsis_alt_km": {
+   "value": 425,
+   "assumption": "Apogee borrowed from the same Wikipedia proliferated-architecture table (425 x 310 km). Not an NROL-132 source. Inclination not tuned; the 153.18 deg hazard azimuth stands (non-rotating 68.21 deg vs the 69.7 deg of prior batches)."
+  },
+  "cutoff": "energy",
+  "sma_sigma_km": 2,
+  "altitude_reference": "equatorial-radius (r - 6378.137 km) for SMA; insertion altitude residual uses geodetic altitude"
+ },
+ "header_notes": [
+  "ILLUSTRATIVE. PRE-FLIGHT. NROL-132, Falcon 9, SLC-4E, booster landing on OCISLY (space-notices entry https://space-notices.com/entry/launch-f9-nrol-132; NOTAM MMFR B5029/26 'stage 1 reentry' box off Baja). PRE-FLIGHT. T0 = window open 2026-12-02T20:30:00Z (Wed 2 Dec 12:30 p.m. PST). LL2 5591cfa3 status 'To Be Confirmed', NET 20:30Z, window 20:30Z-00:30Z, last_updated 2026-11-29T11:29:44Z. FAA operations advisory SpaceX NROL-132: primary 12/02 2030Z-0013Z, backup 12/03 2016Z-2359Z. NAVAREA XII 847/26 Area A 022030Z-022353Z DEC. SpaceX has no nrol132 mission page yet (content API 404, 2026-11-30 ~7:55 a.m. PST). Not a liftoff.",
+  "Timeline: SpaceX has published NO NROL-132 timeline. Event times (MECO 2:26, stage sep 2:29, SES-1 2:36, fairing 2:57) are BORROWED from the SpaceX ussf380 page, the last OCISLY flight from SLC-4E down the same NAVAREA Area A corridor. SECO-1 T+8:39 is BORROWED (sl-15-16 via USSF-380). Orbit 310 x 425 km BORROWED from prior NRO proliferated batches. Payload classified; no satellite count used.",
+  "Debris notices tied to NROL-132 (space-notices): NOTAM NTTT A1538/26 space-debris return 02 Dec 2217Z-0155Z (Tahiti FIR, 27-30S 120-123W) and HYDROPAC 3503/26 (27.2S-60S strip). Not used for the ascent; they indicate a second-stage disposal about 1.8 h after the window open."
+ ],
+ "final_cutoff_s": {
+  "value": 519,
+  "assumption": "NROL-132 SECO-1 unpublished. T+8:39 is BORROWED from https://www.spacex.com/launches/sl-15-16 via the USSF-380 config (same OCISLY MECO 2:26 / SES-1 2:36 profile). Not an NROL-132 time."
+ },
+ "knots": [
+  {
+   "event": "MECO (F9 family telemetry, Iridium NEXT-7)",
+   "t_s": 146,
+   "alt_km": 63.98,
+   "range_km": 58.6,
+   "alt_sigma_km": 3,
+   "range_sigma_km": 10,
+   "src": "https://github.com/shahar603/Telemetry-Data/tree/master/Iridium%20NEXT%207 (SpaceX webcast telemetry; FAMILY stand-in, not this flight). USSF-380's (borrowed) published MECO is also T+146 s."
+  },
+  {
+   "event": "SES-1 (F9 family telemetry)",
+   "t_s": 156,
+   "alt_km": 73.78,
+   "range_km": 74.8,
+   "alt_sigma_km": 3,
+   "range_sigma_km": 10,
+   "src": "same. USSF-380's (borrowed) published SES-1 is also T+156 s."
+  },
+  {
+   "event": "Fairing sep (F9 family telemetry)",
+   "t_s": 176,
+   "alt_km": 91.15,
+   "range_km": 108.7,
+   "alt_sigma_km": 3,
+   "range_sigma_km": 10,
+   "src": "same. USSF-380's (borrowed) published fairing separation is T+177 s, one second later; the family sample stays at T+176 s."
+  }
+ ],
+ "post_cutoff": {
+  "drag": {
+   "cd": {
+    "value": 0.4,
+    "assumption": "same Cd as the ascent fit (fixed 0.4)"
+   },
+   "area_m2": {
+    "value": 10.75,
+    "derived": "pi*(3.7 m/2)^2, Falcon 9 diameter (vehicle config)"
+   }
+  },
+  "deploy": {
+   "t_s": null,
+   "note": "SpaceX publishes no NROL-132 SECO, restart or deploy time (no mission page yet; classified payload). Propagated 2 revs on the inferred insertion orbit. NTTT A1538/26 suggests a stage-2 deorbit near 22:17Z; not modelled."
+  }
+ },
+ "fairing_jettison_s": {
+  "value": 177,
+  "src": "https://www.spacex.com/launches/ussf380 pre-flight fairing separation T+00:02:57 (BORROWED; post-flight page shows 2:56)"
+ },
+ "stage_event_overrides": {
+  "0": {
+   "cutoff_s": {
+    "value": 146,
+    "src": "https://www.spacex.com/launches/ussf380 MECO T+00:02:26 (BORROWED from USSF-380; no NROL-132 timeline published)"
+   },
+   "separation_s": {
+    "value": 149,
+    "src": "https://www.spacex.com/launches/ussf380 stage separation T+00:02:29 (BORROWED)"
+   }
+  },
+  "1": {
+   "ignition_s": {
+    "value": 156,
+    "src": "https://www.spacex.com/launches/ussf380 SES-1 T+00:02:36 (BORROWED)"
+   }
+  }
+ },
+ "t0_note": "PRE-FLIGHT. T0 = window open 2026-12-02T20:30:00Z (Wed 2 Dec 12:30 p.m. PST). LL2 5591cfa3 status 'To Be Confirmed', NET 20:30Z, window 20:30Z-00:30Z, last_updated 2026-11-29T11:29:44Z. FAA operations advisory SpaceX NROL-132: primary 12/02 2030Z-0013Z, backup 12/03 2016Z-2359Z. NAVAREA XII 847/26 Area A 022030Z-022353Z DEC. SpaceX has no nrol132 mission page yet (content API 404, 2026-11-30 ~7:55 a.m. PST). Not a liftoff.",
+ "fitted": {
+  "status": "FITTED",
+  "method": "scipy least_squares (TRF, bounded) vs published knots + target orbit",
+  "params": {
+   "vertical_rise_s": {
+    "value": 9.780895,
+    "bounds": [
+     4,
+     30
+    ],
+    "basis": "ASSUMPTION bound (F9 pitch-over time unpublished)"
+   },
+   "kick_deg": {
+    "value": 3.722717,
+    "bounds": [
+     0.2,
+     10
+    ],
+    "basis": "ASSUMPTION bound"
+   },
+   "payload_kg": {
+    "value": 14332.827552,
+    "bounds": [
+     13000,
+     21600
+    ],
+    "basis": "27 V2 Mini Optimized: ~575 kg each community-reported (spacex.com.pl) = 15.5 t; MaxQ lists 800 kg each = 21.6 t (upper bound). Mass not published by SpaceX"
+   },
+   "tan0": {
+    "value": 1.230952,
+    "bounds": [
+     -2,
+     5
+    ],
+    "basis": "guidance law"
+   },
+   "tan_rate": {
+    "value": 0.004101,
+    "bounds": [
+     -0.05,
+     0.05
+    ],
+    "basis": "guidance law"
+   }
+  },
+  "fixed": {
+   "cd": 0.4
+  },
+  "knot_residuals": [
+   {
+    "event": "MECO (F9 family telemetry, Iridium NEXT-7)",
+    "t_pub": 146,
+    "t_sim": 146.0,
+    "alt_pub": 63.98,
+    "alt_sim": 68.19,
+    "rng_pub": 58.6,
+    "rng_sim": 86.0
+   },
+   {
+    "event": "SES-1 (F9 family telemetry)",
+    "t_pub": 156,
+    "t_sim": 156.0,
+    "alt_pub": 73.78,
+    "alt_sim": 78.63,
+    "rng_pub": 74.8,
+    "rng_sim": 107.9
+   },
+   {
+    "event": "Fairing sep (F9 family telemetry)",
+    "t_pub": 176,
+    "t_sim": 177.0,
+    "alt_pub": 91.15,
+    "alt_sim": 99.06,
+    "rng_pub": 108.7,
+    "rng_sim": 154.8
+   }
+  ],
+  "final": {
+   "alt_km": 309.8092125491519,
+   "fpa_deg": 0.004367907058940522,
+   "sma_err_km": -0.1039683476863429,
+   "mass_kg": 21486.8
+  },
+  "cost": 25.64875015861409,
+  "mass_budget": {
+   "stages": [
+    {
+     "name": "Stage 1 (9x Merlin 1D)",
+     "loaded_kg": 410900,
+     "burned_kg": 392572,
+     "residual_kg": 18328,
+     "dry_kg": 22200,
+     "flag": null
+    },
+    {
+     "name": "Stage 2 (1x Merlin Vacuum)",
+     "loaded_kg": 107500,
+     "burned_kg": 104346,
+     "residual_kg": 3154,
+     "dry_kg": 4000,
+     "flag": null
+    }
+   ],
+   "glow_kg": 560833
+  }
+ }
+}

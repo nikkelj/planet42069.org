@@ -1275,6 +1275,56 @@
       "id": "look2space-kz11",
       "title": "LookToSpace on X: Kuaizhou 11 from Jiuquan Wednesday 6:55 a.m. ET (3:55 a.m. PT), undisclosed payload",
       "url": "https://x.com/Look2Space/status/2127024825562530066"
+    },
+    {
+      "id": "spacex-ussf380-orbit-x",
+      "title": "SpaceX on X: 'Falcon 9 launches USSF-380 to orbit from pad 4E in California' (2026-11-30 09:17Z)",
+      "url": "https://x.com/SpaceX/status/2127331223408132364"
+    },
+    {
+      "id": "ll2-nrol-132",
+      "title": "Launch Library 2: Falcon 9 Block 5 | NROL-132 (5591cfa3), NET 2026-12-02T20:30Z, To Be Confirmed",
+      "url": "https://ll.thespacedevs.com/2.3.0/launches/5591cfa3-6336-41ab-a37a-7c57aa28ab5f/"
+    },
+    {
+      "id": "navarea-xii-847-26",
+      "title": "NAVAREA XII 847/26: hazardous operations, rocket launching, California, 02 Dec 2030Z-2353Z (alternates to 08 Dec), Areas A-C",
+      "url": "https://www.sealagom.com/navarea/12/message/26220/847-26-north-pacific/"
+    },
+    {
+      "id": "faa-adv-nrol132",
+      "title": "FAA operations advisory SpaceX NROL-132, Vandenberg (copy via space-notices): primary 12/02/26 2030Z-0013Z, backup 12/03/26 2016Z-2359Z",
+      "url": "https://space-notices.com/notice/infopage-faa-operations-advisory-spacex-nrol-132"
+    },
+    {
+      "id": "mmfr-b5029-26",
+      "title": "NOTAM MMFR B5029/26: dangerous area for SpaceX NROL-132 stage 1 reentry (replaces B4981/26)",
+      "url": "https://space-notices.com/notice/notam-MMFR-B5029%2F26"
+    },
+    {
+      "id": "nttt-a1538-26",
+      "title": "NOTAM NTTT A1538/26: space debris return of SpaceX NROL-132, Tahiti FIR, 02 Dec 2217Z-0155Z",
+      "url": "https://space-notices.com/notice/notam-NTTT-A1538%2F26"
+    },
+    {
+      "id": "hydropac-3503-26",
+      "title": "HYDROPAC 3503/26: hazardous operations, space debris, South Pacific, 02 Dec 2217Z-0155Z (NROL-132)",
+      "url": "https://space-notices.com/notice/nav-warning-HYDROPAC%203503%2F26"
+    },
+    {
+      "id": "sn-nrol132",
+      "title": "Space Notices entry: Falcon 9 NROL-132 (booster landing on OCISLY)",
+      "url": "https://space-notices.com/entry/launch-f9-nrol-132"
+    },
+    {
+      "id": "wp-nro-launches",
+      "title": "Wikipedia: List of NRO launches (NROL-132 listed as Proliferated Architecture / Starshield)",
+      "url": "https://en.wikipedia.org/wiki/List_of_NRO_launches"
+    },
+    {
+      "id": "wp-nro-pa",
+      "title": "Wikipedia: NRO Proliferated Architecture Mission (425 x 310 km at 69.7 deg for earlier batches)",
+      "url": "https://en.wikipedia.org/wiki/NRO_Proliferated_Architecture_Mission"
     }
   ],
   "launches": [
@@ -2934,13 +2984,13 @@
       "slug": "ussf-380-2026-11-29",
       "name": "USSF-380",
       "vehicle": "Falcon 9 Block 5",
-      "t0_utc": "2026-11-30T02:26:00Z",
-      "t0_kind": "window_open",
+      "t0_utc": "2026-11-30T04:22:05Z",
+      "t0_kind": "actual",
       "window_open_utc": "2026-11-30T02:26:00Z",
       "window_close_utc": "2026-11-30T06:26:00Z",
       "backup_utc": "2026-12-01T03:57:00Z",
-      "status": "Go",
-      "phase": "upcoming",
+      "status": "Success",
+      "phase": "flown",
       "files": {
         "csv": "/launches/ussf-380-2026-11-29/ussf-380-2026-11-29_2026-11-30_trajectory.csv",
         "kml": "/launches/ussf-380-2026-11-29/ussf-380-2026-11-29_2026-11-30_trajectory.kml",
@@ -2959,11 +3009,12 @@
         "https://en.wikipedia.org/wiki/Falcon_9",
         "https://en.wikipedia.org/wiki/Falcon_9_Block_5",
         "https://spaceflightnow.com/2026/11/28/live-coverage-spacex-to-launch-satellites-for-u-s-space-forces-data-network/",
-        "https://space-notices.com/notice/infopage-faa-operations-advisory-spacex-r-7"
+        "https://space-notices.com/notice/infopage-faa-operations-advisory-spacex-r-7",
+        "https://x.com/SpaceX/status/2127331223408132364"
       ],
       "method": {
-        "csv": "event-surrogate: Falcon 9 family webcast telemetry loft (Iridium NEXT-7 altitude and downrange, the same rows as USSF-266 / USSF-317), laid on a constant-azimuth rhumb at 153.18 deg. SpaceX ussf380 times: MECO 2:26 and SES-1 2:36 match the family samples. Fairing on that page is T+177 s; the family loft samples fairing at T+176 s. File ends at T+508 s (telemetry end) because SECO is unpublished. Azimuth 153.18 deg is the bearing from SLC-4E to the midpoint of the downrange edge of NAVAREA XII 836/26 Area A (32-05.00N 119-08.00W to 32-30.00N 119-18.00W; unrounded 153.184 deg, 290.6 km). T0 is the window open 2026-11-29T04:39:00Z. ILLUSTRATIVE; RETIMED 2026-11-29: SpaceX scrubbed the 28 Nov 04:39Z window (no reason given; Spaceflight Now). New T0 = window open 2026-11-30T02:26:00Z (Sun 29 Nov 6:26 p.m. PST): SpaceX ussf380 'four-hour launch window opens at 6:26 p.m. PT' Sun 29 Nov; LL2 'Now targeting Nov 30 at 02:26 UTC', window 02:26-06:26Z; FAA ops advisory R-7 primary 0226Z-0709Z. (utc shift only)",
-        "csv_sim": "first-principles 3DOF sim, TIMELINE mode: SpaceX ussf380 MECO 146 s, sep 149 s, SES-1 156 s, fairing 177 s as hard events. SECO-1 519 s and the 177.3 x 266.2 km parking orbit are ASSUMED, borrowed from the USSF-317 / Starlink Group 15 config (LL2 says the drop zones match previous Group 15 launches), not USSF-380 sources. Azimuth 153.18 deg from NAVAREA XII 836/26 Area A, non-rotating inclination 68.21 deg, not retuned. Areas B and C (centroid bearings about 154.32 and 155.11 deg) were not used. No ZLA CARF polygon for 29 Nov was retrieved. Fit cost 21.438. Geodetic alt 177.28 km, FPA -0.0002 deg, SMA error -0.034 km. Osculating at cutoff 174.5 x 268.6 km, i=68.016 deg versus 68.21 deg non-rotating. Pad->insertion bearing 158.61 deg versus commanded 153.18 deg (+5.43 deg). Course from T+30 s to T+60 s is 159.94 deg (+6.76 deg). Family-knot residuals: MECO alt 63.98 vs 66.64 km, range 58.6 vs 85.5 km; SES-1 alt 73.78 vs 76.70 km, range 74.8 vs 107.4 km; fairing sample is T+176 s and the hard event is T+177 s, alt 91.15 vs 95.79 km, range 108.7 vs 154.4 km. Fitted payload 16,868 kg is not an estimate. Steering: vertical rise 9.635 s, kick 3.459 deg over 10 s, tan(theta)=0.5410-0.001321*(t-t_ign). Deploy unpublished (deploy.t_s null), so +2 revs, file ends T+11191 s at 174.5 x 268.8 km, i=68.016 deg. Booster entry and the OCISLY landing are not modelled. ILLUSTRATIVE; RETIMED 2026-11-29 to T0 2026-11-30T02:26:00Z by utc shift only (+78420 s), sim not re-run"
+        "csv": "event-surrogate: Falcon 9 family webcast telemetry loft (Iridium NEXT-7 altitude and downrange, the same rows as USSF-266 / USSF-317), laid on a constant-azimuth rhumb at 153.18 deg. SpaceX ussf380 times: MECO 2:26 and SES-1 2:36 match the family samples. Fairing on that page is T+177 s; the family loft samples fairing at T+176 s. File ends at T+508 s (telemetry end) because SECO is unpublished. Azimuth 153.18 deg is the bearing from SLC-4E to the midpoint of the downrange edge of NAVAREA XII 836/26 Area A (32-05.00N 119-08.00W to 32-30.00N 119-18.00W; unrounded 153.184 deg, 290.6 km). T0 is the window open 2026-11-29T04:39:00Z. ILLUSTRATIVE; RETIMED 2026-11-29: SpaceX scrubbed the 28 Nov 04:39Z window (no reason given; Spaceflight Now). New T0 = window open 2026-11-30T02:26:00Z (Sun 29 Nov 6:26 p.m. PST): SpaceX ussf380 'four-hour launch window opens at 6:26 p.m. PT' Sun 29 Nov; LL2 'Now targeting Nov 30 at 02:26 UTC', window 02:26-06:26Z; FAA ops advisory R-7 primary 0226Z-0709Z. (utc shift only); FLOWN 2026-11-30, retimed to liftoff 2026-11-30T04:22:05Z (LL2, SpaceX 8:22 p.m. PT) by utc shift only (+6965 s)",
+        "csv_sim": "first-principles 3DOF sim, TIMELINE mode: SpaceX ussf380 MECO 146 s, sep 149 s, SES-1 156 s, fairing 177 s as hard events. SECO-1 519 s and the 177.3 x 266.2 km parking orbit are ASSUMED, borrowed from the USSF-317 / Starlink Group 15 config (LL2 says the drop zones match previous Group 15 launches), not USSF-380 sources. Azimuth 153.18 deg from NAVAREA XII 836/26 Area A, non-rotating inclination 68.21 deg, not retuned. Areas B and C (centroid bearings about 154.32 and 155.11 deg) were not used. No ZLA CARF polygon for 29 Nov was retrieved. Fit cost 21.438. Geodetic alt 177.28 km, FPA -0.0002 deg, SMA error -0.034 km. Osculating at cutoff 174.5 x 268.6 km, i=68.016 deg versus 68.21 deg non-rotating. Pad->insertion bearing 158.61 deg versus commanded 153.18 deg (+5.43 deg). Course from T+30 s to T+60 s is 159.94 deg (+6.76 deg). Family-knot residuals: MECO alt 63.98 vs 66.64 km, range 58.6 vs 85.5 km; SES-1 alt 73.78 vs 76.70 km, range 74.8 vs 107.4 km; fairing sample is T+176 s and the hard event is T+177 s, alt 91.15 vs 95.79 km, range 108.7 vs 154.4 km. Fitted payload 16,868 kg is not an estimate. Steering: vertical rise 9.635 s, kick 3.459 deg over 10 s, tan(theta)=0.5410-0.001321*(t-t_ign). Deploy unpublished (deploy.t_s null), so +2 revs, file ends T+11191 s at 174.5 x 268.8 km, i=68.016 deg. Booster entry and the OCISLY landing are not modelled. ILLUSTRATIVE; RETIMED 2026-11-29 to T0 2026-11-30T02:26:00Z by utc shift only (+78420 s), sim not re-run; FLOWN 2026-11-30, retimed to liftoff 2026-11-30T04:22:05Z (LL2, SpaceX 8:22 p.m. PT) by utc shift only (+6965 s)"
       },
       "reference_ids": [
         "spacex-ussf380",
@@ -2976,7 +3027,8 @@
         "ll2",
         "kml",
         "sfn-ussf380-scrub",
-        "faa-r7-ussf380"
+        "faa-r7-ussf380",
+        "spacex-ussf380-orbit-x"
       ],
       "assumptions": [
         "AZIMUTH 153.18 deg is sourced, not assumed. Great-circle bearing from the LL2 pad (34.632N, 120.611W) to the midpoint of the downrange edge of NAVAREA XII 836/26 Area A. Edge 32-05.00N 119-08.00W to 32-30.00N 119-18.00W. Midpoint 32.2917N 119.2167W. Unrounded bearing 153.184 deg, rounded to 153.18. Distance 290.6 km. Non-rotating inclination 68.21 deg. Areas B and C of the same notice are further downrange. Their centroid bearings are about 154.32 deg (530.9 km) and 155.11 deg (667.0 km). They were not used, the same rule as keeping the near ascent box's far edge. No FAA/ZLA CARF polygon covering 29 Nov 04:39-08:39Z was retrieved. This Area A polygon is the same shape USSF-317 recorded for NAVAREA XII 785/26 and did not use (that flight used a tighter ZLA box at 153.56 deg). It is used here because it is the notice in force. Not retuned after the sim.",
@@ -2986,9 +3038,9 @@
         "No deploy time is published. deploy.t_s is null. The sim coasts two revolutions on the inferred insertion orbit and ends at T+11191 s. Post-cutoff Cd 0.4 and area 10.75 m2 are the Falcon 9 vehicle-config assumptions. Entry burn, landing burn, and the droneship are not modelled. The unburned stage-1 residual stands in for that propellant.",
         "Pad elevation 0 m. LL2 SLC-4E gives 34.632N 120.611W and no height. Same pad point as USSF-266 and USSF-317.",
         "Sim track bias left in place. Pad->insertion bearing 158.61 deg versus commanded 153.18 deg (+5.43 deg). Course from T+30 s to T+60 s is 159.94 deg (+6.76 deg). Achieved inclination 68.016 deg versus 68.21 deg non-rotating from the azimuth. Osculating insertion 174.5 x 268.6 km versus the borrowed 177.3 x 266.2 km. Geodetic altitude 177.28 km, flight-path angle -0.0002 deg, SMA error -0.034 km. Azimuth kept on the hazard edge.",
-        "T0 is the window open 2026-11-30T02:26:00Z (SpaceX ussf380 page: four-hour window opens Sun 29 Nov 6:26 p.m. PT; LL2 02:26-06:26Z; FAA R-7 primary 0226Z-0709Z). window_close_utc 06:26Z = LL2 close (SpaceX says four hours). Retimed from 2026-11-29T04:39:00Z after the 28 Nov scrub. Azimuth still from NAVAREA XII 836/26 Area A (issued for the original dates); ZLA CARF 11/379-380 Area B/A for the later backup date were seen but not used to re-derive azimuth."
+        "T0 is the ACTUAL liftoff 2026-11-30T04:22:05Z (LL2 second precision; SpaceX '8:22 p.m. PT'). Outcome: SpaceX 'to orbit' + LL2 Launch Successful; payload deployment unconfirmed by any official source (classified). Azimuth/orbit remain pre-flight assumptions, not flight data."
       ],
-      "note": "RETIMED 2026-11-29: SpaceX scrubbed the 28 Nov 04:39Z window (no reason given; Spaceflight Now). New T0 = window open 2026-11-30T02:26:00Z (Sun 29 Nov 6:26 p.m. PST): SpaceX ussf380 'four-hour launch window opens at 6:26 p.m. PT' Sun 29 Nov; LL2 'Now targeting Nov 30 at 02:26 UTC', window 02:26-06:26Z; FAA ops advisory R-7 primary 0226Z-0709Z. UTC tags shifted +78420 s; ECEF geometry unchanged (sim integrates in ECI aligned to ECEF at T0). Backup: SpaceX page says 'Monday, November 20 at 7:57 p.m. PT' (typo for Mon 30 Nov = 2026-12-01T03:57:00Z); FAA advisory backup 12/01 0213Z-0656Z (Mon 6:13 p.m. PST) and ZLA CARF 11/379-380 (2 Dec 03:57-08:21Z) disagree; backup_utc uses the SpaceX time. SpaceX page fairing now T+2:56 (sim hard event 177 s, not re-run). Previous note: Pre-flight ILLUSTRATIVE. Falcon 9 USSF-380 from SLC-4E. T0 is the window open 2026-11-29T04:39:00Z (Sat 28 Nov 8:39 p.m. PT). SpaceX page header: 28 Nov 23:39 ET to 29 Nov 03:39 ET (04:39-08:39Z). Backup Sun 29 Nov 6:26 p.m. PT (2026-11-30T02:26:00Z). 27th flight, landing on Of Course I Still Love You. LL2 id b0d27def-0a88-44c3-a947-1fd5b8503e2c is Go at 04:39Z, window 04:39-08:39Z, last_updated 2026-11-26T11:45:38Z. Payload is classified. No satellite count. Azimuth 153.18 deg is the bearing to the downrange edge of NAVAREA XII 836/26 Area A. Non-rotating inclination 68.21 deg. SECO and the 177.3 x 266.2 km orbit are borrowed from the Group 15 / USSF-317 config because LL2 says the drop zones match Group 15. Sim at cutoff T+519 s: geodetic 177.28 km, FPA -0.0002 deg, SMA error -0.034 km, osculating 174.5 x 268.6 km, i=68.016 deg. Pad->insertion bearing 158.61 deg versus commanded 153.18 deg. Fitted payload 16,868 kg is not an estimate. No deploy time, so the sim ends two revolutions later (T+11191 s). ILLUSTRATIVE."
+      "note": "FLOWN 2026-11-30: Falcon 9 lifted off from SLC-4E at 2026-11-30T04:22:05Z (Sun 29 Nov 8:22:05 p.m. PST; LL2 second precision). SpaceX ussf380 page: 'On Sunday, November 29 at 8:22 p.m. PT, Falcon 9 launched the USSF-380 mission'; first stage (27th flight) landed on Of Course I Still Love You. SpaceX on X 09:17Z: 'Falcon 9 launches USSF-380 to orbit'. LL2 status Launch Successful (update 06:50Z 'Launch success', citing the SpaceX page). Payload deployment is NOT stated by SpaceX, USSF or NRO (classified); 'Success' here is LL2's status plus SpaceX's 'to orbit'. Files utc-shifted +6965 s from the window open 02:26:00Z; geometry unchanged; sim not re-run. SpaceX post-flight fairing T+2:56 not applied (sim hard event 177 s). Previous note: RETIMED 2026-11-29: SpaceX scrubbed the 28 Nov 04:39Z window (no reason given; Spaceflight Now). New T0 = window open 2026-11-30T02:26:00Z (Sun 29 Nov 6:26 p.m. PST): SpaceX ussf380 'four-hour launch window opens at 6:26 p.m. PT' Sun 29 Nov; LL2 'Now targeting Nov 30 at 02:26 UTC', window 02:26-06:26Z; FAA ops advisory R-7 primary 0226Z-0709Z. UTC tags shifted +78420 s; ECEF geometry unchanged (sim integrates in ECI aligned to ECEF at T0). Backup: SpaceX page says 'Monday, November 20 at 7:57 p.m. PT' (typo for Mon 30 Nov = 2026-12-01T03:57:00Z); FAA advisory backup 12/01 0213Z-0656Z (Mon 6:13 p.m. PST) and ZLA CARF 11/379-380 (2 Dec 03:57-08:21Z) disagree; backup_utc uses the SpaceX time. SpaceX page fairing now T+2:56 (sim hard event 177 s, not re-run). Previous note: Pre-flight ILLUSTRATIVE. Falcon 9 USSF-380 from SLC-4E. T0 is the window open 2026-11-29T04:39:00Z (Sat 28 Nov 8:39 p.m. PT). SpaceX page header: 28 Nov 23:39 ET to 29 Nov 03:39 ET (04:39-08:39Z). Backup Sun 29 Nov 6:26 p.m. PT (2026-11-30T02:26:00Z). 27th flight, landing on Of Course I Still Love You. LL2 id b0d27def-0a88-44c3-a947-1fd5b8503e2c is Go at 04:39Z, window 04:39-08:39Z, last_updated 2026-11-26T11:45:38Z. Payload is classified. No satellite count. Azimuth 153.18 deg is the bearing to the downrange edge of NAVAREA XII 836/26 Area A. Non-rotating inclination 68.21 deg. SECO and the 177.3 x 266.2 km orbit are borrowed from the Group 15 / USSF-317 config because LL2 says the drop zones match Group 15. Sim at cutoff T+519 s: geodetic 177.28 km, FPA -0.0002 deg, SMA error -0.034 km, osculating 174.5 x 268.6 km, i=68.016 deg. Pad->insertion bearing 158.61 deg versus commanded 153.18 deg. Fitted payload 16,868 kg is not an estimate. No deploy time, so the sim ends two revolutions later (T+11191 s). ILLUSTRATIVE."
     },
     {
       "slug": "cygnus-ng25-2026-11-29",
@@ -3160,6 +3212,75 @@
         "T0: LL2 NET 2026-12-02T11:55:00Z, hour precision ('NET December 2 per new NOTAMs', last_updated 2026-11-27T05:58:50Z). No ExPace/Xinhua confirmation found 2026-11-29."
       ],
       "note": "Pre-flight ILLUSTRATIVE. Kuaizhou-11 from Jiuquan LA-95A, LL2 id e2523821-9760-4cb4-ad1f-7ce2e30419bd, Go, NET 2026-12-02T11:55:00Z (Wed 2 Dec 3:55 a.m. PST), window 11:48-12:33Z. Payload and orbit unannounced. Azimuth from a Yellow Sea NOTAM (ZSHA A6234/26) whose window matches exactly; the link is inferred. Vehicle data mostly assumed; LOW confidence."
+    },
+    {
+      "slug": "nrol-132-2026-12-02",
+      "name": "NROL-132",
+      "vehicle": "Falcon 9 Block 5",
+      "t0_utc": "2026-12-02T20:30:00Z",
+      "t0_kind": "window_open",
+      "window_open_utc": "2026-12-02T20:30:00Z",
+      "window_close_utc": "2026-12-03T00:13:00Z",
+      "backup_utc": "2026-12-03T20:16:00Z",
+      "status": "TBC",
+      "phase": "upcoming",
+      "files": {
+        "csv": "/launches/nrol-132-2026-12-02/nrol-132-2026-12-02_2026-12-02_trajectory.csv",
+        "kml": "/launches/nrol-132-2026-12-02/nrol-132-2026-12-02_2026-12-02_trajectory.kml",
+        "csv_sim": "/launches/nrol-132-2026-12-02/nrol-132-2026-12-02_2026-12-02_trajectory_sim.csv",
+        "kml_sim": "/launches/nrol-132-2026-12-02/nrol-132-2026-12-02_2026-12-02_trajectory_sim.kml",
+        "track_lite": "/launches/nrol-132-2026-12-02/track_lite.json"
+      },
+      "illustrative": true,
+      "confidence": "low",
+      "sources": [
+        "https://ll.thespacedevs.com/2.3.0/launches/5591cfa3-6336-41ab-a37a-7c57aa28ab5f/",
+        "https://space-notices.com/notice/infopage-faa-operations-advisory-spacex-nrol-132",
+        "https://www.sealagom.com/navarea/12/message/26220/847-26-north-pacific/",
+        "https://space-notices.com/notice/notam-MMFR-B5029%2F26",
+        "https://space-notices.com/notice/notam-NTTT-A1538%2F26",
+        "https://space-notices.com/notice/nav-warning-HYDROPAC%203503%2F26",
+        "https://space-notices.com/entry/launch-f9-nrol-132",
+        "https://www.spacex.com/launches/ussf380",
+        "https://www.spacex.com/launches/sl-15-16",
+        "https://github.com/shahar603/Telemetry-Data/tree/master/Iridium%20NEXT%207",
+        "https://en.wikipedia.org/wiki/List_of_NRO_launches",
+        "https://en.wikipedia.org/wiki/NRO_Proliferated_Architecture_Mission",
+        "https://sattrackcam.blogspot.com/2024/05/the-nrol-146-payloads-observing-train.html"
+      ],
+      "method": {
+        "csv": "event-surrogate: Falcon 9 family webcast telemetry loft (Iridium NEXT-7 altitude and downrange, same rows as USSF-380 / USSF-266 / USSF-317), laid on a constant-azimuth rhumb at 153.18 deg. Event times MECO 2:26, SES-1 2:36, fairing 2:56-2:57 BORROWED from the SpaceX ussf380 timeline (SpaceX has no NROL-132 page yet). Azimuth 153.18 deg = bearing from SLC-4E to the midpoint of the downrange edge of NAVAREA XII 847/26 Area A (32-05N 119-08W to 32-30N 119-18W; 290.6 km); those vertices equal NAVAREA XII 836/26 Area A (USSF-380), so the rows are geometrically identical to the USSF-380 surrogate and differ only in utc. File ends at T+508 s (telemetry end). T0 = window open 2026-12-02T20:30:00Z. ILLUSTRATIVE.",
+        "csv_sim": "first-principles 3DOF sim, TIMELINE mode: MECO 146 s, sep 149 s, SES-1 156 s, fairing 177 s as hard events (BORROWED from SpaceX ussf380). SECO-1 519 s BORROWED (sl-15-16 via USSF-380). Target 310 x 425 km BORROWED from prior NRO proliferated batches (Wikipedia table; Langbroek NROL-146), as in the NROL-136 config. Azimuth 153.18 deg from NAVAREA XII 847/26 Area A (non-rotating i=68.21 deg), not retuned. Result: geodetic alt 309.81 km, FPA +0.0044 deg, SMA error -0.104 km; osculating 306.9 x 427.5 km, i=67.971 deg. Pad->insertion bearing 158.69 deg vs commanded 153.18 deg (+5.51 deg). Family-knot residuals (sim vs loft): MECO alt 68.19 vs 63.98 km, range 86.0 vs 58.6 km; SES-1 alt 78.63 vs 73.78 km, range 107.9 vs 74.8 km; Fairing sep alt 99.06 vs 91.15 km, range 154.8 vs 108.7 km. Payload FITTED 14.33 t inside the Starlink-band bounds 13.0-21.6 t; NOT an estimate. Cost 25.649. Deploy unpublished, so deploy_coast propagates +2 revs, file ends T+11546 s. ILLUSTRATIVE."
+      },
+      "reference_ids": [
+        "ll2-nrol-132",
+        "faa-adv-nrol132",
+        "navarea-xii-847-26",
+        "mmfr-b5029-26",
+        "nttt-a1538-26",
+        "hydropac-3503-26",
+        "sn-nrol132",
+        "spacex-ussf380",
+        "spacex-sl-15-16",
+        "shahar603-tel",
+        "wp-nro-launches",
+        "wp-nro-pa",
+        "langbroek-nrol146",
+        "wp-falcon9",
+        "wp-falcon9-b5",
+        "ll2",
+        "kml"
+      ],
+      "assumptions": [
+        "T0 = window open 2026-12-02T20:30:00Z (Wed 2 Dec 12:30 p.m. PST). LL2 status 'To Be Confirmed', window 20:30Z-00:30Z; FAA advisory primary 2030Z-0013Z; NAVAREA XII 847/26 Area A 2030Z-2353Z. window_close_utc uses the FAA 00:13Z (LL2 says 00:30Z: CONFLICT flagged). Backup 12/03 2016Z (FAA). SpaceX has not published a mission page (checked 2026-11-30 ~7:55 a.m. PST).",
+        "AZIMUTH 153.18 deg from NAVAREA XII 847/26 Area A downrange edge; the notice does not name the mission and is matched by windows identical to the FAA NROL-132 advisory and MMFR B5029/26. Areas B/C and the MMFR stage-1 reentry box (bearing ~155.8 deg to its long-axis midpoint) are further downrange and were not used.",
+        "ALL ascent event times BORROWED from the SpaceX ussf380 page (same pad, same OCISLY droneship recovery, same NAVAREA Area A). SECO-1 T+519 s BORROWED (sl-15-16). Neither is an NROL-132 time.",
+        "ORBIT 310 x 425 km BORROWED from earlier NRO Proliferated Architecture batches (Wikipedia; Langbroek NROL-146 at 69.72 deg). NROL-132 being a proliferated batch rests on Wikipedia's list (citing Next Spaceflight), not on an NRO statement. Inclination not tuned (sim 67.97 deg vs 69.7 deg of prior batches).",
+        "PAYLOAD mass FITTED at 14,333 kg inside Falcon 9 config bounds (a Starlink V2 mini band). Classified; not an estimate; no satellite count used.",
+        "No deploy time published: deploy.t_s null, +2 revs on the inferred insertion orbit. Stage-2 disposal implied by NOTAM NTTT A1538/26 / HYDROPAC 3503/26 (02 Dec 2217Z onward, South Pacific) is not modelled. Entry/landing burns and droneship not modelled.",
+        "Pad elevation 0 m; LL2 SLC-4E 34.632N 120.611W, same pad point as USSF-380."
+      ],
+      "note": "PRE-FLIGHT, added 2026-11-30 board. ILLUSTRATIVE. Not a liftoff."
     }
   ],
   "globe": {
