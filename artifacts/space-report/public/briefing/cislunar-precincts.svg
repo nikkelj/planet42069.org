@@ -1,0 +1,5447 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1152pt" height="540pt" viewBox="0 0 1152 540" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-30T12:21:03.132028</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 540 
+L 1152 540 
+L 1152 0 
+L 0 0 
+z
+" style="fill: #050914"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 51.84 502.2 
+L 1100.16 502.2 
+L 1100.16 83.7 
+L 51.84 83.7 
+z
+" style="fill: #080e1a"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="mddeabf9a65" d="M 0 0 
+L 0 2 
+" style="stroke: #000000; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#mddeabf9a65" x="100.178255" y="502.2" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#mddeabf9a65" x="177.071435" y="502.2" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#mddeabf9a65" x="231.628015" y="502.2" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mddeabf9a65" x="273.945386" y="502.2" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#mddeabf9a65" x="308.521195" y="502.2" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#mddeabf9a65" x="337.754626" y="502.2" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#mddeabf9a65" x="363.077775" y="502.2" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#mddeabf9a65" x="385.414376" y="502.2" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#mddeabf9a65" x="536.844906" y="502.2" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#mddeabf9a65" x="613.738087" y="502.2" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#mddeabf9a65" x="668.294666" y="502.2" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#mddeabf9a65" x="710.612037" y="502.2" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_13">
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#mddeabf9a65" x="745.187847" y="502.2" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_14">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#mddeabf9a65" x="774.421277" y="502.2" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_15">
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#mddeabf9a65" x="799.744426" y="502.2" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_16">
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#mddeabf9a65" x="822.081027" y="502.2" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_17">
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#mddeabf9a65" x="973.511557" y="502.2" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_18">
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#mddeabf9a65" x="1050.404738" y="502.2" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2"/>
+   <g id="patch_3">
+    <path d="M 51.84 498.825 
+L 455.150408 498.825 
+L 455.150408 416.1375 
+L 51.84 416.1375 
+z
+" clip-path="url(#p23eefd7f5b)" style="fill: #0a2a33; stroke: #009999; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 455.150408 498.825 
+L 637.474265 498.825 
+L 637.474265 416.1375 
+L 455.150408 416.1375 
+z
+" clip-path="url(#p23eefd7f5b)" style="fill: #003333; stroke: #00ffff; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 637.474265 498.825 
+L 808.997087 498.825 
+L 808.997087 416.1375 
+L 637.474265 416.1375 
+z
+" clip-path="url(#p23eefd7f5b)" style="fill: #003318; stroke: #00ff55; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 808.997087 498.825 
+L 870.208452 498.825 
+L 870.208452 416.1375 
+L 808.997087 416.1375 
+z
+" clip-path="url(#p23eefd7f5b)" style="fill: #2a1a00; stroke: #ff9500; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 870.208452 498.825 
+L 1100.16 498.825 
+L 1100.16 416.1375 
+L 870.208452 416.1375 
+z
+" clip-path="url(#p23eefd7f5b)" style="fill: #1a0030; stroke: #c44cff; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 51.84 502.2 
+L 51.84 83.7 
+" style="fill: none; stroke: #009999; stroke-width: 0.85; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 1100.16 502.2 
+L 1100.16 83.7 
+" style="fill: none; stroke: #009999; stroke-width: 0.85; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 51.84 502.2 
+L 1100.16 502.2 
+" style="fill: none; stroke: #009999; stroke-width: 0.85; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 51.84 83.7 
+L 1100.16 83.7 
+" style="fill: none; stroke: #009999; stroke-width: 0.85; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_19">
+    <path d="M 423.426694 498.825 
+L 423.426694 416.1375 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #009999; stroke-opacity: 0.5; stroke-width: 0.35; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_20">
+    <path d="M 455.150408 498.825 
+L 455.150408 416.1375 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #009999; stroke-opacity: 0.5; stroke-width: 0.35; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_21">
+    <path d="M 637.474265 498.825 
+L 637.474265 416.1375 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #009999; stroke-opacity: 0.5; stroke-width: 0.35; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_22">
+    <path d="M 754.440507 498.825 
+L 754.440507 416.1375 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #009999; stroke-opacity: 0.5; stroke-width: 0.35; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_23">
+    <path d="M 790.017068 498.825 
+L 790.017068 416.1375 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #009999; stroke-opacity: 0.5; stroke-width: 0.35; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_24">
+    <path d="M 808.997087 498.825 
+L 808.997087 416.1375 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #009999; stroke-opacity: 0.5; stroke-width: 0.35; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_25">
+    <path d="M 842.061797 498.825 
+L 842.061797 416.1375 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #009999; stroke-opacity: 0.5; stroke-width: 0.35; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_26">
+    <path d="M 870.208452 498.825 
+L 870.208452 416.1375 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #009999; stroke-opacity: 0.5; stroke-width: 0.35; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_27">
+    <path d="M 1008.8759 498.825 
+L 1008.8759 416.1375 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #009999; stroke-opacity: 0.5; stroke-width: 0.35; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_28">
+    <path d="M 1100.16 498.825 
+L 1100.16 416.1375 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #009999; stroke-opacity: 0.5; stroke-width: 0.35; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <!-- Terrestrial -->
+    <g style="fill: #40bfbf" transform="translate(232.825954 449.878312) scale(0.084 -0.084)">
+     <defs>
+      <path id="ChakraPetch-Bold-9e" d="M 1434 3744 
+L 96 3744 
+L 96 4480 
+L 3642 4480 
+L 3642 3744 
+L 2304 3744 
+L 2304 0 
+L 1434 0 
+L 1434 3744 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Bold-fa" d="M 320 653 
+L 320 2522 
+L 979 3187 
+L 2778 3187 
+L 3443 2522 
+L 3443 1312 
+L 1165 1312 
+L 1165 902 
+L 1370 691 
+L 2413 691 
+L 2605 890 
+L 2605 1056 
+L 3437 1056 
+L 3437 640 
+L 2803 0 
+L 966 0 
+L 320 653 
+z
+M 2598 1901 
+L 2598 2272 
+L 2381 2496 
+L 1382 2496 
+L 1165 2272 
+L 1165 1901 
+L 2598 1901 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Bold-160" d="M 384 3187 
+L 1165 3187 
+L 1165 2656 
+L 1677 3187 
+L 2586 3187 
+L 2586 2470 
+L 1850 2470 
+L 1229 1830 
+L 1229 0 
+L 384 0 
+L 384 3187 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Bold-167" d="M 224 627 
+L 224 1018 
+L 1056 1018 
+L 1056 838 
+L 1197 691 
+L 2234 691 
+L 2374 838 
+L 2374 1114 
+L 2227 1267 
+L 851 1267 
+L 250 1875 
+L 250 2573 
+L 858 3187 
+L 2522 3187 
+L 3142 2560 
+L 3142 2170 
+L 2310 2170 
+L 2310 2349 
+L 2170 2496 
+L 1222 2496 
+L 1082 2349 
+L 1082 2099 
+L 1229 1946 
+L 2605 1946 
+L 3206 1338 
+L 3206 614 
+L 2598 0 
+L 845 0 
+L 224 627 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Bold-170" d="M 672 653 
+L 672 2477 
+L 96 2477 
+L 96 3187 
+L 685 3187 
+L 685 4224 
+L 1517 4224 
+L 1517 3187 
+L 2490 3187 
+L 2490 2470 
+L 1517 2470 
+L 1517 928 
+L 1734 717 
+L 2490 717 
+L 2490 0 
+L 1331 0 
+L 672 653 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Bold-11a" d="M 352 3853 
+L 352 4262 
+L 646 4557 
+L 1094 4557 
+L 1389 4262 
+L 1389 3853 
+L 1094 3558 
+L 646 3558 
+L 352 3853 
+z
+M 448 3187 
+L 1293 3187 
+L 1293 0 
+L 448 0 
+L 448 3187 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Bold-d2" d="M 288 589 
+L 288 1318 
+L 877 1907 
+L 2496 1907 
+L 2496 2310 
+L 2298 2509 
+L 1338 2509 
+L 1146 2310 
+L 1146 2131 
+L 314 2131 
+L 314 2496 
+L 998 3187 
+L 2643 3187 
+L 3328 2496 
+L 3328 0 
+L 2566 0 
+L 2566 454 
+L 2093 0 
+L 877 0 
+L 288 589 
+z
+M 2035 653 
+L 2496 1094 
+L 2496 1306 
+L 1293 1306 
+L 1120 1133 
+L 1120 813 
+L 1280 653 
+L 2035 653 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Bold-12e" d="M 416 4570 
+L 1261 4570 
+L 1261 0 
+L 416 0 
+L 416 4570 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#ChakraPetch-Bold-9e"/>
+     <use xlink:href="#ChakraPetch-Bold-fa" transform="translate(49.40625 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-160" transform="translate(107.703125 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-160" transform="translate(148.609375 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-fa" transform="translate(187.015625 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-167" transform="translate(245.3125 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-170" transform="translate(298.90625 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-160" transform="translate(340.3125 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-11a" transform="translate(381.21875 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-d2" transform="translate(408.421875 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-12e" transform="translate(465.921875 0)"/>
+    </g>
+    <!-- (oblateness) -->
+    <g style="fill: #40bfbf" transform="translate(228.530798 462.918656) scale(0.084 -0.084)">
+     <defs>
+      <path id="ChakraPetch-Bold-232" d="M 416 70 
+L 416 4403 
+L 1235 5222 
+L 2131 5222 
+L 2131 4493 
+L 1645 4493 
+L 1261 4109 
+L 1261 365 
+L 1645 -19 
+L 2131 -19 
+L 2131 -749 
+L 1235 -749 
+L 416 70 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Bold-143" d="M 320 666 
+L 320 2522 
+L 979 3187 
+L 2810 3187 
+L 3469 2522 
+L 3469 666 
+L 2810 0 
+L 979 0 
+L 320 666 
+z
+M 2400 704 
+L 2624 928 
+L 2624 2259 
+L 2400 2483 
+L 1389 2483 
+L 1165 2259 
+L 1165 928 
+L 1389 704 
+L 2400 704 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Bold-ed" d="M 384 691 
+L 384 4570 
+L 1229 4570 
+L 1229 2746 
+L 1696 3187 
+L 2861 3187 
+L 3520 2522 
+L 3520 666 
+L 2861 0 
+L 1069 0 
+L 384 691 
+z
+M 2432 717 
+L 2675 966 
+L 2675 2221 
+L 2432 2470 
+L 1805 2470 
+L 1229 1894 
+L 1229 966 
+L 1472 717 
+L 2432 717 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Bold-139" d="M 384 3187 
+L 1165 3187 
+L 1165 2656 
+L 1696 3187 
+L 2726 3187 
+L 3437 2477 
+L 3437 0 
+L 2592 0 
+L 2592 2246 
+L 2374 2470 
+L 1837 2470 
+L 1229 1856 
+L 1229 0 
+L 384 0 
+L 384 3187 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Bold-233" d="M 96 -749 
+L 96 -19 
+L 582 -19 
+L 966 365 
+L 966 4109 
+L 582 4493 
+L 96 4493 
+L 96 5222 
+L 992 5222 
+L 1811 4403 
+L 1811 70 
+L 992 -749 
+L 96 -749 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#ChakraPetch-Bold-232"/>
+     <use xlink:href="#ChakraPetch-Bold-143" transform="translate(34.796875 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-ed" transform="translate(94 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-12e" transform="translate(154 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-d2" transform="translate(180.203125 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-170" transform="translate(236.703125 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-fa" transform="translate(276.609375 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-139" transform="translate(334.90625 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-fa" transform="translate(394.109375 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-167" transform="translate(452.40625 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-167" transform="translate(506 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-233" transform="translate(559.59375 0)"/>
+    </g>
+   </g>
+   <g id="text_2">
+    <!-- Secular -->
+    <g style="fill: #00ffff" transform="translate(531.150337 449.878312) scale(0.084 -0.084)">
+     <defs>
+      <path id="ChakraPetch-Bold-94" d="M 320 691 
+L 320 1331 
+L 1178 1331 
+L 1178 954 
+L 1389 742 
+L 2714 742 
+L 2931 960 
+L 2931 1702 
+L 2720 1914 
+L 1024 1914 
+L 333 2605 
+L 333 3789 
+L 1024 4480 
+L 3046 4480 
+L 3738 3789 
+L 3738 3142 
+L 2880 3142 
+L 2880 3526 
+L 2669 3738 
+L 1402 3738 
+L 1190 3526 
+L 1190 2867 
+L 1402 2656 
+L 3098 2656 
+L 3789 1965 
+L 3789 704 
+L 3085 0 
+L 1011 0 
+L 320 691 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Bold-ee" d="M 320 653 
+L 320 2534 
+L 966 3187 
+L 2720 3187 
+L 3379 2522 
+L 3379 1933 
+L 2534 1933 
+L 2534 2246 
+L 2310 2470 
+L 1389 2470 
+L 1165 2246 
+L 1165 941 
+L 1389 717 
+L 2310 717 
+L 2534 941 
+L 2534 1254 
+L 3379 1254 
+L 3379 666 
+L 2720 0 
+L 966 0 
+L 320 653 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Bold-178" d="M 352 672 
+L 352 3187 
+L 1197 3187 
+L 1197 934 
+L 1414 717 
+L 1926 717 
+L 2554 1344 
+L 2554 3187 
+L 3398 3187 
+L 3398 0 
+L 2618 0 
+L 2618 544 
+L 2067 0 
+L 1024 0 
+L 352 672 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#ChakraPetch-Bold-94"/>
+     <use xlink:href="#ChakraPetch-Bold-fa" transform="translate(63.203125 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-ee" transform="translate(121.5 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-178" transform="translate(177.296875 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-12e" transform="translate(236.390625 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-d2" transform="translate(262.59375 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-160" transform="translate(320.09375 0)"/>
+    </g>
+    <!-- cislunar -->
+    <g style="fill: #00ffff" transform="translate(530.373337 462.982313) scale(0.084 -0.084)">
+     <use xlink:href="#ChakraPetch-Bold-ee"/>
+     <use xlink:href="#ChakraPetch-Bold-11a" transform="translate(55.796875 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-167" transform="translate(83 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-12e" transform="translate(136.59375 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-178" transform="translate(162.796875 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-139" transform="translate(221.890625 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-d2" transform="translate(281.09375 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-160" transform="translate(338.59375 0)"/>
+    </g>
+   </g>
+   <g id="text_3">
+    <!-- Resonant -->
+    <g style="fill: #00ff55" transform="translate(704.129613 449.81925) scale(0.084 -0.084)">
+     <defs>
+      <path id="ChakraPetch-Bold-8d" d="M 3936 1485 
+L 3936 0 
+L 3066 0 
+L 3066 1286 
+L 2682 1715 
+L 1286 1715 
+L 1286 0 
+L 416 0 
+L 416 4480 
+L 3226 4480 
+L 3910 3789 
+L 3910 2432 
+L 3475 1990 
+L 3936 1485 
+z
+M 1286 2432 
+L 2829 2432 
+L 3053 2656 
+L 3053 3526 
+L 2829 3750 
+L 1286 3750 
+L 1286 2432 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#ChakraPetch-Bold-8d"/>
+     <use xlink:href="#ChakraPetch-Bold-fa" transform="translate(67.5 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-167" transform="translate(125.796875 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-143" transform="translate(179.390625 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-139" transform="translate(238.59375 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-d2" transform="translate(297.796875 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-139" transform="translate(355.296875 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-170" transform="translate(413.5 0)"/>
+    </g>
+    <!-- cislunar -->
+    <g style="fill: #00ff55" transform="translate(707.296676 462.982313) scale(0.084 -0.084)">
+     <use xlink:href="#ChakraPetch-Bold-ee"/>
+     <use xlink:href="#ChakraPetch-Bold-11a" transform="translate(55.796875 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-167" transform="translate(83 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-12e" transform="translate(136.59375 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-178" transform="translate(162.796875 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-139" transform="translate(221.890625 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-d2" transform="translate(281.09375 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-160" transform="translate(338.59375 0)"/>
+    </g>
+   </g>
+   <g id="text_4">
+    <!-- Circumlunar -->
+    <g style="fill: #ff9500" transform="translate(815.452769 449.878312) scale(0.084 -0.084)">
+     <defs>
+      <path id="ChakraPetch-Bold-1f" d="M 352 736 
+L 352 3744 
+L 1088 4480 
+L 3277 4480 
+L 4000 3757 
+L 4000 3072 
+L 3130 3072 
+L 3130 3437 
+L 2829 3738 
+L 1549 3738 
+L 1222 3411 
+L 1222 1069 
+L 1549 742 
+L 2829 742 
+L 3130 1043 
+L 3130 1408 
+L 4000 1408 
+L 4000 723 
+L 3277 0 
+L 1088 0 
+L 352 736 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Bold-137" d="M 384 3187 
+L 1165 3187 
+L 1165 2662 
+L 1683 3187 
+L 2490 3187 
+L 2925 2746 
+L 3360 3187 
+L 4474 3187 
+L 5158 2496 
+L 5158 0 
+L 4314 0 
+L 4314 2246 
+L 4096 2470 
+L 3558 2470 
+L 3219 2131 
+L 3219 0 
+L 2400 0 
+L 2400 2259 
+L 2195 2470 
+L 1811 2470 
+L 1229 1882 
+L 1229 0 
+L 384 0 
+L 384 3187 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#ChakraPetch-Bold-1f"/>
+     <use xlink:href="#ChakraPetch-Bold-11a" transform="translate(65.5 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-160" transform="translate(92.703125 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-ee" transform="translate(131.109375 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-178" transform="translate(186.90625 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-137" transform="translate(246 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-12e" transform="translate(332.09375 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-178" transform="translate(358.296875 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-139" transform="translate(417.390625 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-d2" transform="translate(476.59375 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-160" transform="translate(534.09375 0)"/>
+    </g>
+    <!-- gateway -->
+    <g style="fill: #ff9500" transform="translate(822.735175 461.827313) scale(0.084 -0.084)">
+     <defs>
+      <path id="ChakraPetch-Bold-10e" d="M 3469 3187 
+L 3469 -730 
+L 2778 -1414 
+L 1043 -1414 
+L 448 -826 
+L 448 -390 
+L 1293 -390 
+L 1293 -582 
+L 1414 -710 
+L 2406 -710 
+L 2624 -486 
+L 2624 416 
+L 2182 0 
+L 979 0 
+L 320 666 
+L 320 2522 
+L 979 3187 
+L 2234 3187 
+L 2688 2752 
+L 2688 3187 
+L 3469 3187 
+z
+M 2624 2080 
+L 2189 2470 
+L 1408 2470 
+L 1165 2221 
+L 1165 966 
+L 1408 717 
+L 2106 717 
+L 2624 1248 
+L 2624 2080 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Bold-191" d="M 128 3187 
+L 986 3187 
+L 1350 1178 
+L 1376 1178 
+L 1952 3187 
+L 2720 3187 
+L 3251 1178 
+L 3277 1178 
+L 3680 3187 
+L 4538 3187 
+L 3712 0 
+L 2925 0 
+L 2336 2150 
+L 2310 2150 
+L 1683 0 
+L 896 0 
+L 128 3187 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Bold-197" d="M 3411 3187 
+L 3411 -730 
+L 2720 -1414 
+L 1043 -1414 
+L 448 -826 
+L 448 -390 
+L 1293 -390 
+L 1293 -582 
+L 1414 -710 
+L 2349 -710 
+L 2566 -486 
+L 2566 474 
+L 2093 0 
+L 1037 0 
+L 352 691 
+L 352 3187 
+L 1197 3187 
+L 1197 941 
+L 1414 717 
+L 1971 717 
+L 2566 1350 
+L 2566 3187 
+L 3411 3187 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#ChakraPetch-Bold-10e"/>
+     <use xlink:href="#ChakraPetch-Bold-d2" transform="translate(60.203125 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-170" transform="translate(116.703125 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-fa" transform="translate(156.609375 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-191" transform="translate(213.90625 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-d2" transform="translate(284.8125 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-197" transform="translate(342.3125 0)"/>
+    </g>
+   </g>
+   <g id="text_5">
+    <!-- Translunar -->
+    <g style="fill: #c44cff" transform="translate(964.12057 456.430313) scale(0.084 -0.084)">
+     <use xlink:href="#ChakraPetch-Bold-9e"/>
+     <use xlink:href="#ChakraPetch-Bold-160" transform="translate(49.90625 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-d2" transform="translate(88.3125 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-139" transform="translate(145.8125 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-167" transform="translate(205.015625 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-12e" transform="translate(258.609375 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-178" transform="translate(284.8125 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-139" transform="translate(343.90625 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-d2" transform="translate(403.109375 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-160" transform="translate(460.609375 0)"/>
+    </g>
+   </g>
+   <g id="text_6">
+    <!-- MEO / Cis-GEO, mid-shelf   2,000-35,780 km -->
+    <g style="fill: #40bfbf" transform="translate(244.34845 491.304) scale(0.06 -0.06)">
+     <defs>
+      <path id="ShareTechMono-Regular-21" d="M 1984 1504 
+L 1453 1504 
+L 826 4019 
+L 826 0 
+L 339 0 
+L 339 4480 
+L 1229 4480 
+L 1741 2189 
+L 2259 4480 
+L 3123 4480 
+L 3123 0 
+L 2624 0 
+L 2624 4019 
+L 1984 1504 
+z
+" transform="scale(0.015625)"/>
+      <path id="ShareTechMono-Regular-10" d="M 2797 4480 
+L 2797 4013 
+L 1216 4013 
+L 1216 2547 
+L 2637 2547 
+L 2637 2080 
+L 1216 2080 
+L 1216 467 
+L 2797 467 
+L 2797 0 
+L 659 0 
+L 659 4480 
+L 2797 4480 
+z
+" transform="scale(0.015625)"/>
+      <path id="ShareTechMono-Regular-24" d="M 3008 1088 
+Q 3008 544 2710 272 
+Q 2413 0 1856 0 
+L 1600 0 
+Q 1043 0 745 272 
+Q 448 544 448 1088 
+L 448 3392 
+Q 448 3936 745 4208 
+Q 1043 4480 1600 4480 
+L 1856 4480 
+Q 2413 4480 2710 4208 
+Q 3008 3936 3008 3392 
+L 3008 1088 
+z
+M 2451 3514 
+Q 2451 3712 2304 3853 
+Q 2157 3994 1920 3994 
+L 1536 3994 
+Q 1299 3994 1152 3853 
+Q 1005 3712 1005 3514 
+L 1005 966 
+Q 1005 768 1152 627 
+Q 1299 486 1536 486 
+L 1920 486 
+Q 2157 486 2304 627 
+Q 2451 768 2451 966 
+L 2451 3514 
+z
+" transform="scale(0.015625)"/>
+      <path id="ShareTechMono-Regular-2" transform="scale(0.015625)"/>
+      <path id="ShareTechMono-Regular-a9" d="M 2598 5184 
+L 3136 5184 
+L 858 -704 
+L 320 -704 
+L 2598 5184 
+z
+" transform="scale(0.015625)"/>
+      <path id="ShareTechMono-Regular-c" d="M 1850 0 
+Q 1293 0 995 272 
+Q 698 544 698 1088 
+L 698 3392 
+Q 698 3936 995 4208 
+Q 1293 4480 1850 4480 
+L 2758 4480 
+L 2758 3994 
+L 1786 3994 
+Q 1549 3994 1401 3853 
+Q 1254 3712 1254 3514 
+L 1254 966 
+Q 1254 768 1401 627 
+Q 1549 486 1786 486 
+L 2758 486 
+L 2758 0 
+L 1850 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="ShareTechMono-Regular-55" d="M 2029 4480 
+L 2029 3904 
+L 1421 3904 
+L 1421 4480 
+L 2029 4480 
+z
+M 512 2720 
+L 512 3200 
+L 1997 3200 
+L 1997 480 
+L 2944 480 
+L 2944 0 
+L 1453 0 
+L 1453 2720 
+L 512 2720 
+z
+" transform="scale(0.015625)"/>
+      <path id="ShareTechMono-Regular-6e" d="M 2701 800 
+Q 2701 397 2454 198 
+Q 2208 0 1741 0 
+L 787 0 
+L 787 480 
+L 1805 480 
+Q 1978 480 2067 553 
+Q 2157 627 2157 768 
+L 2157 1107 
+Q 2157 1395 1882 1395 
+L 1645 1395 
+Q 1197 1395 976 1590 
+Q 755 1786 755 2208 
+L 755 2394 
+Q 755 2822 998 3011 
+Q 1242 3200 1715 3200 
+L 2573 3200 
+L 2573 2720 
+L 1651 2720 
+Q 1491 2720 1395 2646 
+Q 1299 2573 1299 2432 
+L 1299 2202 
+Q 1299 2054 1385 1984 
+Q 1472 1914 1606 1914 
+L 1824 1914 
+Q 2253 1914 2477 1706 
+Q 2701 1498 2701 1088 
+L 2701 800 
+z
+" transform="scale(0.015625)"/>
+      <path id="ShareTechMono-Regular-b3" d="M 2765 2240 
+L 2765 1760 
+L 685 1760 
+L 685 2240 
+L 2765 2240 
+z
+" transform="scale(0.015625)"/>
+      <path id="ShareTechMono-Regular-16" d="M 1754 0 
+Q 1197 0 899 272 
+Q 602 544 602 1088 
+L 602 3392 
+Q 602 3936 899 4208 
+Q 1197 4480 1754 4480 
+L 2656 4480 
+L 2656 3994 
+L 1690 3994 
+Q 1453 3994 1305 3853 
+Q 1158 3712 1158 3514 
+L 1158 966 
+Q 1158 768 1305 627 
+Q 1453 486 1690 486 
+L 2317 486 
+L 2317 1875 
+L 1760 1875 
+L 1760 2355 
+L 2848 2355 
+L 2848 0 
+L 1754 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="ShareTechMono-Regular-9e" d="M 1536 0 
+L 1536 640 
+L 2176 640 
+L 2176 0 
+L 1779 -896 
+L 1280 -896 
+L 1536 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="ShareTechMono-Regular-5f" d="M 755 3200 
+L 755 3053 
+Q 922 3200 1152 3200 
+L 1190 3200 
+Q 1638 3200 1824 2944 
+Q 2035 3200 2381 3200 
+L 2419 3200 
+Q 2810 3200 2995 3001 
+Q 3181 2803 3181 2298 
+L 3181 0 
+L 2669 0 
+L 2669 2304 
+Q 2669 2566 2614 2668 
+Q 2560 2771 2368 2771 
+L 2330 2771 
+Q 2138 2771 2064 2640 
+Q 1990 2509 1984 2349 
+L 1984 0 
+L 1472 0 
+L 1472 2304 
+Q 1472 2573 1408 2672 
+Q 1344 2771 1178 2771 
+L 1139 2771 
+Q 947 2771 870 2659 
+Q 794 2547 787 2406 
+L 787 0 
+L 275 0 
+L 275 3200 
+L 755 3200 
+z
+" transform="scale(0.015625)"/>
+      <path id="ShareTechMono-Regular-4b" d="M 2400 147 
+Q 2189 0 1888 0 
+L 1626 0 
+Q 1062 0 800 240 
+Q 538 480 538 1024 
+L 538 2176 
+Q 538 2714 803 2957 
+Q 1069 3200 1626 3200 
+L 2368 3200 
+L 2368 4480 
+L 2912 4480 
+L 2912 0 
+L 2400 0 
+L 2400 147 
+z
+M 1952 480 
+Q 2163 480 2265 592 
+Q 2368 704 2368 832 
+L 2368 2720 
+L 1562 2720 
+Q 1325 2720 1203 2611 
+Q 1082 2502 1082 2304 
+L 1082 896 
+Q 1082 698 1203 589 
+Q 1325 480 1562 480 
+L 1952 480 
+z
+" transform="scale(0.015625)"/>
+      <path id="ShareTechMono-Regular-54" d="M 1101 4480 
+L 1101 3072 
+Q 1293 3200 1581 3200 
+L 1875 3200 
+Q 2394 3200 2646 2957 
+Q 2899 2714 2899 2176 
+L 2899 0 
+L 2355 0 
+L 2355 2304 
+Q 2355 2496 2243 2608 
+Q 2131 2720 1939 2720 
+L 1517 2720 
+Q 1312 2720 1209 2614 
+Q 1107 2509 1101 2387 
+L 1101 0 
+L 557 0 
+L 557 4480 
+L 1101 4480 
+z
+" transform="scale(0.015625)"/>
+      <path id="ShareTechMono-Regular-4d" d="M 1690 0 
+Q 1126 0 864 240 
+Q 602 480 602 1024 
+L 602 2176 
+Q 602 2726 838 2963 
+Q 1075 3200 1626 3200 
+L 1926 3200 
+Q 2381 3200 2614 2947 
+Q 2848 2694 2848 2208 
+L 2848 1376 
+L 1146 1376 
+L 1146 896 
+Q 1146 698 1267 589 
+Q 1389 480 1626 480 
+L 2643 480 
+L 2643 0 
+L 1690 0 
+z
+M 2317 2336 
+Q 2317 2502 2208 2611 
+Q 2099 2720 1933 2720 
+L 1562 2720 
+Q 1331 2720 1238 2614 
+Q 1146 2509 1146 2304 
+L 1146 1856 
+L 2317 1856 
+L 2317 2336 
+z
+" transform="scale(0.015625)"/>
+      <path id="ShareTechMono-Regular-5d" d="M 1933 0 
+Q 1715 0 1552 153 
+Q 1389 307 1389 640 
+L 1389 4000 
+L 448 4000 
+L 448 4480 
+L 1933 4480 
+L 1933 672 
+Q 1933 570 1984 525 
+Q 2035 480 2157 480 
+L 3008 480 
+L 3008 0 
+L 1933 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="ShareTechMono-Regular-52" d="M 1946 4000 
+Q 1843 4000 1782 3945 
+Q 1722 3891 1722 3808 
+L 1722 3200 
+L 2752 3200 
+L 2752 2720 
+L 1722 2720 
+L 1722 480 
+L 2496 480 
+L 2496 0 
+L 634 0 
+L 634 480 
+L 1178 480 
+L 1178 2720 
+L 634 2720 
+L 634 3200 
+L 1178 3200 
+L 1178 3776 
+Q 1178 4102 1363 4291 
+Q 1549 4480 1843 4480 
+L 2816 4480 
+L 2816 4000 
+L 1946 4000 
+z
+" transform="scale(0.015625)"/>
+      <path id="ShareTechMono-Regular-8a" d="M 1696 2022 
+Q 1901 2317 1974 2441 
+Q 2048 2566 2073 2694 
+Q 2099 2822 2099 3066 
+L 2099 3514 
+Q 2099 3712 1952 3853 
+Q 1805 3994 1568 3994 
+L 800 3994 
+L 800 4480 
+L 1504 4480 
+Q 2061 4480 2358 4208 
+Q 2656 3936 2656 3392 
+L 2656 3123 
+Q 2656 2803 2611 2604 
+Q 2566 2406 2483 2252 
+Q 2400 2099 2208 1824 
+L 1261 486 
+L 2784 486 
+L 2784 0 
+L 672 0 
+L 672 563 
+L 1696 2022 
+z
+" transform="scale(0.015625)"/>
+      <path id="ShareTechMono-Regular-88" d="M 2867 1088 
+Q 2867 557 2576 278 
+Q 2285 0 1792 0 
+L 1664 0 
+Q 1171 0 880 278 
+Q 589 557 589 1088 
+L 589 3392 
+Q 589 3930 877 4205 
+Q 1165 4480 1664 4480 
+L 1792 4480 
+Q 2291 4480 2579 4205 
+Q 2867 3930 2867 3392 
+L 2867 1088 
+z
+M 2323 3514 
+Q 2323 3712 2172 3856 
+Q 2022 4000 1792 4000 
+L 1664 4000 
+Q 1434 4000 1283 3856 
+Q 1133 3712 1133 3514 
+L 1133 1779 
+L 2323 3514 
+z
+M 1133 966 
+Q 1133 768 1283 624 
+Q 1434 480 1664 480 
+L 1792 480 
+Q 2022 480 2172 624 
+Q 2323 768 2323 966 
+L 2323 2694 
+L 1133 966 
+z
+" transform="scale(0.015625)"/>
+      <path id="ShareTechMono-Regular-8b" d="M 2682 1011 
+Q 2682 480 2426 240 
+Q 2170 0 1594 0 
+L 774 0 
+L 774 480 
+L 1651 480 
+Q 1894 480 2009 592 
+Q 2125 704 2125 947 
+L 2125 1606 
+Q 2125 1818 1997 1942 
+Q 1869 2067 1658 2067 
+L 973 2067 
+L 973 2547 
+L 1594 2547 
+Q 1792 2547 1926 2675 
+Q 2061 2803 2061 3014 
+L 2061 3539 
+Q 2061 3782 1949 3891 
+Q 1837 4000 1594 4000 
+L 774 4000 
+L 774 4480 
+L 1517 4480 
+Q 2061 4480 2339 4240 
+Q 2618 4000 2618 3482 
+L 2618 3078 
+Q 2618 2586 2266 2336 
+Q 2682 2106 2682 1549 
+L 2682 1011 
+z
+" transform="scale(0.015625)"/>
+      <path id="ShareTechMono-Regular-8d" d="M 2688 1011 
+Q 2688 480 2432 240 
+Q 2176 0 1600 0 
+L 762 0 
+L 762 480 
+L 1658 480 
+Q 1901 480 2016 592 
+Q 2131 704 2131 947 
+L 2131 1760 
+Q 2131 1971 2003 2096 
+Q 1875 2221 1664 2221 
+L 826 2221 
+L 826 4480 
+L 2592 4480 
+L 2592 4000 
+L 1370 4000 
+L 1370 2701 
+L 1632 2701 
+Q 2125 2701 2406 2457 
+Q 2688 2214 2688 1702 
+L 2688 1011 
+z
+" transform="scale(0.015625)"/>
+      <path id="ShareTechMono-Regular-8f" d="M 2214 4000 
+L 666 4000 
+L 666 4480 
+L 2746 4480 
+L 2746 3859 
+L 1619 0 
+L 1050 0 
+L 2214 4000 
+z
+" transform="scale(0.015625)"/>
+      <path id="ShareTechMono-Regular-90" d="M 2906 1011 
+Q 2906 480 2650 240 
+Q 2394 0 1818 0 
+L 1638 0 
+Q 1062 0 806 240 
+Q 550 480 550 1011 
+L 550 1549 
+Q 550 2106 966 2336 
+Q 627 2573 627 3078 
+L 627 3482 
+Q 627 3994 896 4237 
+Q 1165 4480 1664 4480 
+L 1792 4480 
+Q 2291 4480 2560 4237 
+Q 2829 3994 2829 3482 
+L 2829 3078 
+Q 2829 2573 2490 2336 
+Q 2906 2106 2906 1549 
+L 2906 1011 
+z
+M 1587 4000 
+Q 1370 3994 1277 3882 
+Q 1184 3770 1184 3539 
+L 1184 3014 
+Q 1184 2810 1302 2685 
+Q 1421 2560 1600 2547 
+L 1818 2547 
+Q 2016 2547 2144 2675 
+Q 2272 2803 2272 3014 
+L 2272 3539 
+Q 2272 3782 2166 3891 
+Q 2061 4000 1818 4000 
+L 1587 4000 
+z
+M 2349 1606 
+Q 2349 1818 2221 1942 
+Q 2093 2067 1882 2067 
+L 1574 2067 
+Q 1363 2067 1235 1942 
+Q 1107 1818 1107 1606 
+L 1107 947 
+Q 1107 710 1209 595 
+Q 1312 480 1530 480 
+L 1875 480 
+Q 2118 480 2233 592 
+Q 2349 704 2349 947 
+L 2349 1606 
+z
+" transform="scale(0.015625)"/>
+      <path id="ShareTechMono-Regular-5c" d="M 1158 1370 
+L 1158 0 
+L 614 0 
+L 614 4480 
+L 1158 4480 
+L 1158 2061 
+L 2163 3200 
+L 2848 3200 
+L 1734 1939 
+L 2938 0 
+L 2266 0 
+L 1325 1562 
+L 1158 1370 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#ShareTechMono-Regular-21"/>
+     <use xlink:href="#ShareTechMono-Regular-10" transform="translate(54 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-24" transform="translate(108 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-2" transform="translate(162 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-a9" transform="translate(216 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-2" transform="translate(270 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-c" transform="translate(324 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-55" transform="translate(378 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-6e" transform="translate(432 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-b3" transform="translate(486 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-16" transform="translate(540 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-10" transform="translate(594 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-24" transform="translate(648 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-9e" transform="translate(702 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-2" transform="translate(756 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-5f" transform="translate(810 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-55" transform="translate(864 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-4b" transform="translate(918 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-b3" transform="translate(972 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-6e" transform="translate(1026 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-54" transform="translate(1080 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-4d" transform="translate(1134 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-5d" transform="translate(1188 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-52" transform="translate(1242 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-2" transform="translate(1296 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-2" transform="translate(1350 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-2" transform="translate(1404 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-8a" transform="translate(1458 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-9e" transform="translate(1512 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-88" transform="translate(1566 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-88" transform="translate(1620 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-88" transform="translate(1674 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-b3" transform="translate(1728 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-8b" transform="translate(1782 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-8d" transform="translate(1836 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-9e" transform="translate(1890 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-8f" transform="translate(1944 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-90" transform="translate(1998 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-88" transform="translate(2052 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-2" transform="translate(2106 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-5c" transform="translate(2160 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-5f" transform="translate(2214 0)"/>
+    </g>
+   </g>
+   <g id="text_7">
+    <!-- NRHOs near L2 -->
+    <g style="fill: #ff9500" transform="translate(905.440464 491.3683) scale(0.062 -0.062)">
+     <defs>
+      <path id="ShareTechMono-Regular-22" d="M 1024 0 
+L 506 0 
+L 506 4480 
+L 1414 4480 
+L 2426 474 
+L 2426 4480 
+L 2944 4480 
+L 2944 0 
+L 2029 0 
+L 1024 4006 
+L 1024 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="ShareTechMono-Regular-2f" d="M 1005 1856 
+L 1005 0 
+L 448 0 
+L 448 4480 
+L 1651 4480 
+Q 2195 4480 2473 4240 
+Q 2752 4000 2752 3482 
+L 2752 2867 
+Q 2752 2144 2176 1965 
+L 3066 0 
+L 2458 0 
+L 1632 1856 
+L 1005 1856 
+z
+M 2195 3539 
+Q 2195 3782 2083 3891 
+Q 1971 4000 1728 4000 
+L 1005 4000 
+L 1005 2336 
+L 1728 2336 
+Q 1971 2336 2083 2448 
+Q 2195 2560 2195 2803 
+L 2195 3539 
+z
+" transform="scale(0.015625)"/>
+      <path id="ShareTechMono-Regular-17" d="M 1069 2061 
+L 1069 0 
+L 512 0 
+L 512 4480 
+L 1069 4480 
+L 1069 2534 
+L 2387 2534 
+L 2387 4480 
+L 2944 4480 
+L 2944 0 
+L 2387 0 
+L 2387 2061 
+L 1069 2061 
+z
+" transform="scale(0.015625)"/>
+      <path id="ShareTechMono-Regular-60" d="M 1069 3200 
+L 1069 3046 
+Q 1267 3200 1581 3200 
+L 1875 3200 
+Q 2394 3200 2646 2957 
+Q 2899 2714 2899 2176 
+L 2899 0 
+L 2355 0 
+L 2355 2304 
+Q 2355 2496 2243 2608 
+Q 2131 2720 1939 2720 
+L 1517 2720 
+Q 1306 2720 1203 2608 
+Q 1101 2496 1101 2368 
+L 1101 0 
+L 557 0 
+L 557 3200 
+L 1069 3200 
+z
+" transform="scale(0.015625)"/>
+      <path id="ShareTechMono-Regular-40" d="M 2669 0 
+Q 2586 0 2486 51 
+Q 2387 102 2317 192 
+Q 2170 0 1926 0 
+L 1357 0 
+Q 870 0 649 195 
+Q 429 390 429 864 
+L 429 992 
+Q 429 1984 1363 1984 
+L 2157 1984 
+L 2157 2304 
+Q 2157 2502 2035 2611 
+Q 1914 2720 1677 2720 
+L 685 2720 
+L 685 3200 
+L 1613 3200 
+Q 2170 3200 2435 2957 
+Q 2701 2714 2701 2176 
+L 2701 640 
+Q 2701 544 2774 496 
+Q 2848 448 3021 448 
+L 3021 0 
+L 2669 0 
+z
+M 1862 480 
+Q 2054 480 2105 569 
+Q 2157 659 2157 800 
+L 2157 1504 
+L 1357 1504 
+Q 1190 1504 1081 1395 
+Q 973 1286 973 1120 
+L 973 800 
+Q 973 634 1049 557 
+Q 1126 480 1293 480 
+L 1862 480 
+z
+" transform="scale(0.015625)"/>
+      <path id="ShareTechMono-Regular-6d" d="M 1107 480 
+L 1107 2720 
+L 640 2720 
+L 640 3200 
+L 1619 3200 
+L 1619 3027 
+Q 1830 3200 2131 3200 
+L 2790 3200 
+L 2790 2688 
+L 2067 2688 
+Q 1862 2688 1760 2557 
+Q 1658 2426 1651 2291 
+L 1651 480 
+L 2349 480 
+L 2349 0 
+L 640 0 
+L 640 480 
+L 1107 480 
+z
+" transform="scale(0.015625)"/>
+      <path id="ShareTechMono-Regular-1f" d="M 1293 4480 
+L 1293 486 
+L 2720 486 
+L 2720 0 
+L 736 0 
+L 736 4480 
+L 1293 4480 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#ShareTechMono-Regular-22"/>
+     <use xlink:href="#ShareTechMono-Regular-2f" transform="translate(54 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-17" transform="translate(108 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-24" transform="translate(162 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-6e" transform="translate(216 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-2" transform="translate(270 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-60" transform="translate(324 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-4d" transform="translate(378 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-40" transform="translate(432 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-6d" transform="translate(486 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-2" transform="translate(540 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-1f" transform="translate(594 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-8a" transform="translate(648 0)"/>
+    </g>
+   </g>
+   <g id="line2d_29">
+    <path d="M 51.84 399.2625 
+L 1100.16 399.2625 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #00ffff; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_30">
+    <path d="M 65.25113 102.2625 
+L 1100.16 102.2625 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #00ff55; stroke-width: 1.25"/>
+   </g>
+   <g id="line2d_31">
+    <path d="M 65.25113 106.9875 
+L 65.25113 97.5375 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #00ff55; stroke-width: 1.25; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_32">
+    <path d="M 1100.16 106.9875 
+L 1100.16 97.5375 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #00ff55; stroke-width: 1.25; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_33">
+    <path d="M 65.25113 130.95 
+L 842.061797 130.95 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #66ffff; stroke-width: 1.25"/>
+   </g>
+   <g id="line2d_34">
+    <path d="M 65.25113 135.675 
+L 65.25113 126.225 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #66ffff; stroke-width: 1.25; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_35">
+    <path d="M 842.061797 135.675 
+L 842.061797 126.225 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #66ffff; stroke-width: 1.25; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_36">
+    <path d="M 65.25113 159.6375 
+L 842.061797 159.6375 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #40bfbf; stroke-width: 1.25"/>
+   </g>
+   <g id="line2d_37">
+    <path d="M 65.25113 164.3625 
+L 65.25113 154.9125 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #40bfbf; stroke-width: 1.25; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_38">
+    <path d="M 842.061797 164.3625 
+L 842.061797 154.9125 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #40bfbf; stroke-width: 1.25; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_39">
+    <path d="M 70.528964 188.325 
+L 842.061797 188.325 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #00ffff; stroke-width: 1.25"/>
+   </g>
+   <g id="line2d_40">
+    <path d="M 70.528964 193.05 
+L 70.528964 183.6 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #00ffff; stroke-width: 1.25; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_41">
+    <path d="M 842.061797 193.05 
+L 842.061797 183.6 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #00ffff; stroke-width: 1.25; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_42">
+    <path d="M 423.426694 217.0125 
+L 870.208452 217.0125 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #ff9500; stroke-width: 1.25"/>
+   </g>
+   <g id="line2d_43">
+    <path d="M 423.426694 221.7375 
+L 423.426694 212.2875 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #ff9500; stroke-width: 1.25; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_44">
+    <path d="M 870.208452 221.7375 
+L 870.208452 212.2875 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #ff9500; stroke-width: 1.25; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_45">
+    <path d="M 423.426694 245.7 
+L 1100.16 245.7 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #00ff55; stroke-width: 1.25"/>
+   </g>
+   <g id="line2d_46">
+    <path d="M 423.426694 250.425 
+L 423.426694 240.975 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #00ff55; stroke-width: 1.25; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_47">
+    <path d="M 1100.16 250.425 
+L 1100.16 240.975 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #00ff55; stroke-width: 1.25; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_48">
+    <path d="M 423.426694 274.3875 
+L 1100.16 274.3875 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #c44cff; stroke-width: 1.25"/>
+   </g>
+   <g id="line2d_49">
+    <path d="M 423.426694 279.1125 
+L 423.426694 269.6625 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #c44cff; stroke-width: 1.25; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_50">
+    <path d="M 1100.16 279.1125 
+L 1100.16 269.6625 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #c44cff; stroke-width: 1.25; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_51">
+    <path d="M 423.426694 303.075 
+L 1100.16 303.075 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #00ff55; stroke-width: 1.25"/>
+   </g>
+   <g id="line2d_52">
+    <path d="M 423.426694 307.8 
+L 423.426694 298.35 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #00ff55; stroke-width: 1.25; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_53">
+    <path d="M 1100.16 307.8 
+L 1100.16 298.35 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #00ff55; stroke-width: 1.25; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_54">
+    <path d="M 65.25113 331.7625 
+L 842.061797 331.7625 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #40bfbf; stroke-width: 1.25"/>
+   </g>
+   <g id="line2d_55">
+    <path d="M 65.25113 336.4875 
+L 65.25113 327.0375 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #40bfbf; stroke-width: 1.25; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_56">
+    <path d="M 842.061797 336.4875 
+L 842.061797 327.0375 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #40bfbf; stroke-width: 1.25; stroke-linecap: square"/>
+   </g>
+   <g id="text_8">
+    <!-- Earth -->
+    <g style="fill: #66ffff" transform="translate(51.84 411.0015) scale(0.064 -0.064)">
+     <defs>
+      <path id="ShareTechMono-Regular-71" d="M 1965 0 
+Q 1638 0 1465 211 
+Q 1293 422 1293 768 
+L 1293 2720 
+L 685 2720 
+L 685 3200 
+L 1293 3200 
+L 1293 3968 
+L 1837 3968 
+L 1837 3200 
+L 2771 3200 
+L 2771 2720 
+L 1837 2720 
+L 1837 736 
+Q 1837 595 1907 537 
+Q 1978 480 2125 480 
+L 2771 480 
+L 2771 0 
+L 1965 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#ShareTechMono-Regular-10"/>
+     <use xlink:href="#ShareTechMono-Regular-40" transform="translate(54 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-6d" transform="translate(108 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-71" transform="translate(162 0)"/>
+     <use xlink:href="#ShareTechMono-Regular-54" transform="translate(216 0)"/>
+    </g>
+   </g>
+   <g id="line2d_57">
+    <path d="M 423.426694 399.2625 
+L 423.426694 380.7 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #ff9500; stroke-width: 1.05; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_58">
+    <path d="M 455.150408 399.2625 
+L 455.150408 391.8375 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #00ff55; stroke-width: 1.05; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_59">
+    <path d="M 637.474265 399.2625 
+L 637.474265 380.7 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #00ffff; stroke-width: 1.05; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_60">
+    <path d="M 754.440507 399.2625 
+L 754.440507 391.8375 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #66ffff; stroke-width: 1.05; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_61">
+    <path d="M 790.017068 399.2625 
+L 790.017068 380.7 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #66ffff; stroke-width: 1.05; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_62">
+    <path d="M 808.997087 399.2625 
+L 808.997087 391.8375 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #ff9500; stroke-width: 1.05; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_63">
+    <path d="M 842.061797 399.2625 
+L 842.061797 380.7 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #ff9500; stroke-width: 1.05; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_64">
+    <path d="M 870.208452 399.2625 
+L 870.208452 391.8375 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #ff9500; stroke-width: 1.05; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_65">
+    <path d="M 1008.8759 399.2625 
+L 1008.8759 380.7 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #00ffff; stroke-width: 1.05; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_66">
+    <path d="M 1100.16 399.2625 
+L 1100.16 391.8375 
+" clip-path="url(#p23eefd7f5b)" style="fill: none; stroke: #c44cff; stroke-width: 1.05; stroke-linecap: square"/>
+   </g>
+   <g id="text_9">
+    <!-- Circumterrestrial (primer / Ehricke)  ·  umbrella for Earth-bound motion, out to the Hill sphere -->
+    <g style="fill: #00ff55" transform="translate(435.338815 93.3873) scale(0.069 -0.069)">
+     <defs>
+      <path id="ChakraPetch-Medium-1f" d="M 416 717 
+L 416 3763 
+L 1133 4480 
+L 3142 4480 
+L 3834 3789 
+L 3834 3283 
+L 3219 3283 
+L 3219 3571 
+L 2848 3942 
+L 1427 3942 
+L 1030 3546 
+L 1030 934 
+L 1427 538 
+L 2848 538 
+L 3219 909 
+L 3219 1197 
+L 3834 1197 
+L 3834 691 
+L 3142 0 
+L 1133 0 
+L 416 717 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-11a" d="M 416 3898 
+L 416 4218 
+L 640 4448 
+L 979 4448 
+L 1203 4218 
+L 1203 3898 
+L 979 3667 
+L 640 3667 
+L 416 3898 
+z
+M 512 3187 
+L 1107 3187 
+L 1107 0 
+L 512 0 
+L 512 3187 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-160" d="M 448 3187 
+L 1018 3187 
+L 1018 2630 
+L 1568 3187 
+L 2419 3187 
+L 2419 2669 
+L 1702 2669 
+L 1043 2003 
+L 1043 0 
+L 448 0 
+L 448 3187 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-ee" d="M 384 608 
+L 384 2579 
+L 992 3187 
+L 2598 3187 
+L 3213 2573 
+L 3213 2118 
+L 2618 2118 
+L 2618 2381 
+L 2330 2669 
+L 1267 2669 
+L 979 2381 
+L 979 806 
+L 1267 518 
+L 2330 518 
+L 2618 806 
+L 2618 1069 
+L 3213 1069 
+L 3213 614 
+L 2598 0 
+L 992 0 
+L 384 608 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-178" d="M 416 614 
+L 416 3187 
+L 1011 3187 
+L 1011 800 
+L 1299 518 
+L 1894 518 
+L 2637 1261 
+L 2637 3187 
+L 3232 3187 
+L 3232 0 
+L 2662 0 
+L 2662 634 
+L 2029 0 
+L 1030 0 
+L 416 614 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-137" d="M 448 3187 
+L 1018 3187 
+L 1018 2605 
+L 1600 3187 
+L 2374 3187 
+L 2854 2707 
+L 3328 3187 
+L 4371 3187 
+L 4992 2566 
+L 4992 0 
+L 4397 0 
+L 4397 2381 
+L 4109 2669 
+L 3462 2669 
+L 3046 2253 
+L 3046 0 
+L 2470 0 
+L 2470 2387 
+L 2189 2669 
+L 1702 2669 
+L 1043 2010 
+L 1043 0 
+L 448 0 
+L 448 3187 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-170" d="M 736 608 
+L 736 2675 
+L 160 2675 
+L 160 3187 
+L 749 3187 
+L 749 4224 
+L 1331 4224 
+L 1331 3187 
+L 2323 3187 
+L 2323 2669 
+L 1331 2669 
+L 1331 800 
+L 1619 518 
+L 2323 518 
+L 2323 0 
+L 1350 0 
+L 736 608 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-fa" d="M 384 608 
+L 384 2573 
+L 998 3187 
+L 2669 3187 
+L 3283 2573 
+L 3283 1408 
+L 979 1408 
+L 979 794 
+L 1261 512 
+L 2406 512 
+L 2688 787 
+L 2688 1005 
+L 3277 1005 
+L 3277 608 
+L 2675 0 
+L 992 0 
+L 384 608 
+z
+M 2688 1875 
+L 2688 2394 
+L 2400 2675 
+L 1267 2675 
+L 979 2394 
+L 979 1875 
+L 2688 1875 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-167" d="M 288 557 
+L 288 954 
+L 883 954 
+L 883 717 
+L 1101 506 
+L 2227 506 
+L 2445 717 
+L 2445 1139 
+L 2227 1363 
+L 851 1363 
+L 314 1901 
+L 314 2630 
+L 864 3187 
+L 2419 3187 
+L 2976 2630 
+L 2976 2234 
+L 2381 2234 
+L 2381 2470 
+L 2163 2682 
+L 1126 2682 
+L 909 2470 
+L 909 2074 
+L 1126 1850 
+L 2490 1850 
+L 3040 1299 
+L 3040 557 
+L 2490 0 
+L 845 0 
+L 288 557 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-d2" d="M 352 544 
+L 352 1331 
+L 896 1875 
+L 2573 1875 
+L 2573 2413 
+L 2291 2688 
+L 1248 2688 
+L 973 2413 
+L 973 2176 
+L 378 2176 
+L 378 2566 
+L 998 3187 
+L 2541 3187 
+L 3162 2566 
+L 3162 0 
+L 2605 0 
+L 2605 525 
+L 2054 0 
+L 896 0 
+L 352 544 
+z
+M 1971 493 
+L 2573 1069 
+L 2573 1402 
+L 1171 1402 
+L 947 1178 
+L 947 710 
+L 1171 493 
+L 1971 493 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-12e" d="M 480 4570 
+L 1075 4570 
+L 1075 0 
+L 480 0 
+L 480 4570 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-3" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-232" d="M 480 -83 
+L 480 4557 
+L 1146 5222 
+L 1920 5222 
+L 1920 4698 
+L 1421 4698 
+L 1075 4358 
+L 1075 115 
+L 1421 -224 
+L 1920 -224 
+L 1920 -749 
+L 1146 -749 
+L 480 -83 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-15d" d="M 448 3187 
+L 1018 3187 
+L 1018 2650 
+L 1549 3187 
+L 2765 3187 
+L 3373 2573 
+L 3373 614 
+L 2765 0 
+L 1530 0 
+L 1043 422 
+L 1043 -1357 
+L 448 -1357 
+L 448 3187 
+z
+M 2490 518 
+L 2778 806 
+L 2778 2381 
+L 2490 2669 
+L 1670 2669 
+L 1043 2035 
+L 1043 1043 
+L 1626 518 
+L 2490 518 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-22e" d="M 2477 4486 
+L 3098 4486 
+L 621 0 
+L 0 0 
+L 2477 4486 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-2b" d="M 480 4480 
+L 3488 4480 
+L 3488 3942 
+L 1094 3942 
+L 1094 2515 
+L 3302 2515 
+L 3302 1984 
+L 1094 1984 
+L 1094 538 
+L 3488 538 
+L 3488 0 
+L 480 0 
+L 480 4480 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-115" d="M 448 4570 
+L 1043 4570 
+L 1043 2579 
+L 1651 3187 
+L 2656 3187 
+L 3283 2560 
+L 3283 0 
+L 2688 0 
+L 2688 2381 
+L 2400 2669 
+L 1779 2669 
+L 1043 1933 
+L 1043 0 
+L 448 0 
+L 448 4570 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-12b" d="M 448 4570 
+L 1043 4570 
+L 1043 1920 
+L 1728 1920 
+L 2624 3187 
+L 3283 3187 
+L 2214 1651 
+L 3347 0 
+L 2688 0 
+L 1722 1395 
+L 1043 1395 
+L 1043 0 
+L 448 0 
+L 448 4570 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-233" d="M 141 -749 
+L 141 -224 
+L 640 -224 
+L 986 115 
+L 986 4358 
+L 640 4698 
+L 141 4698 
+L 141 5222 
+L 915 5222 
+L 1581 4557 
+L 1581 -83 
+L 915 -749 
+L 141 -749 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-22a" d="M 307 1524 
+L 307 1844 
+L 525 2061 
+L 864 2061 
+L 1082 1844 
+L 1082 1524 
+L 864 1306 
+L 525 1306 
+L 307 1524 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-ed" d="M 448 621 
+L 448 4570 
+L 1043 4570 
+L 1043 2624 
+L 1613 3187 
+L 2752 3187 
+L 3360 2573 
+L 3360 614 
+L 2752 0 
+L 1069 0 
+L 448 621 
+z
+M 2470 518 
+L 2765 813 
+L 2765 2374 
+L 2470 2669 
+L 1741 2669 
+L 1043 1971 
+L 1043 813 
+L 1338 518 
+L 2470 518 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-10d" d="M 736 2675 
+L 160 2675 
+L 160 3187 
+L 736 3187 
+L 736 3872 
+L 1325 4461 
+L 2330 4461 
+L 2330 3955 
+L 1581 3955 
+L 1331 3706 
+L 1331 3187 
+L 2330 3187 
+L 2330 2675 
+L 1331 2675 
+L 1331 0 
+L 736 0 
+L 736 2675 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-143" d="M 384 614 
+L 384 2573 
+L 998 3187 
+L 2701 3187 
+L 3309 2573 
+L 3309 614 
+L 2701 0 
+L 998 0 
+L 384 614 
+z
+M 2426 518 
+L 2714 800 
+L 2714 2387 
+L 2426 2669 
+L 1267 2669 
+L 979 2387 
+L 979 800 
+L 1267 518 
+L 2426 518 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-23a" d="M 320 1894 
+L 2317 1894 
+L 2317 1370 
+L 320 1370 
+L 320 1894 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-139" d="M 448 3187 
+L 1018 3187 
+L 1018 2560 
+L 1645 3187 
+L 2643 3187 
+L 3270 2560 
+L 3270 0 
+L 2675 0 
+L 2675 2381 
+L 2387 2669 
+L 1779 2669 
+L 1043 1933 
+L 1043 0 
+L 448 0 
+L 448 3187 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-f4" d="M 384 614 
+L 384 2573 
+L 998 3187 
+L 2240 3187 
+L 2714 2771 
+L 2714 4570 
+L 3309 4570 
+L 3309 0 
+L 2739 0 
+L 2739 550 
+L 2189 0 
+L 998 0 
+L 384 614 
+z
+M 2093 518 
+L 2714 1146 
+L 2714 2176 
+L 2157 2669 
+L 1274 2669 
+L 979 2374 
+L 979 813 
+L 1274 518 
+L 2093 518 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-222" d="M 614 0 
+L 518 0 
+L 301 218 
+L 301 538 
+L 518 755 
+L 864 755 
+L 1082 538 
+L 1082 0 
+L 742 -813 
+L 403 -813 
+L 614 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-45" d="M 480 4480 
+L 1094 4480 
+L 1094 2502 
+L 3270 2502 
+L 3270 4480 
+L 3885 4480 
+L 3885 0 
+L 3270 0 
+L 3270 1965 
+L 1094 1965 
+L 1094 0 
+L 480 0 
+L 480 4480 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#ChakraPetch-Medium-1f"/>
+     <use xlink:href="#ChakraPetch-Medium-11a" transform="translate(63.90625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(89.203125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-ee" transform="translate(126 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-178" transform="translate(180.203125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-137" transform="translate(237.703125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(321.203125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(359.5 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(416.296875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(455.59375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(492.390625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-167" transform="translate(549.1875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(601.1875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(640.984375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-11a" transform="translate(680.28125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-d2" transform="translate(705.578125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-12e" transform="translate(761.484375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(785.78125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-232" transform="translate(811.078125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-15d" transform="translate(843.28125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(901.984375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-11a" transform="translate(941.28125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-137" transform="translate(966.578125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(1051.078125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(1107.875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1147.171875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-22e" transform="translate(1172.46875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1220.875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-2b" transform="translate(1246.171875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-115" transform="translate(1305.171875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(1362.96875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-11a" transform="translate(1402.265625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-ee" transform="translate(1427.5625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-12b" transform="translate(1481.765625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(1533.0625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-233" transform="translate(1589.859375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1622.0625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1647.359375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-22a" transform="translate(1672.65625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1694.359375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1719.65625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-178" transform="translate(1744.953125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-137" transform="translate(1802.453125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-ed" transform="translate(1886.953125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(1945.453125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(1982.25 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-12e" transform="translate(2039.046875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-12e" transform="translate(2063.34375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-d2" transform="translate(2087.640625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2143.546875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-10d" transform="translate(2168.84375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(2205.25 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(2262.953125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2302.25 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-2b" transform="translate(2327.546875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-d2" transform="translate(2386.546875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(2442.453125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(2481.75 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-115" transform="translate(2521.546875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-23a" transform="translate(2579.34375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-ed" transform="translate(2620.546875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(2679.046875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-178" transform="translate(2736.75 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-139" transform="translate(2794.25 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-f4" transform="translate(2851.84375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2910.546875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-137" transform="translate(2935.84375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(3020.34375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(3076.546875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-11a" transform="translate(3116.34375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(3141.640625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-139" transform="translate(3199.34375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-222" transform="translate(3256.9375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(3278.640625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(3303.9375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-178" transform="translate(3361.640625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(3419.140625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(3458.9375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(3484.234375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(3522.53125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(3580.234375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(3605.53125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-115" transform="translate(3645.328125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(3703.125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(3759.921875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-45" transform="translate(3785.21875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-11a" transform="translate(3853.421875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-12e" transform="translate(3878.71875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-12e" transform="translate(3903.015625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(3927.3125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-167" transform="translate(3952.609375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-15d" transform="translate(4004.609375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-115" transform="translate(4063.3125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(4121.109375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(4177.90625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(4214.703125 0)"/>
+    </g>
+   </g>
+   <g id="text_10">
+    <!-- Dictionary / etymology  ·  cislunar = this side of the Moon  (roof to lunar orbit) -->
+    <g style="fill: #66ffff" transform="translate(330.445104 122.0748) scale(0.069 -0.069)">
+     <defs>
+      <path id="ChakraPetch-Medium-25" d="M 480 4480 
+L 3162 4480 
+L 3885 3757 
+L 3885 723 
+L 3162 0 
+L 480 0 
+L 480 4480 
+z
+M 2874 538 
+L 3270 934 
+L 3270 3546 
+L 2874 3942 
+L 1094 3942 
+L 1094 538 
+L 2874 538 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-197" d="M 3245 3187 
+L 3245 -787 
+L 2624 -1402 
+L 1037 -1402 
+L 512 -877 
+L 512 -474 
+L 1107 -474 
+L 1107 -698 
+L 1299 -883 
+L 2362 -883 
+L 2650 -602 
+L 2650 608 
+L 2035 0 
+L 1037 0 
+L 416 621 
+L 416 3187 
+L 1011 3187 
+L 1011 806 
+L 1299 518 
+L 1914 518 
+L 2650 1267 
+L 2650 3187 
+L 3245 3187 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-10e" d="M 3309 3187 
+L 3309 -787 
+L 2694 -1402 
+L 1062 -1402 
+L 531 -877 
+L 531 -474 
+L 1133 -474 
+L 1133 -691 
+L 1318 -883 
+L 2426 -883 
+L 2714 -602 
+L 2714 493 
+L 2176 0 
+L 998 0 
+L 384 614 
+L 384 2573 
+L 998 3187 
+L 2221 3187 
+L 2746 2669 
+L 2746 3187 
+L 3309 3187 
+z
+M 2714 2086 
+L 2118 2669 
+L 1274 2669 
+L 979 2374 
+L 979 813 
+L 1274 518 
+L 2099 518 
+L 2714 1114 
+L 2714 2086 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-26e" d="M 320 2502 
+L 3187 2502 
+L 3187 1978 
+L 320 1978 
+L 320 2502 
+z
+M 320 1402 
+L 3187 1402 
+L 3187 877 
+L 320 877 
+L 320 1402 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-65" d="M 480 4480 
+L 1101 4480 
+L 2502 1203 
+L 2515 1203 
+L 3923 4480 
+L 4544 4480 
+L 4544 0 
+L 3955 0 
+L 3955 3270 
+L 3942 3270 
+L 2726 506 
+L 2291 506 
+L 1082 3270 
+L 1069 3270 
+L 1069 0 
+L 480 0 
+L 480 4480 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#ChakraPetch-Medium-25"/>
+     <use xlink:href="#ChakraPetch-Medium-11a" transform="translate(67.203125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-ee" transform="translate(92.5 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(146.703125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-11a" transform="translate(186.5 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(211.796875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-139" transform="translate(269.5 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-d2" transform="translate(327.09375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(383 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-197" transform="translate(422.296875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(480 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-22e" transform="translate(505.296875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(553.703125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(579 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(635.796875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-197" transform="translate(675.09375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-137" transform="translate(732.796875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(817.296875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-12e" transform="translate(875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(899.296875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-10e" transform="translate(957 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-197" transform="translate(1015.703125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1073.40625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1098.703125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-22a" transform="translate(1124 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1145.703125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1171 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-ee" transform="translate(1196.296875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-11a" transform="translate(1250.5 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-167" transform="translate(1275.796875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-12e" transform="translate(1327.796875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-178" transform="translate(1352.09375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-139" transform="translate(1409.59375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-d2" transform="translate(1467.1875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(1523.09375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1562.390625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-26e" transform="translate(1587.6875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1642.484375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(1667.78125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-115" transform="translate(1707.578125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-11a" transform="translate(1765.375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-167" transform="translate(1790.671875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1842.671875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-167" transform="translate(1867.96875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-11a" transform="translate(1919.96875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-f4" transform="translate(1945.265625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(2003.96875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2060.765625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(2086.0625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-10d" transform="translate(2143.765625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2182.171875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(2207.46875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-115" transform="translate(2247.265625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(2305.0625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2361.859375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-65" transform="translate(2387.15625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(2465.65625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(2523.359375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-139" transform="translate(2581.0625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2638.65625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2663.953125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-232" transform="translate(2689.25 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(2721.453125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(2758.25 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(2815.953125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-10d" transform="translate(2873.65625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2912.0625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(2937.359375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(2975.65625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(3033.359375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-12e" transform="translate(3058.65625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-178" transform="translate(3082.953125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-139" transform="translate(3140.453125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-d2" transform="translate(3198.046875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(3253.953125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(3293.25 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(3318.546875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(3376.25 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-ed" transform="translate(3415.546875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-11a" transform="translate(3474.046875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(3499.34375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-233" transform="translate(3539.140625 0)"/>
+    </g>
+   </g>
+   <g id="text_11">
+    <!-- US Code, 42 USC 18302  ·  Earth itself to around the lunar surface -->
+    <g style="fill: #40bfbf" transform="translate(350.285839 150.7623) scale(0.069 -0.069)">
+     <defs>
+      <path id="ChakraPetch-Medium-a5" d="M 480 723 
+L 480 4480 
+L 1094 4480 
+L 1094 934 
+L 1491 538 
+L 2886 538 
+L 3283 934 
+L 3283 4480 
+L 3898 4480 
+L 3898 723 
+L 3174 0 
+L 1203 0 
+L 480 723 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-94" d="M 384 621 
+L 384 1107 
+L 992 1107 
+L 992 819 
+L 1267 538 
+L 2733 538 
+L 3014 826 
+L 3014 1747 
+L 2733 2022 
+L 1018 2022 
+L 397 2650 
+L 397 3859 
+L 1018 4480 
+L 2950 4480 
+L 3571 3859 
+L 3571 3366 
+L 2970 3366 
+L 2970 3661 
+L 2688 3942 
+L 1286 3942 
+L 1005 3661 
+L 1005 2842 
+L 1286 2560 
+L 3002 2560 
+L 3622 1939 
+L 3622 634 
+L 2989 0 
+L 1005 0 
+L 384 621 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-1f3" d="M 2317 890 
+L 128 890 
+L 128 1683 
+L 2067 4480 
+L 2931 4480 
+L 2931 1427 
+L 3475 1427 
+L 3475 890 
+L 2931 890 
+L 2931 0 
+L 2317 0 
+L 2317 890 
+z
+M 2330 1408 
+L 2330 3885 
+L 2298 3885 
+L 730 1606 
+L 730 1408 
+L 2330 1408 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-1f1" d="M 314 896 
+L 2643 3142 
+L 2643 3661 
+L 2362 3942 
+L 1184 3942 
+L 902 3661 
+L 902 3283 
+L 288 3283 
+L 288 3859 
+L 909 4480 
+L 2637 4480 
+L 3258 3859 
+L 3258 2963 
+L 941 742 
+L 941 531 
+L 3283 531 
+L 3283 0 
+L 314 0 
+L 314 896 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-1f0" d="M 1216 3840 
+L 224 3328 
+L 224 3891 
+L 1299 4480 
+L 1830 4480 
+L 1830 0 
+L 1216 0 
+L 1216 3840 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-1f7" d="M 384 621 
+L 384 1907 
+L 787 2310 
+L 448 2650 
+L 448 3859 
+L 1069 4480 
+L 2912 4480 
+L 3533 3859 
+L 3533 2650 
+L 3194 2310 
+L 3597 1907 
+L 3597 621 
+L 2976 0 
+L 1005 0 
+L 384 621 
+z
+M 2630 2541 
+L 2918 2822 
+L 2918 3661 
+L 2630 3942 
+L 1350 3942 
+L 1062 3661 
+L 1062 2822 
+L 1350 2541 
+L 2630 2541 
+z
+M 2694 538 
+L 2982 819 
+L 2982 1728 
+L 2694 2016 
+L 1286 2016 
+L 998 1728 
+L 998 819 
+L 1286 538 
+L 2694 538 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-1f2" d="M 288 621 
+L 288 1190 
+L 902 1190 
+L 902 819 
+L 1184 538 
+L 2477 538 
+L 2758 819 
+L 2758 1709 
+L 2483 1984 
+L 1203 1984 
+L 1203 2522 
+L 2483 2522 
+L 2758 2797 
+L 2758 3661 
+L 2477 3942 
+L 1222 3942 
+L 941 3661 
+L 941 3290 
+L 326 3290 
+L 326 3859 
+L 947 4480 
+L 2752 4480 
+L 3373 3859 
+L 3373 2618 
+L 3002 2253 
+L 3373 1882 
+L 3373 621 
+L 2752 0 
+L 909 0 
+L 288 621 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-1ef" d="M 416 672 
+L 416 3808 
+L 1088 4480 
+L 2982 4480 
+L 3654 3808 
+L 3654 672 
+L 2982 0 
+L 1088 0 
+L 416 672 
+z
+M 2701 538 
+L 3040 877 
+L 3040 3603 
+L 2701 3942 
+L 1370 3942 
+L 1030 3603 
+L 1030 877 
+L 1370 538 
+L 2701 538 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#ChakraPetch-Medium-a5"/>
+     <use xlink:href="#ChakraPetch-Medium-94" transform="translate(68.40625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(130.5 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1f" transform="translate(155.796875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(219.703125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-f4" transform="translate(277.40625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(336.109375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-222" transform="translate(391.90625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(413.609375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1f3" transform="translate(438.90625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1f1" transform="translate(495.203125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(551 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-a5" transform="translate(576.296875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-94" transform="translate(644.703125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1f" transform="translate(706.796875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(770.703125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1f0" transform="translate(796 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1f7" transform="translate(832.59375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1f2" transform="translate(894.796875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1ef" transform="translate(953.5 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1f1" transform="translate(1017.09375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1072.890625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1098.1875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-22a" transform="translate(1123.484375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1145.1875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1170.484375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-2b" transform="translate(1195.78125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-d2" transform="translate(1254.78125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(1310.6875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(1349.984375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-115" transform="translate(1389.78125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1447.578125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-11a" transform="translate(1472.875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(1498.171875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-167" transform="translate(1537.46875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(1589.46875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-12e" transform="translate(1646.265625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-10d" transform="translate(1670.5625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1708.96875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(1734.265625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(1772.5625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1830.265625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-d2" transform="translate(1855.5625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(1911.46875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(1948.265625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-178" transform="translate(2005.96875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-139" transform="translate(2063.46875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-f4" transform="translate(2121.0625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2179.765625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(2205.0625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-115" transform="translate(2244.859375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(2302.65625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2359.453125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-12e" transform="translate(2384.75 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-178" transform="translate(2409.046875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-139" transform="translate(2466.546875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-d2" transform="translate(2524.140625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(2580.046875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2619.34375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-167" transform="translate(2644.640625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-178" transform="translate(2696.640625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(2754.140625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-10d" transform="translate(2793.4375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-d2" transform="translate(2829.34375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-ee" transform="translate(2885.25 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(2939.453125 0)"/>
+    </g>
+   </g>
+   <g id="text_12">
+    <!-- Breaking Defense caption  ·  beyond Earth's orbit, out to the Moon -->
+    <g style="fill: #00ffff" transform="translate(351.659037 179.4498) scale(0.069 -0.069)">
+     <defs>
+      <path id="ChakraPetch-Medium-1e" d="M 480 4480 
+L 3091 4480 
+L 3699 3872 
+L 3699 2630 
+L 3411 2336 
+L 3898 1843 
+L 3898 646 
+L 3251 0 
+L 480 0 
+L 480 4480 
+z
+M 2810 2509 
+L 3098 2797 
+L 3098 3674 
+L 2810 3955 
+L 1082 3955 
+L 1082 2509 
+L 2810 2509 
+z
+M 2957 525 
+L 3296 858 
+L 3296 1664 
+L 2957 2003 
+L 1082 2003 
+L 1082 525 
+L 2957 525 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-24d" d="M 384 3750 
+L 384 4480 
+L 998 4480 
+L 998 3750 
+L 896 2899 
+L 486 2899 
+L 384 3750 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#ChakraPetch-Medium-1e"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(65.40625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(102.203125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-d2" transform="translate(159 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-12b" transform="translate(214.90625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-11a" transform="translate(268.703125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-139" transform="translate(294 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-10e" transform="translate(351.59375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(410.296875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-25" transform="translate(435.59375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(502.796875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-10d" transform="translate(559.59375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(596 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-139" transform="translate(652.796875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-167" transform="translate(710.390625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(762.390625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(819.1875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-ee" transform="translate(844.484375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-d2" transform="translate(898.6875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-15d" transform="translate(954.59375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(1011.796875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-11a" transform="translate(1051.59375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(1076.890625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-139" transform="translate(1134.59375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1192.1875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1217.484375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-22a" transform="translate(1242.78125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1264.484375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1289.78125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-ed" transform="translate(1315.078125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(1373.578125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-197" transform="translate(1430.375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(1488.078125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-139" transform="translate(1545.78125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-f4" transform="translate(1603.375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1662.078125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-2b" transform="translate(1687.375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-d2" transform="translate(1746.375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(1802.28125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(1841.578125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-115" transform="translate(1881.375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-24d" transform="translate(1936.171875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-167" transform="translate(1955.265625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2007.265625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(2032.5625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(2090.265625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-ed" transform="translate(2129.5625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-11a" transform="translate(2188.0625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(2213.359375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-222" transform="translate(2253.15625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2274.859375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(2300.15625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-178" transform="translate(2357.859375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(2415.359375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2455.15625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(2480.453125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(2518.75 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2576.453125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(2601.75 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-115" transform="translate(2641.546875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(2699.34375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2756.140625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-65" transform="translate(2781.4375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(2859.9375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(2917.640625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-139" transform="translate(2975.34375 0)"/>
+    </g>
+   </g>
+   <g id="text_13">
+    <!-- ExoAnalytic, AMOS 2021  ·  GEO (1.0 xGEO) to just past L2, near 450,000 km -->
+    <g style="fill: #ff9500" transform="translate(529.034034 208.1373) scale(0.069 -0.069)">
+     <defs>
+      <path id="ChakraPetch-Medium-196" d="M 2438 0 
+L 1606 1158 
+L 768 0 
+L 96 0 
+L 1274 1619 
+L 128 3187 
+L 800 3187 
+L 1606 2067 
+L 2406 3187 
+L 3078 3187 
+L 1939 1606 
+L 3110 0 
+L 2438 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-4" d="M 1702 4480 
+L 2317 4480 
+L 3930 0 
+L 3296 0 
+L 2899 1139 
+L 1126 1139 
+L 730 0 
+L 96 0 
+L 1702 4480 
+z
+M 2739 1658 
+L 2016 3750 
+L 2003 3750 
+L 1293 1658 
+L 2739 1658 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-70" d="M 416 717 
+L 416 3763 
+L 1133 4480 
+L 3245 4480 
+L 3962 3763 
+L 3962 717 
+L 3245 0 
+L 1133 0 
+L 416 717 
+z
+M 2950 538 
+L 3347 934 
+L 3347 3546 
+L 2950 3942 
+L 1427 3942 
+L 1030 3546 
+L 1030 934 
+L 1427 538 
+L 2950 538 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-3e" d="M 416 717 
+L 416 3763 
+L 1133 4480 
+L 3181 4480 
+L 3872 3789 
+L 3872 3283 
+L 3258 3283 
+L 3258 3571 
+L 2886 3942 
+L 1427 3942 
+L 1030 3546 
+L 1030 934 
+L 1427 538 
+L 2874 538 
+L 3264 928 
+L 3264 1850 
+L 2272 1850 
+L 2272 2387 
+L 3872 2387 
+L 3872 717 
+L 3155 0 
+L 1133 0 
+L 416 717 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-221" d="M 307 218 
+L 307 538 
+L 525 755 
+L 864 755 
+L 1082 538 
+L 1082 218 
+L 864 0 
+L 525 0 
+L 307 218 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-128" d="M 512 3898 
+L 512 4218 
+L 736 4448 
+L 1075 4448 
+L 1299 4218 
+L 1299 3898 
+L 1075 3667 
+L 736 3667 
+L 512 3898 
+z
+M -352 -877 
+L 320 -877 
+L 608 -589 
+L 608 3187 
+L 1203 3187 
+L 1203 -781 
+L 589 -1395 
+L -352 -1395 
+L -352 -877 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-5c" d="M 480 4480 
+L 1094 4480 
+L 1094 531 
+L 3360 531 
+L 3360 0 
+L 480 0 
+L 480 4480 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-1f4" d="M 352 621 
+L 352 1197 
+L 966 1197 
+L 966 819 
+L 1248 538 
+L 2528 538 
+L 2810 819 
+L 2810 2010 
+L 2528 2285 
+L 416 2285 
+L 416 4480 
+L 3334 4480 
+L 3334 3949 
+L 1018 3949 
+L 1018 2822 
+L 2797 2822 
+L 3424 2195 
+L 3424 621 
+L 2803 0 
+L 973 0 
+L 352 621 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#ChakraPetch-Medium-2b"/>
+     <use xlink:href="#ChakraPetch-Medium-196" transform="translate(59 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(107.09375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-4" transform="translate(163.296875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-139" transform="translate(226.203125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-d2" transform="translate(283.796875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-12e" transform="translate(339.703125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-197" transform="translate(364 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(421.703125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-11a" transform="translate(461.5 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-ee" transform="translate(486.796875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-222" transform="translate(540.5 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(562.203125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-4" transform="translate(587.5 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-65" transform="translate(650.40625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-70" transform="translate(728.90625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-94" transform="translate(797.3125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(859.40625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1f1" transform="translate(884.703125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1ef" transform="translate(940.5 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1f1" transform="translate(1004.09375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1f0" transform="translate(1059.890625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1096.484375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1121.78125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-22a" transform="translate(1147.078125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1168.78125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1194.078125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3e" transform="translate(1219.375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-2b" transform="translate(1285.375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-70" transform="translate(1344.375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1412.78125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-232" transform="translate(1438.078125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1f0" transform="translate(1470.28125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-221" transform="translate(1506.875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1ef" transform="translate(1526.578125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1590.171875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-196" transform="translate(1615.46875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3e" transform="translate(1664.5625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-2b" transform="translate(1730.5625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-70" transform="translate(1789.5625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-233" transform="translate(1857.96875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1890.171875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(1915.46875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(1953.765625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2011.46875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-128" transform="translate(2036.765625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-178" transform="translate(2063.5625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-167" transform="translate(2121.0625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(2173.0625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2212.859375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-15d" transform="translate(2238.15625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-d2" transform="translate(2296.859375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-167" transform="translate(2352.765625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(2404.765625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2444.5625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-5c" transform="translate(2469.859375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1f1" transform="translate(2524.359375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-222" transform="translate(2580.15625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2601.859375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-139" transform="translate(2627.15625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(2684.75 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-d2" transform="translate(2741.546875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(2797.453125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2836.75 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1f3" transform="translate(2862.046875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1f4" transform="translate(2918.34375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1ef" transform="translate(2977.34375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-222" transform="translate(3039.4375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1ef" transform="translate(3059.640625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1ef" transform="translate(3123.234375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1ef" transform="translate(3186.828125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(3250.421875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-12b" transform="translate(3275.71875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-137" transform="translate(3329.515625 0)"/>
+    </g>
+   </g>
+   <g id="text_14">
+    <!-- White House NSTC, Nov 2022  ·  beyond GEO to where Earth/Moon gravity stops dominating -->
+    <g style="fill: #00ff55" transform="translate(616.906824 236.8248) scale(0.069 -0.069)">
+     <defs>
+      <path id="ChakraPetch-Medium-be" d="M 224 4480 
+L 845 4480 
+L 1504 902 
+L 1523 902 
+L 2534 4480 
+L 3066 4480 
+L 4051 902 
+L 4064 902 
+L 4710 4480 
+L 5331 4480 
+L 4422 0 
+L 3802 0 
+L 2810 3578 
+L 2790 3578 
+L 1754 0 
+L 1133 0 
+L 224 4480 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-67" d="M 480 4480 
+L 1056 4480 
+L 3277 1011 
+L 3290 1011 
+L 3290 4480 
+L 3878 4480 
+L 3878 0 
+L 3302 0 
+L 1082 3469 
+L 1069 3469 
+L 1069 0 
+L 480 0 
+L 480 4480 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-9e" d="M 1510 3949 
+L 160 3949 
+L 160 4480 
+L 3475 4480 
+L 3475 3949 
+L 2125 3949 
+L 2125 0 
+L 1510 0 
+L 1510 3949 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-190" d="M 64 3187 
+L 678 3187 
+L 1562 640 
+L 1587 640 
+L 2464 3187 
+L 3078 3187 
+L 1894 0 
+L 1254 0 
+L 64 3187 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-191" d="M 192 3187 
+L 800 3187 
+L 1286 749 
+L 1306 749 
+L 2010 3187 
+L 2573 3187 
+L 3219 749 
+L 3238 749 
+L 3770 3187 
+L 4378 3187 
+L 3565 0 
+L 2963 0 
+L 2298 2470 
+L 2278 2470 
+L 1555 0 
+L 947 0 
+L 192 3187 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#ChakraPetch-Medium-be"/>
+     <use xlink:href="#ChakraPetch-Medium-115" transform="translate(86.796875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-11a" transform="translate(144.59375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(169.890625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(208.1875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(264.984375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-45" transform="translate(290.28125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(358.484375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-178" transform="translate(416.1875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-167" transform="translate(473.6875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(525.6875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(582.484375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-67" transform="translate(607.78125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-94" transform="translate(675.875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-9e" transform="translate(735.46875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1f" transform="translate(790.765625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-222" transform="translate(854.171875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(875.875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-67" transform="translate(901.171875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(969.265625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-190" transform="translate(1025.96875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1075.0625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1f1" transform="translate(1100.359375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1ef" transform="translate(1156.15625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1f1" transform="translate(1219.75 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1f1" transform="translate(1275.546875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1331.34375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1356.640625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-22a" transform="translate(1381.9375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1403.640625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1428.9375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-ed" transform="translate(1454.234375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(1512.734375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-197" transform="translate(1569.53125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(1627.234375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-139" transform="translate(1684.9375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-f4" transform="translate(1742.53125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1801.234375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3e" transform="translate(1826.53125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-2b" transform="translate(1892.53125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-70" transform="translate(1951.53125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2019.9375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(2045.234375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(2083.53125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2141.234375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-191" transform="translate(2166.53125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-115" transform="translate(2237.9375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(2295.734375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(2352.53125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(2389.328125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2446.125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-2b" transform="translate(2471.421875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-d2" transform="translate(2530.421875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(2586.328125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(2625.625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-115" transform="translate(2665.421875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-22e" transform="translate(2723.21875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-65" transform="translate(2771.625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(2850.125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(2907.828125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-139" transform="translate(2965.53125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(3023.125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-10e" transform="translate(3048.421875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(3107.125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-d2" transform="translate(3143.921875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-190" transform="translate(3198.828125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-11a" transform="translate(3247.921875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(3273.21875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-197" transform="translate(3312.515625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(3370.21875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-167" transform="translate(3395.515625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(3447.515625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(3485.8125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-15d" transform="translate(3543.515625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-167" transform="translate(3602.21875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(3654.21875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-f4" transform="translate(3679.515625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(3738.21875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-137" transform="translate(3795.921875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-11a" transform="translate(3880.421875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-139" transform="translate(3905.71875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-d2" transform="translate(3963.3125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(4018.21875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-11a" transform="translate(4058.015625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-139" transform="translate(4083.3125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-10e" transform="translate(4140.90625 0)"/>
+    </g>
+   </g>
+   <g id="patch_12">
+    <path d="M 1089.330782 274.3875 
+Q 1093.744693 274.3875 1096.816963 274.3875 
+" style="fill: none; stroke: #c44cff; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 1093.216963 272.5875 
+L 1096.816963 274.3875 
+L 1093.216963 276.1875 
+z
+" style="fill: #c44cff; stroke: #c44cff; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="text_15">
+    <!-- AFRL Cislunar Primer  ·  beyond GEO; transfers can exceed 1.5M km -->
+    <g style="fill: #c44cff" transform="translate(656.059472 265.5123) scale(0.069 -0.069)">
+     <defs>
+      <path id="ChakraPetch-Medium-3d" d="M 480 4480 
+L 3424 4480 
+L 3424 3942 
+L 1094 3942 
+L 1094 2458 
+L 3117 2458 
+L 3117 1920 
+L 1094 1920 
+L 1094 0 
+L 480 0 
+L 480 4480 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-8d" d="M 3770 1408 
+L 3770 0 
+L 3155 0 
+L 3155 1254 
+L 2624 1824 
+L 1094 1824 
+L 1094 0 
+L 480 0 
+L 480 4480 
+L 3123 4480 
+L 3744 3859 
+L 3744 2464 
+L 3251 1971 
+L 3770 1408 
+z
+M 1094 2349 
+L 2848 2349 
+L 3136 2630 
+L 3136 3674 
+L 2848 3955 
+L 1094 3955 
+L 1094 2349 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-8a" d="M 480 4480 
+L 3123 4480 
+L 3744 3859 
+L 3744 2374 
+L 3117 1747 
+L 1094 1747 
+L 1094 0 
+L 480 0 
+L 480 4480 
+z
+M 2848 2272 
+L 3136 2554 
+L 3136 3674 
+L 2848 3955 
+L 1094 3955 
+L 1094 2272 
+L 2848 2272 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-224" d="M 314 2406 
+L 314 2726 
+L 525 2938 
+L 864 2938 
+L 1069 2720 
+L 1069 2406 
+L 864 2195 
+L 525 2195 
+L 314 2406 
+z
+M 621 0 
+L 525 0 
+L 307 218 
+L 307 538 
+L 525 755 
+L 870 755 
+L 1082 538 
+L 1082 0 
+L 749 -813 
+L 410 -813 
+L 621 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#ChakraPetch-Medium-4"/>
+     <use xlink:href="#ChakraPetch-Medium-3d" transform="translate(62.90625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-8d" transform="translate(118.90625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-5c" transform="translate(184.8125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(239.3125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1f" transform="translate(264.609375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-11a" transform="translate(328.515625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-167" transform="translate(353.8125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-12e" transform="translate(405.8125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-178" transform="translate(430.109375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-139" transform="translate(487.609375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-d2" transform="translate(545.203125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(601.109375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(640.40625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-8a" transform="translate(665.703125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(727.703125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-11a" transform="translate(767 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-137" transform="translate(792.296875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(876.796875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(933.59375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(972.890625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(998.1875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-22a" transform="translate(1023.484375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1045.1875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1070.484375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-ed" transform="translate(1095.78125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(1154.28125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-197" transform="translate(1211.078125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(1268.78125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-139" transform="translate(1326.484375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-f4" transform="translate(1384.078125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1442.78125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3e" transform="translate(1468.078125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-2b" transform="translate(1534.078125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-70" transform="translate(1593.078125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-224" transform="translate(1661.484375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1682.984375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(1708.28125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(1748.078125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-d2" transform="translate(1784.875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-139" transform="translate(1840.78125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-167" transform="translate(1898.375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-10d" transform="translate(1950.375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(1986.78125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(2043.578125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-167" transform="translate(2081.375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2133.375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-ee" transform="translate(2158.671875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-d2" transform="translate(2212.875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-139" transform="translate(2268.78125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2326.375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(2351.671875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-196" transform="translate(2406.96875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-ee" transform="translate(2455.0625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(2509.265625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(2566.0625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-f4" transform="translate(2622.859375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2681.5625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1f0" transform="translate(2706.859375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-221" transform="translate(2743.453125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1f4" transform="translate(2763.65625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-65" transform="translate(2822.65625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2901.15625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-12b" transform="translate(2926.453125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-137" transform="translate(2980.25 0)"/>
+    </g>
+   </g>
+   <g id="patch_13">
+    <path d="M 1089.330782 303.075 
+Q 1093.744693 303.075 1096.816963 303.075 
+" style="fill: none; stroke: #00ff55; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 1093.216963 301.275 
+L 1096.816963 303.075 
+L 1093.216963 304.875 
+z
+" style="fill: #00ff55; stroke: #00ff55; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="text_16">
+    <!-- xGEO  ·  35,786 km and up    (Bureau ruling on the 2022 strategy: xGEO with a Moon in it) -->
+    <g style="fill: #00ff55" transform="translate(622.996613 294.1998) scale(0.069 -0.069)">
+     <defs>
+      <path id="ChakraPetch-Medium-1f6" d="M 2387 3763 
+L 2387 3942 
+L 96 3942 
+L 96 4480 
+L 3014 4480 
+L 3014 3731 
+L 1248 0 
+L 595 0 
+L 2387 3763 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-1f5" d="M 416 621 
+L 416 3859 
+L 1037 4480 
+L 2880 4480 
+L 3501 3859 
+L 3501 3309 
+L 2886 3309 
+L 2886 3661 
+L 2598 3942 
+L 1318 3942 
+L 1030 3661 
+L 1030 2298 
+L 1504 2765 
+L 2906 2765 
+L 3526 2144 
+L 3526 621 
+L 2906 0 
+L 1037 0 
+L 416 621 
+z
+M 2624 538 
+L 2912 819 
+L 2912 1946 
+L 2624 2227 
+L 1619 2227 
+L 1030 1638 
+L 1030 819 
+L 1318 538 
+L 2624 538 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Medium-223" d="M 307 2406 
+L 307 2726 
+L 518 2938 
+L 858 2938 
+L 1069 2720 
+L 1069 2406 
+L 858 2195 
+L 518 2195 
+L 307 2406 
+z
+M 307 211 
+L 307 531 
+L 518 742 
+L 858 742 
+L 1069 531 
+L 1069 211 
+L 858 0 
+L 518 0 
+L 307 211 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#ChakraPetch-Medium-196"/>
+     <use xlink:href="#ChakraPetch-Medium-3e" transform="translate(49.09375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-2b" transform="translate(115.09375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-70" transform="translate(174.09375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(242.5 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(267.796875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-22a" transform="translate(293.09375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(314.796875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(340.09375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1f2" transform="translate(365.390625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1f4" transform="translate(424.09375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-222" transform="translate(482.09375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1f6" transform="translate(501.296875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1f7" transform="translate(551.890625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1f5" transform="translate(614.09375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(674.6875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-12b" transform="translate(699.984375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-137" transform="translate(753.78125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(838.28125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-d2" transform="translate(863.578125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-139" transform="translate(919.484375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-f4" transform="translate(977.078125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1035.78125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-178" transform="translate(1061.078125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-15d" transform="translate(1118.578125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1177.28125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1202.578125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1227.875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1253.171875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-232" transform="translate(1278.46875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1e" transform="translate(1310.671875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-178" transform="translate(1376.078125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(1433.578125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(1470.375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-d2" transform="translate(1527.171875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-178" transform="translate(1583.078125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1640.578125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(1665.875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-178" transform="translate(1705.171875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-12e" transform="translate(1762.671875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-11a" transform="translate(1786.96875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-139" transform="translate(1812.265625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-10e" transform="translate(1869.859375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1928.5625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(1953.859375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-139" transform="translate(2011.5625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2069.15625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(2094.453125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-115" transform="translate(2134.25 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(2192.046875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2248.84375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1f1" transform="translate(2274.140625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1ef" transform="translate(2329.9375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1f1" transform="translate(2393.53125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-1f1" transform="translate(2449.328125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2505.125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-167" transform="translate(2530.421875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(2582.421875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(2622.21875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-d2" transform="translate(2659.015625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(2713.921875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(2752.21875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-10e" transform="translate(2809.015625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-197" transform="translate(2867.71875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-223" transform="translate(2925.421875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2946.921875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-196" transform="translate(2972.21875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3e" transform="translate(3021.3125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-2b" transform="translate(3087.3125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-70" transform="translate(3146.3125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(3214.71875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-191" transform="translate(3240.015625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-11a" transform="translate(3311.421875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(3336.71875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-115" transform="translate(3376.515625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(3434.3125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-d2" transform="translate(3459.609375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(3515.515625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-65" transform="translate(3540.8125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(3619.3125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(3677.015625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-139" transform="translate(3734.71875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(3792.3125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-11a" transform="translate(3817.609375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-139" transform="translate(3842.90625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(3900.5 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-11a" transform="translate(3925.796875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(3951.09375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-233" transform="translate(3990.890625 0)"/>
+    </g>
+   </g>
+   <g id="text_17">
+    <!-- Positional cislunar (primer)  ·  this side of the Moon, Earthward of lunar distance -->
+    <g style="fill: #40bfbf" transform="translate(327.374604 322.8873) scale(0.069 -0.069)">
+     <use xlink:href="#ChakraPetch-Medium-8a"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(60.5 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-167" transform="translate(118.203125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-11a" transform="translate(170.203125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(195.5 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-11a" transform="translate(235.296875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(260.59375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-139" transform="translate(318.296875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-d2" transform="translate(375.890625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-12e" transform="translate(431.796875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(456.09375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-ee" transform="translate(481.390625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-11a" transform="translate(535.59375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-167" transform="translate(560.890625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-12e" transform="translate(612.890625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-178" transform="translate(637.1875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-139" transform="translate(694.6875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-d2" transform="translate(752.28125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(808.1875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(847.484375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-232" transform="translate(872.78125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-15d" transform="translate(904.984375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(963.6875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-11a" transform="translate(1002.984375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-137" transform="translate(1028.28125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(1112.78125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(1169.578125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-233" transform="translate(1208.875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1241.078125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1266.375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-22a" transform="translate(1291.671875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1313.375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1338.671875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(1363.96875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-115" transform="translate(1403.765625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-11a" transform="translate(1461.5625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-167" transform="translate(1486.859375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1538.859375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-167" transform="translate(1564.15625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-11a" transform="translate(1616.15625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-f4" transform="translate(1641.453125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(1700.15625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1756.953125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(1782.25 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-10d" transform="translate(1839.953125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(1878.359375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(1903.65625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-115" transform="translate(1943.453125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(2001.25 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2058.046875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-65" transform="translate(2083.34375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(2161.84375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(2219.546875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-139" transform="translate(2277.25 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-222" transform="translate(2334.84375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2356.546875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-2b" transform="translate(2381.84375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-d2" transform="translate(2440.84375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(2496.75 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(2536.046875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-115" transform="translate(2575.84375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-191" transform="translate(2632.640625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-d2" transform="translate(2702.046875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(2757.953125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-f4" transform="translate(2794.75 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2853.453125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-143" transform="translate(2878.75 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-10d" transform="translate(2936.453125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(2974.859375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-12e" transform="translate(3000.15625 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-178" transform="translate(3024.453125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-139" transform="translate(3081.953125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-d2" transform="translate(3139.546875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-160" transform="translate(3195.453125 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-3" transform="translate(3234.75 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-f4" transform="translate(3260.046875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-11a" transform="translate(3318.75 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-167" transform="translate(3344.046875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-170" transform="translate(3396.046875 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-d2" transform="translate(3435.84375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-139" transform="translate(3491.75 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-ee" transform="translate(3549.34375 0)"/>
+     <use xlink:href="#ChakraPetch-Medium-fa" transform="translate(3603.546875 0)"/>
+    </g>
+   </g>
+   <g id="text_18">
+    <!-- GEO -->
+    <g style="fill: #ff9500" transform="translate(416.093757 375.7208) scale(0.074 -0.074)">
+     <defs>
+      <path id="ChakraPetch-Bold-3e" d="M 352 736 
+L 352 3744 
+L 1088 4480 
+L 3315 4480 
+L 4038 3757 
+L 4038 3072 
+L 3168 3072 
+L 3168 3437 
+L 2867 3738 
+L 1549 3738 
+L 1222 3411 
+L 1222 1069 
+L 1549 742 
+L 2880 742 
+L 3194 1056 
+L 3194 1754 
+L 2234 1754 
+L 2234 2496 
+L 4038 2496 
+L 4038 736 
+L 3302 0 
+L 1088 0 
+L 352 736 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Bold-2b" d="M 416 4480 
+L 3654 4480 
+L 3654 3744 
+L 1286 3744 
+L 1286 2611 
+L 3469 2611 
+L 3469 1888 
+L 1286 1888 
+L 1286 736 
+L 3654 736 
+L 3654 0 
+L 416 0 
+L 416 4480 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Bold-70" d="M 352 736 
+L 352 3744 
+L 1088 4480 
+L 3392 4480 
+L 4128 3744 
+L 4128 736 
+L 3392 0 
+L 1088 0 
+L 352 736 
+z
+M 2931 742 
+L 3258 1069 
+L 3258 3411 
+L 2931 3738 
+L 1549 3738 
+L 1222 3411 
+L 1222 1069 
+L 1549 742 
+L 2931 742 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#ChakraPetch-Bold-3e"/>
+     <use xlink:href="#ChakraPetch-Bold-2b" transform="translate(67.59375 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-70" transform="translate(128.1875 0)"/>
+    </g>
+   </g>
+   <g id="text_19">
+    <!-- Laplace rL -->
+    <g style="fill: #00ff55" transform="translate(436.842924 386.8583) scale(0.074 -0.074)">
+     <defs>
+      <path id="ChakraPetch-Bold-5c" d="M 416 4480 
+L 1286 4480 
+L 1286 736 
+L 3526 736 
+L 3526 0 
+L 416 0 
+L 416 4480 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Bold-15d" d="M 384 3187 
+L 1165 3187 
+L 1165 2720 
+L 1632 3187 
+L 2874 3187 
+L 3533 2522 
+L 3533 666 
+L 2874 0 
+L 1638 0 
+L 1229 339 
+L 1229 -1357 
+L 384 -1357 
+L 384 3187 
+z
+M 2464 717 
+L 2688 941 
+L 2688 2246 
+L 2464 2470 
+L 1741 2470 
+L 1229 1952 
+L 1229 1171 
+L 1734 717 
+L 2464 717 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Bold-3" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#ChakraPetch-Bold-5c"/>
+     <use xlink:href="#ChakraPetch-Bold-d2" transform="translate(55.09375 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-15d" transform="translate(112.59375 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-12e" transform="translate(172.796875 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-d2" transform="translate(199 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-ee" transform="translate(256.5 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-fa" transform="translate(312.296875 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-3" transform="translate(370.59375 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-160" transform="translate(397.796875 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-5c" transform="translate(438.703125 0)"/>
+    </g>
+   </g>
+   <g id="text_20">
+    <!-- 5:1 -->
+    <g style="fill: #00ffff" transform="translate(632.960265 375.7208) scale(0.074 -0.074)">
+     <defs>
+      <path id="ChakraPetch-Bold-1f4" d="M 288 691 
+L 288 1421 
+L 1158 1421 
+L 1158 954 
+L 1370 742 
+L 2509 742 
+L 2720 954 
+L 2720 1965 
+L 2509 2176 
+L 352 2176 
+L 352 4480 
+L 3501 4480 
+L 3501 3738 
+L 1210 3738 
+L 1210 2918 
+L 2893 2918 
+L 3590 2221 
+L 3590 691 
+L 2899 0 
+L 979 0 
+L 288 691 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Bold-223" d="M 256 2285 
+L 256 2682 
+L 518 2944 
+L 973 2944 
+L 1229 2675 
+L 1229 2291 
+L 973 2022 
+L 518 2022 
+L 256 2285 
+z
+M 256 262 
+L 256 659 
+L 518 922 
+L 973 922 
+L 1229 653 
+L 1229 269 
+L 973 0 
+L 518 0 
+L 256 262 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Bold-1f0" d="M 1126 3552 
+L 160 3053 
+L 160 3853 
+L 1299 4480 
+L 1997 4480 
+L 1997 0 
+L 1126 0 
+L 1126 3552 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#ChakraPetch-Bold-1f4"/>
+     <use xlink:href="#ChakraPetch-Bold-223" transform="translate(60.59375 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-1f0" transform="translate(83.796875 0)"/>
+    </g>
+   </g>
+   <g id="text_21">
+    <!-- 2:1 TESS -->
+    <g style="fill: #66ffff" transform="translate(739.920898 386.8583) scale(0.074 -0.074)">
+     <defs>
+      <path id="ChakraPetch-Bold-1f1" d="M 250 979 
+L 2554 3072 
+L 2554 3526 
+L 2342 3738 
+L 1306 3738 
+L 1094 3526 
+L 1094 3072 
+L 224 3072 
+L 224 3789 
+L 915 4480 
+L 2733 4480 
+L 3424 3789 
+L 3424 2816 
+L 1152 794 
+L 1152 730 
+L 3450 730 
+L 3450 0 
+L 250 0 
+L 250 979 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#ChakraPetch-Bold-1f1"/>
+     <use xlink:href="#ChakraPetch-Bold-223" transform="translate(57.40625 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-1f0" transform="translate(80.609375 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-3" transform="translate(118.8125 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-9e" transform="translate(146.015625 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-2b" transform="translate(204.421875 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-94" transform="translate(265.015625 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-94" transform="translate(328.71875 0)"/>
+    </g>
+   </g>
+   <g id="text_22">
+    <!-- 3:2 DRO-B -->
+    <g style="fill: #66ffff" transform="translate(772.086521 375.7208) scale(0.074 -0.074)">
+     <defs>
+      <path id="ChakraPetch-Bold-1f2" d="M 224 691 
+L 224 1395 
+L 1094 1395 
+L 1094 954 
+L 1306 742 
+L 2458 742 
+L 2669 954 
+L 2669 1677 
+L 2464 1882 
+L 1184 1882 
+L 1184 2624 
+L 2464 2624 
+L 2669 2829 
+L 2669 3526 
+L 2458 3738 
+L 1344 3738 
+L 1133 3526 
+L 1133 3085 
+L 262 3085 
+L 262 3789 
+L 954 4480 
+L 2848 4480 
+L 3539 3789 
+L 3539 2573 
+L 3213 2253 
+L 3539 1926 
+L 3539 691 
+L 2848 0 
+L 915 0 
+L 224 691 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Bold-25" d="M 416 4480 
+L 3283 4480 
+L 4051 3712 
+L 4051 768 
+L 3283 0 
+L 416 0 
+L 416 4480 
+z
+M 2854 742 
+L 3181 1069 
+L 3181 3411 
+L 2854 3738 
+L 1286 3738 
+L 1286 742 
+L 2854 742 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Bold-23a" d="M 256 2010 
+L 2509 2010 
+L 2509 1280 
+L 256 1280 
+L 256 2010 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Bold-1e" d="M 416 4480 
+L 3226 4480 
+L 3866 3840 
+L 3866 2586 
+L 3610 2323 
+L 4064 1862 
+L 4064 691 
+L 3373 0 
+L 416 0 
+L 416 4480 
+z
+M 2778 2605 
+L 3008 2835 
+L 3008 3526 
+L 2784 3750 
+L 1267 3750 
+L 1267 2605 
+L 2778 2605 
+z
+M 2931 730 
+L 3206 1005 
+L 3206 1632 
+L 2931 1907 
+L 1267 1907 
+L 1267 730 
+L 2931 730 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#ChakraPetch-Bold-1f2"/>
+     <use xlink:href="#ChakraPetch-Bold-223" transform="translate(60.296875 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-1f1" transform="translate(83.5 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-3" transform="translate(140.90625 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-25" transform="translate(168.109375 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-8d" transform="translate(236.90625 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-70" transform="translate(304.40625 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-23a" transform="translate(374.40625 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-1e" transform="translate(417.609375 0)"/>
+    </g>
+   </g>
+   <g id="text_23">
+    <!-- L1 -->
+    <g style="fill: #ff9500" transform="translate(805.508102 386.8583) scale(0.074 -0.074)">
+     <use xlink:href="#ChakraPetch-Bold-5c"/>
+     <use xlink:href="#ChakraPetch-Bold-1f0" transform="translate(56.09375 0)"/>
+    </g>
+   </g>
+   <g id="text_24">
+    <!-- Moon -->
+    <g style="fill: #ff9500" transform="translate(832.526782 375.7208) scale(0.074 -0.074)">
+     <defs>
+      <path id="ChakraPetch-Bold-65" d="M 416 4480 
+L 1222 4480 
+L 2554 1587 
+L 2566 1587 
+L 3904 4480 
+L 4710 4480 
+L 4710 0 
+L 3872 0 
+L 3872 2726 
+L 3859 2726 
+L 2829 627 
+L 2291 627 
+L 1267 2726 
+L 1254 2726 
+L 1254 0 
+L 416 0 
+L 416 4480 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#ChakraPetch-Bold-65"/>
+     <use xlink:href="#ChakraPetch-Bold-143" transform="translate(80.09375 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-143" transform="translate(139.296875 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-139" transform="translate(198.5 0)"/>
+    </g>
+   </g>
+   <g id="text_25">
+    <!-- L2 -->
+    <g style="fill: #ff9500" transform="translate(866.008952 386.8583) scale(0.074 -0.074)">
+     <use xlink:href="#ChakraPetch-Bold-5c"/>
+     <use xlink:href="#ChakraPetch-Bold-1f1" transform="translate(56.09375 0)"/>
+    </g>
+   </g>
+   <g id="text_26">
+    <!-- Earth SOI -->
+    <g style="fill: #00ffff" transform="translate(992.288338 375.7208) scale(0.074 -0.074)">
+     <defs>
+      <path id="ChakraPetch-Bold-115" d="M 384 4570 
+L 1229 4570 
+L 1229 2694 
+L 1722 3187 
+L 2739 3187 
+L 3450 2477 
+L 3450 0 
+L 2605 0 
+L 2605 2246 
+L 2387 2470 
+L 1837 2470 
+L 1229 1856 
+L 1229 0 
+L 384 0 
+L 384 4570 
+z
+" transform="scale(0.015625)"/>
+      <path id="ChakraPetch-Bold-4a" d="M 448 4480 
+L 1318 4480 
+L 1318 0 
+L 448 0 
+L 448 4480 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#ChakraPetch-Bold-2b"/>
+     <use xlink:href="#ChakraPetch-Bold-d2" transform="translate(60.59375 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-160" transform="translate(118.09375 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-170" transform="translate(159 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-115" transform="translate(200.40625 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-3" transform="translate(259.8125 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-94" transform="translate(287.015625 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-70" transform="translate(350.71875 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-4a" transform="translate(420.71875 0)"/>
+    </g>
+   </g>
+   <g id="text_27">
+    <!-- Hill sphere -->
+    <g style="fill: #c44cff" transform="translate(1081.481938 386.8583) scale(0.074 -0.074)">
+     <defs>
+      <path id="ChakraPetch-Bold-45" d="M 416 4480 
+L 1286 4480 
+L 1286 2605 
+L 3181 2605 
+L 3181 4480 
+L 4051 4480 
+L 4051 0 
+L 3181 0 
+L 3181 1862 
+L 1286 1862 
+L 1286 0 
+L 416 0 
+L 416 4480 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#ChakraPetch-Bold-45"/>
+     <use xlink:href="#ChakraPetch-Bold-11a" transform="translate(69.796875 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-12e" transform="translate(97 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-12e" transform="translate(123.203125 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-3" transform="translate(149.40625 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-167" transform="translate(176.609375 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-15d" transform="translate(230.203125 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-115" transform="translate(290.40625 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-fa" transform="translate(349.8125 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-160" transform="translate(408.109375 0)"/>
+     <use xlink:href="#ChakraPetch-Bold-fa" transform="translate(446.515625 0)"/>
+    </g>
+   </g>
+  </g>
+  <g id="text_28">
+   <!-- BUREAU MAP -->
+   <g style="fill: #00ff55" transform="translate(51.84 19.137) scale(0.082 -0.082)">
+    <defs>
+     <path id="ShareTechMono-Regular-b" d="M 2912 1011 
+Q 2912 461 2659 230 
+Q 2406 0 1824 0 
+L 544 0 
+L 544 4480 
+L 1747 4480 
+Q 2317 4480 2582 4249 
+Q 2848 4019 2848 3482 
+L 2848 3117 
+Q 2848 2624 2496 2374 
+Q 2912 2144 2912 1587 
+L 2912 1011 
+z
+M 2291 3539 
+Q 2291 3782 2179 3891 
+Q 2067 4000 1824 4000 
+L 1101 4000 
+L 1101 2586 
+L 1824 2586 
+Q 2022 2586 2156 2714 
+Q 2291 2842 2291 3053 
+L 2291 3539 
+z
+M 2355 1645 
+Q 2355 1856 2227 1981 
+Q 2099 2106 1888 2106 
+L 1101 2106 
+L 1101 480 
+L 1882 480 
+Q 2125 480 2240 592 
+Q 2355 704 2355 947 
+L 2355 1645 
+z
+" transform="scale(0.015625)"/>
+     <path id="ShareTechMono-Regular-33" d="M 2957 1088 
+Q 2957 544 2659 272 
+Q 2362 0 1805 0 
+L 1645 0 
+Q 1088 0 790 272 
+Q 493 544 493 1088 
+L 493 4480 
+L 1050 4480 
+L 1050 966 
+Q 1050 768 1197 627 
+Q 1344 486 1581 486 
+L 1869 486 
+Q 2106 486 2253 627 
+Q 2400 768 2400 966 
+L 2400 4480 
+L 2957 4480 
+L 2957 1088 
+z
+" transform="scale(0.015625)"/>
+     <path id="ShareTechMono-Regular-3" d="M 1107 1133 
+L 858 0 
+L 288 0 
+L 1370 4480 
+L 2106 4480 
+L 3168 0 
+L 2598 0 
+L 2355 1133 
+L 1107 1133 
+z
+M 2253 1613 
+L 1728 4058 
+L 1210 1613 
+L 2253 1613 
+z
+" transform="scale(0.015625)"/>
+     <path id="ShareTechMono-Regular-2c" d="M 2886 2752 
+Q 2886 2234 2611 1987 
+Q 2336 1741 1798 1741 
+L 1133 1741 
+L 1133 0 
+L 576 0 
+L 576 4480 
+L 1786 4480 
+Q 2330 4480 2608 4240 
+Q 2886 4000 2886 3482 
+L 2886 2752 
+z
+M 2330 3539 
+Q 2330 3782 2218 3891 
+Q 2106 4000 1862 4000 
+L 1133 4000 
+L 1133 2221 
+L 1862 2221 
+Q 2106 2221 2218 2333 
+Q 2330 2445 2330 2688 
+L 2330 3539 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#ShareTechMono-Regular-b"/>
+    <use xlink:href="#ShareTechMono-Regular-33" transform="translate(54 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2f" transform="translate(108 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-10" transform="translate(162 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-3" transform="translate(216 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-33" transform="translate(270 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(324 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-21" transform="translate(378 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-3" transform="translate(432 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2c" transform="translate(486 0)"/>
+   </g>
+  </g>
+  <g id="text_29">
+   <!-- ORB. BUREAU -->
+   <g style="fill: #00ff55" transform="translate(1051.452 19.137) scale(0.082 -0.082)">
+    <defs>
+     <path id="ShareTechMono-Regular-a3" d="M 2048 640 
+L 2048 0 
+L 1408 0 
+L 1408 640 
+L 2048 640 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#ShareTechMono-Regular-24"/>
+    <use xlink:href="#ShareTechMono-Regular-2f" transform="translate(54 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-b" transform="translate(108 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-a3" transform="translate(162 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(216 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-b" transform="translate(270 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-33" transform="translate(324 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2f" transform="translate(378 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-10" transform="translate(432 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-3" transform="translate(486 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-33" transform="translate(540 0)"/>
+   </g>
+  </g>
+  <g id="text_30">
+   <!-- Circumterrestrial precincts  —  a superset of these terminologies -->
+   <g style="fill: #66ffff" transform="translate(51.84 38.5848) scale(0.144 -0.144)">
+    <defs>
+     <path id="ChakraPetch-Bold-23d" d="M 256 2010 
+L 4550 2010 
+L 4550 1280 
+L 256 1280 
+L 256 2010 
+z
+" transform="scale(0.015625)"/>
+     <path id="ChakraPetch-Bold-10d" d="M 672 2477 
+L 96 2477 
+L 96 3187 
+L 672 3187 
+L 672 3821 
+L 1318 4467 
+L 2496 4467 
+L 2496 3770 
+L 1683 3770 
+L 1504 3590 
+L 1504 3187 
+L 2496 3187 
+L 2496 2477 
+L 1517 2477 
+L 1517 0 
+L 672 0 
+L 672 2477 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#ChakraPetch-Bold-1f"/>
+    <use xlink:href="#ChakraPetch-Bold-11a" transform="translate(65.5 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-160" transform="translate(92.703125 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-ee" transform="translate(131.109375 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-178" transform="translate(186.90625 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-137" transform="translate(246 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-170" transform="translate(331.09375 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-fa" transform="translate(371 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-160" transform="translate(429.296875 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-160" transform="translate(470.203125 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-fa" transform="translate(508.609375 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-167" transform="translate(566.90625 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-170" transform="translate(620.5 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-160" transform="translate(661.90625 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-11a" transform="translate(702.8125 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-d2" transform="translate(730.015625 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-12e" transform="translate(787.515625 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-3" transform="translate(813.71875 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-15d" transform="translate(840.921875 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-160" transform="translate(901.125 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-fa" transform="translate(939.53125 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-ee" transform="translate(997.828125 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-11a" transform="translate(1053.625 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-139" transform="translate(1080.828125 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-ee" transform="translate(1140.03125 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-170" transform="translate(1195.828125 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-167" transform="translate(1236.734375 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-3" transform="translate(1290.328125 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-3" transform="translate(1317.53125 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-23d" transform="translate(1344.734375 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-3" transform="translate(1419.828125 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-3" transform="translate(1447.03125 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-d2" transform="translate(1474.234375 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-3" transform="translate(1531.734375 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-167" transform="translate(1558.9375 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-178" transform="translate(1612.53125 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-15d" transform="translate(1671.625 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-fa" transform="translate(1731.828125 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-160" transform="translate(1790.125 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-167" transform="translate(1829.53125 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-fa" transform="translate(1883.125 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-170" transform="translate(1941.421875 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-3" transform="translate(1982.828125 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-143" transform="translate(2010.03125 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-10d" transform="translate(2069.234375 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-3" transform="translate(2109.234375 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-170" transform="translate(2136.4375 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-115" transform="translate(2177.84375 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-fa" transform="translate(2237.25 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-167" transform="translate(2295.546875 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-fa" transform="translate(2349.140625 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-3" transform="translate(2407.4375 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-170" transform="translate(2434.640625 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-fa" transform="translate(2474.546875 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-160" transform="translate(2532.84375 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-137" transform="translate(2573.75 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-11a" transform="translate(2659.84375 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-139" transform="translate(2687.046875 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-143" transform="translate(2746.25 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-12e" transform="translate(2805.453125 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-143" transform="translate(2831.65625 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-10e" transform="translate(2890.859375 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-11a" transform="translate(2951.0625 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-fa" transform="translate(2978.265625 0)"/>
+    <use xlink:href="#ChakraPetch-Bold-167" transform="translate(3036.5625 0)"/>
+   </g>
+  </g>
+  <g id="text_31">
+   <!-- SCHEMATIC, NOT TO SCALE   ·   logarithmic distance from Earth to the Hill sphere (3.90 lunar distances)   ·   CASE #CISLUNAR-0001   ·   30 Nov 2026 -->
+   <g style="fill: #ff9500" transform="translate(51.84 48.669) scale(0.074 -0.074)">
+    <defs>
+     <path id="ShareTechMono-Regular-30" d="M 2810 1088 
+Q 2810 544 2512 272 
+Q 2214 0 1658 0 
+L 749 0 
+L 749 486 
+L 1722 486 
+Q 1958 486 2105 627 
+Q 2253 768 2253 966 
+L 2253 1632 
+Q 2253 1824 2153 1942 
+Q 2054 2061 1856 2061 
+L 1664 2061 
+Q 1190 2061 915 2339 
+Q 640 2618 640 3149 
+L 640 3392 
+Q 640 3936 937 4208 
+Q 1235 4480 1792 4480 
+L 2707 4480 
+L 2707 3994 
+L 1728 3994 
+Q 1491 3994 1344 3853 
+Q 1197 3712 1197 3514 
+L 1197 3027 
+Q 1197 2829 1325 2697 
+Q 1453 2566 1658 2566 
+L 1850 2566 
+Q 2304 2566 2557 2304 
+Q 2810 2042 2810 1510 
+L 2810 1088 
+z
+" transform="scale(0.015625)"/>
+     <path id="ShareTechMono-Regular-32" d="M 1446 0 
+L 1446 3994 
+L 429 3994 
+L 429 4480 
+L 3021 4480 
+L 3021 3994 
+L 2003 3994 
+L 2003 0 
+L 1446 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="ShareTechMono-Regular-18" d="M 1446 467 
+L 1446 4013 
+L 870 4013 
+L 870 4480 
+L 2579 4480 
+L 2579 4013 
+L 2003 4013 
+L 2003 467 
+L 2579 467 
+L 2579 0 
+L 870 0 
+L 870 467 
+L 1446 467 
+z
+" transform="scale(0.015625)"/>
+     <path id="ShareTechMono-Regular-9b" d="M 2048 2304 
+L 2048 1664 
+L 1408 1664 
+L 1408 2304 
+L 2048 2304 
+z
+" transform="scale(0.015625)"/>
+     <path id="ShareTechMono-Regular-62" d="M 2918 1024 
+Q 2918 486 2652 243 
+Q 2387 0 1830 0 
+L 1619 0 
+Q 1062 0 796 243 
+Q 531 486 531 1024 
+L 531 2176 
+Q 531 2714 796 2957 
+Q 1062 3200 1619 3200 
+L 1830 3200 
+Q 2387 3200 2652 2957 
+Q 2918 2714 2918 2176 
+L 2918 1024 
+z
+M 2374 2304 
+Q 2374 2502 2252 2611 
+Q 2131 2720 1894 2720 
+L 1555 2720 
+Q 1318 2720 1196 2611 
+Q 1075 2502 1075 2304 
+L 1075 896 
+Q 1075 698 1196 589 
+Q 1318 480 1555 480 
+L 1894 480 
+Q 2131 480 2252 589 
+Q 2374 698 2374 896 
+L 2374 2304 
+z
+" transform="scale(0.015625)"/>
+     <path id="ShareTechMono-Regular-53" d="M 2989 -224 
+Q 2989 -659 2729 -873 
+Q 2470 -1088 1920 -1088 
+L 589 -1088 
+L 589 -608 
+L 1984 -608 
+Q 2214 -608 2329 -518 
+Q 2445 -429 2445 -288 
+L 2445 -83 
+Q 2445 64 2329 150 
+Q 2214 237 1984 237 
+L 877 237 
+L 877 1120 
+Q 666 1235 563 1452 
+Q 461 1670 461 2016 
+L 461 2176 
+Q 461 2714 726 2957 
+Q 992 3200 1549 3200 
+L 2893 3200 
+L 2893 2016 
+Q 2893 1536 2630 1264 
+Q 2368 992 1933 992 
+L 1421 992 
+L 1421 717 
+L 1920 717 
+Q 2470 717 2729 502 
+Q 2989 288 2989 -147 
+L 2989 -224 
+z
+M 1933 1472 
+Q 2131 1472 2233 1600 
+Q 2336 1728 2349 1869 
+L 2349 2720 
+L 1485 2720 
+Q 1248 2720 1126 2611 
+Q 1005 2502 1005 2304 
+L 1005 1888 
+Q 1005 1690 1126 1581 
+Q 1248 1472 1485 1472 
+L 1933 1472 
+z
+" transform="scale(0.015625)"/>
+     <path id="ShareTechMono-Regular-49" d="M 1856 0 
+Q 1293 0 1030 240 
+Q 768 480 768 1024 
+L 768 2176 
+Q 768 2714 1033 2957 
+Q 1299 3200 1856 3200 
+L 2682 3200 
+L 2682 2720 
+L 1792 2720 
+Q 1555 2720 1433 2611 
+Q 1312 2502 1312 2304 
+L 1312 896 
+Q 1312 698 1433 589 
+Q 1555 480 1792 480 
+L 2682 480 
+L 2682 0 
+L 1856 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="ShareTechMono-Regular-6a" d="M 1069 3200 
+L 1069 3046 
+Q 1267 3200 1581 3200 
+L 1811 3200 
+Q 2374 3200 2636 2960 
+Q 2899 2720 2899 2176 
+L 2899 1024 
+Q 2899 486 2633 243 
+Q 2368 0 1811 0 
+L 1101 0 
+L 1101 -1088 
+L 557 -1088 
+L 557 3200 
+L 1069 3200 
+z
+M 1517 2720 
+Q 1306 2720 1203 2608 
+Q 1101 2496 1101 2368 
+L 1101 480 
+L 1875 480 
+Q 2112 480 2233 589 
+Q 2355 698 2355 896 
+L 2355 2304 
+Q 2355 2502 2233 2611 
+Q 2112 2720 1875 2720 
+L 1517 2720 
+z
+" transform="scale(0.015625)"/>
+     <path id="ShareTechMono-Regular-af" d="M 1088 3232 
+Q 1088 3974 1277 4435 
+Q 1466 4896 1805 5248 
+L 2368 5248 
+Q 2061 4877 1913 4624 
+Q 1766 4371 1699 4057 
+Q 1632 3744 1632 3245 
+L 1632 1235 
+Q 1632 736 1699 422 
+Q 1766 109 1913 -144 
+Q 2061 -397 2368 -768 
+L 1805 -768 
+Q 1466 -416 1277 45 
+Q 1088 506 1088 1248 
+L 1088 3232 
+z
+" transform="scale(0.015625)"/>
+     <path id="ShareTechMono-Regular-91" d="M 614 3392 
+Q 614 3917 902 4198 
+Q 1190 4480 1626 4480 
+L 1850 4480 
+Q 2285 4480 2573 4198 
+Q 2861 3917 2861 3392 
+L 2861 1088 
+Q 2861 544 2569 272 
+Q 2278 0 1722 0 
+L 986 0 
+L 986 486 
+L 1786 486 
+Q 2022 486 2169 627 
+Q 2317 768 2317 966 
+L 2317 1664 
+L 1690 1664 
+Q 1139 1664 876 1907 
+Q 614 2150 614 2688 
+L 614 3392 
+z
+M 2317 3514 
+Q 2317 3718 2182 3859 
+Q 2048 4000 1818 4000 
+L 1658 4000 
+Q 1427 4000 1292 3859 
+Q 1158 3718 1158 3514 
+L 1158 2566 
+Q 1158 2368 1276 2256 
+Q 1395 2144 1626 2144 
+L 2317 2144 
+L 2317 3514 
+z
+" transform="scale(0.015625)"/>
+     <path id="ShareTechMono-Regular-72" d="M 2349 147 
+Q 2138 0 1837 0 
+L 1619 0 
+Q 1101 0 848 243 
+Q 595 486 595 1024 
+L 595 3200 
+L 1139 3200 
+L 1139 896 
+Q 1139 704 1251 592 
+Q 1363 480 1555 480 
+L 1901 480 
+Q 2106 480 2205 582 
+Q 2304 685 2317 813 
+L 2317 3200 
+L 2861 3200 
+L 2861 0 
+L 2349 0 
+L 2349 147 
+z
+" transform="scale(0.015625)"/>
+     <path id="ShareTechMono-Regular-b0" d="M 2368 1248 
+Q 2368 506 2179 45 
+Q 1990 -416 1651 -768 
+L 1088 -768 
+Q 1395 -397 1542 -144 
+Q 1690 109 1757 422 
+Q 1824 736 1824 1235 
+L 1824 3245 
+Q 1824 3744 1757 4057 
+Q 1690 4371 1542 4624 
+Q 1395 4877 1088 5248 
+L 1651 5248 
+Q 1990 4896 2179 4435 
+Q 2368 3974 2368 3232 
+L 2368 1248 
+z
+" transform="scale(0.015625)"/>
+     <path id="ShareTechMono-Regular-a2" d="M 1984 0 
+L 1984 1152 
+L 1472 1152 
+L 1472 0 
+L 960 0 
+L 960 1152 
+L 512 1152 
+L 512 1632 
+L 960 1632 
+L 960 2912 
+L 512 2912 
+L 512 3392 
+L 960 3392 
+L 960 4480 
+L 1472 4480 
+L 1472 3392 
+L 1984 3392 
+L 1984 4480 
+L 2496 4480 
+L 2496 3392 
+L 2944 3392 
+L 2944 2912 
+L 2496 2912 
+L 2496 1632 
+L 2944 1632 
+L 2944 1152 
+L 2496 1152 
+L 2496 0 
+L 1984 0 
+z
+M 1472 1632 
+L 1984 1632 
+L 1984 2912 
+L 1472 2912 
+L 1472 1632 
+z
+" transform="scale(0.015625)"/>
+     <path id="ShareTechMono-Regular-89" d="M 1555 480 
+L 1555 3974 
+L 653 3642 
+L 653 4160 
+L 1491 4480 
+L 2099 4480 
+L 2099 480 
+L 2797 480 
+L 2797 0 
+L 717 0 
+L 717 480 
+L 1555 480 
+z
+" transform="scale(0.015625)"/>
+     <path id="ShareTechMono-Regular-77" d="M 410 3200 
+L 998 3200 
+L 1747 442 
+L 2477 3200 
+L 3046 3200 
+L 2125 0 
+L 1338 0 
+L 410 3200 
+z
+" transform="scale(0.015625)"/>
+     <path id="ShareTechMono-Regular-8e" d="M 2867 1088 
+Q 2867 563 2579 281 
+Q 2291 0 1856 0 
+L 1632 0 
+Q 1197 0 909 281 
+Q 621 563 621 1088 
+L 621 3392 
+Q 621 3936 912 4208 
+Q 1203 4480 1760 4480 
+L 2560 4480 
+L 2560 3994 
+L 1696 3994 
+Q 1459 3994 1312 3853 
+Q 1165 3712 1165 3514 
+L 1165 2816 
+L 1792 2816 
+Q 2342 2816 2604 2573 
+Q 2867 2330 2867 1792 
+L 2867 1088 
+z
+M 1165 966 
+Q 1165 762 1299 621 
+Q 1434 480 1664 480 
+L 1824 480 
+Q 2054 480 2188 621 
+Q 2323 762 2323 966 
+L 2323 1914 
+Q 2323 2112 2204 2224 
+Q 2086 2336 1856 2336 
+L 1165 2336 
+L 1165 966 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#ShareTechMono-Regular-30"/>
+    <use xlink:href="#ShareTechMono-Regular-c" transform="translate(54 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-17" transform="translate(108 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-10" transform="translate(162 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-21" transform="translate(216 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-3" transform="translate(270 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-32" transform="translate(324 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-18" transform="translate(378 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-c" transform="translate(432 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-9e" transform="translate(486 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(540 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-22" transform="translate(594 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-24" transform="translate(648 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-32" transform="translate(702 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(756 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-32" transform="translate(810 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-24" transform="translate(864 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(918 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-30" transform="translate(972 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-c" transform="translate(1026 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-3" transform="translate(1080 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-1f" transform="translate(1134 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-10" transform="translate(1188 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(1242 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(1296 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(1350 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-9b" transform="translate(1404 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(1458 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(1512 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(1566 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-5d" transform="translate(1620 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-62" transform="translate(1674 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-53" transform="translate(1728 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-40" transform="translate(1782 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-6d" transform="translate(1836 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-55" transform="translate(1890 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-71" transform="translate(1944 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-54" transform="translate(1998 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-5f" transform="translate(2052 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-55" transform="translate(2106 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-49" transform="translate(2160 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(2214 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-4b" transform="translate(2268 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-55" transform="translate(2322 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-6e" transform="translate(2376 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-71" transform="translate(2430 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-40" transform="translate(2484 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-60" transform="translate(2538 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-49" transform="translate(2592 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-4d" transform="translate(2646 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(2700 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-52" transform="translate(2754 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-6d" transform="translate(2808 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-62" transform="translate(2862 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-5f" transform="translate(2916 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(2970 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-10" transform="translate(3024 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-40" transform="translate(3078 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-6d" transform="translate(3132 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-71" transform="translate(3186 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-54" transform="translate(3240 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(3294 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-71" transform="translate(3348 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-62" transform="translate(3402 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(3456 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-71" transform="translate(3510 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-54" transform="translate(3564 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-4d" transform="translate(3618 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(3672 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-17" transform="translate(3726 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-55" transform="translate(3780 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-5d" transform="translate(3834 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-5d" transform="translate(3888 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(3942 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-6e" transform="translate(3996 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-6a" transform="translate(4050 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-54" transform="translate(4104 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-4d" transform="translate(4158 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-6d" transform="translate(4212 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-4d" transform="translate(4266 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(4320 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-af" transform="translate(4374 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-8b" transform="translate(4428 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-a3" transform="translate(4482 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-91" transform="translate(4536 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-88" transform="translate(4590 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(4644 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-5d" transform="translate(4698 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-72" transform="translate(4752 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-60" transform="translate(4806 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-40" transform="translate(4860 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-6d" transform="translate(4914 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(4968 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-4b" transform="translate(5022 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-55" transform="translate(5076 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-6e" transform="translate(5130 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-71" transform="translate(5184 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-40" transform="translate(5238 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-60" transform="translate(5292 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-49" transform="translate(5346 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-4d" transform="translate(5400 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-6e" transform="translate(5454 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-b0" transform="translate(5508 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(5562 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(5616 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(5670 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-9b" transform="translate(5724 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(5778 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(5832 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(5886 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-c" transform="translate(5940 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-3" transform="translate(5994 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-30" transform="translate(6048 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-10" transform="translate(6102 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(6156 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-a2" transform="translate(6210 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-c" transform="translate(6264 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-18" transform="translate(6318 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-30" transform="translate(6372 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-1f" transform="translate(6426 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-33" transform="translate(6480 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-22" transform="translate(6534 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-3" transform="translate(6588 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2f" transform="translate(6642 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-b3" transform="translate(6696 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-88" transform="translate(6750 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-88" transform="translate(6804 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-88" transform="translate(6858 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-89" transform="translate(6912 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(6966 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(7020 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(7074 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-9b" transform="translate(7128 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(7182 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(7236 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(7290 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-8b" transform="translate(7344 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-88" transform="translate(7398 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(7452 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-22" transform="translate(7506 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-62" transform="translate(7560 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-77" transform="translate(7614 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(7668 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-8a" transform="translate(7722 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-88" transform="translate(7776 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-8a" transform="translate(7830 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-8e" transform="translate(7884 0)"/>
+   </g>
+  </g>
+  <g id="text_32">
+   <!-- SCHEMATIC, NOT TO SCALE.  Log distance.  Distance key is under the figure on the briefing.  Sources: Rosengren, Rawat, Kumar &amp; Ross, arXiv:2606.26367 (24 Jun 2026); Bureau Briefing: The Cislunar Situation. -->
+   <g style="fill: #40bfbf" transform="translate(51.84 523.2828) scale(0.066 -0.066)">
+    <defs>
+     <path id="ShareTechMono-Regular-e" d="M 2931 1011 
+Q 2931 461 2678 230 
+Q 2426 0 1843 0 
+L 525 0 
+L 525 4480 
+L 1766 4480 
+Q 2342 4480 2636 4246 
+Q 2931 4013 2931 3482 
+L 2931 1011 
+z
+M 2374 3539 
+Q 2374 3750 2246 3875 
+Q 2118 4000 1907 4000 
+L 1082 4000 
+L 1082 480 
+L 1901 480 
+Q 2144 480 2259 592 
+Q 2374 704 2374 947 
+L 2374 3539 
+z
+" transform="scale(0.015625)"/>
+     <path id="ShareTechMono-Regular-7a" d="M 1152 -608 
+Q 1306 -608 1382 -550 
+Q 1459 -493 1498 -352 
+L 1587 0 
+L 1459 0 
+L 403 3200 
+L 992 3200 
+L 1792 518 
+L 2490 3200 
+L 3046 3200 
+L 2054 -346 
+Q 1971 -672 1849 -832 
+Q 1728 -992 1577 -1040 
+Q 1427 -1088 1190 -1088 
+L 883 -1088 
+L 883 -608 
+L 1152 -608 
+z
+" transform="scale(0.015625)"/>
+     <path id="ShareTechMono-Regular-7f" d="M 1946 4000 
+Q 1843 4000 1782 3945 
+Q 1722 3891 1722 3808 
+L 1722 3200 
+L 2752 3200 
+L 2752 2720 
+L 1722 2720 
+L 1722 480 
+L 2496 480 
+L 2496 0 
+L 634 0 
+L 634 480 
+L 1178 480 
+L 1178 2720 
+L 634 2720 
+L 634 3200 
+L 1178 3200 
+L 1178 3776 
+Q 1178 4102 1363 4291 
+Q 1549 4480 1843 4480 
+L 2816 4480 
+L 2816 4000 
+L 1946 4000 
+z
+M 5485 4480 
+L 5485 3904 
+L 4877 3904 
+L 4877 4480 
+L 5485 4480 
+z
+M 3968 2720 
+L 3968 3200 
+L 5453 3200 
+L 5453 480 
+L 6400 480 
+L 6400 0 
+L 4909 0 
+L 4909 2720 
+L 3968 2720 
+z
+" transform="scale(0.015625)"/>
+     <path id="ShareTechMono-Regular-48" d="M 2899 1024 
+Q 2899 486 2633 243 
+Q 2368 0 1811 0 
+L 557 0 
+L 557 4480 
+L 1101 4480 
+L 1101 3072 
+Q 1293 3200 1581 3200 
+L 1811 3200 
+Q 2374 3200 2636 2960 
+Q 2899 2720 2899 2176 
+L 2899 1024 
+z
+M 1517 2720 
+Q 1306 2720 1203 2608 
+Q 1101 2496 1101 2368 
+L 1101 480 
+L 1875 480 
+Q 2112 480 2233 589 
+Q 2355 698 2355 896 
+L 2355 2304 
+Q 2355 2502 2233 2611 
+Q 2112 2720 1875 2720 
+L 1517 2720 
+z
+" transform="scale(0.015625)"/>
+     <path id="ShareTechMono-Regular-9d" d="M 2048 3200 
+L 2048 2560 
+L 1408 2560 
+L 1408 3200 
+L 2048 3200 
+z
+M 2048 640 
+L 2048 0 
+L 1408 0 
+L 1408 640 
+L 2048 640 
+z
+" transform="scale(0.015625)"/>
+     <path id="ShareTechMono-Regular-78" d="M 1741 1606 
+L 1395 0 
+L 800 0 
+L 224 3200 
+L 768 3200 
+L 1133 659 
+L 1555 2624 
+L 1971 2624 
+L 2355 659 
+L 2720 3200 
+L 3232 3200 
+L 2662 0 
+L 2048 0 
+L 1741 1606 
+z
+" transform="scale(0.015625)"/>
+     <path id="ShareTechMono-Regular-1e" d="M 1075 1651 
+L 1075 0 
+L 518 0 
+L 518 4480 
+L 1075 4480 
+L 1075 2547 
+L 2291 4480 
+L 2899 4480 
+L 1664 2502 
+L 2976 0 
+L 2336 0 
+L 1318 2016 
+L 1075 1651 
+z
+" transform="scale(0.015625)"/>
+     <path id="ShareTechMono-Regular-f2" d="M 1619 0 
+Q 1043 0 787 240 
+Q 531 480 531 1011 
+L 531 1818 
+Q 531 2374 947 2605 
+Q 595 2854 595 3347 
+L 595 3482 
+Q 595 4000 873 4240 
+Q 1152 4480 1696 4480 
+L 2374 4480 
+L 2374 4000 
+L 1619 4000 
+Q 1376 4000 1264 3891 
+Q 1152 3782 1152 3539 
+L 1152 3283 
+Q 1152 3072 1286 2944 
+Q 1421 2816 1619 2816 
+L 3174 2816 
+L 3174 2336 
+L 2669 2336 
+L 2669 0 
+L 1619 0 
+z
+M 1555 2336 
+Q 1344 2336 1216 2211 
+Q 1088 2086 1088 1875 
+L 1088 947 
+Q 1088 704 1203 592 
+Q 1318 480 1562 480 
+L 2150 480 
+L 2150 2336 
+L 1555 2336 
+z
+" transform="scale(0.015625)"/>
+     <path id="ShareTechMono-Regular-3a" d="M 928 0 
+L 326 0 
+L 1440 2317 
+L 429 4480 
+L 1037 4480 
+L 1741 2963 
+L 2470 4480 
+L 3066 4480 
+L 2029 2323 
+L 3130 0 
+L 2502 0 
+L 1734 1683 
+L 928 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="ShareTechMono-Regular-8c" d="M 1875 0 
+L 1875 998 
+L 557 998 
+L 557 1549 
+L 1242 4480 
+L 1760 4480 
+L 1107 1466 
+L 1875 1466 
+L 1875 2925 
+L 2419 2925 
+L 2419 1466 
+L 2899 1466 
+L 2899 998 
+L 2419 998 
+L 2419 0 
+L 1875 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="ShareTechMono-Regular-1d" d="M 2624 1088 
+Q 2624 544 2326 272 
+Q 2029 0 1472 0 
+L 800 0 
+L 800 486 
+L 1536 486 
+Q 1773 486 1920 627 
+Q 2067 768 2067 966 
+L 2067 4000 
+L 1037 4000 
+L 1037 4480 
+L 2624 4480 
+L 2624 1088 
+z
+" transform="scale(0.015625)"/>
+     <path id="ShareTechMono-Regular-a8" d="M 2176 3200 
+L 2176 2560 
+L 1536 2560 
+L 1536 3200 
+L 2176 3200 
+z
+M 1536 0 
+L 1536 640 
+L 2176 640 
+L 2176 0 
+L 1779 -896 
+L 1280 -896 
+L 1536 0 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#ShareTechMono-Regular-30"/>
+    <use xlink:href="#ShareTechMono-Regular-c" transform="translate(54 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-17" transform="translate(108 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-10" transform="translate(162 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-21" transform="translate(216 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-3" transform="translate(270 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-32" transform="translate(324 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-18" transform="translate(378 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-c" transform="translate(432 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-9e" transform="translate(486 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(540 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-22" transform="translate(594 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-24" transform="translate(648 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-32" transform="translate(702 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(756 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-32" transform="translate(810 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-24" transform="translate(864 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(918 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-30" transform="translate(972 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-c" transform="translate(1026 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-3" transform="translate(1080 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-1f" transform="translate(1134 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-10" transform="translate(1188 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-a3" transform="translate(1242 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(1296 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(1350 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-1f" transform="translate(1404 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-62" transform="translate(1458 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-53" transform="translate(1512 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(1566 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-4b" transform="translate(1620 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-55" transform="translate(1674 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-6e" transform="translate(1728 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-71" transform="translate(1782 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-40" transform="translate(1836 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-60" transform="translate(1890 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-49" transform="translate(1944 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-4d" transform="translate(1998 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-a3" transform="translate(2052 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(2106 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(2160 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-e" transform="translate(2214 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-55" transform="translate(2268 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-6e" transform="translate(2322 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-71" transform="translate(2376 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-40" transform="translate(2430 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-60" transform="translate(2484 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-49" transform="translate(2538 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-4d" transform="translate(2592 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(2646 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-5c" transform="translate(2700 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-4d" transform="translate(2754 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-7a" transform="translate(2808 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(2862 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-55" transform="translate(2916 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-6e" transform="translate(2970 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(3024 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-72" transform="translate(3078 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-60" transform="translate(3132 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-4b" transform="translate(3186 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-4d" transform="translate(3240 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-6d" transform="translate(3294 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(3348 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-71" transform="translate(3402 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-54" transform="translate(3456 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-4d" transform="translate(3510 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(3564 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-7f" transform="translate(3618 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-53" transform="translate(3726 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-72" transform="translate(3780 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-6d" transform="translate(3834 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-4d" transform="translate(3888 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(3942 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-62" transform="translate(3996 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-60" transform="translate(4050 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(4104 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-71" transform="translate(4158 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-54" transform="translate(4212 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-4d" transform="translate(4266 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(4320 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-48" transform="translate(4374 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-6d" transform="translate(4428 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-55" transform="translate(4482 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-4d" transform="translate(4536 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-7f" transform="translate(4590 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-60" transform="translate(4698 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-53" transform="translate(4752 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-a3" transform="translate(4806 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(4860 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(4914 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-30" transform="translate(4968 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-62" transform="translate(5022 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-72" transform="translate(5076 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-6d" transform="translate(5130 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-49" transform="translate(5184 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-4d" transform="translate(5238 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-6e" transform="translate(5292 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-9d" transform="translate(5346 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(5400 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2f" transform="translate(5454 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-62" transform="translate(5508 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-6e" transform="translate(5562 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-4d" transform="translate(5616 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-60" transform="translate(5670 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-53" transform="translate(5724 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-6d" transform="translate(5778 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-4d" transform="translate(5832 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-60" transform="translate(5886 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-9e" transform="translate(5940 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(5994 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2f" transform="translate(6048 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-40" transform="translate(6102 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-78" transform="translate(6156 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-40" transform="translate(6210 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-71" transform="translate(6264 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-9e" transform="translate(6318 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(6372 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-1e" transform="translate(6426 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-72" transform="translate(6480 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-5f" transform="translate(6534 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-40" transform="translate(6588 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-6d" transform="translate(6642 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(6696 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-f2" transform="translate(6750 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(6804 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2f" transform="translate(6858 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-62" transform="translate(6912 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-6e" transform="translate(6966 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-6e" transform="translate(7020 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-9e" transform="translate(7074 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(7128 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-40" transform="translate(7182 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-6d" transform="translate(7236 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-3a" transform="translate(7290 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-55" transform="translate(7344 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-77" transform="translate(7398 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-9d" transform="translate(7452 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-8a" transform="translate(7506 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-8e" transform="translate(7560 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-88" transform="translate(7614 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-8e" transform="translate(7668 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-a3" transform="translate(7722 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-8a" transform="translate(7776 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-8e" transform="translate(7830 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-8b" transform="translate(7884 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-8e" transform="translate(7938 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-8f" transform="translate(7992 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(8046 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-af" transform="translate(8100 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-8a" transform="translate(8154 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-8c" transform="translate(8208 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(8262 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-1d" transform="translate(8316 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-72" transform="translate(8370 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-60" transform="translate(8424 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(8478 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-8a" transform="translate(8532 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-88" transform="translate(8586 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-8a" transform="translate(8640 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-8e" transform="translate(8694 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-b0" transform="translate(8748 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-a8" transform="translate(8802 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(8856 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-b" transform="translate(8910 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-72" transform="translate(8964 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-6d" transform="translate(9018 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-4d" transform="translate(9072 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-40" transform="translate(9126 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-72" transform="translate(9180 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(9234 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-b" transform="translate(9288 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-6d" transform="translate(9342 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-55" transform="translate(9396 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-4d" transform="translate(9450 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-7f" transform="translate(9504 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-60" transform="translate(9612 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-53" transform="translate(9666 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-9d" transform="translate(9720 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(9774 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-32" transform="translate(9828 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-54" transform="translate(9882 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-4d" transform="translate(9936 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(9990 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-c" transform="translate(10044 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-55" transform="translate(10098 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-6e" transform="translate(10152 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-5d" transform="translate(10206 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-72" transform="translate(10260 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-60" transform="translate(10314 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-40" transform="translate(10368 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-6d" transform="translate(10422 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-2" transform="translate(10476 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-30" transform="translate(10530 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-55" transform="translate(10584 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-71" transform="translate(10638 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-72" transform="translate(10692 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-40" transform="translate(10746 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-71" transform="translate(10800 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-55" transform="translate(10854 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-62" transform="translate(10908 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-60" transform="translate(10962 0)"/>
+    <use xlink:href="#ShareTechMono-Regular-a3" transform="translate(11016 0)"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p23eefd7f5b">
+   <rect x="51.84" y="83.7" width="1048.32" height="418.5"/>
+  </clipPath>
+ </defs>
+</svg>
