@@ -1,4 +1,4 @@
-import { currentPoolClient, db, pool, rebindDbClient, type DbPoolClient } from "@workspace/db";
+import { currentPoolClient, db, pool, rebindDbClient, runOnSharedPool, type DbPoolClient } from "@workspace/db";
 import { obcTleHistory, obcWorkerState, obcSyncLog, type InsertObcTleHistory } from "@workspace/db/schema";
 import { sql, asc, and, gte, eq, inArray, type SQL } from "drizzle-orm";
 import { PgDialect } from "drizzle-orm/pg-core";
@@ -900,7 +900,11 @@ export async function retryOnceOnTransient<T>(
       err: formatDbError(err), label, elapsedMs: Date.now() - startedAt,
       poolTotal: pool.totalCount, poolIdle: pool.idleCount, poolWaiting: pool.waitingCount,
     }, "db: transient connection error, retrying once");
-    if (used) failLockClient(used, err instanceof Error ? err : new Error(formatDbError(err)));
+    // Only discard the scan lock socket if *it* is dead. The latest-elset
+    // fetch uses a side connection; failing that client must not drop the lock.
+    if (used && !pgClientIsQueryable(used)) {
+      failLockClient(used, err instanceof Error ? err : new Error(formatDbError(err)));
+    }
     if (delayMs > 0) await new Promise((resolve) => setTimeout(resolve, delayMs));
     return await attempt();
   }
@@ -954,7 +958,7 @@ export function mapLatestElsetRow(r: LatestElsetRow): LatestElset {
  * ("Connection terminated due to connection timeout"). An index range scan
  * of ~30k pointer rows finishes in well under this.
  */
-export const LATEST_ELSETS_STATEMENT_TIMEOUT_MS = 20_000;
+export const LATEST_ELSETS_STATEMENT_TIMEOUT_MS = 30_000;
 
 /**
  * Socket backstop, shortly after statement_timeout. SET LOCAL
@@ -965,7 +969,7 @@ export const LATEST_ELSETS_STATEMENT_TIMEOUT_MS = 20_000;
  * to cancel cleanly, and short enough that a black-holed read cannot wedge
  * the host until every other handshake times out.
  */
-export const LATEST_ELSETS_CLIENT_TIMEOUT_MS = 30_000;
+export const LATEST_ELSETS_CLIENT_TIMEOUT_MS = 45_000;
 
 /**
  * When `ms` elapses, destroy the driver's socket and reject `promise`.
@@ -1023,23 +1027,22 @@ export function latestElsetClientIsDead(err: unknown): boolean {
 
 const NOT_QUERYABLE = "Client has encountered a connection error and is not queryable";
 
-async function queryLatestElsetRowsOnce(query: SQL, lockHistoryToIndex: boolean): Promise<LatestElset[]> {
-  // The in-window read reuses the advisory-lock client when that socket is
-  // still queryable. Releasing a healthy one would return the lock session
-  // to the pool while the scan still holds the lock. A client that has
-  // already errored must not be queried: pg answers locally with "not
-  // queryable" and the 30s deadline never starts. Replace it first.
-  //
-  // The future-dated correction reads obc_tle_history on its own connection.
-  // Its client deadline must not destroy the lock session (live "exceeded
-  // 30000ms client deadline", 2026-10-23).
-  if (!lockHistoryToIndex) await ensureAdvisoryLockClient();
-  const borrowed = lockHistoryToIndex ? null : currentPoolClient();
-  const client = borrowed ?? await pool.connect();
+async function queryLatestElsetRowsOnce(
+  query: SQL,
+  lockHistoryToIndex: boolean,
+  connect: () => Promise<DbPoolClient> = () => pool.connect(),
+): Promise<LatestElset[]> {
+  // Both the in-window pointer read and the future-dated correction use a
+  // dedicated pool client. Borrowing the advisory-lock socket meant a 30s
+  // client deadline destroyed the lock session, and a hung-but-still-
+  // queryable lock socket made a cheap ~30k-row pointer seq scan miss the
+  // deadline (live 2026-12-01 16:39Z and 16:46Z after PR #79). A fresh
+  // connection answers that scan well under the deadline; the hung socket
+  // does not.
+  const client = await connect();
   if (!pgClientIsQueryable(client)) {
     const dead = new Error(NOT_QUERYABLE);
-    if (borrowed) failLockClient(borrowed, dead);
-    else client.release(dead);
+    client.release(dead);
     throw dead;
   }
   const deadline = attachLatestElsetClientDeadline(client, LATEST_ELSETS_CLIENT_TIMEOUT_MS);
@@ -1087,22 +1090,19 @@ async function queryLatestElsetRowsOnce(query: SQL, lockHistoryToIndex: boolean)
       releaseErr = wrapped;
       // Do not ROLLBACK on this socket. That query is what pg answers with
       // "not queryable", and it is the error the retry would otherwise store.
-      if (borrowed) failLockClient(borrowed, wrapped);
     } else if (pgClientIsQueryable(client)) {
       await client.query("ROLLBACK").catch(() => undefined);
     }
     throw wrapped;
   } finally {
     deadline.cancel();
-    if (!borrowed) {
-      try {
-        // An Error argument removes the client from the pool. release() with
-        // no argument would hand the dead socket to the next checkout.
-        if (releaseErr) client.release(releaseErr);
-        else client.release();
-      } catch (releaseFailure) {
-        logger.warn({ err: String(releaseFailure) }, "tle-archive: latest-elset client release failed");
-      }
+    try {
+      // An Error argument removes the client from the pool. release() with
+      // no argument would hand the dead socket to the next checkout.
+      if (releaseErr) client.release(releaseErr);
+      else client.release();
+    } catch (releaseFailure) {
+      logger.warn({ err: String(releaseFailure) }, "tle-archive: latest-elset client release failed");
     }
   }
 }
@@ -1119,17 +1119,20 @@ async function queryLatestElsetRowsOnce(query: SQL, lockHistoryToIndex: boolean)
  * `retryOnceOnTransient` does not run the whole fetch again on the socket
  * that just died. This retry happens after that socket has been discarded.
  */
-export async function queryLatestElsetRows(query: SQL, lockHistoryToIndex: boolean): Promise<LatestElset[]> {
+export async function queryLatestElsetRows(
+  query: SQL,
+  lockHistoryToIndex: boolean,
+  connect: () => Promise<DbPoolClient> = () => pool.connect(),
+): Promise<LatestElset[]> {
   try {
-    return await queryLatestElsetRowsOnce(query, lockHistoryToIndex);
+    return await queryLatestElsetRowsOnce(query, lockHistoryToIndex, connect);
   } catch (err) {
     if (!latestElsetClientIsDead(err)) throw err;
     logger.warn(
       { err: formatDbError(err) },
       "tle-archive: latest-elset client discarded, retrying on a fresh connection",
     );
-    if (!lockHistoryToIndex) await ensureAdvisoryLockClient();
-    return await queryLatestElsetRowsOnce(query, lockHistoryToIndex);
+    return await queryLatestElsetRowsOnce(query, lockHistoryToIndex, connect);
   }
 }
 
@@ -1164,12 +1167,11 @@ export async function getLatestElsets(
 ): Promise<LatestElset[]> {
   const since = new Date(sinceMs);
   const until = new Date(untilMs);
-  // DDL on a client that has already errored throws "not queryable" before
-  // the pointer read can replace the socket. Rebind first when this scan
-  // is holding the lock client; startup and the TLE workers have no binding.
-  if (currentPoolClient()) await ensureAdvisoryLockClient();
+  // Table-ensure and the pointer read both stay off the scan lock socket.
+  // A hung lock client used to make ensureLatestElsetTable throw "not
+  // queryable" or eat the 30s pointer deadline (live 2026-12-01 16:39Z).
   try {
-    await ensureLatestElsetTable();
+    await runOnSharedPool(() => ensureLatestElsetTable());
   } catch (err) {
     if (isUndefinedLatestTable(err)) throw new Error(MISSING_POINTER_TABLE);
     logger.warn({ err: formatDbError(err) }, "tle-archive: latest-elset table ensure failed; reading the pointer table");

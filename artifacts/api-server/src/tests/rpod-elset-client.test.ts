@@ -6,8 +6,9 @@
  * retried). 22:17Z stored "Client has encountered a connection error and is
  * not queryable" — pg's local rejection when query() is called on that same
  * client. The pointer SQL is a seq scan of obc_latest_elset (~30k rows), not
- * the 16.8M-row archive. A fresh connection answers it well under the 30s
- * deadline; the hung socket does not.
+ * the 16.8M-row archive. A fresh connection answers it well under the
+ * deadline; a hung lock socket does not. The in-window read therefore uses
+ * a dedicated pool client and must never destroy the scan's lock session.
  *
  * Run with: pnpm --filter @workspace/api-server exec tsx ./src/tests/rpod-elset-client.test.ts
  */
@@ -111,74 +112,100 @@ async function withScanClient<T>(first: FakePg, reconnect: () => Promise<FakePg>
 }
 
 {
-  // Client already not queryable before the pointer read. Do not send the
-  // query. Discard it, take the replacement, read there.
-  const first = new FakePg();
-  const second = new FakePg();
-  let connects = 0;
-  const rows = await withScanClient(first, async () => {
-    connects += 1;
-    return second;
+  // A dead lock socket must not be used for the pointer read, and the read
+  // must not try to recover it. The dedicated side client answers the query.
+  const lock = new FakePg();
+  const side = new FakePg();
+  let lockReconnects = 0;
+  let sideConnects = 0;
+  const rows = await withScanClient(lock, async () => {
+    lockReconnects += 1;
+    throw new Error("pointer read must not recover the lock socket");
   }, async () => {
-    first.dead = true;
-    first._queryable = false;
-    return queryLatestElsetRows(latestElsetsInWindowSql(since, until), false);
+    lock.dead = true;
+    lock._queryable = false;
+    return queryLatestElsetRows(latestElsetsInWindowSql(since, until), false, async () => {
+      sideConnects += 1;
+      return side as never;
+    });
   });
   assert.equal(rows.length, 1);
   assert.equal(rows[0]?.norad, 25544);
-  assert.equal(connects, 1, "one fresh connection replaces the dead lock client");
-  assert.equal(first.blocked, 0, "dead client was not queried");
-  assert.equal(readsPointer(first), false);
-  assert.equal(readsPointer(second), true);
-  assert.equal(first.destroyed, true);
-  assert.equal(pgClientIsQueryable(second), true);
+  assert.equal(lockReconnects, 0, "pointer read does not replace the lock client");
+  assert.equal(sideConnects, 1);
+  assert.equal(lock.blocked, 0, "dead lock client was not queried");
+  assert.equal(readsPointer(lock), false);
+  assert.equal(readsPointer(side), true);
+  assert.equal(lock.destroyed, undefined, "lock session stays up");
+  assert.equal(side.released, 1);
+  assert.equal(pgClientIsQueryable(side), true);
   assert.equal(currentPoolClient(), null, "binding ends with the scan callback");
 }
 
 {
-  // Deadline destroys the socket mid-read. The retry must use the replacement
-  // and must not issue another query on the destroyed client.
+  // Deadline destroys the side socket mid-read. The retry uses a fresh side
+  // connection and must not touch the lock client.
+  const lock = new FakePg();
   const first = new FakePg();
   const second = new FakePg();
   first.failReads = 1;
   first.killOnFail = true;
-  first.failMessage = "latest-elset fetch exceeded 30000ms client deadline";
-  let connects = 0;
-  const rows = await withScanClient(first, async () => {
-    connects += 1;
-    return second;
-  }, () => queryLatestElsetRows(latestElsetsInWindowSql(since, until), false));
+  first.failMessage = "latest-elset fetch exceeded 45000ms client deadline";
+  const sides = [first, second];
+  let sideConnects = 0;
+  let lockReconnects = 0;
+  const rows = await withScanClient(lock, async () => {
+    lockReconnects += 1;
+    throw new Error("pointer read must not recover the lock socket");
+  }, () => queryLatestElsetRows(latestElsetsInWindowSql(since, until), false, async () => {
+    sideConnects += 1;
+    const next = sides.shift();
+    assert.ok(next, "unexpected extra side connect");
+    return next as never;
+  }));
   assert.equal(rows.length, 1);
   assert.equal(rows[0]?.norad, 25544);
-  assert.equal(connects, 1);
-  assert.equal(first.blocked, 0, "destroyed client was not reused for the retry");
+  assert.equal(sideConnects, 2);
+  assert.equal(lockReconnects, 0);
+  assert.equal(first.blocked, 0, "destroyed side client was not reused");
+  assert.equal(readsPointer(lock), false, "lock client was not used for the pointer read");
   assert.equal(readsPointer(second), true);
-  assert.equal(first.destroyed, true, "deadline destroys and discards the lock client");
+  assert.equal(first.destroyed, true, "deadline discards the side client");
+  assert.equal(lock.destroyed, undefined, "deadline does not destroy the lock session");
   assert.equal(second.destroyed, false);
 }
 
 {
-  // A statement timeout is a live socket. Do not discard it and do not dial.
-  const first = new FakePg();
-  first.failReads = 1;
-  first.failMessage = "canceling statement due to statement timeout";
-  let connects = 0;
+  // A statement timeout is a live side socket. Do not discard it, do not
+  // dial a replacement, and do not touch the lock client.
+  const lock = new FakePg();
+  const side = new FakePg();
+  side.failReads = 1;
+  side.failMessage = "canceling statement due to statement timeout";
+  let sideConnects = 0;
+  let lockReconnects = 0;
   let message = "";
-  await withScanClient(first, async () => {
-    connects += 1;
-    throw new Error("should not dial");
+  await withScanClient(lock, async () => {
+    lockReconnects += 1;
+    throw new Error("should not recover the lock socket");
   }, async () => {
     try {
-      await queryLatestElsetRows(latestElsetsInWindowSql(since, until), false);
+      await queryLatestElsetRows(latestElsetsInWindowSql(since, until), false, async () => {
+        sideConnects += 1;
+        return side as never;
+      });
     } catch (err) {
       message = err instanceof Error ? err.message : String(err);
     }
   });
   assert.match(message, /statement timeout/);
-  assert.equal(connects, 0, "statement timeout is not a fresh-connection retry");
-  assert.equal(first.blocked, 0);
-  assert.equal(first.destroyed, false, "live client returns to the pool");
-  assert.equal(first.released, 1);
+  assert.equal(sideConnects, 1, "statement timeout is not a fresh-connection retry");
+  assert.equal(lockReconnects, 0);
+  assert.equal(side.blocked, 0);
+  assert.equal(side.destroyed, false, "live side client returns to the pool");
+  assert.equal(side.released, 1);
+  assert.equal(lock.destroyed, undefined);
+  assert.equal(readsPointer(lock), false);
 }
 
 console.log("latest-elset client: dead sockets are discarded and the read is retried");
