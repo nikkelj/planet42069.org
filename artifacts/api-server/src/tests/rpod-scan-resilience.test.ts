@@ -256,8 +256,10 @@ async function main(): Promise<void> {
         "Connection terminated due to connection timeout",
         { cause: new Error("Connection terminated unexpectedly") },
       )) === false);
-    check("history correction does not borrow the scan lock client",
-      /lockHistoryToIndex \? null : currentPoolClient\(\)/.test(tleSrc));
+    check("pointer read and history correction use a dedicated pool client",
+      /dedicated pool client/.test(tleSrc)
+        && /const client = await connect\(\)/.test(tleSrc)
+        && !/lockHistoryToIndex \? null : currentPoolClient\(\)/.test(tleSrc));
 
     const cutoff = oldestArchiveProbeCutoff(Date.parse("2026-10-21T15:16:12Z"));
     const boundsSql = sqlTemplateText(archiveEpochBoundsSql(cutoff));
@@ -487,12 +489,23 @@ async function main(): Promise<void> {
       "a dead latest-elset client is discarded and the read retried on a fresh connection",
       /latest-elset client discarded, retrying on a fresh connection/.test(tleSrc)
         && /if \(!pgClientIsQueryable\(client\)\)/.test(tleSrc)
-        && /failLockClient\(borrowed, wrapped\)/.test(tleSrc),
+        && /client\.release\(dead\)/.test(tleSrc)
+        && !/failLockClient\(borrowed, wrapped\)/.test(tleSrc),
     );
     check(
-      "latest-elset read does not release a borrowed scan client",
-      /const borrowed = lockHistoryToIndex \? null : currentPoolClient\(\)/.test(tleSrc)
-        && /if \(!borrowed\)/.test(tleSrc),
+      "latest-elset read always releases its dedicated client and never borrows the lock socket",
+      /const client = await connect\(\)/.test(tleSrc)
+        && /if \(releaseErr\) client\.release\(releaseErr\)/.test(tleSrc)
+        && !/lockHistoryToIndex \? null : currentPoolClient\(\)/.test(tleSrc),
+    );
+    check(
+      "pointer table ensure runs on the shared pool, not the lock socket",
+      /runOnSharedPool\(\s*\(\) => ensureLatestElsetTable\(\)\s*\)/.test(tleSrc),
+    );
+    check(
+      "a side-client transient error does not fail a still-queryable lock socket",
+      /if \(used && !pgClientIsQueryable\(used\)\)/.test(tleSrc)
+        && /failLockClient\(used/.test(tleSrc),
     );
     const livePersist = new Error(
       'Failed query: select "id", "status", "kind" from "rpod_events" where "rpod_events"."status" = $1\nparams: active',
