@@ -1325,6 +1325,81 @@
       "id": "wp-nro-pa",
       "title": "Wikipedia: NRO Proliferated Architecture Mission (425 x 310 km at 69.7 deg for earlier batches)",
       "url": "https://en.wikipedia.org/wiki/NRO_Proliferated_Architecture_Mission"
+    },
+    {
+      "id": "ll2-chorus",
+      "title": "Launch Library 2: Falcon 9 Block 5 | CHORUS, SLC-40, NET 2026-12-04T12:55Z, window to 13:24Z, Go (B1090 RTLS LZ-40; mission text 2 SAR sats, 53.5 deg, 600 km)",
+      "url": "https://ll.thespacedevs.com/2.3.0/launches/8bf5f61e-a7e1-41e6-aede-7b87e4beebab/"
+    },
+    {
+      "id": "spacex-mdachorus",
+      "title": "SpaceX: MDA Space - MDA CHORUS Mission (window 7:55-8:24 a.m. ET 4 Dec 2026; timeline SECO-1 7:57, SES-2 46:32, C-Band deploy 51:04, X-Band deploy 2:00:38) (content API mirror content.spacex.com/api/spacex-website/missions/mdachorus)",
+      "url": "https://www.spacex.com/launches/mdachorus"
+    },
+    {
+      "id": "navarea-iv-1161-26",
+      "title": "NAVAREA IV 1161/26 (NGA, via space-notices): Florida, hazardous operations rocket launching 04 Dec 1245Z-1417Z, alternates to 10 Dec, Areas A and B (Falcon 9 CHORUS)",
+      "url": "https://space-notices.com/notice/nav-warning-NAVAREA%20IV%201161%2F26"
+    },
+    {
+      "id": "lnm-59467",
+      "title": "USCG LNM 59467: hazardous operations for MDA CHORUS C launch operations (Areas A/B, 04-10 Dec 1245Z-1417Z)",
+      "url": "https://space-notices.com/notice/lnm-59467"
+    },
+    {
+      "id": "notam-zjx-12-030",
+      "title": "FAA NOTAM ZJX 12/030 (via space-notices): EROP X4127 F9 MDA CHORS-C Area B, SFC-UNL 04 Dec 1245-1417Z",
+      "url": "https://space-notices.com/notice/notam-ZJX-12%2F030-26"
+    },
+    {
+      "id": "faa-adv-chorus",
+      "title": "FAA operations advisory: SpaceX MDA CHORUS C, Cape Canaveral SFS (primary 12/04/26 1245Z-1417Z, backup 12/05)",
+      "url": "https://space-notices.com/notice/infopage-faa-operations-advisory-spacex-mda-chorus-c"
+    },
+    {
+      "id": "nttt-a1542-26",
+      "title": "NOTAM NTTT A1542/26: space debris return of SpaceX MDA CHORUS C, Tahiti FIR, 04-10 Dec 1547-1708Z",
+      "url": "https://space-notices.com/notice/notam-NTTT-A1542%2F26"
+    },
+    {
+      "id": "hydropac-3533-26",
+      "title": "HYDROPAC 3533/26: hazardous operations, space debris, 04-10 Dec 1547Z-1708Z (CHORUS stage-2 disposal)",
+      "url": "https://space-notices.com/notice/nav-warning-HYDROPAC%203533%2F26"
+    },
+    {
+      "id": "eoportal-chorus",
+      "title": "eoPortal: CHORUS (Table 1: CHORUS C 2,200 kg, CHORUS X 115 kg, 588-602 km, 53.5 deg)",
+      "url": "https://www.eoportal.org/satellite-missions/chorus"
+    },
+    {
+      "id": "techtimes-chorus",
+      "title": "TechTimes 1 Dec 2026: MDA CHORUS launch Friday (mass figures disagree: eoPortal 2,200 kg C-band, MDA Fringe 2026 2,500 kg, Next Spaceflight 2,285 kg pair; ICEYE pair 170 kg)",
+      "url": "https://www.techtimes.com/articles/331943/20261201/mda-chorus-launch-friday-radar-satellite-scans-700-km-second-satellite-trails-it-zoom.htm"
+    },
+    {
+      "id": "sn-chorus",
+      "title": "space-notices entry: CHORUS - Falcon 9 (notice index)",
+      "url": "https://space-notices.com/entry/launch-f9-chorus"
+    },
+    {
+      "id": "spacex-nrol132",
+      "title": "SpaceX: NROL-132 Mission (window opens 12:02 p.m. PT Fri 4 Dec 2026, backup Sat 5 Dec 11:48 a.m. PT; timeline MECO 2:26, sep 2:30, SES-1 2:36, fairing 2:56, OCISLY landing 8:23) (content API mirror content.spacex.com/api/spacex-website/missions/nrol132)",
+      "url": "https://www.spacex.com/launches/nrol132"
+    },
+    {
+      "id": "lnm-59333",
+      "title": "USCG LNM 59333: hazardous operations for SpaceX NROL-132 (Area A same vertices as NAVAREA XII 847/26 Area A; 04 Dec 2002Z-2325Z backup day)",
+      "url": "https://space-notices.com/notice/lnm-59333"
+    },
+    {
+      "id": "notam-zla-12-025",
+      "title": "FAA NOTAM ZLA 12/025 (via space-notices): NROL-132 26-77 Area A, SFC-UNL 04 Dec 2002-2324Z",
+      "url": "https://space-notices.com/notice/notam-ZLA-12%2F025-26"
+    },
+    {
+      "id": "nttt-a1563-26",
+      "title": "NOTAM NTTT A1563/26: space debris return of SpaceX NROL-132, Tahiti FIR, 04 Dec 2149-0127Z (and later days)",
+      "url": "https://space-notices.com/notice/notam-NTTT-A1563%2F26"
     }
   ],
   "launches": [
@@ -3217,18 +3292,18 @@
       "slug": "nrol-132-2026-12-02",
       "name": "NROL-132",
       "vehicle": "Falcon 9 Block 5",
-      "t0_utc": "2026-12-02T20:30:00Z",
+      "t0_utc": "2026-12-04T20:02:00Z",
       "t0_kind": "window_open",
-      "window_open_utc": "2026-12-02T20:30:00Z",
-      "window_close_utc": "2026-12-03T00:13:00Z",
-      "backup_utc": "2026-12-03T20:16:00Z",
-      "status": "TBC",
+      "window_open_utc": "2026-12-04T20:02:00Z",
+      "window_close_utc": "2026-12-04T23:02:00Z",
+      "backup_utc": "2026-12-05T19:48:00Z",
+      "status": "Go",
       "phase": "upcoming",
       "files": {
-        "csv": "/launches/nrol-132-2026-12-02/nrol-132-2026-12-02_2026-12-02_trajectory.csv",
-        "kml": "/launches/nrol-132-2026-12-02/nrol-132-2026-12-02_2026-12-02_trajectory.kml",
-        "csv_sim": "/launches/nrol-132-2026-12-02/nrol-132-2026-12-02_2026-12-02_trajectory_sim.csv",
-        "kml_sim": "/launches/nrol-132-2026-12-02/nrol-132-2026-12-02_2026-12-02_trajectory_sim.kml",
+        "csv": "/launches/nrol-132-2026-12-02/nrol-132-2026-12-02_2026-12-04_trajectory.csv",
+        "kml": "/launches/nrol-132-2026-12-02/nrol-132-2026-12-02_2026-12-04_trajectory.kml",
+        "csv_sim": "/launches/nrol-132-2026-12-02/nrol-132-2026-12-02_2026-12-04_trajectory_sim.csv",
+        "kml_sim": "/launches/nrol-132-2026-12-02/nrol-132-2026-12-02_2026-12-04_trajectory_sim.kml",
         "track_lite": "/launches/nrol-132-2026-12-02/track_lite.json"
       },
       "illustrative": true,
@@ -3246,14 +3321,22 @@
         "https://github.com/shahar603/Telemetry-Data/tree/master/Iridium%20NEXT%207",
         "https://en.wikipedia.org/wiki/List_of_NRO_launches",
         "https://en.wikipedia.org/wiki/NRO_Proliferated_Architecture_Mission",
-        "https://sattrackcam.blogspot.com/2024/05/the-nrol-146-payloads-observing-train.html"
+        "https://sattrackcam.blogspot.com/2024/05/the-nrol-146-payloads-observing-train.html",
+        "https://www.spacex.com/launches/nrol132",
+        "https://space-notices.com/notice/lnm-59333",
+        "https://space-notices.com/notice/notam-ZLA-12%2F025-26",
+        "https://space-notices.com/notice/notam-NTTT-A1563%2F26"
       ],
       "method": {
-        "csv": "event-surrogate: Falcon 9 family webcast telemetry loft (Iridium NEXT-7 altitude and downrange, same rows as USSF-380 / USSF-266 / USSF-317), laid on a constant-azimuth rhumb at 153.18 deg. Event times MECO 2:26, SES-1 2:36, fairing 2:56-2:57 BORROWED from the SpaceX ussf380 timeline (SpaceX has no NROL-132 page yet). Azimuth 153.18 deg = bearing from SLC-4E to the midpoint of the downrange edge of NAVAREA XII 847/26 Area A (32-05N 119-08W to 32-30N 119-18W; 290.6 km); those vertices equal NAVAREA XII 836/26 Area A (USSF-380), so the rows are geometrically identical to the USSF-380 surrogate and differ only in utc. File ends at T+508 s (telemetry end). T0 = window open 2026-12-02T20:30:00Z. ILLUSTRATIVE.",
-        "csv_sim": "first-principles 3DOF sim, TIMELINE mode: MECO 146 s, sep 149 s, SES-1 156 s, fairing 177 s as hard events (BORROWED from SpaceX ussf380). SECO-1 519 s BORROWED (sl-15-16 via USSF-380). Target 310 x 425 km BORROWED from prior NRO proliferated batches (Wikipedia table; Langbroek NROL-146), as in the NROL-136 config. Azimuth 153.18 deg from NAVAREA XII 847/26 Area A (non-rotating i=68.21 deg), not retuned. Result: geodetic alt 309.81 km, FPA +0.0044 deg, SMA error -0.104 km; osculating 306.9 x 427.5 km, i=67.971 deg. Pad->insertion bearing 158.69 deg vs commanded 153.18 deg (+5.51 deg). Family-knot residuals (sim vs loft): MECO alt 68.19 vs 63.98 km, range 86.0 vs 58.6 km; SES-1 alt 78.63 vs 73.78 km, range 107.9 vs 74.8 km; Fairing sep alt 99.06 vs 91.15 km, range 154.8 vs 108.7 km. Payload FITTED 14.33 t inside the Starlink-band bounds 13.0-21.6 t; NOT an estimate. Cost 25.649. Deploy unpublished, so deploy_coast propagates +2 revs, file ends T+11546 s. ILLUSTRATIVE."
+        "csv": "event-surrogate: Falcon 9 family webcast telemetry loft (Iridium NEXT-7 altitude and downrange, same rows as USSF-380 / USSF-266 / USSF-317), laid on a constant-azimuth rhumb at 153.18 deg. Event times MECO 2:26, SES-1 2:36, fairing 2:56-2:57 BORROWED from the SpaceX ussf380 timeline (SpaceX has no NROL-132 page yet). Azimuth 153.18 deg = bearing from SLC-4E to the midpoint of the downrange edge of NAVAREA XII 847/26 Area A (32-05N 119-08W to 32-30N 119-18W; 290.6 km); those vertices equal NAVAREA XII 836/26 Area A (USSF-380), so the rows are geometrically identical to the USSF-380 surrogate and differ only in utc. File ends at T+508 s (telemetry end). T0 = window open 2026-12-02T20:30:00Z. ILLUSTRATIVE. RETIMED 2026-12-02: T0 = window open 2026-12-04T20:02:00Z (SpaceX nrol132; LL2 Go) by utc shift only (+171120 s); files renamed to _2026-12-04_. SpaceX now publishes the NROL-132 timeline (MECO 2:26, sep 2:30, SES-1 2:36, fairing 2:56), matching the borrowed values within 1 s; the family-loft rows are unchanged.",
+        "csv_sim": "first-principles 3DOF sim, TIMELINE mode: MECO 146 s, sep 150 s, SES-1 156 s, fairing 176 s as hard events from SpaceX's own nrol132 timeline (re-run 2026-12-02; previously borrowed from ussf380 as 149/177 s). SECO-1 519 s still BORROWED (sl-15-16 via USSF-380; nrol132 timeline has no SECO). Target 310 x 425 km BORROWED from prior NRO proliferated batches (Wikipedia table; Langbroek NROL-146). Azimuth 153.18 deg from NAVAREA XII 847/26 Area A (non-rotating i=68.21 deg), not retuned; same Area A in USCG LNM 59333 for 04 Dec, and NOTAM ZLA 12/025 Area A downrange edge bears 153.56 deg (consistent). T0 2026-12-04T20:02:00Z. Result: geodetic alt 309.95 km, FPA +0.0012 deg, SMA error -0.029 km; osculating 307.0 x 427.9 km, i=67.933 deg, RAAN 90.33 deg at insertion (was 95.33 deg for the 2 Dec 20:30Z T0; -5.00 deg from the new T0). Pad->insertion bearing 158.56 deg vs commanded 153.18 deg (+5.38 deg). Family-knot residuals (sim vs loft): MECO alt 67.38 vs 63.98 km, range 87.0 vs 58.6 km; SES-1 alt 77.59 vs 73.78 km, range 109.1 vs 74.8 km; fairing alt 96.61 vs 91.15 km, range 154.2 vs 108.7 km. Payload FITTED 14.23 t inside the Starlink-band bounds 13.0-21.6 t; NOT an estimate. Cost 23.373. Deploy unpublished, so deploy_coast propagates +2 revs (J2 + drag), file ends T+11546 s at 307.0 x 428.2 km, i=67.933 deg, RAAN 89.93 deg. ILLUSTRATIVE."
       },
       "reference_ids": [
         "ll2-nrol-132",
+        "nttt-a1563-26",
+        "notam-zla-12-025",
+        "lnm-59333",
+        "spacex-nrol132",
         "faa-adv-nrol132",
         "navarea-xii-847-26",
         "mmfr-b5029-26",
@@ -3272,15 +3355,86 @@
         "kml"
       ],
       "assumptions": [
-        "T0 = window open 2026-12-02T20:30:00Z (Wed 2 Dec 12:30 p.m. PST). LL2 status 'To Be Confirmed', window 20:30Z-00:30Z; FAA advisory primary 2030Z-0013Z; NAVAREA XII 847/26 Area A 2030Z-2353Z. window_close_utc uses the FAA 00:13Z (LL2 says 00:30Z: CONFLICT flagged). Backup 12/03 2016Z (FAA). SpaceX has not published a mission page (checked 2026-11-30 ~7:55 a.m. PST).",
+        "T0 = window open 2026-12-04T20:02:00Z (Fri 4 Dec 12:02 p.m. PST). SpaceX nrol132 three-hour window 20:02-23:02Z; LL2 5591cfa3 Go, window_end 23:02Z; FAA advisory primary 12/04 2002Z-2345Z (window_close_utc uses SpaceX/LL2 23:02Z; FAA 23:45Z is the airspace window). Backup Sat 5 Dec 11:48 a.m. PT = 19:48Z (SpaceX; FAA 1948Z).",
+        "ASCENT EVENT TIMES now from SpaceX's nrol132 timeline (MECO 2:26, sep 2:30, SES-1 2:36, fairing 2:56). SECO-1 T+519 s remains BORROWED (sl-15-16); not an NROL-132 time.",
+        "No deploy time published: deploy.t_s null, +2 revs on the inferred insertion orbit. Stage-2 disposal implied by NOTAM NTTT A1563/26 (04 Dec 2149Z-0127Z, South Pacific) / SCIZ W4202/26 / HYDROPAC 3503/26 is not modelled. Entry/landing burns and droneship not modelled.",
+        "RAAN is a consequence of T0 and the borrowed/assumed orbit, not a published value: 90.33 deg at insertion for T0 2026-12-04T20:02:00Z.",
         "AZIMUTH 153.18 deg from NAVAREA XII 847/26 Area A downrange edge; the notice does not name the mission and is matched by windows identical to the FAA NROL-132 advisory and MMFR B5029/26. Areas B/C and the MMFR stage-1 reentry box (bearing ~155.8 deg to its long-axis midpoint) are further downrange and were not used.",
-        "ALL ascent event times BORROWED from the SpaceX ussf380 page (same pad, same OCISLY droneship recovery, same NAVAREA Area A). SECO-1 T+519 s BORROWED (sl-15-16). Neither is an NROL-132 time.",
         "ORBIT 310 x 425 km BORROWED from earlier NRO Proliferated Architecture batches (Wikipedia; Langbroek NROL-146 at 69.72 deg). NROL-132 being a proliferated batch rests on Wikipedia's list (citing Next Spaceflight), not on an NRO statement. Inclination not tuned (sim 67.97 deg vs 69.7 deg of prior batches).",
         "PAYLOAD mass FITTED at 14,333 kg inside Falcon 9 config bounds (a Starlink V2 mini band). Classified; not an estimate; no satellite count used.",
-        "No deploy time published: deploy.t_s null, +2 revs on the inferred insertion orbit. Stage-2 disposal implied by NOTAM NTTT A1538/26 / HYDROPAC 3503/26 (02 Dec 2217Z onward, South Pacific) is not modelled. Entry/landing burns and droneship not modelled.",
         "Pad elevation 0 m; LL2 SLC-4E 34.632N 120.611W, same pad point as USSF-380."
       ],
-      "note": "PRE-FLIGHT, added 2026-11-30 board. ILLUSTRATIVE. Not a liftoff."
+      "note": "PRE-FLIGHT. RETIMED on the 2026-12-02 board from 2026-12-02T20:30:00Z to the SpaceX/LL2 window open 2026-12-04T20:02:00Z; surrogate utc-shifted (+171120 s, geometry unchanged), sim re-run on SpaceX's NROL-132 timeline. Added 2026-11-30 board. ILLUSTRATIVE. Not a liftoff."
+    },
+    {
+      "slug": "chorus-2026-12-04",
+      "name": "MDA CHORUS (CHORUS-C + CHORUS-X; rideshare ICEYE-1, ICEYE-2, Rose)",
+      "vehicle": "Falcon 9 Block 5",
+      "t0_utc": "2026-12-04T12:55:00Z",
+      "t0_kind": "window_open",
+      "window_open_utc": "2026-12-04T12:55:00Z",
+      "window_close_utc": "2026-12-04T13:24:00Z",
+      "backup_utc": "2026-12-05T12:55:00Z",
+      "status": "Go",
+      "phase": "upcoming",
+      "files": {
+        "csv": "/launches/chorus-2026-12-04/chorus-2026-12-04_2026-12-04_trajectory.csv",
+        "kml": "/launches/chorus-2026-12-04/chorus-2026-12-04_2026-12-04_trajectory.kml",
+        "csv_sim": "/launches/chorus-2026-12-04/chorus-2026-12-04_2026-12-04_trajectory_sim.csv",
+        "kml_sim": "/launches/chorus-2026-12-04/chorus-2026-12-04_2026-12-04_trajectory_sim.kml",
+        "track_lite": "/launches/chorus-2026-12-04/track_lite.json"
+      },
+      "illustrative": true,
+      "confidence": "low",
+      "sources": [
+        "https://www.spacex.com/launches/mdachorus",
+        "https://ll.thespacedevs.com/2.3.0/launches/8bf5f61e-a7e1-41e6-aede-7b87e4beebab/",
+        "https://space-notices.com/notice/nav-warning-NAVAREA%20IV%201161%2F26",
+        "https://space-notices.com/notice/lnm-59467",
+        "https://space-notices.com/notice/notam-ZJX-12%2F030-26",
+        "https://space-notices.com/notice/infopage-faa-operations-advisory-spacex-mda-chorus-c",
+        "https://space-notices.com/notice/notam-NTTT-A1542%2F26",
+        "https://space-notices.com/notice/nav-warning-HYDROPAC%203533%2F26",
+        "https://space-notices.com/entry/launch-f9-chorus",
+        "https://www.eoportal.org/satellite-missions/chorus",
+        "https://www.techtimes.com/articles/331943/20261201/mda-chorus-launch-friday-radar-satellite-scans-700-km-second-satellite-trails-it-zoom.htm",
+        "https://github.com/shahar603/Telemetry-Data/tree/master/Iridium%20NEXT%207",
+        "https://en.wikipedia.org/wiki/Falcon_9",
+        "https://en.wikipedia.org/wiki/Falcon_9_Block_5"
+      ],
+      "method": {
+        "csv": "event-surrogate: Falcon 9 family webcast telemetry loft (Iridium NEXT-7 altitude and downrange, the same rows as NG-25 / USSF-380), laid on a constant-azimuth rhumb at 39.70 deg from the LL2 SLC-40 pad, cut at this flight's published SECO-1 T+477 s (SpaceX mdachorus). The loft is NOT re-timed to the RTLS timeline (MECO 2:15 vs the family's 2:26; ASSUMPTION) and reaches 182.5 km at T+477 s versus ~236 km in the sim. Azimuth 39.70 deg = bearing from the pad to the midpoint of the far edge of NAVAREA IV 1161/26 Area B (33-08N 076-27W to 32-48N 075-51W; 647.0 km); same polygon in USCG LNM 59467 and NOTAM ZJX 12/030. Non-rotating inclination 55.67 deg vs published 53.5 deg, not retuned. T0 = window open 2026-12-04T12:55:00Z. ILLUSTRATIVE.",
+        "csv_sim": "first-principles 3DOF sim, TIMELINE mode: MECO 135 s, sep 139 s, SES-1 146 s, fairing 182 s, SECO-1 477 s as hard events (SpaceX mdachorus). Target: ASSUMED 200 x 600 km SECO-1 transfer orbit (600 km apogee published by LL2/eoPortal; 200 km perigee ASSUMED) shaped so the published SES-2 T+46:32 falls at apogee: insertion geodetic ~236 km, FPA +0.866 deg, SMA 6778.137 km. Azimuth 39.70 deg from NAVAREA IV 1161/26 Area B, not retuned. Payload FIXED 2,535 kg (2,200 CHORUS-C + 115 CHORUS-X per eoPortal, 170 kg ICEYE pair per Next Spaceflight, 50 kg Rose ASSUMED; adapters excluded). Result at SECO-1: geodetic 236.05 km, FPA +0.866 deg, SMA error +0.113 km; osculating 200.2 x 600.0 km, i=52.830 deg, RAAN 163.79 deg. Pad->insertion bearing 41.85 deg vs commanded 39.70 deg (+2.15 deg). Family-knot residuals (sim vs loft): MECO alt 66.36 vs 53.42 km, range 61.0 vs 42.3 km; SES-1 alt 79.30 vs 64.01 km, range 79.4 vs 58.3 km; fairing alt 116.58 vs 95.94 km, range 144.4 vs 118.3 km (sigma 8 / 25 km; the family loft is a 2:26-MECO droneship profile). deploy_coast.py: J2 + US76 drag coast, SES-2/SECO-2 at the published T+46:32-46:37 (5 s, thrust solved 413 kN, i.e. throttle unpublished) raises perigee to 600 km; ends at the published MDA CHORUS C-Band deploy T+51:04 (T+3064 s): alt 605.35 km, osculating 596.0 x 606.0 km, i=52.840 deg, RAAN 163.64 deg. SES-3/SECO-3 (1:54:36-1:55:13) and X-band/ICEYE deploys (2:00:38-2:01:18) not modelled (SES-3 target unpublished). Cost 7.651. ILLUSTRATIVE."
+      },
+      "reference_ids": [
+        "ll2-chorus",
+        "spacex-mdachorus",
+        "navarea-iv-1161-26",
+        "lnm-59467",
+        "notam-zjx-12-030",
+        "faa-adv-chorus",
+        "nttt-a1542-26",
+        "hydropac-3533-26",
+        "sn-chorus",
+        "eoportal-chorus",
+        "techtimes-chorus",
+        "shahar603-tel",
+        "wp-falcon9",
+        "wp-falcon9-b5",
+        "ll2",
+        "kml"
+      ],
+      "assumptions": [
+        "T0 = window open 2026-12-04T12:55:00Z (Fri 4 Dec 4:55 a.m. PST / 7:55 a.m. ET); window to 13:24Z (SpaceX, LL2 agree). Backup Sat 5 Dec same window (SpaceX). FAA advisory primary 1245Z-1417Z.",
+        "AZIMUTH 39.70 deg from the far edge of NAVAREA IV 1161/26 Area B (also LNM 59467 / NOTAM ZJX 12/030 'MDA CHORS-C'). Not retuned to the published 53.5 deg (non-rotating 55.67 deg from this azimuth; sim i=52.84 deg).",
+        "SURROGATE LOFT is the Iridium NEXT-7 family telemetry (droneship profile, MECO 2:26), not re-timed to CHORUS's RTLS MECO 2:15; cut at the published SECO-1 T+7:57.",
+        "SECO-1 TRANSFER ORBIT 200 x 600 km: the 200 km perigee is an ASSUMPTION; insertion altitude 236 km geodetic / FPA +0.866 deg are DERIVED from it plus the published SECO-1 and SES-2 times and the published 600 km.",
+        "PAYLOAD 2,535 kg fixed: 2,200 kg CHORUS-C (eoPortal; MDA Fringe slides say 2,500 kg, Next Spaceflight 2,285 kg pair: CONFLICT), 115 kg CHORUS-X, 170 kg ICEYE pair (Next Spaceflight), Rose 50 kg ASSUMED; dispensers/adapters excluded.",
+        "SES-2 thrust SOLVED (413 kN, ~42% of the 981 kN rating) so the published 5 s burn reaches 600 km perigee; MVac throttle unpublished. Circularization target 600 km is the LL2 altitude (ASSUMED to be the SES-2 target).",
+        "Deploy = SpaceX 'MDA CHORUS C-Band deploys' T+51:04. Later SES-3/SECO-3 and X-band/ICEYE/Rose deploys not modelled. Booster boostback/RTLS and stage-2 disposal (NTTT A1542/26, HYDROPAC 3533/26) not modelled.",
+        "Pad elevation 0 m ASSUMED; LL2 SLC-40 28.56194N 80.57736W. Cd 0.4 fixed (vehicle config assumption)."
+      ],
+      "note": "PRE-FLIGHT, added 2026-12-02 board. ILLUSTRATIVE. Not a liftoff."
     }
   ],
   "globe": {

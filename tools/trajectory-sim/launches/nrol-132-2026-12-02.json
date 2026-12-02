@@ -2,7 +2,7 @@
  "slug": "nrol-132-2026-12-02",
  "title": "Falcon 9 NROL-132 (SLC-4E)",
  "vehicle": "falcon9",
- "t0_utc": "2026-12-02T20:30:00Z",
+ "t0_utc": "2026-12-04T20:02:00Z",
  "pad": {
   "lat": 34.632,
   "lon": -120.611,
@@ -33,13 +33,13 @@
   "altitude_reference": "equatorial-radius (r - 6378.137 km) for SMA; insertion altitude residual uses geodetic altitude"
  },
  "header_notes": [
-  "ILLUSTRATIVE. PRE-FLIGHT. NROL-132, Falcon 9, SLC-4E, booster landing on OCISLY (space-notices entry https://space-notices.com/entry/launch-f9-nrol-132; NOTAM MMFR B5029/26 'stage 1 reentry' box off Baja). PRE-FLIGHT. T0 = window open 2026-12-02T20:30:00Z (Wed 2 Dec 12:30 p.m. PST). LL2 5591cfa3 status 'To Be Confirmed', NET 20:30Z, window 20:30Z-00:30Z, last_updated 2026-11-29T11:29:44Z. FAA operations advisory SpaceX NROL-132: primary 12/02 2030Z-0013Z, backup 12/03 2016Z-2359Z. NAVAREA XII 847/26 Area A 022030Z-022353Z DEC. SpaceX has no nrol132 mission page yet (content API 404, 2026-11-30 ~7:55 a.m. PST). Not a liftoff.",
-  "Timeline: SpaceX has published NO NROL-132 timeline. Event times (MECO 2:26, stage sep 2:29, SES-1 2:36, fairing 2:57) are BORROWED from the SpaceX ussf380 page, the last OCISLY flight from SLC-4E down the same NAVAREA Area A corridor. SECO-1 T+8:39 is BORROWED (sl-15-16 via USSF-380). Orbit 310 x 425 km BORROWED from prior NRO proliferated batches. Payload classified; no satellite count used.",
-  "Debris notices tied to NROL-132 (space-notices): NOTAM NTTT A1538/26 space-debris return 02 Dec 2217Z-0155Z (Tahiti FIR, 27-30S 120-123W) and HYDROPAC 3503/26 (27.2S-60S strip). Not used for the ascent; they indicate a second-stage disposal about 1.8 h after the window open."
+  "ILLUSTRATIVE. PRE-FLIGHT. NROL-132, Falcon 9 (B1088, 21st flight per LL2), SLC-4E, booster landing on OCISLY. T0 = window open 2026-12-04T20:02:00Z (Fri 4 Dec 12:02 p.m. PST). SpaceX nrol132: three-hour window opens 12:02 p.m. PT Fri 4 Dec, backup Sat 5 Dec 11:48 a.m. PT. LL2 5591cfa3 Go, NET 20:02Z, window 20:02-23:02Z, last_updated 2026-12-02T02:57:26Z. FAA ops advisory primary 12/04 2002Z-2345Z, backup 12/05 1948Z-2331Z. NAVAREA XII 847/26 Area A (alternates to 08 Dec) / USCG LNM 59333 Area A 04 Dec 2002Z-2325Z. Not a liftoff.",
+  "Timeline (SpaceX nrol132, published by 2026-12-02): Max-Q 1:07, MECO 2:26, stage sep 2:30, SES-1 2:36, fairing 2:56, entry burn 6:05-6:27, landing burn 8:01, OCISLY landing 8:23. No SECO, restart or deploy published. SECO-1 T+8:39 is BORROWED (sl-15-16 via USSF-380). Orbit 310 x 425 km BORROWED from prior NRO proliferated batches. Payload classified; no satellite count used.",
+  "Debris notices tied to NROL-132 (space-notices): NOTAM NTTT A1563/26 space-debris return 04 Dec 2149Z-0127Z (Tahiti FIR, 27-30S 120-122.7W; replaces A1538/26 for the new dates), SCIZ W4202/26, HYDROPAC 3503/26. Not used for the ascent; they indicate a second-stage disposal ~1.8 h after window open."
  ],
  "final_cutoff_s": {
   "value": 519,
-  "assumption": "NROL-132 SECO-1 unpublished. T+8:39 is BORROWED from https://www.spacex.com/launches/sl-15-16 via the USSF-380 config (same OCISLY MECO 2:26 / SES-1 2:36 profile). Not an NROL-132 time."
+  "assumption": "NROL-132 SECO-1 still unpublished (the SpaceX nrol132 timeline stops at the 1st-stage landing T+8:23). T+8:39 is BORROWED from https://www.spacex.com/launches/sl-15-16 via the USSF-380 config (same MECO 2:26 / SES-1 2:36 profile). Not an NROL-132 time."
  },
  "knots": [
   {
@@ -83,38 +83,38 @@
   },
   "deploy": {
    "t_s": null,
-   "note": "SpaceX publishes no NROL-132 SECO, restart or deploy time (no mission page yet; classified payload). Propagated 2 revs on the inferred insertion orbit. NTTT A1538/26 suggests a stage-2 deorbit near 22:17Z; not modelled."
+   "note": "SpaceX publishes no NROL-132 SECO, restart or deploy time (nrol132 timeline ends at the booster landing T+8:23; classified payload). Propagated 2 revs on the inferred insertion orbit. NTTT A1563/26 suggests a stage-2 deorbit near 21:49Z on 4 Dec; not modelled."
   }
  },
  "fairing_jettison_s": {
-  "value": 177,
-  "src": "https://www.spacex.com/launches/ussf380 pre-flight fairing separation T+00:02:57 (BORROWED; post-flight page shows 2:56)"
+  "value": 176,
+  "src": "https://www.spacex.com/launches/nrol132 fairing separation T+00:02:56"
  },
  "stage_event_overrides": {
   "0": {
    "cutoff_s": {
     "value": 146,
-    "src": "https://www.spacex.com/launches/ussf380 MECO T+00:02:26 (BORROWED from USSF-380; no NROL-132 timeline published)"
+    "src": "https://www.spacex.com/launches/nrol132 MECO T+00:02:26 (NROL-132's own timeline, published by 2026-12-02)"
    },
    "separation_s": {
-    "value": 149,
-    "src": "https://www.spacex.com/launches/ussf380 stage separation T+00:02:29 (BORROWED)"
+    "value": 150,
+    "src": "https://www.spacex.com/launches/nrol132 stage separation T+00:02:30"
    }
   },
   "1": {
    "ignition_s": {
     "value": 156,
-    "src": "https://www.spacex.com/launches/ussf380 SES-1 T+00:02:36 (BORROWED)"
+    "src": "https://www.spacex.com/launches/nrol132 SES-1 T+00:02:36"
    }
   }
  },
- "t0_note": "PRE-FLIGHT. T0 = window open 2026-12-02T20:30:00Z (Wed 2 Dec 12:30 p.m. PST). LL2 5591cfa3 status 'To Be Confirmed', NET 20:30Z, window 20:30Z-00:30Z, last_updated 2026-11-29T11:29:44Z. FAA operations advisory SpaceX NROL-132: primary 12/02 2030Z-0013Z, backup 12/03 2016Z-2359Z. NAVAREA XII 847/26 Area A 022030Z-022353Z DEC. SpaceX has no nrol132 mission page yet (content API 404, 2026-11-30 ~7:55 a.m. PST). Not a liftoff.",
+ "t0_note": "PRE-FLIGHT. T0 = window open 2026-12-04T20:02:00Z (Fri 4 Dec 12:02 p.m. PST); SpaceX nrol132 and LL2 5591cfa3 (Go). Not a liftoff.",
  "fitted": {
   "status": "FITTED",
   "method": "scipy least_squares (TRF, bounded) vs published knots + target orbit",
   "params": {
    "vertical_rise_s": {
-    "value": 9.780895,
+    "value": 10.009191,
     "bounds": [
      4,
      30
@@ -122,7 +122,7 @@
     "basis": "ASSUMPTION bound (F9 pitch-over time unpublished)"
    },
    "kick_deg": {
-    "value": 3.722717,
+    "value": 3.964275,
     "bounds": [
      0.2,
      10
@@ -130,7 +130,7 @@
     "basis": "ASSUMPTION bound"
    },
    "payload_kg": {
-    "value": 14332.827552,
+    "value": 14231.583354,
     "bounds": [
      13000,
      21600
@@ -138,7 +138,7 @@
     "basis": "27 V2 Mini Optimized: ~575 kg each community-reported (spacex.com.pl) = 15.5 t; MaxQ lists 800 kg each = 21.6 t (upper bound). Mass not published by SpaceX"
    },
    "tan0": {
-    "value": 1.230952,
+    "value": 1.289295,
     "bounds": [
      -2,
      5
@@ -146,7 +146,7 @@
     "basis": "guidance law"
    },
    "tan_rate": {
-    "value": 0.004101,
+    "value": 0.004305,
     "bounds": [
      -0.05,
      0.05
@@ -163,36 +163,36 @@
     "t_pub": 146,
     "t_sim": 146.0,
     "alt_pub": 63.98,
-    "alt_sim": 68.19,
+    "alt_sim": 67.38,
     "rng_pub": 58.6,
-    "rng_sim": 86.0
+    "rng_sim": 87.0
    },
    {
     "event": "SES-1 (F9 family telemetry)",
     "t_pub": 156,
     "t_sim": 156.0,
     "alt_pub": 73.78,
-    "alt_sim": 78.63,
+    "alt_sim": 77.59,
     "rng_pub": 74.8,
-    "rng_sim": 107.9
+    "rng_sim": 109.1
    },
    {
     "event": "Fairing sep (F9 family telemetry)",
     "t_pub": 176,
-    "t_sim": 177.0,
+    "t_sim": 176.0,
     "alt_pub": 91.15,
-    "alt_sim": 99.06,
+    "alt_sim": 96.61,
     "rng_pub": 108.7,
-    "rng_sim": 154.8
+    "rng_sim": 154.2
    }
   ],
   "final": {
-   "alt_km": 309.8092125491519,
-   "fpa_deg": 0.004367907058940522,
-   "sma_err_km": -0.1039683476863429,
-   "mass_kg": 21486.8
+   "alt_km": 309.94614491411767,
+   "fpa_deg": 0.0012193159967316858,
+   "sma_err_km": -0.02877559293527156,
+   "mass_kg": 21385.6
   },
-  "cost": 25.64875015861409,
+  "cost": 23.373223258003485,
   "mass_budget": {
    "stages": [
     {
@@ -212,7 +212,10 @@
      "flag": null
     }
    ],
-   "glow_kg": 560833
+   "glow_kg": 560732
   }
- }
+ },
+ "retime_log": [
+  "RETIMED 2026-12-02 (board): NROL-132 moved to Fri 4 Dec. SpaceX https://www.spacex.com/launches/nrol132 : three-hour window opens 12:02 p.m. PT Fri 4 Dec (20:02-23:02Z), backup Sat 5 Dec 11:48 a.m. PT. LL2 5591cfa3 Go, NET 2026-12-04T20:02:00Z, window_end 23:02Z (last_updated 2026-12-02T02:57:26Z). FAA ops advisory primary 12/04 2002Z-2345Z, backup 12/05 1948Z-2331Z (revised 12/02 15:06Z). T0 = window open 2026-12-04T20:02:00Z (Fri 4 Dec 12:02 p.m. PST). utc shifted by +171120 s; ECEF geometry unchanged (azimuth source NAVAREA XII 847/26 Area A has alternates through 08 Dec; USCG LNM 59333 lists the same Area A for 04 Dec 2002Z-2325Z). SpaceX now publishes an NROL-132 timeline (MECO 2:26, sep 2:30, SES-1 2:36, fairing 2:56); the family loft rows are unchanged. Not a liftoff. Sim RE-RUN with the NROL-132 timeline (sep 150 s, fairing 176 s replace the borrowed USSF-380 149 s / 177 s)."
+ ]
 }

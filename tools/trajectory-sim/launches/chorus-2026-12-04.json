@@ -1,0 +1,250 @@
+{
+ "slug": "chorus-2026-12-04",
+ "title": "Falcon 9 MDA CHORUS (SLC-40)",
+ "vehicle": "falcon9",
+ "t0_utc": "2026-12-04T12:55:00Z",
+ "pad": {
+  "lat": 28.56194122,
+  "lon": -80.57735736,
+  "alt_m": 0,
+  "src": "https://ll.thespacedevs.com/2.3.0/launches/8bf5f61e-a7e1-41e6-aede-7b87e4beebab/ (SLC-40). Elevation is not on the LL2 record; 0 m is an ASSUMPTION."
+ },
+ "azimuth_deg": {
+  "value": 39.7,
+  "derived": "Great-circle bearing from the LL2 SLC-40 pad to the midpoint of the far edge of NAVAREA IV 1161/26 Area B (hazardous operations, rocket launching, 04 Dec 1245Z-1417Z; space-notices files it under Falcon 9 CHORUS; same polygon in USCG LNM 59467 'MDA CHORUS C' and FAA NOTAM ZJX 12/030 'EROP X4127 F9 MDA CHORS-C' Area B). Far-edge vertices 33-08.00N 076-27.00W (643.0 km) and 32-48.00N 075-51.00W (652.9 km), the two furthest vertices and an edge of the polygon. Midpoint 32.9667N 76.1500W, unrounded bearing 39.704 deg, 647.0 km. Near-edge midpoint (31-00N 078-03W / 31-18N 078-21W) bears 37.96 deg. Non-rotating inclination from 39.70 deg at the pad is 55.67 deg vs the published 53.5 deg (LL2 / eoPortal); not retuned (hazard azimuth preferred). Area A (near-shore box, <=70 km) not used.",
+  "src": "https://space-notices.com/notice/nav-warning-NAVAREA%20IV%201161%2F26"
+ },
+ "payload_kg": {
+  "value": 2535,
+  "assumption": "Fixed, not fitted (the shared Falcon 9 fit band 13.0-21.6 t is a Starlink band and does not apply). 2,200 kg CHORUS-C (eoPortal Table 1, https://www.eoportal.org/satellite-missions/chorus) + 115 kg CHORUS-X (eoPortal) + 170 kg ICEYE-1/-2 combined (Next Spaceflight via TechTimes 1 Dec 2026) + 50 kg ASSUMED for SEOPS 'Rose' (mass unpublished). Dispensers/adapters NOT included (unpublished). SOURCE CONFLICT: MDA Fringe-2026 slides give 2,500 kg for CHORUS-C (TechTimes); Next Spaceflight 2,285 kg for the CHORUS pair."
+ },
+ "target": {
+  "insertion_alt_km": {
+   "value": 236.0,
+   "derived": "ASSUMED 200 x 600 km SECO-1 transfer orbit (perigee 200 km is an ASSUMPTION; apogee 600 km = LL2/eoPortal operational altitude, 588-602 km) with SES-2 (T+46:32, SpaceX) at apogee: coast SECO-1 T+7:57 -> SES-2 = 2315 s puts SECO-1 at true anomaly 31.7 deg, r - 6378.137 = 228.2 km, FPA +0.866 deg; geodetic altitude ~236 km at the ~37N insertion latitude (+7.7 km local-radius correction, approximate)."
+  },
+  "apoapsis_alt_km": {
+   "value": 600,
+   "src": "https://ll.thespacedevs.com/2.3.0/launches/8bf5f61e-a7e1-41e6-aede-7b87e4beebab/ mission text '53.5 degree 600 km altitude LEO'; eoPortal 588-602 km"
+  },
+  "sma_km": {
+   "value": 6778.137,
+   "derived": "(6378.137+200 + 6378.137+600)/2 for the ASSUMED 200 x 600 km transfer orbit"
+  },
+  "fpa_deg": {
+   "value": 0.866,
+   "derived": "flight-path angle at true anomaly 31.7 deg on the ASSUMED 200 x 600 km transfer (see insertion_alt_km)"
+  },
+  "cutoff": "energy",
+  "sma_sigma_km": 2,
+  "altitude_reference": "equatorial-radius (r - 6378.137 km) for SMA; insertion altitude residual uses geodetic altitude"
+ },
+ "header_notes": [
+  "ILLUSTRATIVE. PRE-FLIGHT. MDA CHORUS (CHORUS-C C-band SAR + CHORUS-X X-band SAR; rideshare ICEYE-1, ICEYE-2, SEOPS Rose), Falcon 9 B1090 (15th flight, LL2), SLC-40, RTLS to LZ-40. T0 = window open 2026-12-04T12:55:00Z (Fri 4 Dec 7:55 a.m. ET / 4:55 a.m. PST). SpaceX mdachorus: 29-minute window opens 7:55 a.m. ET, backup Sat 5 Dec same window. LL2 8bf5f61e Go, NET 12:55Z, window 12:55-13:24Z, last_updated 2026-12-02T12:34:59Z. FAA ops advisory 'SpaceX MDA CHORUS C' primary 12/04 1245Z-1417Z, backup 12/05.",
+  "Published timeline (SpaceX mdachorus, 'All Times Approximate'): Max-Q 1:08, MECO 2:15, stage sep 2:19, flip 2:23, SES-1 2:26, boostback 2:32-3:28, fairing 3:02, entry 6:01-6:09, landing burn 7:10, LZ landing 7:27, SECO-1 7:57, SES-2 46:32, SECO-2 46:37, CHORUS C-Band deploys 51:04, Rose deploys 56:24, SES-3 1:54:36, SECO-3 1:55:13, CHORUS X-Band deploys 2:00:38, ICEYE-1 2:00:58, ICEYE-2 2:01:18.",
+  "Orbit: 53.5 deg, 600 km (LL2 mission text; eoPortal 588-602 km). SECO-1 transfer 200 x 600 km is an ASSUMPTION (perigee) built so SES-2 lands at apogee at the published time. Azimuth 39.70 deg from NAVAREA IV 1161/26 Area B, not retuned to 53.5 deg. Sim ends at the published CHORUS C-Band deploy T+51:04; SES-3/SECO-3 and the X-band/ICEYE deploys (T+1:54:36-2:01:18) are not modelled (burn target unpublished). Booster recovery not modelled. Stage-2 disposal per NOTAM NTTT A1542/26 (04 Dec 1547Z-1708Z, Tahiti FIR) not modelled."
+ ],
+ "final_cutoff_s": {
+  "value": 477,
+  "src": "https://www.spacex.com/launches/mdachorus SECO-1 T+00:07:57"
+ },
+ "knots": [
+  {
+   "event": "MECO (F9 family telemetry, Iridium NEXT-7, sampled at this flight's MECO)",
+   "t_s": 135,
+   "alt_km": 53.42,
+   "range_km": 42.28,
+   "alt_sigma_km": 8,
+   "range_sigma_km": 25,
+   "src": "https://github.com/shahar603/Telemetry-Data/tree/master/Iridium%20NEXT%207 loft, interpolated at T+135 s (SpaceX mdachorus MECO 2:15). FAMILY stand-in; that flight's MECO was T+146 s."
+  },
+  {
+   "event": "SES-1 (F9 family telemetry)",
+   "t_s": 146,
+   "alt_km": 64.01,
+   "range_km": 58.25,
+   "alt_sigma_km": 8,
+   "range_sigma_km": 25,
+   "src": "same loft, interpolated at T+146 s (SpaceX SES-1 2:26)"
+  },
+  {
+   "event": "Fairing sep (F9 family telemetry)",
+   "t_s": 182,
+   "alt_km": 95.94,
+   "range_km": 118.25,
+   "alt_sigma_km": 8,
+   "range_sigma_km": 25,
+   "src": "same loft, interpolated at T+182 s (SpaceX fairing 3:02)"
+  }
+ ],
+ "post_cutoff": {
+  "drag": {
+   "cd": {
+    "value": 0.4,
+    "assumption": "same Cd as the ascent (fixed 0.4)"
+   },
+   "area_m2": {
+    "value": 10.75,
+    "derived": "pi*(3.7 m/2)^2, Falcon 9 diameter (vehicle config)"
+   }
+  },
+  "burns": [
+   {
+    "name": "SES-2/SECO-2 (MVac restart)",
+    "t_ign_s": {
+     "value": 2792,
+     "src": "https://www.spacex.com/launches/mdachorus SES-2 T+00:46:32"
+    },
+    "duration_s": {
+     "value": 5,
+     "src": "https://www.spacex.com/launches/mdachorus SECO-2 T+00:46:37 (SES-2 to SECO-2)"
+    },
+    "thrust_N": null,
+    "isp_s": {
+     "value": 348,
+     "src": "https://en.wikipedia.org/wiki/Falcon_9#Specifications"
+    },
+    "target_perigee_km": {
+     "value": 600,
+     "assumption": "circularization at the published 600 km (LL2 mission text; eoPortal 588-602 km). Thrust solved because the MVac throttle setting is unpublished."
+    },
+    "basis": "timing from SpaceX mdachorus timeline (SES-2 46:32, SECO-2 46:37); thrust solved so the 5 s burn raises perigee to 600 km (ASSUMED circularization at the published altitude)."
+   }
+  ],
+  "deploy": {
+   "t_s": {
+    "value": 3064,
+    "src": "https://www.spacex.com/launches/mdachorus MDA CHORUS C-Band deploys T+00:51:04"
+   },
+   "src": "https://www.spacex.com/launches/mdachorus MDA CHORUS C-Band deploys T+00:51:04",
+   "label": "MDA CHORUS C-Band deploy",
+   "note": "File ends at the first primary deploy. Rose 56:24, SES-3 1:54:36-SECO-3 1:55:13, CHORUS X-Band 2:00:38, ICEYE-1 2:00:58, ICEYE-2 2:01:18 (SpaceX) are not modelled: the SES-3 target is unpublished."
+  },
+  "notes": [
+   "SES-3/SECO-3 (37 s, T+1:54:36-1:55:13) and the X-band/ICEYE deploys are published but not modelled; LL2 says CHORUS-X trails CHORUS-C by 60 minutes.",
+   "Perigee/apogee are osculating (r - 6378.137 km)."
+  ]
+ },
+ "fairing_jettison_s": {
+  "value": 182,
+  "src": "https://www.spacex.com/launches/mdachorus fairing separation T+00:03:02"
+ },
+ "stage_event_overrides": {
+  "0": {
+   "cutoff_s": {
+    "value": 135,
+    "src": "https://www.spacex.com/launches/mdachorus MECO T+00:02:15"
+   },
+   "separation_s": {
+    "value": 139,
+    "src": "https://www.spacex.com/launches/mdachorus stage separation T+00:02:19"
+   }
+  },
+  "1": {
+   "ignition_s": {
+    "value": 146,
+    "src": "https://www.spacex.com/launches/mdachorus SES-1 T+00:02:26"
+   }
+  }
+ },
+ "t0_note": "PRE-FLIGHT. T0 = window open 2026-12-04T12:55:00Z (SpaceX mdachorus 7:55 a.m. ET; LL2 NET 12:55Z, window to 13:24Z). Not a liftoff.",
+ "fitted": {
+  "status": "FITTED",
+  "method": "scipy least_squares (TRF, bounded) vs published knots + target orbit",
+  "params": {
+   "vertical_rise_s": {
+    "value": 9.014139,
+    "bounds": [
+     4,
+     30
+    ],
+    "basis": "ASSUMPTION bound (F9 pitch-over time unpublished)"
+   },
+   "kick_deg": {
+    "value": 4.648405,
+    "bounds": [
+     0.2,
+     10
+    ],
+    "basis": "ASSUMPTION bound"
+   },
+   "tan0": {
+    "value": 0.49608,
+    "bounds": [
+     -2,
+     5
+    ],
+    "basis": "guidance law"
+   },
+   "tan_rate": {
+    "value": 0.001428,
+    "bounds": [
+     -0.05,
+     0.05
+    ],
+    "basis": "guidance law"
+   }
+  },
+  "fixed": {
+   "cd": 0.4,
+   "payload_kg": 2535.0
+  },
+  "knot_residuals": [
+   {
+    "event": "MECO (F9 family telemetry, Iridium NEXT-7, sampled at this flight's MECO)",
+    "t_pub": 135,
+    "t_sim": 135.0,
+    "alt_pub": 53.42,
+    "alt_sim": 66.36,
+    "rng_pub": 42.28,
+    "rng_sim": 61.0
+   },
+   {
+    "event": "SES-1 (F9 family telemetry)",
+    "t_pub": 146,
+    "t_sim": 146.0,
+    "alt_pub": 64.01,
+    "alt_sim": 79.3,
+    "rng_pub": 58.25,
+    "rng_sim": 79.4
+   },
+   {
+    "event": "Fairing sep (F9 family telemetry)",
+    "t_pub": 182,
+    "t_sim": 182.0,
+    "alt_pub": 95.94,
+    "alt_sim": 116.58,
+    "rng_pub": 118.25,
+    "rng_sim": 144.4
+   }
+  ],
+  "final": {
+   "alt_km": 236.0526295301281,
+   "fpa_deg": 0.8664376295685593,
+   "sma_err_km": 0.11291687460895627,
+   "mass_kg": 18887.6
+  },
+  "cost": 7.651075141470038,
+  "mass_budget": {
+   "stages": [
+    {
+     "name": "Stage 1 (9x Merlin 1D)",
+     "loaded_kg": 410900,
+     "burned_kg": 362994,
+     "residual_kg": 47906,
+     "dry_kg": 22200,
+     "flag": null
+    },
+    {
+     "name": "Stage 2 (1x Merlin Vacuum)",
+     "loaded_kg": 107500,
+     "burned_kg": 95147,
+     "residual_kg": 12353,
+     "dry_kg": 4000,
+     "flag": null
+    }
+   ],
+   "glow_kg": 549035
+  }
+ }
+}
