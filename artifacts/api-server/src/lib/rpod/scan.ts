@@ -2,7 +2,7 @@ import { currentPoolClient, db, poolDb, runWithDbClient } from "@workspace/db";
 import { rpodEvents, rpodEventMembers, obcSyncLog } from "@workspace/db/schema";
 import { sql, eq, and, inArray, lt, desc } from "drizzle-orm";
 import { logger } from "../logger";
-import { getLatestElsetsOrSkip, formatDbError, withAdvisoryLock, LOCK_RPOD_SCAN, ELSET_FUTURE_SLACK_MS, retryOnceOnTransient, retryTransientConnection, isTransientConnectionError, ensureAdvisoryLockClient, DB_CONNECT_RETRY_ATTEMPTS, DB_CONNECT_RETRY_DELAYS_MS, type LatestElset } from "../obc/tleArchive";
+import { getLatestElsetsOrSkip, formatDbError, withAdvisoryLock, LOCK_RPOD_SCAN, ELSET_FUTURE_SLACK_MS, retryOnceOnTransient, retryTransactionBegin, retryTransientConnection, isTransientConnectionError, ensureAdvisoryLockClient, DB_CONNECT_RETRY_ATTEMPTS, DB_CONNECT_RETRY_DELAYS_MS, type LatestElset } from "../obc/tleArchive";
 import { getSatcatFromStore } from "../obc/store";
 import {
   MAX_RPOD_SCAN_MS, RPOD_ALERT_TIMEOUT_MS, RPOD_POST_SCREEN_TAIL_MS, RPOD_POST_SCREEN_STOP_WAIT_MS,
@@ -1334,7 +1334,8 @@ export async function persistEvents(
 
     // Update + replace members in one transaction so a failed insert cannot
     // leave an active case with an empty member list (prod case 274).
-    const persisted = await db.transaction(async (tx) => {
+    // A connection lost on `begin` sent nothing, so that one case is re-sent.
+    const persisted = await retryTransactionBegin("rpod persist event", () => db.transaction(async (tx) => {
       let eventId: number;
       let inserted = false;
       let reopened = false;
@@ -1417,7 +1418,7 @@ export async function persistEvents(
       }
       await tx.insert(rpodEventMembers).values(memberStats.map((m) => ({ eventId, ...m }))).onConflictDoNothing();
       return { eventId, inserted, reopened, escalation };
-    });
+    }));
 
     const trackedEvent: TrackedRpodEvent = {
       eventId: persisted.eventId,

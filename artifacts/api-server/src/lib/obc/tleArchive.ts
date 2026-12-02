@@ -910,6 +910,51 @@ export async function retryOnceOnTransient<T>(
   }
 }
 
+/**
+ * True when drizzle's transaction `begin` was the query that failed on a
+ * dropped socket (live 2026-12-02 16:40Z: "[57P01] Failed query: begin <-
+ * terminating connection due to administrator command"). `begin` carries no
+ * writes, so nothing from that transaction reached the server and sending it
+ * again on a healthy connection cannot duplicate a row.
+ */
+export function isTransactionBeginConnectionFailure(err: unknown): boolean {
+  if (!isTransientConnectionError(err)) return false;
+  return /Failed query:\s*begin\b/i.test(formatDbError(err));
+}
+
+/**
+ * Run a drizzle transaction, sending it once more if the connection died
+ * on `begin`. A mid-transaction or commit failure is not retried here: the
+ * server may or may not have applied it, and the per-event write is not
+ * idempotent (see the "does not retry the per-event write transaction"
+ * guard in rpod-scan-resilience.test.ts). The lock socket that lost `begin`
+ * is failed so its session reconnects and reacquires the advisory lock;
+ * ensureAdvisoryLockClient then waits for that and rebinds `db`.
+ */
+export async function retryTransactionBegin<T>(
+  label: string,
+  run: () => Promise<T>,
+  delayMs: number = DB_CONNECT_RETRY_DELAY_MS,
+): Promise<T> {
+  await ensureAdvisoryLockClient();
+  const used = currentPoolClient();
+  try {
+    return await run();
+  } catch (err) {
+    if (!isTransactionBeginConnectionFailure(err)) throw err;
+    logger.warn(
+      { err: formatDbError(err), label },
+      "db: transaction begin lost its connection, retrying once",
+    );
+    // A terminated backend is gone even when pg has not flipped `_queryable`
+    // yet; failLockClient ignores a client that was already replaced.
+    if (used) failLockClient(used, err instanceof Error ? err : new Error(formatDbError(err)));
+    if (delayMs > 0) await new Promise((resolve) => setTimeout(resolve, delayMs));
+    await ensureAdvisoryLockClient();
+    return await run();
+  }
+}
+
 const pgDialect = new PgDialect();
 
 /** SQL text drizzle will send (params as `$n`) — for plan-shape tests. */

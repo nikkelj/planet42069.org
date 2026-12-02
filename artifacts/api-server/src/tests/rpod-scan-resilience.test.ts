@@ -55,7 +55,8 @@ import {
   archiveEpochBoundsSql, oldestArchiveProbeCutoff, ARCHIVE_OLDEST_PROBE_SLACK_MS, backfillHorizonMs,
   attachLatestElsetClientDeadline, latestElsetClientIsDead,
   LATEST_ELSETS_STATEMENT_TIMEOUT_MS, LATEST_ELSETS_CLIENT_TIMEOUT_MS,
-  isTransientConnectionError, retryOnceOnTransient, retryTransientConnection, DB_CONNECT_RETRY_DELAY_MS,
+  isTransientConnectionError, retryOnceOnTransient, retryTransientConnection,
+  retryTransactionBegin, isTransactionBeginConnectionFailure, DB_CONNECT_RETRY_DELAY_MS,
   DB_CONNECT_RETRY_ATTEMPTS, DB_CONNECT_RETRY_DELAYS_MS,
 } from "../lib/obc/tleArchive";
 import { backfillBatchSql } from "../lib/obc/latestElset";
@@ -528,6 +529,41 @@ async function main(): Promise<void> {
       "persist does not retry the per-event write transaction",
       !/retryOnceOnTransient\([\s\S]{0,80}db\.transaction/.test(scanSrc),
     );
+    check(
+      "persist re-sends the transaction only when begin lost its connection",
+      /retryTransactionBegin\("rpod persist event", \(\) => db\.transaction\(/.test(scanSrc),
+    );
+    {
+      const adminKill = Object.assign(new Error("terminating connection due to administrator command"), { code: "57P01" });
+      const beginErr = new Error("Failed query: begin\nparams: ", { cause: adminKill });
+      const updateErr = new Error("Failed query: update \"rpod_events\" set ...\nparams: ", { cause: adminKill });
+      check(
+        "live 2026-12-02 begin 57P01 is a begin connection failure",
+        isTransactionBeginConnectionFailure(beginErr),
+        formatDbError(beginErr),
+      );
+      check("a 57P01 on a later statement is not a begin failure", !isTransactionBeginConnectionFailure(updateErr));
+      check("a non-connection begin error is not retried", !isTransactionBeginConnectionFailure(new Error("Failed query: begin <- syntax error")));
+      let beginCalls = 0;
+      const recovered = await retryTransactionBegin("test begin", async () => {
+        beginCalls++;
+        if (beginCalls === 1) throw beginErr;
+        return "ok";
+      }, 0);
+      check("retryTransactionBegin re-sends once after a begin 57P01", recovered === "ok" && beginCalls === 2, `calls=${beginCalls}`);
+      let writeCalls = 0;
+      let writeThrew = false;
+      try {
+        await retryTransactionBegin("test write", async () => { writeCalls++; throw updateErr; }, 0);
+      } catch { writeThrew = true; }
+      check("retryTransactionBegin does not re-send a mid-transaction failure", writeThrew && writeCalls === 1, `calls=${writeCalls}`);
+      let twiceCalls = 0;
+      let twiceThrew = false;
+      try {
+        await retryTransactionBegin("test twice", async () => { twiceCalls++; throw beginErr; }, 0);
+      } catch { twiceThrew = true; }
+      check("a second begin failure surfaces after exactly one retry", twiceThrew && twiceCalls === 2, `calls=${twiceCalls}`);
+    }
     check(
       "satcat metadata load retries the catalog read",
       storeSrc.includes('retryOnceOnTransient("satcat metadata"'),
