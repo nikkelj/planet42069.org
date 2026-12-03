@@ -1,5 +1,6 @@
 import { sql, type SQL } from "drizzle-orm";
 import { db } from "@workspace/db";
+import { retryOnceOnTransient } from "../obc/tleArchive";
 import { argPerigeeRateDegPerDay, raanRateDegPerDay, semiMajorAxisKm } from "./screen";
 import type { Force } from "./force";
 
@@ -617,11 +618,19 @@ export async function loadStationKeepingSamples(
   // Default path is the hourly scan's lock client. SET LOCAL dies with the
   // transaction, so a cancelled seek cannot leave statement_timeout on the
   // session that still has to persist.
-  return db.transaction(async (tx) => {
+  //
+  // This runs right after SGP4, the longest idle stretch for the lock socket.
+  // It used to send `begin` on whatever client `db` was bound to: a socket that
+  // died (or was already replaced) during SGP4 failed the whole hour with
+  // "Failed query: begin <- Client has encountered a connection error and is
+  // not queryable" (live 2026-12-03 15:49Z). retryOnceOnTransient first waits
+  // for / rebinds the live lock client, and re-sends once. The transaction only
+  // reads, so a second send cannot duplicate anything.
+  return retryOnceOnTransient("station-keeping history", () => db.transaction(async (tx) => {
     await tx.execute(sql.raw(`SET LOCAL statement_timeout = ${STATION_KEEPING_HISTORY_TIMEOUT_MS}`));
     await tx.execute(sql.raw("SET LOCAL max_parallel_workers_per_gather = 0"));
     return samplesFromRows(asRows(await tx.execute(query)));
-  });
+  }));
 }
 
 /**
