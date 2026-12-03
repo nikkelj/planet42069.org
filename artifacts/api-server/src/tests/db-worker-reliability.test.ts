@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { EventEmitter } from "node:events";
 import { setTimeout as delay } from "node:timers/promises";
 import { createWorkerGuard } from "../lib/obc/workerGuard";
-import { activeLockClient, runLockedSession, waitForLockRecovery, type LockClient } from "../lib/obc/advisorySession";
+import { activeLockClient, failLockClient, runLockedSession, waitForLockRecovery, type LockClient } from "../lib/obc/advisorySession";
 
 // Production heartbeats are deliberately unref'd; keep this standalone test
 // process alive while awaiting injected heartbeat activity.
@@ -318,6 +318,54 @@ class FakeClient extends EventEmitter implements LockClient {
   assert.equal(second.destroyed, false, "replacement stays checked out for the scan");
   assert.ok(second.queries.some((q) => q.includes("obc_latest_elset")));
   assert.ok(!first.queries.some((q) => q.includes("obc_latest_elset")), "dead client was not queried");
+}
+{
+  // A reconnect that dies on a handshake timeout must not doom every later
+  // retry: the next failLockClient on the dead client dials a fresh socket.
+  const first = new FakeClient();
+  const second = new FakeClient();
+  let attempts = 0;
+  await runLockedSession(first, 421072, async () => {
+    first.dead = true;
+    first._queryable = false;
+    first.emit("error", new Error("Connection terminated unexpectedly"));
+    await assert.rejects(waitForLockRecovery(first), /connection timeout/);
+    assert.equal(activeLockClient(first), first, "no replacement yet");
+    failLockClient(first, new Error("Client has encountered a connection error and is not queryable"));
+    await waitForLockRecovery(first);
+    assert.equal(activeLockClient(first), second, "second round dialed a fresh connection");
+    await activeLockClient(first).query({ text: "select 1 from obc_latest_elset", query_timeout: 10_000 });
+  }, () => {}, 20_000, {
+    connect: async () => {
+      attempts++;
+      if (attempts === 1) throw new Error("Connection terminated due to connection timeout");
+      return second;
+    },
+    onSwap: () => {},
+  });
+  assert.equal(attempts, 2);
+  assert.equal(first.destroyed, true, "dead client is discarded");
+  assert.equal(second.destroyed, false);
+  assert.ok(!first.queries.some((q) => q.includes("obc_latest_elset")), "dead client was not queried");
+}
+{
+  // Lock held elsewhere is terminal: a second failLockClient must not dial again.
+  const first = new FakeClient();
+  const second = new FakeClient();
+  second.locked = false;
+  let attempts = 0;
+  await assert.rejects(runLockedSession(first, 421072, async () => {
+    first.dead = true;
+    first._queryable = false;
+    first.emit("error", new Error("Connection terminated unexpectedly"));
+    await assert.rejects(waitForLockRecovery(first), /could not be reacquired/);
+    failLockClient(first, new Error("Client has encountered a connection error and is not queryable"));
+    await assert.rejects(waitForLockRecovery(first), /could not be reacquired/);
+  }, () => {}, 20_000, {
+    connect: async () => { attempts++; return second; },
+    onSwap: () => {},
+  }), /could not be reacquired/);
+  assert.equal(attempts, 1, "no second dial when another instance holds the lock");
 }
 console.log("DB worker reliability: all fault-injection checks passed");
 clearTimeout(watchdog);

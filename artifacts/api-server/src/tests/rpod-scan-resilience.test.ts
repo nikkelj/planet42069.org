@@ -564,6 +564,17 @@ async function main(): Promise<void> {
       } catch { twiceThrew = true; }
       check("a second begin failure surfaces after exactly one retry", twiceThrew && twiceCalls === 2, `calls=${twiceCalls}`);
     }
+    {
+      const skSrc = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../lib/rpod/stationKeeping.ts"), "utf8");
+      check(
+        "station-keeping history transaction waits for the live lock client and retries (read-only)",
+        /retryOnceOnTransient\("station-keeping history", \(\) => db\.transaction\(/.test(skSrc),
+      );
+      check(
+        "lock reconnect handshake retries more than once",
+        /connectReplacementClient\(label: string\)[\s\S]{0,700}retryTransientConnection\([\s\S]{0,200}pool\.connect\(\)/.test(tleSrc),
+      );
+    }
     check(
       "satcat metadata load retries the catalog read",
       storeSrc.includes('retryOnceOnTransient("satcat metadata"'),

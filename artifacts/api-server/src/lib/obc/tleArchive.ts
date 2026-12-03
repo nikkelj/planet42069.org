@@ -209,21 +209,15 @@ export async function withAdvisoryLock(
  * that waits on this recovery and would deadlock.
  */
 async function connectReplacementClient(label: string): Promise<DbPoolClient> {
-  let last: unknown;
-  for (let attempt = 1; attempt <= 2; attempt++) {
-    try {
-      return await pool.connect();
-    } catch (err) {
-      last = err;
-      if (attempt >= 2 || !isTransientConnectionError(err)) throw err;
-      logger.warn(
-        { err: formatDbError(err), label, attempt },
-        "db: advisory reconnect handshake failed, retrying once",
-      );
-      await new Promise((resolve) => setTimeout(resolve, DB_CONNECT_RETRY_DELAY_MS));
-    }
-  }
-  throw last instanceof Error ? last : new Error(String(last));
+  // Two 10s handshakes were not enough to ride out a Neon restart (live
+  // 2026-12-03 15:49Z: reconnect failed after ~25s, then every later retry
+  // hit the same dead lock client). Four attempts, 1s / 2s / 4s apart.
+  return await retryTransientConnection(
+    `${label} lock reconnect`,
+    () => pool.connect(),
+    4,
+    DB_CONNECT_RETRY_DELAYS_MS,
+  );
 }
 
 /**

@@ -30,6 +30,12 @@ export const LOCK_LOST_REACQUIRE_FAILED =
 
 /** One scan can survive a few proxy drops. After this, the hour fails and the scheduler retries. */
 const MAX_LOCK_RECONNECTS = 5;
+/**
+ * A reconnect that dies on a connect/handshake error is tried again the next
+ * time the scan finds its socket dead (up to this many failed rounds per hour).
+ * "Lock held by another instance" is never retried.
+ */
+const MAX_LOCK_RECOVER_FAILURES = 4;
 
 interface Session {
   key: number;
@@ -38,6 +44,10 @@ interface Session {
   locked: boolean;
   closing: boolean;
   reconnects: number;
+  /** Reconnect rounds that failed on connect/handshake/query. */
+  recoverFailures: number;
+  /** Set only when the last round failed transiently, so the next lose() may try again. */
+  retryRecovery?: boolean;
   heartbeatMs: number;
   reconnect?: LockReconnect;
   onLoss: (err: Error) => void;
@@ -125,12 +135,29 @@ function lose(session: Session, err: Error): void {
     session.connectionBroken ??= err;
     return;
   }
-  if (session.connectionBroken) return;
+  if (session.connectionBroken) {
+    // The last reconnect died before it had a socket (handshake timeout while
+    // the database was restarting). The scan still holds the dead client and
+    // asks again from ensureAdvisoryLockClient / retryTransactionBegin. Dial a
+    // fresh connection instead of failing every later retry on the same
+    // "not queryable" client.
+    if (session.retryRecovery && !session.recovering) {
+      session.retryRecovery = false;
+      session.connectionBroken = err;
+      startRecovery(session);
+    }
+    return;
+  }
   session.connectionBroken = err;
   session.onLoss(err);
   stopHeartbeat(session);
+  startRecovery(session);
+}
+
+function startRecovery(session: Session): void {
   if (!session.reconnect || !session.locked) return;
   if (session.reconnects >= MAX_LOCK_RECONNECTS) return;
+  if (session.recoverFailures >= MAX_LOCK_RECOVER_FAILURES) return;
   if (session.recovering) return;
   session.recovering = recover(session).finally(() => {
     session.recovering = undefined;
@@ -165,6 +192,8 @@ async function recover(session: Session): Promise<void> {
       try { next.release(true); } catch { /* socket already gone */ }
     }
     session.connectionBroken = asError(err);
+    session.recoverFailures++;
+    session.retryRecovery = true;
   }
 }
 
@@ -265,6 +294,7 @@ export async function runLockedSession(
     locked: false,
     closing: false,
     reconnects: 0,
+    recoverFailures: 0,
     heartbeatMs,
     reconnect,
     onLoss,
