@@ -1,0 +1,249 @@
+{
+ "slug": "oneweb-21-2026-12-06",
+ "title": "Falcon 9 OneWeb 21 (SLC-4E)",
+ "vehicle": "falcon9",
+ "t0_utc": "2026-12-06T15:54:00Z",
+ "pad": {
+  "lat": 34.632,
+  "lon": -120.611,
+  "alt_m": 0,
+  "src": "https://ll.thespacedevs.com/2.3.0/launches/b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c/ (SLC-4E, Vandenberg SFB). Elevation not on the LL2 record; 0 m is an ASSUMPTION."
+ },
+ "azimuth_deg": {
+  "value": 178.45,
+  "derived": "Great-circle bearing from the LL2 SLC-4E pad (34.632N 120.611W) to the midpoint of the far (south) edge of USCG LNM 59369 Hazard Area B ('Space X, OneWeb5 Launch Operations', 06 Dec 1544Z-1648Z primary, backups to 12 Dec). Far-edge vertices 29.38333N 120.31667W and 29.5N 120.58333W; midpoint 29.44167N 120.45W, bearing 178.450 deg, ~577 km. FAA NOTAM ZLA 12/069 (= ZAK 12/065) 'ONEWEB 5 26-78' Area B has the same far edge (292300N1201900W / 293000N1203500W), bearing 178.450 deg. Non-rotating inclination from this azimuth at the pad latitude is 88.72 deg (OneWeb planes ~87.9 deg; OneWeb 20 catalogued 86.5 deg per padside/McDowell); not retuned.",
+  "src": "https://space-notices.com/notice/lnm-59369"
+ },
+ "payload_kg": {
+  "value": 4800,
+  "assumption": "Fixed, not fitted. 32 satellites (LL2 b0dc988c mission text 'A batch of 32 satellites') x ~150 kg (LL2 'around 150 kg each', a Gen-1 constellation figure; the mass of the new Airbus-built satellites is unpublished) = 4,800 kg. Dispenser NOT included (unpublished). ASSUMPTION."
+ },
+ "target": {
+  "insertion_alt_km": {
+   "value": 208.5,
+   "derived": "ASSUMED 200 x 600 km SECO-1 transfer orbit with SES-2 (T+50:58, SpaceX) at apogee: coast SECO-1 T+8:08 -> SES-2 = 2570 s vs half-period 2777 s puts SECO-1 207 s after perigee, true anomaly 14.2 deg, r - 6378.137 = 205.8 km, FPA +0.404 deg; geodetic altitude ~208.5 km at the ~21N insertion latitude (+2.7 km local-radius correction, approximate). 200 km perigee is an ASSUMPTION."
+  },
+  "apoapsis_alt_km": {
+   "value": 600,
+   "assumption": "BORROWED: OneWeb 20 (Falcon 9, SLC-4E, Oct 2024) early catalogued orbit 598 x 603 km, 86.5 deg (https://padside.space/launch/oneweb-20-falcon-9-525ed290, data J. McDowell). Not a OneWeb 21 source."
+  },
+  "sma_km": {
+   "value": 6778.137,
+   "derived": "(6378.137+200 + 6378.137+600)/2 for the ASSUMED 200 x 600 km transfer orbit"
+  },
+  "fpa_deg": {
+   "value": 0.404,
+   "derived": "flight-path angle at true anomaly 14.2 deg on the ASSUMED 200 x 600 km transfer (see insertion_alt_km)"
+  },
+  "cutoff": "energy",
+  "sma_sigma_km": 2,
+  "altitude_reference": "equatorial-radius (r - 6378.137 km) for SMA; insertion altitude residual uses geodetic altitude"
+ },
+ "header_notes": [
+  "ILLUSTRATIVE. PRE-FLIGHT. OneWeb 21 (32 Eutelsat OneWeb satellites per LL2), Falcon 9 B1095 (LL2), SLC-4E, booster RTLS to LZ-4 (SpaceX). T0 = 2026-12-06T15:54:00Z (Sun 6 Dec 7:54 a.m. PST): SpaceX oneweblaunch21 'Sunday, December 6 at 7:54 a.m. PT' (backup Mon 7 Dec 7:50 a.m. PT); LL2 b0dc988c Go, NET 15:54Z, instantaneous. FAA ops advisory 'SPACEX ONEWEB 5' primary 12/06 1544Z-1648Z; LNM 59369 / NOTAM ZLA 12/069, 12/071 from 1544Z. Not a liftoff.",
+  "Event times from SpaceX's OneWeb Launch 21 timeline: MECO 2:12, sep 2:16, SES-1 2:24, fairing 2:58, SECO-1 8:08, SES-2 50:58, SECO-2 51:02, OneWeb deployment begins 55:10, complete 1:29:00.",
+  "Orbit: ASSUMED 200 x 600 km SECO-1 transfer target (600 km apogee BORROWED from OneWeb 20's early catalogued 598 x 603 km); the sim reaches 166.4 x 548.8 km at the published SECO-1 time with the fixed 4.8 t payload, and the 4 s SES-2 burn (thrust solved) circularizes at that 548.8 km apogee. Stage-2 disposal per NOTAM FAJO A4732/26 (06 Dec 1800Z-1853Z, 37-60S 20-25E) not modelled."
+ ],
+ "final_cutoff_s": {
+  "value": 488,
+  "src": "https://www.spacex.com/launches/oneweblaunch21 SECO-1 T+00:08:08"
+ },
+ "knots": [
+  {
+   "event": "MECO (F9 family telemetry, Iridium NEXT-7, sampled at this flight's MECO)",
+   "t_s": 132,
+   "alt_km": 50.77,
+   "range_km": 38.62,
+   "alt_sigma_km": 8,
+   "range_sigma_km": 25,
+   "src": "https://github.com/shahar603/Telemetry-Data/tree/master/Iridium%20NEXT%207 loft interpolated at T+132 s (SpaceX oneweblaunch21 MECO 2:12). FAMILY stand-in; that flight's MECO was T+146 s."
+  },
+  {
+   "event": "SES-1 (F9 family telemetry)",
+   "t_s": 144,
+   "alt_km": 62.04,
+   "range_km": 55.15,
+   "alt_sigma_km": 8,
+   "range_sigma_km": 25,
+   "src": "same loft at T+144 s (SpaceX SES-1 2:24)"
+  },
+  {
+   "event": "Fairing sep (F9 family telemetry)",
+   "t_s": 178,
+   "alt_km": 92.75,
+   "range_km": 111.2,
+   "alt_sigma_km": 8,
+   "range_sigma_km": 25,
+   "src": "same loft at T+178 s (SpaceX fairing 2:58)"
+  }
+ ],
+ "post_cutoff": {
+  "drag": {
+   "cd": {
+    "value": 0.4,
+    "assumption": "same Cd as the ascent (fixed 0.4)"
+   },
+   "area_m2": {
+    "value": 10.75,
+    "derived": "pi*(3.7 m/2)^2, Falcon 9 diameter (vehicle config)"
+   }
+  },
+  "burns": [
+   {
+    "name": "SES-2/SECO-2 (MVac restart)",
+    "t_ign_s": {
+     "value": 3058,
+     "src": "https://www.spacex.com/launches/oneweblaunch21 SES-2 T+00:50:58"
+    },
+    "duration_s": {
+     "value": 4,
+     "src": "https://www.spacex.com/launches/oneweblaunch21 SECO-2 T+00:51:02 (SES-2 to SECO-2)"
+    },
+    "thrust_N": null,
+    "isp_s": {
+     "value": 348,
+     "src": "https://en.wikipedia.org/wiki/Falcon_9#Specifications"
+    },
+    "target_perigee_km": {
+     "value": 548.8,
+     "derived": "Osculating apogee of the SIMULATED SECO-1 orbit (166.4 x 548.8 km at SES-2; sim reached SECO-1 38.4 km short in SMA of the ASSUMED 200 x 600 km transfer). SES-2 (T+50:58) falls at that apogee in the sim (r - 6378.137 = 548.7 km), so the 4 s burn is solved to circularize there. The BORROWED 600 km (OneWeb 20) is not reached: residual -51 km. Thrust solved because the MVac throttle setting is unpublished."
+    },
+    "basis": "timing from SpaceX oneweblaunch21 timeline (SES-2 50:58, SECO-2 51:02); thrust solved so the 4 s burn circularizes at the simulated SECO-1 apogee (548.8 km)."
+   }
+  ],
+  "deploy": {
+   "t_s": {
+    "value": 3310,
+    "src": "https://www.spacex.com/launches/oneweblaunch21 Deployment of OneWeb satellites begins T+00:55:10"
+   },
+   "src": "https://www.spacex.com/launches/oneweblaunch21 Deployment of OneWeb satellites begins T+00:55:10",
+   "label": "OneWeb deployment begins",
+   "note": "File ends at the first deploy. SpaceX lists deployment complete at T+1:29:00; individual separations are not modelled."
+  },
+  "notes": [
+   "Perigee/apogee are osculating (r - 6378.137 km)."
+  ]
+ },
+ "fairing_jettison_s": {
+  "value": 178,
+  "src": "https://www.spacex.com/launches/oneweblaunch21 fairing separation T+00:02:58"
+ },
+ "stage_event_overrides": {
+  "0": {
+   "cutoff_s": {
+    "value": 132,
+    "src": "https://www.spacex.com/launches/oneweblaunch21 MECO T+00:02:12"
+   },
+   "separation_s": {
+    "value": 136,
+    "src": "https://www.spacex.com/launches/oneweblaunch21 stage separation T+00:02:16"
+   }
+  },
+  "1": {
+   "ignition_s": {
+    "value": 144,
+    "src": "https://www.spacex.com/launches/oneweblaunch21 SES-1 T+00:02:24"
+   }
+  }
+ },
+ "t0_note": "PRE-FLIGHT. T0 = 2026-12-06T15:54:00Z (SpaceX oneweblaunch21 7:54 a.m. PT; LL2 NET 15:54Z, instantaneous). Not a liftoff.",
+ "fitted": {
+  "status": "FITTED",
+  "method": "scipy least_squares (TRF, bounded) vs published knots + target orbit",
+  "params": {
+   "vertical_rise_s": {
+    "value": 9.935381,
+    "bounds": [
+     4,
+     30
+    ],
+    "basis": "ASSUMPTION bound (F9 pitch-over time unpublished)"
+   },
+   "kick_deg": {
+    "value": 4.683903,
+    "bounds": [
+     0.2,
+     10
+    ],
+    "basis": "ASSUMPTION bound"
+   },
+   "tan0": {
+    "value": 0.736843,
+    "bounds": [
+     -2,
+     5
+    ],
+    "basis": "guidance law"
+   },
+   "tan_rate": {
+    "value": 0.002147,
+    "bounds": [
+     -0.05,
+     0.05
+    ],
+    "basis": "guidance law"
+   }
+  },
+  "fixed": {
+   "cd": 0.4,
+   "payload_kg": 4800.0
+  },
+  "knot_residuals": [
+   {
+    "event": "MECO (F9 family telemetry, Iridium NEXT-7, sampled at this flight's MECO)",
+    "t_pub": 132,
+    "t_sim": 132.0,
+    "alt_pub": 50.77,
+    "alt_sim": 56.03,
+    "rng_pub": 38.62,
+    "rng_sim": 63.3
+   },
+   {
+    "event": "SES-1 (F9 family telemetry)",
+    "t_pub": 144,
+    "t_sim": 144.0,
+    "alt_pub": 62.04,
+    "alt_sim": 66.9,
+    "rng_pub": 55.15,
+    "rng_sim": 84.5
+   },
+   {
+    "event": "Fairing sep (F9 family telemetry)",
+    "t_pub": 178,
+    "t_sim": 178.0,
+    "alt_pub": 92.75,
+    "alt_sim": 93.45,
+    "rng_pub": 111.2,
+    "rng_sim": 147.9
+   }
+  ],
+  "final": {
+   "alt_km": 178.89756098448206,
+   "fpa_deg": 0.3758529215256052,
+   "sma_err_km": -38.365883831245824,
+   "mass_kg": 17415.7
+  },
+  "cost": 624.9617210031394,
+  "mass_budget": {
+   "stages": [
+    {
+     "name": "Stage 1 (9x Merlin 1D)",
+     "loaded_kg": 410900,
+     "burned_kg": 354928,
+     "residual_kg": 55972,
+     "dry_kg": 22200,
+     "flag": null
+    },
+    {
+     "name": "Stage 2 (1x Merlin Vacuum)",
+     "loaded_kg": 107500,
+     "burned_kg": 98884,
+     "residual_kg": 8616,
+     "dry_kg": 4000,
+     "flag": null
+    }
+   ],
+   "glow_kg": 551300
+  }
+ }
+}

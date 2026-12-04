@@ -2,7 +2,7 @@
  "slug": "nrol-132-2026-12-02",
  "title": "Falcon 9 NROL-132 (SLC-4E)",
  "vehicle": "falcon9",
- "t0_utc": "2026-12-04T20:02:00Z",
+ "t0_utc": "2026-12-04T20:17:56Z",
  "pad": {
   "lat": 34.632,
   "lon": -120.611,
@@ -33,6 +33,7 @@
   "altitude_reference": "equatorial-radius (r - 6378.137 km) for SMA; insertion altitude residual uses geodetic altitude"
  },
  "header_notes": [
+  "RETIMED 2026-12-04 (board): T0 moved 2026-12-04T20:02:00Z -> 2026-12-04T20:17:56Z (+956 s) = LL2 5591cfa3 NET (Go, window 20:02-23:02Z, last_updated 2026-12-04T14:48:31Z). SOURCE CONFLICT: SpaceX's launches page tile shows no date/time for NROL-132 (content API tile still carries the stale 2026-12-02 15:30); the SpaceX nrol132 mission text still says the three-hour window opens 12:02 p.m. PT Fri 4 Dec (20:02Z). LL2's 20:17:56Z lies inside that window and inside the FAA 2002Z-2345Z advisory. Not a liftoff.",
   "ILLUSTRATIVE. PRE-FLIGHT. NROL-132, Falcon 9 (B1088, 21st flight per LL2), SLC-4E, booster landing on OCISLY. T0 = window open 2026-12-04T20:02:00Z (Fri 4 Dec 12:02 p.m. PST). SpaceX nrol132: three-hour window opens 12:02 p.m. PT Fri 4 Dec, backup Sat 5 Dec 11:48 a.m. PT. LL2 5591cfa3 Go, NET 20:02Z, window 20:02-23:02Z, last_updated 2026-12-02T02:57:26Z. FAA ops advisory primary 12/04 2002Z-2345Z, backup 12/05 1948Z-2331Z. NAVAREA XII 847/26 Area A (alternates to 08 Dec) / USCG LNM 59333 Area A 04 Dec 2002Z-2325Z. Not a liftoff.",
   "Timeline (SpaceX nrol132, published by 2026-12-02): Max-Q 1:07, MECO 2:26, stage sep 2:30, SES-1 2:36, fairing 2:56, entry burn 6:05-6:27, landing burn 8:01, OCISLY landing 8:23. No SECO, restart or deploy published. SECO-1 T+8:39 is BORROWED (sl-15-16 via USSF-380). Orbit 310 x 425 km BORROWED from prior NRO proliferated batches. Payload classified; no satellite count used.",
   "Debris notices tied to NROL-132 (space-notices): NOTAM NTTT A1563/26 space-debris return 04 Dec 2149Z-0127Z (Tahiti FIR, 27-30S 120-122.7W; replaces A1538/26 for the new dates), SCIZ W4202/26, HYDROPAC 3503/26. Not used for the ascent; they indicate a second-stage disposal ~1.8 h after window open."
@@ -108,7 +109,7 @@
    }
   }
  },
- "t0_note": "PRE-FLIGHT. T0 = window open 2026-12-04T20:02:00Z (Fri 4 Dec 12:02 p.m. PST); SpaceX nrol132 and LL2 5591cfa3 (Go). Not a liftoff.",
+ "t0_note": "PRE-FLIGHT. T0 = 2026-12-04T20:17:56Z (Fri 4 Dec 12:17:56 p.m. PST), LL2 5591cfa3 NET (Go); SpaceX launches page shows no time (mission text: window opens 12:02 p.m. PT). Not a liftoff.",
  "fitted": {
   "status": "FITTED",
   "method": "scipy least_squares (TRF, bounded) vs published knots + target orbit",
@@ -216,6 +217,7 @@
   }
  },
  "retime_log": [
+  "RETIMED 2026-12-04 (board): T0 moved 2026-12-04T20:02:00Z -> 2026-12-04T20:17:56Z (+956 s) = LL2 5591cfa3 NET (Go, window 20:02-23:02Z, last_updated 2026-12-04T14:48:31Z). SOURCE CONFLICT: SpaceX's launches page tile shows no date/time for NROL-132 (content API tile still carries the stale 2026-12-02 15:30); the SpaceX nrol132 mission text still says the three-hour window opens 12:02 p.m. PT Fri 4 Dec (20:02Z). LL2's 20:17:56Z lies inside that window and inside the FAA 2002Z-2345Z advisory. Not a liftoff.",
   "RETIMED 2026-12-02 (board): NROL-132 moved to Fri 4 Dec. SpaceX https://www.spacex.com/launches/nrol132 : three-hour window opens 12:02 p.m. PT Fri 4 Dec (20:02-23:02Z), backup Sat 5 Dec 11:48 a.m. PT. LL2 5591cfa3 Go, NET 2026-12-04T20:02:00Z, window_end 23:02Z (last_updated 2026-12-02T02:57:26Z). FAA ops advisory primary 12/04 2002Z-2345Z, backup 12/05 1948Z-2331Z (revised 12/02 15:06Z). T0 = window open 2026-12-04T20:02:00Z (Fri 4 Dec 12:02 p.m. PST). utc shifted by +171120 s; ECEF geometry unchanged (azimuth source NAVAREA XII 847/26 Area A has alternates through 08 Dec; USCG LNM 59333 lists the same Area A for 04 Dec 2002Z-2325Z). SpaceX now publishes an NROL-132 timeline (MECO 2:26, sep 2:30, SES-1 2:36, fairing 2:56); the family loft rows are unchanged. Not a liftoff. Sim RE-RUN with the NROL-132 timeline (sep 150 s, fairing 176 s replace the borrowed USSF-380 149 s / 177 s)."
  ]
 }
