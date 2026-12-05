@@ -243,7 +243,9 @@ function stopHeartbeat(session: Session): void {
  */
 function heartbeatFailureIsFatal(client: LockClient, err: Error): boolean {
   if (client._queryable === false) return true;
-  return /not queryable|connection terminated|terminating connection|ECONNRESET|ECONNREFUSED|EPIPE|socket hang up|\b57P01\b/i.test(err.message);
+  const code = (err as Error & { code?: string }).code ?? "";
+  if (/^(57P01|57P02|57P03|08006|08003)$/.test(code)) return true;
+  return /not queryable|connection terminated|terminating connection|ECONNRESET|ECONNREFUSED|EPIPE|socket hang up|\b57P0[123]\b|\b0800[36]\b/i.test(err.message);
 }
 
 function startHeartbeat(session: Session, gen: number): void {

@@ -26,8 +26,9 @@
  *  - a failed latest-elset fetch skips/logs instead of aborting doScan
  *  - a pg-pool handshake abort ("Connection terminated due to connection
  *    timeout <- Connection terminated unexpectedly", live 2026-10-14) is
- *    retried once on lock checkout and on idempotent reads, and is not a
- *    statement-timeout retry
+ *    retried with backoff on a fresh connection for lock checkout/acquire
+ *    (including a raw 57P01 on pg_try_advisory_lock) and on idempotent
+ *    reads, and is not a statement-timeout retry
  *  - the rpod-scan sync-log insert and the freshness read retry that same
  *    class (and SQLSTATE 57P01) enough times to ride out a brief flap, then
  *    throw the original error once those attempts are exhausted
@@ -55,7 +56,7 @@ import {
   archiveEpochBoundsSql, oldestArchiveProbeCutoff, ARCHIVE_OLDEST_PROBE_SLACK_MS, backfillHorizonMs,
   attachLatestElsetClientDeadline, latestElsetClientIsDead,
   LATEST_ELSETS_STATEMENT_TIMEOUT_MS, LATEST_ELSETS_CLIENT_TIMEOUT_MS,
-  isTransientConnectionError, retryOnceOnTransient, retryTransientConnection,
+  isTransientConnectionError, shouldRetryLockCheckout, retryOnceOnTransient, retryTransientConnection,
   retryTransactionBegin, isTransactionBeginConnectionFailure, DB_CONNECT_RETRY_DELAY_MS,
   DB_CONNECT_RETRY_ATTEMPTS, DB_CONNECT_RETRY_DELAYS_MS,
 } from "../lib/obc/tleArchive";
@@ -472,8 +473,15 @@ async function main(): Promise<void> {
     const scanSrc = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../lib/rpod/scan.ts"), "utf8");
     const storeSrc = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../lib/obc/store.ts"), "utf8");
     check(
-      "advisory-lock checkout retries pool.connect once",
-      /retryOnceOnTransient\(`\$\{label\} connect`, \(\) => pool\.connect\(\)\)/.test(tleSrc),
+      "advisory-lock checkout retries a transient connect/acquire failure on a fresh connection",
+      /lock checkout lost its connection, retrying on a fresh connection/.test(tleSrc)
+        && /shouldRetryLockCheckout\(err, workStarted\)/.test(tleSrc)
+        && /workStarted = true/.test(tleSrc)
+        && tleSrc.includes("DB_CONNECT_RETRY_ATTEMPTS"),
+    );
+    check(
+      "a lock checkout retry does not rerun work that already started",
+      /export function shouldRetryLockCheckout/.test(tleSrc),
     );
     check(
       "scan queries reuse the advisory-lock client",
@@ -606,6 +614,28 @@ async function main(): Promise<void> {
     wrappedAdmin.cause = admin;
     check("SQLSTATE 57P01 admin shutdown is a transient connection error", isTransientConnectionError(admin));
     check("drizzle-wrapped 57P01 is a transient connection error", isTransientConnectionError(wrappedAdmin));
+    check(
+      "live 2026-12-05 lastScanError string is a raw 57P01 admin shutdown",
+      formatDbError(admin) === "[57P01] terminating connection due to administrator command"
+        && isTransientConnectionError(admin),
+      formatDbError(admin),
+    );
+    for (const code of ["57P02", "57P03", "08006", "08003"] as const) {
+      const row = Object.assign(new Error("connection failure"), { code });
+      check(`SQLSTATE ${code} is a transient connection error`, isTransientConnectionError(row), code);
+    }
+    check(
+      "lock checkout retries a raw 57P01 before work starts",
+      shouldRetryLockCheckout(admin, false) === true,
+    );
+    check(
+      "lock checkout does not rerun the hour after work has started",
+      shouldRetryLockCheckout(admin, true) === false,
+    );
+    check(
+      "a non-transient lock acquire error is not retried",
+      shouldRetryLockCheckout(new Error("syntax error at or near \"LOCK\""), false) === false,
+    );
     const statement = new Error("canceling statement due to statement timeout");
     (statement as Error & { code: string }).code = "57014";
     check("statement timeout stays non-transient under the multi-attempt helper", isTransientConnectionError(statement) === false);
@@ -798,6 +828,11 @@ async function main(): Promise<void> {
     check(
       "pool connectionTimeoutMillis stays a 10s handshake cap",
       /connectionTimeoutMillis:\s*10_000/.test(dbSrc),
+    );
+    check(
+      "pool error handler logs idle-client deaths so they do not crash the process",
+      /pool\.on\(\s*"error"/.test(dbSrc)
+        && /idle client error \(recovering\)/.test(dbSrc),
     );
   }
 
