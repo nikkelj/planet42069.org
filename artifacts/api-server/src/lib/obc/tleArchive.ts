@@ -180,28 +180,58 @@ export async function withAdvisoryLock(
   // has to dial (no idle client) wraps the same error as
   // "Failed query: … <- Connection terminated due to connection timeout".
   // That is the 2026-10-21 rpod_events failure: the scan had retired every
-  // pooled client during SGP4, then persist dialed. One retry on the lock
-  // checkout: the scan has not started, and a second dial usually lands.
-  // The scan's own queries reuse this client instead of dialing again.
-  const client = await retryOnceOnTransient(`${label} connect`, () => pool.connect());
-  // The scan holds this socket across SGP4. pg 8.20 sets `_queryable` false
-  // only after the socket errors (`Client._handleErrorEvent`). The next
-  // query never reaches the server: "Client has encountered a connection
-  // error and is not queryable", and a retry on that same client fails
-  // again — that is the 22:56Z lastScanError. A heartbeat "Query read
-  // timeout" does not clear `_queryable` and must not drop the session:
-  // this backend still holds the advisory lock. When the socket really
-  // dies, reacquire the lock on a new connection and rebind `db`.
-  const ran = await runLockedSession(client, key, () => fn(client), (err) => {
-    logger.error({ err: String(err), label }, "db: advisory lock session lost; discarding connection");
-  }, 20_000, {
-    connect: () => connectReplacementClient(label),
-    onSwap: (next) => {
-      rebindDbClient(next as DbPoolClient);
-      logger.warn({ label }, "db: reacquired advisory lock on a new connection");
-    },
-  });
-  if (!ran) logger.info(`${label}: another instance holds the lock, skipping run`);
+  // pooled client during SGP4, then persist dialed.
+  //
+  // Live 2026-12-05 16:57Z lastScanError was exactly
+  // "[57P01] terminating connection due to administrator command" — a raw
+  // pg error from pg_try_advisory_lock (or the client 'error' event) after
+  // Neon/Replit killed the backend, with no drizzle "Failed query:" wrap.
+  // One retryOnceOnTransient on pool.connect() did not cover a 57P01 on the
+  // lock acquire itself, so the hour failed immediately and waited on the
+  // 5/10-minute scheduler retry. Checkout and acquire now share the same
+  // multi-attempt backoff as a lock reconnect, always on a fresh socket.
+  // Once fn() has started, this loop does not rerun the hour.
+  const attempts = DB_CONNECT_RETRY_ATTEMPTS;
+  const delaysMs = DB_CONNECT_RETRY_DELAYS_MS;
+  let lastErr: unknown;
+  for (let attempt = 1; attempt <= attempts; attempt++) {
+    let workStarted = false;
+    try {
+      const client = await pool.connect();
+      // The scan holds this socket across SGP4. pg 8.20 sets `_queryable` false
+      // only after the socket errors (`Client._handleErrorEvent`). The next
+      // query never reaches the server: "Client has encountered a connection
+      // error and is not queryable", and a retry on that same client fails
+      // again — that is the 22:56Z lastScanError. A heartbeat "Query read
+      // timeout" does not clear `_queryable` and must not drop the session:
+      // this backend still holds the advisory lock. When the socket really
+      // dies, reacquire the lock on a new connection and rebind `db`.
+      const ran = await runLockedSession(client, key, () => {
+        workStarted = true;
+        return fn(client);
+      }, (err) => {
+        logger.error({ err: String(err), label }, "db: advisory lock session lost; discarding connection");
+      }, 20_000, {
+        connect: () => connectReplacementClient(label),
+        onSwap: (next) => {
+          rebindDbClient(next as DbPoolClient);
+          logger.warn({ label }, "db: reacquired advisory lock on a new connection");
+        },
+      });
+      if (!ran) logger.info(`${label}: another instance holds the lock, skipping run`);
+      return;
+    } catch (err) {
+      lastErr = err;
+      if (attempt >= attempts || !shouldRetryLockCheckout(err, workStarted)) throw err;
+      const delayMs = delaysMs[Math.min(attempt - 1, delaysMs.length - 1)] ?? 0;
+      logger.warn(
+        { err: formatDbError(err), label, attempt, attempts, retryInMs: delayMs },
+        "db: lock checkout lost its connection, retrying on a fresh connection",
+      );
+      if (delayMs > 0) await new Promise((resolve) => setTimeout(resolve, delayMs));
+    }
+  }
+  throw lastErr instanceof Error ? lastErr : new Error(formatDbError(lastErr));
 }
 
 /**
@@ -824,7 +854,18 @@ export const DB_CONNECT_RETRY_DELAY_MS = 1_000;
 export function isTransientConnectionError(err: unknown): boolean {
   const text = formatDbError(err);
   if (/statement timeout/i.test(text)) return false;
-  return /connection terminated|terminating connection due to administrator command|\b57P01\b|timeout exceeded when trying to connect|ECONNRESET|ECONNREFUSED|ETIMEDOUT|EPIPE|socket disconnected before secure TLS|Client has encountered a connection error|not queryable/i.test(text);
+  // 57P01 admin shutdown, 57P02 crash shutdown, 57P03 cannot connect now,
+  // 08006 connection failure, 08003 connection does not exist.
+  return /connection terminated|terminating connection due to administrator command|\b57P0[123]\b|\b0800[36]\b|timeout exceeded when trying to connect|ECONNRESET|ECONNREFUSED|ETIMEDOUT|EPIPE|socket disconnected before secure TLS|Client has encountered a connection error|not queryable/i.test(text);
+}
+
+/**
+ * True when withAdvisoryLock should discard the socket and try again.
+ * Once `fn` has started, the hour is already in progress (persist is not
+ * idempotent as a whole scan), so the scheduler retries — not this loop.
+ */
+export function shouldRetryLockCheckout(err: unknown, workStarted: boolean): boolean {
+  return !workStarted && isTransientConnectionError(err);
 }
 
 /**

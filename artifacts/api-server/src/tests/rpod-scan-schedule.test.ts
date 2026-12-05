@@ -150,6 +150,15 @@ console.log("scheduler + scan source: staleness checks, skip logging, timeouts")
     const body = start >= 0 && end > start ? schedSrc.slice(start, end) : "backoffActive";
     return !/backoffActive|backoffUntil/.test(body);
   })());
+  check("a failed rpod-scan tick is retried in-process then by the next due-check",
+    schedSrc.includes("runRpodScanWithRetry")
+    && schedSrc.includes("RPOD_RETRY_DELAYS_MS")
+    && /safeTick\("rpod-scan", runRpodScanIfDue\)/.test(schedSrc)
+    && /tick failed \(will retry next interval\)/.test(schedSrc));
+  check("an error sync-log row is due again after the short retry, not a full hour",
+    /status === "error" \? RPOD_SCAN_ERROR_RETRY_MS/.test(
+      readFileSync(join(here, "../lib/rpod/scanPolicy.ts"), "utf8"),
+    ));
 
   const scanSrc = readFileSync(join(here, "../lib/rpod/scan.ts"), "utf8");
   check("doScan takes a deadline and checks it",
