@@ -1408,12 +1408,12 @@
     },
     {
       "id": "ll2-oneweb21",
-      "title": "Launch Library 2: Falcon 9 Block 5 | OneWeb 21 (b0dc988c), SLC-4E, NET 2026-12-06T15:54:00Z, Go, instantaneous; B1095, LZ-4; 32 satellites, polar orbit",
+      "title": "Launch Library 2: Falcon 9 Block 5 | OneWeb 21 (b0dc988c), SLC-4E, NET 2026-12-07T15:50:00Z, Go, instantaneous (slipped from 2026-12-06T15:54Z); B1095, LZ-4; 32 satellites, polar orbit",
       "url": "https://ll.thespacedevs.com/2.3.0/launches/b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c/"
     },
     {
       "id": "spacex-oneweblaunch21",
-      "title": "SpaceX: OneWeb Launch 21 Mission (Sun 6 Dec 7:54 a.m. PT, backup Mon 7 Dec 7:50 a.m. PT; LZ-4; timeline MECO 2:12, sep 2:16, SES-1 2:24, fairing 2:58, SECO-1 8:08, SES-2 50:58, SECO-2 51:02, deployment 55:10-1:29:00) (content API mirror content.spacex.com/api/spacex-website/missions/oneweblaunch21)",
+      "title": "SpaceX: OneWeb Launch 21 Mission ('targeting Monday, December 7 at 7:50 a.m. PT' as of 2026-12-05; LZ-4; timeline unchanged: MECO 2:12, sep 2:16, SES-1 2:24, fairing 2:58, SECO-1 8:08, SES-2 50:58, SECO-2 51:02, deployment 55:10-1:29:00) (content API mirror content.spacex.com/api/spacex-website/missions/oneweblaunch21)",
       "url": "https://www.spacex.com/launches/oneweblaunch21"
     },
     {
@@ -1443,7 +1443,7 @@
     },
     {
       "id": "faa-adv-oneweb5",
-      "title": "FAA operations advisory: SpaceX OneWeb 5, Vandenberg SFB (primary 12/06/26 1544Z-1648Z, backup 12/07 1540Z-1643Z)",
+      "title": "FAA operations advisory: SpaceX OneWeb 5, Vandenberg SFB (changed 2026-12-04 20:44Z: primary 12/07/26 1540Z-1643Z, backup 12/09 1531Z-1634Z; was primary 12/06 1544Z-1648Z)",
       "url": "https://space-notices.com/notice/infopage-faa-operations-advisory-spacex-oneweb-5"
     },
     {
@@ -3497,18 +3497,17 @@
       "slug": "oneweb-21-2026-12-06",
       "name": "OneWeb 21 (32 Eutelsat OneWeb satellites)",
       "vehicle": "Falcon 9 Block 5",
-      "t0_utc": "2026-12-06T15:54:00Z",
+      "t0_utc": "2026-12-07T15:50:00Z",
       "t0_kind": "net",
-      "window_open_utc": "2026-12-06T15:54:00Z",
-      "window_close_utc": "2026-12-06T15:54:00Z",
-      "backup_utc": "2026-12-07T15:50:00Z",
+      "window_open_utc": "2026-12-07T15:50:00Z",
+      "window_close_utc": "2026-12-07T15:50:00Z",
       "status": "Go",
       "phase": "upcoming",
       "files": {
-        "csv": "/launches/oneweb-21-2026-12-06/oneweb-21-2026-12-06_2026-12-06_trajectory.csv",
-        "kml": "/launches/oneweb-21-2026-12-06/oneweb-21-2026-12-06_2026-12-06_trajectory.kml",
-        "csv_sim": "/launches/oneweb-21-2026-12-06/oneweb-21-2026-12-06_2026-12-06_trajectory_sim.csv",
-        "kml_sim": "/launches/oneweb-21-2026-12-06/oneweb-21-2026-12-06_2026-12-06_trajectory_sim.kml",
+        "csv": "/launches/oneweb-21-2026-12-06/oneweb-21-2026-12-06_2026-12-07_trajectory.csv",
+        "kml": "/launches/oneweb-21-2026-12-06/oneweb-21-2026-12-06_2026-12-07_trajectory.kml",
+        "csv_sim": "/launches/oneweb-21-2026-12-06/oneweb-21-2026-12-06_2026-12-07_trajectory_sim.csv",
+        "kml_sim": "/launches/oneweb-21-2026-12-06/oneweb-21-2026-12-06_2026-12-07_trajectory_sim.kml",
         "track_lite": "/launches/oneweb-21-2026-12-06/track_lite.json"
       },
       "illustrative": true,
@@ -3529,8 +3528,8 @@
         "https://en.wikipedia.org/wiki/Falcon_9_Block_5"
       ],
       "method": {
-        "csv": "event-surrogate: Falcon 9 family webcast telemetry loft (Iridium NEXT-7 altitude and downrange, same rows as NG-25 / USSF-380 / CHORUS), laid on a constant-azimuth rhumb at 178.45 deg from the LL2 SLC-4E pad; event knots at SpaceX's oneweblaunch21 times (MECO 2:12, sep 2:16, SES-1 2:24, fairing 2:58), cut at SECO-1 T+488 s (8:08). The loft is NOT re-timed to this flight's RTLS MECO (family MECO 2:26; ASSUMPTION) and reaches 182.5 km at the cut vs ~179 km in the sim. Azimuth 178.45 deg = bearing from the pad to the midpoint of the far (south) edge of USCG LNM 59369 Hazard Area B (29.38333N 120.31667W to 29.5N 120.58333W, ~577 km); FAA NOTAM ZLA 12/069 Area B has the same far edge. Non-rotating inclination 88.72 deg vs OneWeb's ~87.9 deg planes; not retuned. T0 = 2026-12-06T15:54:00Z (SpaceX and LL2 agree). ILLUSTRATIVE.",
-        "csv_sim": "first-principles 3DOF sim, TIMELINE mode: MECO 132 s, sep 136 s, SES-1 144 s, fairing 178 s, SECO-1 488 s as hard events from SpaceX's oneweblaunch21 timeline. Azimuth 178.45 deg from LNM 59369 / NOTAM ZLA 12/069 Area B, not retuned. Payload FIXED 4,800 kg (32 x ~150 kg, LL2; ASSUMPTION; dispenser excluded). Target: ASSUMED 200 x 600 km SECO-1 transfer with SES-2 (50:58) at apogee, i.e. SECO-1 207 s past perigee, 205.8 km (geodetic ~208.5 km), FPA +0.404 deg (600 km apogee BORROWED from OneWeb 20's early catalogued 598 x 603 km). Result at SECO-1: geodetic 178.90 km (target 208.5; -29.6 km), FPA +0.376 deg (target +0.404), SMA error -38.4 km; osculating ~166 x 549 km at SES-2, i=87.397 deg, RAAN 16.19 deg at insertion (no published OneWeb 21 plane to compare). With the published 4.8 t-class payload and fixed full-thrust burn times, the sim falls 38 km short in SMA. Family-knot residuals (sim vs loft): MECO alt 56.03 vs 50.77 km, range 63.3 vs 38.6 km; SES-1 alt 66.90 vs 62.04 km, range 84.5 vs 55.1 km; fairing alt 93.45 vs 92.75 km, range 147.9 vs 111.2 km (sigma 8 / 25 km). Cost 624.962. deploy_coast: J2 + drag coast; SES-2/SECO-2 T+3058-3062 s (SpaceX) flown with thrust solved (497 kN modelled) to circularize at the simulated 548.8 km apogee (SES-2 falls at apogee in the sim, consistent with the published timeline) -> 548.8 x 577.2 km; file ends at 'OneWeb deployment begins' T+3310 s (SpaceX 55:10) at 549.0 x 585.3 km, i=87.397 deg, RAAN 16.18 deg. Residual vs the borrowed ~600 km: about -51 km perigee / -15 to -23 km apogee. ILLUSTRATIVE."
+        "csv": "event-surrogate: Falcon 9 family webcast telemetry loft (Iridium NEXT-7 altitude and downrange, same rows as NG-25 / USSF-380 / CHORUS), laid on a constant-azimuth rhumb at 178.45 deg from the LL2 SLC-4E pad; event knots at SpaceX's oneweblaunch21 times (MECO 2:12, sep 2:16, SES-1 2:24, fairing 2:58), cut at SECO-1 T+488 s (8:08). The loft is NOT re-timed to this flight's RTLS MECO (family MECO 2:26; ASSUMPTION) and reaches 182.5 km at the cut vs ~179 km in the sim. Azimuth 178.45 deg = bearing from the pad to the midpoint of the far (south) edge of USCG LNM 59369 Hazard Area B (29.38333N 120.31667W to 29.5N 120.58333W, ~577 km); FAA NOTAM ZLA 12/069 Area B has the same far edge. Non-rotating inclination 88.72 deg vs OneWeb's ~87.9 deg planes; not retuned. T0 = 2026-12-06T15:54:00Z (SpaceX and LL2 agree). ILLUSTRATIVE. RETIMED 2026-12-05: T0 = 2026-12-07T15:50:00Z (SpaceX oneweblaunch21 'Monday, December 7 at 7:50 a.m. PT'; LL2 b0dc988c Go, instantaneous) by utc shift only (+86160 s); files renamed to _2026-12-07_; geometry unchanged (LNM 59369 Area B unchanged; 07 Dec is a listed window).",
+        "csv_sim": "first-principles 3DOF sim, TIMELINE mode: MECO 132 s, sep 136 s, SES-1 144 s, fairing 178 s, SECO-1 488 s as hard events from SpaceX's oneweblaunch21 timeline. Azimuth 178.45 deg from LNM 59369 / NOTAM ZLA 12/069 Area B, not retuned. Payload FIXED 4,800 kg (32 x ~150 kg, LL2; ASSUMPTION; dispenser excluded). Target: ASSUMED 200 x 600 km SECO-1 transfer with SES-2 (50:58) at apogee, i.e. SECO-1 207 s past perigee, 205.8 km (geodetic ~208.5 km), FPA +0.404 deg (600 km apogee BORROWED from OneWeb 20's early catalogued 598 x 603 km). Result at SECO-1: geodetic 178.90 km (target 208.5; -29.6 km), FPA +0.376 deg (target +0.404), SMA error -38.4 km; osculating ~166 x 549 km at SES-2, i=87.397 deg, RAAN 16.19 deg at insertion (no published OneWeb 21 plane to compare). With the published 4.8 t-class payload and fixed full-thrust burn times, the sim falls 38 km short in SMA. Family-knot residuals (sim vs loft): MECO alt 56.03 vs 50.77 km, range 63.3 vs 38.6 km; SES-1 alt 66.90 vs 62.04 km, range 84.5 vs 55.1 km; fairing alt 93.45 vs 92.75 km, range 147.9 vs 111.2 km (sigma 8 / 25 km). Cost 624.962. deploy_coast: J2 + drag coast; SES-2/SECO-2 T+3058-3062 s (SpaceX) flown with thrust solved (497 kN modelled) to circularize at the simulated 548.8 km apogee (SES-2 falls at apogee in the sim, consistent with the published timeline) -> 548.8 x 577.2 km; file ends at 'OneWeb deployment begins' T+3310 s (SpaceX 55:10) at 549.0 x 585.3 km, i=87.397 deg, RAAN 16.18 deg. Residual vs the borrowed ~600 km: about -51 km perigee / -15 to -23 km apogee. ILLUSTRATIVE. RE-RUN 2026-12-05 at T0 2026-12-07T15:50:00Z: same fit (cost 624.962), SECO-1 178.92 km geodetic, FPA +0.376 deg, SMA -38.4 km (unchanged); deploy_coast unchanged (SES-2/SECO-2 497 kN solved, 548.8 x 577.2 km; deploy start 549.0 x 585.3 km, i=87.397 deg). RAAN at insertion 16.17 deg (was 16.19 deg at the 6 Dec T0; the 4-min-earlier daily slot keeps the inertial plane, as a sidereal-day shift should). ILLUSTRATIVE."
       },
       "reference_ids": [
         "spacex-oneweblaunch21",
@@ -3550,16 +3549,16 @@
         "kml"
       ],
       "assumptions": [
-        "T0 = 2026-12-06T15:54:00Z (Sun 6 Dec 7:54 a.m. PST): SpaceX oneweblaunch21 and LL2 b0dc988c (Go, instantaneous) agree. Backup Mon 7 Dec 7:50 a.m. PT = 15:50Z (SpaceX). FAA/USCG/NOTAM windows open 1544Z (airspace). NAMING: LL2/SpaceX 'OneWeb 21'; FAA/USCG/NOTAMs 'OneWeb 5'.",
+        "T0 = 2026-12-07T15:50:00Z (Mon 7 Dec 7:50 a.m. PST): SpaceX oneweblaunch21 and LL2 b0dc988c (Go, instantaneous) agree; slipped one day from Sun 6 Dec 15:54Z (no reason published). FAA advisory now primary 12/07 1540Z-1643Z, backup 12/09 1531Z-1634Z (airspace). NAMING: LL2/SpaceX 'OneWeb 21'; FAA/USCG/NOTAMs 'OneWeb 5'.",
         "AZIMUTH 178.45 deg from the far edge of USCG LNM 59369 Hazard Area B (same far edge in NOTAM ZLA 12/069 / ZAK 12/065). Non-rotating inclination 88.72 deg vs OneWeb's ~87.9 deg planes; not retuned (sim insertion i=87.40 deg after Earth rotation).",
         "SECO-1 TRANSFER ORBIT 200 x 600 km: 200 km perigee ASSUMED; 600 km apogee BORROWED from OneWeb 20's early catalogued 598 x 603 km (padside / McDowell), not a OneWeb 21 value. Sim does not reach it (SMA -38 km).",
         "SES-2 target: circularize at the simulated 548.8 km apogee (derived from the sim, not published); thrust solved (MVac throttle unpublished).",
         "PAYLOAD 4,800 kg fixed = 32 satellites (LL2) x ~150 kg (LL2 'around 150 kg each', a Gen-1 figure; mass of the new Airbus satellites unpublished). Dispenser not included.",
         "SURROGATE LOFT is the Iridium NEXT-7 family telemetry (droneship MECO 2:26), not re-timed to this flight's RTLS MECO 2:12; event knots only mark SpaceX times.",
-        "File ends at deployment start (55:10); individual separations to 1:29:00 not modelled. Stage-2 reentry per NOTAM FAJO A4732/26 (06 Dec 1800Z-1853Z, 37-60S 20-25E) and booster RTLS not modelled.",
+        "File ends at deployment start (55:10); individual separations to 1:29:00 not modelled. Stage-2 reentry per NOTAM FAJO A4732/26 (06 Dec 1800Z-1853Z, 37-60S 20-25E; a 7 Dec re-issue was not checked) and booster RTLS not modelled.",
         "Pad elevation 0 m ASSUMED; LL2 SLC-4E 34.632N 120.611W. Cd 0.4 fixed (vehicle config assumption)."
       ],
-      "note": "PRE-FLIGHT, added 2026-12-04 board (inside 72 h). ILLUSTRATIVE. Not a liftoff."
+      "note": "PRE-FLIGHT, added 2026-12-04 board (inside 72 h); RETIMED 2026-12-05 board to 7 Dec 15:50Z. ILLUSTRATIVE. Not a liftoff."
     }
   ],
   "globe": {

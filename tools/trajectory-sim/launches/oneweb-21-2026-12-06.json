@@ -2,7 +2,7 @@
  "slug": "oneweb-21-2026-12-06",
  "title": "Falcon 9 OneWeb 21 (SLC-4E)",
  "vehicle": "falcon9",
- "t0_utc": "2026-12-06T15:54:00Z",
+ "t0_utc": "2026-12-07T15:50:00Z",
  "pad": {
   "lat": 34.632,
   "lon": -120.611,
@@ -40,6 +40,7 @@
   "altitude_reference": "equatorial-radius (r - 6378.137 km) for SMA; insertion altitude residual uses geodetic altitude"
  },
  "header_notes": [
+  "RETIMED 2026-12-05 (board): T0 moved 2026-12-06T15:54:00Z -> 2026-12-07T15:50:00Z (+86160 s), a one-day slip announced 2026-12-04. SpaceX https://www.spacex.com/launches/oneweblaunch21 : 'targeting Monday, December 7 at 7:50 a.m. PT' (launches tile 2026-12-07 07:50, upcoming); LL2 b0dc988c Go, NET 2026-12-07T15:50:00Z, instantaneous. FAA ops advisory 'SPACEX ONEWEB 5' changed 2026-12-04 20:44Z to PRIMARY 12/07 1540Z-1643Z, BACKUP 12/09 1531Z-1634Z. USCG LNM 59369 hazard areas unchanged (Area B far edge same; 07 Dec 1540Z-1643Z is listed as a backup day), so azimuth 178.45 deg is kept. Published timeline unchanged. Not a liftoff.",
   "ILLUSTRATIVE. PRE-FLIGHT. OneWeb 21 (32 Eutelsat OneWeb satellites per LL2), Falcon 9 B1095 (LL2), SLC-4E, booster RTLS to LZ-4 (SpaceX). T0 = 2026-12-06T15:54:00Z (Sun 6 Dec 7:54 a.m. PST): SpaceX oneweblaunch21 'Sunday, December 6 at 7:54 a.m. PT' (backup Mon 7 Dec 7:50 a.m. PT); LL2 b0dc988c Go, NET 15:54Z, instantaneous. FAA ops advisory 'SPACEX ONEWEB 5' primary 12/06 1544Z-1648Z; LNM 59369 / NOTAM ZLA 12/069, 12/071 from 1544Z. Not a liftoff.",
   "Event times from SpaceX's OneWeb Launch 21 timeline: MECO 2:12, sep 2:16, SES-1 2:24, fairing 2:58, SECO-1 8:08, SES-2 50:58, SECO-2 51:02, OneWeb deployment begins 55:10, complete 1:29:00.",
   "Orbit: ASSUMED 200 x 600 km SECO-1 transfer target (600 km apogee BORROWED from OneWeb 20's early catalogued 598 x 603 km); the sim reaches 166.4 x 548.8 km at the published SECO-1 time with the fixed 4.8 t payload, and the 4 s SES-2 burn (thrust solved) circularizes at that 548.8 km apogee. Stage-2 disposal per NOTAM FAJO A4732/26 (06 Dec 1800Z-1853Z, 37-60S 20-25E) not modelled."
@@ -146,7 +147,7 @@
    }
   }
  },
- "t0_note": "PRE-FLIGHT. T0 = 2026-12-06T15:54:00Z (SpaceX oneweblaunch21 7:54 a.m. PT; LL2 NET 15:54Z, instantaneous). Not a liftoff.",
+ "t0_note": "PRE-FLIGHT. T0 = 2026-12-07T15:50:00Z (Mon 7 Dec 7:50 a.m. PST): SpaceX oneweblaunch21 and LL2 b0dc988c agree (instantaneous); slipped one day from Sun 6 Dec 15:54Z. FAA primary 12/07 1540Z-1643Z, backup 12/09. Not a liftoff.",
  "fitted": {
   "status": "FITTED",
   "method": "scipy least_squares (TRF, bounded) vs published knots + target orbit",
@@ -245,5 +246,14 @@
    ],
    "glow_kg": 551300
   }
- }
+ },
+ "retime_log": [
+  {
+   "date": "2026-12-05",
+   "from": "2026-12-06T15:54:00Z",
+   "to": "2026-12-07T15:50:00Z",
+   "shift_s": 86160.0,
+   "note": "RETIMED 2026-12-05 (board): T0 moved 2026-12-06T15:54:00Z -> 2026-12-07T15:50:00Z (+86160 s), a one-day slip announced 2026-12-04. SpaceX https://www.spacex.com/launches/oneweblaunch21 : 'targeting Monday, December 7 at 7:50 a.m. PT' (launches tile 2026-12-07 07:50, upcoming); LL2 b0dc988c Go, NET 2026-12-07T15:50:00Z, instantaneous. FAA ops advisory 'SPACEX ONEWEB 5' changed 2026-12-04 20:44Z to PRIMARY 12/07 1540Z-1643Z, BACKUP 12/09 1531Z-1634Z. USCG LNM 59369 hazard areas unchanged (Area B far edge same; 07 Dec 1540Z-1643Z is listed as a backup day), so azimuth 178.45 deg is kept. Published timeline unchanged. Not a liftoff."
+  }
+ ]
 }
