@@ -1283,7 +1283,7 @@
     },
     {
       "id": "ll2-nrol-132",
-      "title": "Launch Library 2: Falcon 9 Block 5 | NROL-132 (5591cfa3), NET 2026-12-05T19:48:00Z, Go, window 19:48-22:48Z (last_updated 2026-12-04T18:40:35Z)",
+      "title": "Launch Library 2: Falcon 9 Block 5 | NROL-132 (5591cfa3), NET 2026-12-05T21:01:00Z, Go, window 21:01-21:01Z (last_updated 2026-12-05T18:24:33Z)",
       "url": "https://ll.thespacedevs.com/2.3.0/launches/5591cfa3-6336-41ab-a37a-7c57aa28ab5f/"
     },
     {
@@ -1383,7 +1383,7 @@
     },
     {
       "id": "spacex-nrol132",
-      "title": "SpaceX: NROL-132 Mission (targeting Sat 5 Dec 2026; window opens 11:48 a.m. PT, backup Sun 6 Dec 11:34 a.m. PT; timeline MECO 2:26, sep 2:29, SES-1 2:36, fairing 2:57, OCISLY landing 8:26) (content API mirror content.spacex.com/api/spacex-website/missions/nrol132)",
+      "title": "SpaceX: NROL-132 Mission (targeting Sat 5 Dec 2026; window opens 1:00 p.m. PT, backup Sun 6 Dec 11:34 a.m. PT; timeline MECO 2:26, sep 2:29, SES-1 2:36, fairing 2:57, OCISLY landing 8:26) (content API mirror content.spacex.com/api/spacex-website/missions/nrol132)",
       "url": "https://www.spacex.com/launches/nrol132"
     },
     {
@@ -1403,7 +1403,7 @@
     },
     {
       "id": "spacex-launches-nrol132-nodate",
-      "title": "SpaceX launches / nrol132 page as of 2026-12-04 ~1:14 p.m. PST: targeting Saturday, December 5, window opens 11:48 a.m. PT, backup Sunday 11:34 a.m. PT (supersedes the Dec 4 morning observation that the launches tile showed no date/time)",
+      "title": "SpaceX launches / nrol132 page as of 2026-12-05 ~10:40 a.m. PST: targeting Saturday, December 5, three-hour window opens 1:00 p.m. PT, backup Sunday 11:34 a.m. PT (supersedes the Dec 4 1:14 p.m. PST observation of an 11:48 a.m. PT window)",
       "url": "https://www.spacex.com/launches/"
     },
     {
@@ -3347,10 +3347,10 @@
       "slug": "nrol-132-2026-12-02",
       "name": "NROL-132",
       "vehicle": "Falcon 9 Block 5",
-      "t0_utc": "2026-12-05T19:48:00Z",
-      "t0_kind": "net",
-      "window_open_utc": "2026-12-05T19:48:00Z",
-      "window_close_utc": "2026-12-05T22:48:00Z",
+      "t0_utc": "2026-12-05T21:00:00Z",
+      "t0_kind": "window_open",
+      "window_open_utc": "2026-12-05T21:00:00Z",
+      "window_close_utc": "2026-12-06T00:00:00Z",
       "backup_utc": "2026-12-06T19:34:00Z",
       "status": "Go",
       "phase": "upcoming",
@@ -3384,8 +3384,8 @@
         "https://www.spacex.com/launches/"
       ],
       "method": {
-        "csv": "event-surrogate: Falcon 9 family webcast telemetry loft (Iridium NEXT-7 altitude and downrange, same rows as USSF-380 / USSF-266 / USSF-317), laid on a constant-azimuth rhumb at 153.18 deg. Event times MECO 2:26, SES-1 2:36, fairing 2:56-2:57 BORROWED from the SpaceX ussf380 timeline (SpaceX has no NROL-132 page yet). Azimuth 153.18 deg = bearing from SLC-4E to the midpoint of the downrange edge of NAVAREA XII 847/26 Area A (32-05N 119-08W to 32-30N 119-18W; 290.6 km); those vertices equal NAVAREA XII 836/26 Area A (USSF-380), so the rows are geometrically identical to the USSF-380 surrogate and differ only in utc. File ends at T+508 s (telemetry end). T0 = window open 2026-12-02T20:30:00Z. ILLUSTRATIVE. RETIMED 2026-12-02: T0 = window open 2026-12-04T20:02:00Z (SpaceX nrol132; LL2 Go) by utc shift only (+171120 s); files renamed to _2026-12-04_. SpaceX now publishes the NROL-132 timeline (MECO 2:26, sep 2:30, SES-1 2:36, fairing 2:56), matching the borrowed values within 1 s; the family-loft rows are unchanged. RETIMED 2026-12-04: T0 = LL2 NET 2026-12-04T20:17:56Z by utc shift only (+956 s); geometry unchanged. SOURCE CONFLICT: SpaceX's launches page shows no time (mission text still says window opens 12:02 p.m. PT = 20:02Z). RETIMED 2026-12-04: T0 = LL2/SpaceX NET 2026-12-05T19:48:00Z by utc shift only (+84604 s) after Friday's 20:17:56Z NET / 20:02-23:02Z window did not fly; files renamed to _2026-12-05_; geometry unchanged. SpaceX nrol132: targeting Saturday, December 5; three-hour window opens 11:48 a.m. PT (19:48-22:48Z), backup Sunday, December 6 at 11:34 a.m. PT (19:34Z). LL2 5591cfa3 Go, window 19:48-22:48Z, last_updated 2026-12-04T18:40:35Z.",
-        "csv_sim": "first-principles 3DOF sim, TIMELINE mode: MECO 146 s, sep 150 s, SES-1 156 s, fairing 176 s as hard events from SpaceX's own nrol132 timeline (re-run 2026-12-02; previously borrowed from ussf380 as 149/177 s). SECO-1 519 s still BORROWED (sl-15-16 via USSF-380; nrol132 timeline has no SECO). Target 310 x 425 km BORROWED from prior NRO proliferated batches (Wikipedia table; Langbroek NROL-146). Azimuth 153.18 deg from NAVAREA XII 847/26 Area A (non-rotating i=68.21 deg), not retuned; same Area A in USCG LNM 59333 for 04 Dec, and NOTAM ZLA 12/025 Area A downrange edge bears 153.56 deg (consistent). T0 2026-12-04T20:02:00Z. Result: geodetic alt 309.95 km, FPA +0.0012 deg, SMA error -0.029 km; osculating 307.0 x 427.9 km, i=67.933 deg, RAAN 90.33 deg at insertion (was 95.33 deg for the 2 Dec 20:30Z T0; -5.00 deg from the new T0). Pad->insertion bearing 158.56 deg vs commanded 153.18 deg (+5.38 deg). Family-knot residuals (sim vs loft): MECO alt 67.38 vs 63.98 km, range 87.0 vs 58.6 km; SES-1 alt 77.59 vs 73.78 km, range 109.1 vs 74.8 km; fairing alt 96.61 vs 91.15 km, range 154.2 vs 108.7 km. Payload FITTED 14.23 t inside the Starlink-band bounds 13.0-21.6 t; NOT an estimate. Cost 23.373. Deploy unpublished, so deploy_coast propagates +2 revs (J2 + drag), file ends T+11546 s at 307.0 x 428.2 km, i=67.933 deg, RAAN 89.93 deg. ILLUSTRATIVE. RE-RUN 2026-12-04 at T0 2026-12-04T20:17:56Z (LL2 NET; SpaceX launches page shows no time): same fit (cost 23.373), same ECEF ascent; insertion 307.0 x 427.9 km, i=67.933 deg, RAAN 94.32 deg (was 90.33 deg for 20:02Z; +3.99 deg from +956 s). +2 revs end T+11546 s at 307.0 x 428.2 km, RAAN 93.93 deg. deploy.t_s still null (classified; no published deploy time). RE-RUN 2026-12-04 at T0 2026-12-05T19:48:00Z (LL2/SpaceX window open after Friday did not fly): same fit (cost 23.373), same ECEF ascent; insertion 307.0 x 427.9 km, i=67.933 deg, RAAN 87.79 deg (was 94.32 deg for 20:17:56Z; −6.53 deg from +84604 s). +2 revs end T+11546 s at 307.0 x 428.2 km, RAAN 87.40 deg. deploy.t_s still null (classified; no published deploy time)."
+        "csv": "event-surrogate: Falcon 9 family webcast telemetry loft (Iridium NEXT-7 altitude and downrange, same rows as USSF-380 / USSF-266 / USSF-317), laid on a constant-azimuth rhumb at 153.18 deg. Event times MECO 2:26, SES-1 2:36, fairing 2:56-2:57 BORROWED from the SpaceX ussf380 timeline (SpaceX has no NROL-132 page yet). Azimuth 153.18 deg = bearing from SLC-4E to the midpoint of the downrange edge of NAVAREA XII 847/26 Area A (32-05N 119-08W to 32-30N 119-18W; 290.6 km); those vertices equal NAVAREA XII 836/26 Area A (USSF-380), so the rows are geometrically identical to the USSF-380 surrogate and differ only in utc. File ends at T+508 s (telemetry end). T0 = window open 2026-12-02T20:30:00Z. ILLUSTRATIVE. RETIMED 2026-12-02: T0 = window open 2026-12-04T20:02:00Z (SpaceX nrol132; LL2 Go) by utc shift only (+171120 s); files renamed to _2026-12-04_. SpaceX now publishes the NROL-132 timeline (MECO 2:26, sep 2:30, SES-1 2:36, fairing 2:56), matching the borrowed values within 1 s; the family-loft rows are unchanged. RETIMED 2026-12-04: T0 = LL2 NET 2026-12-04T20:17:56Z by utc shift only (+956 s); geometry unchanged. SOURCE CONFLICT: SpaceX's launches page shows no time (mission text still says window opens 12:02 p.m. PT = 20:02Z). RETIMED 2026-12-04: T0 = LL2/SpaceX NET 2026-12-05T19:48:00Z by utc shift only (+84604 s) after Friday's 20:17:56Z NET / 20:02-23:02Z window did not fly; files renamed to _2026-12-05_; geometry unchanged. SpaceX nrol132: targeting Saturday, December 5; three-hour window opens 11:48 a.m. PT (19:48-22:48Z), backup Sunday, December 6 at 11:34 a.m. PT (19:34Z). LL2 5591cfa3 Go, window 19:48-22:48Z, last_updated 2026-12-04T18:40:35Z. RETIMED 2026-12-05: T0 = SpaceX window open 2026-12-05T21:00:00Z by utc shift only (+4320 s); filenames kept as _2026-12-05_; geometry unchanged. SpaceX nrol132: targeting Saturday, December 5; three-hour window opens 1:00 p.m. PT (21:00-00:00Z), backup Sunday, December 6 at 11:34 a.m. PT (19:34Z). SOURCE CONFLICT: LL2 5591cfa3 Go, NET 2026-12-05T21:01:00Z, window 21:01-21:01Z (instantaneous; last_updated 2026-12-05T18:24:33Z).",
+        "csv_sim": "first-principles 3DOF sim, TIMELINE mode: MECO 146 s, sep 150 s, SES-1 156 s, fairing 176 s as hard events from SpaceX's own nrol132 timeline (re-run 2026-12-02; previously borrowed from ussf380 as 149/177 s). SECO-1 519 s still BORROWED (sl-15-16 via USSF-380; nrol132 timeline has no SECO). Target 310 x 425 km BORROWED from prior NRO proliferated batches (Wikipedia table; Langbroek NROL-146). Azimuth 153.18 deg from NAVAREA XII 847/26 Area A (non-rotating i=68.21 deg), not retuned; same Area A in USCG LNM 59333 for 04 Dec, and NOTAM ZLA 12/025 Area A downrange edge bears 153.56 deg (consistent). T0 2026-12-04T20:02:00Z. Result: geodetic alt 309.95 km, FPA +0.0012 deg, SMA error -0.029 km; osculating 307.0 x 427.9 km, i=67.933 deg, RAAN 90.33 deg at insertion (was 95.33 deg for the 2 Dec 20:30Z T0; -5.00 deg from the new T0). Pad->insertion bearing 158.56 deg vs commanded 153.18 deg (+5.38 deg). Family-knot residuals (sim vs loft): MECO alt 67.38 vs 63.98 km, range 87.0 vs 58.6 km; SES-1 alt 77.59 vs 73.78 km, range 109.1 vs 74.8 km; fairing alt 96.61 vs 91.15 km, range 154.2 vs 108.7 km. Payload FITTED 14.23 t inside the Starlink-band bounds 13.0-21.6 t; NOT an estimate. Cost 23.373. Deploy unpublished, so deploy_coast propagates +2 revs (J2 + drag), file ends T+11546 s at 307.0 x 428.2 km, i=67.933 deg, RAAN 89.93 deg. ILLUSTRATIVE. RE-RUN 2026-12-04 at T0 2026-12-04T20:17:56Z (LL2 NET; SpaceX launches page shows no time): same fit (cost 23.373), same ECEF ascent; insertion 307.0 x 427.9 km, i=67.933 deg, RAAN 94.32 deg (was 90.33 deg for 20:02Z; +3.99 deg from +956 s). +2 revs end T+11546 s at 307.0 x 428.2 km, RAAN 93.93 deg. deploy.t_s still null (classified; no published deploy time). RE-RUN 2026-12-04 at T0 2026-12-05T19:48:00Z (LL2/SpaceX window open after Friday did not fly): same fit (cost 23.373), same ECEF ascent; insertion 307.0 x 427.9 km, i=67.933 deg, RAAN 87.79 deg (was 94.32 deg for 20:17:56Z; −6.53 deg from +84604 s). +2 revs end T+11546 s at 307.0 x 428.2 km, RAAN 87.40 deg. deploy.t_s still null (classified; no published deploy time). Same ECEF ascent (utc-shifted, not a physics re-fit) at T0 2026-12-05T21:00:00Z (SpaceX window open; LL2 NET is 21:01Z): same fit (cost 23.373); insertion 307.0 x 427.9 km, i=67.933 deg, RAAN 69.74 deg (was 87.79 deg for 19:48Z; −18.05 deg from +4320 s). +2 revs end T+11546 s at 307.0 x 428.2 km, RAAN 69.35 deg. deploy.t_s still null (classified; no published deploy time)."
       },
       "reference_ids": [
         "ll2-nrol-132",
@@ -3412,16 +3412,16 @@
         "spacex-launches-nrol132-nodate"
       ],
       "assumptions": [
-        "T0 = LL2/SpaceX NET 2026-12-05T19:48:00Z (Sat 5 Dec 11:48 a.m. PST), LL2 5591cfa3 Go, window 19:48-22:48Z (last_updated 2026-12-04T18:40:35Z). SpaceX nrol132: targeting Saturday, December 5; three-hour window opens 11:48 a.m. PT, backup Sunday, December 6 at 11:34 a.m. PT (19:34Z). Friday's 20:17:56Z NET / 20:02-23:02Z window did not fly.",
+        "T0 = SpaceX nrol132 window open 2026-12-05T21:00:00Z (Sat 5 Dec 1:00 p.m. PST). SpaceX: targeting Saturday, December 5; three-hour window opens 1:00 p.m. PT, backup Sunday, December 6 at 11:34 a.m. PT (19:34Z). SOURCE CONFLICT: LL2 5591cfa3 Go, NET 2026-12-05T21:01:00Z, window 21:01-21:01Z (instantaneous; last_updated 2026-12-05T18:24:33Z). T0 is the SpaceX window open, not the LL2 NET.",
         "ASCENT EVENT TIMES now from SpaceX's nrol132 timeline (MECO 2:26, sep 2:30, SES-1 2:36, fairing 2:56). SECO-1 T+519 s remains BORROWED (sl-15-16); not an NROL-132 time.",
         "No deploy time published: deploy.t_s null, +2 revs on the inferred insertion orbit. Stage-2 disposal implied by NOTAM NTTT A1563/26 (04 Dec 2149Z-0127Z, South Pacific) / SCIZ W4202/26 / HYDROPAC 3503/26 is not modelled. Entry/landing burns and droneship not modelled.",
-        "RAAN is a consequence of T0 and the borrowed/assumed orbit, not a published value: 87.79 deg at insertion for T0 2026-12-05T19:48:00Z.",
+        "RAAN is a consequence of T0 and the borrowed/assumed orbit, not a published value: 69.74 deg at insertion for T0 2026-12-05T21:00:00Z.",
         "AZIMUTH 153.18 deg from NAVAREA XII 847/26 Area A downrange edge; the notice does not name the mission and is matched by windows identical to the FAA NROL-132 advisory and MMFR B5029/26. Areas B/C and the MMFR stage-1 reentry box (bearing ~155.8 deg to its long-axis midpoint) are further downrange and were not used.",
         "ORBIT 310 x 425 km BORROWED from earlier NRO Proliferated Architecture batches (Wikipedia; Langbroek NROL-146 at 69.72 deg). NROL-132 being a proliferated batch rests on Wikipedia's list (citing Next Spaceflight), not on an NRO statement. Inclination not tuned (sim 67.97 deg vs 69.7 deg of prior batches).",
         "PAYLOAD mass FITTED at 14,333 kg inside Falcon 9 config bounds (a Starlink V2 mini band). Classified; not an estimate; no satellite count used.",
         "Pad elevation 0 m; LL2 SLC-4E 34.632N 120.611W, same pad point as USSF-380."
       ],
-      "note": "PRE-FLIGHT. RETIMED on the 2026-12-04 board to LL2/SpaceX NET 2026-12-05T19:48:00Z (from Friday 20:17:56Z) after Friday's window did not fly. Window 19:48-22:48Z, backup Sun 19:34Z. Surrogate utc-shifted (+84604 s), files renamed to _2026-12-05_, sim re-run. Earlier: retimed 2026-12-04 morning (20:17:56Z) and 2026-12-02 board, added 2026-11-30 board. ILLUSTRATIVE. Not a liftoff."
+      "note": "PRE-FLIGHT. RETIMED on the 2026-12-05 board to SpaceX window open 2026-12-05T21:00:00Z (from 19:48Z) after SpaceX slipped the Saturday window by 1 h 12 min. Window 21:00-00:00Z, backup Sun 19:34Z. SOURCE CONFLICT: LL2 NET 21:01Z with an instantaneous 21:01-21:01Z window. Surrogate utc-shifted (+4320 s), filenames kept as _2026-12-05_. ILLUSTRATIVE. Not a liftoff."
     },
     {
       "slug": "chorus-2026-12-04",
