@@ -2,7 +2,7 @@
  "slug": "kinetica1-sea-2026-12-01",
  "title": "Kinetica-1 / Unknown Payload (South China Sea sea launch, Haiyang Oriental Spaceport location 4)",
  "vehicle": "kinetica1",
- "t0_utc": "2026-12-01T01:45:00Z",
+ "t0_utc": "2026-12-01T01:49:00Z",
  "pad": {
   "lat": 21.133333,
   "lon": 112.683333,
@@ -142,5 +142,8 @@
    "No provider restart/kick burn: S4 is a single-burn solid; the liquid trim/attitude system (末修姿控) is not modelled.",
    "Secondary payload separation at typical T+767.565 s is not separately placemarked."
   ]
- }
+ },
+ "retime_log": [
+  "FLOWN 2026-12-01 (noted on the 2026-12-07 board). T0 is the actual liftoff 2026-12-01T01:49:00Z (Mon 30 Nov 5:49 p.m. PST; +240 s from the pre-flight NET 01:45Z). LL2 8b46d360 'Kinetica 1 | Tiangang Group 01' Launch Successful, net 01:49Z (https://ll.thespacedevs.com/2.3.0/launches/8b46d360-6b3b-423f-9036-d5568e485624/); Xinhua report of the 09:49 BJT sea launch off Yangjiang (https://www.xinhuanet.com/20261201/b068596d8c43420f9fa47209644e813a/c.html). UTC columns and KML when tags shifted; elapsed times and ECEF unchanged. Sim not re-run. ILLUSTRATIVE."
+ ]
 }
