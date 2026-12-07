@@ -1,0 +1,152 @@
+{
+ "slug": "lm12-wenchang-2026-12-10",
+ "title": "Long March 12 / SatNet LEO Group (9 sats) (Hainan Commercial LC-2, Wenchang)",
+ "vehicle": "lm12",
+ "t0_utc": "2026-12-10T07:00:00Z",
+ "pad": {
+  "lat": 19.59755,
+  "lon": 110.936481,
+  "alt_m": 0,
+  "src": "https://ll.thespacedevs.com/2.3.0/launches/5ce59e3a-c343-430f-ae4e-e608ba536754/ (Wenchang Commercial LC-2). Elevation 0 m ASSUMED."
+ },
+ "azimuth_deg": {
+  "value": 125.37,
+  "derived": "SIM INPUT azimuth (inertial launch plane at T0) 125.37 deg, tuned on this board so the simulated orbit reaches i=50.0 deg, BORROWED from the previous LM-12 SatNet flight (SatNet LEO Group 29, 8 Nov 2026, COSPAR 2026-253, CelesTrak SATCAT i=49.99 deg; https://celestrak.org/satcat/records.php?INTDES=2026-253). NOTAM check: RPHI B6158/26 (10-13 Dec 0700-1000Z = LL2 window; 'EST FALL AREA OF UNBURNED DEBRIS', 27 NM SE of Puerto Princesa) centroid 9.108N 119.275E lies 1471 km from the pad at initial great-circle bearing 141.27 deg (same box as B5831/26 and the Group 29 NOTAM B5920/26). Sim ground-track miss distance to that centroid is in header_notes.",
+  "src": "https://space-notices.com/notice/notam-RPHI-B6158%2F26"
+ },
+ "payload_kg": {
+  "fit": true,
+  "value": null,
+  "note": "FITTED to reach the assumed orbit at the published typical S2 first cutoff; 9 SatNet satellites (LL2), mass unpublished; fitted value is NOT an estimate"
+ },
+ "target": {
+  "insertion_alt_km": {
+   "value": 300,
+   "assumption": "insertion orbit unpublished; 300 km circular ASSUMED = LM-12 published 10 t / 300 km LEO reference orbit (https://en.wikipedia.org/wiki/Long_March_12), same assumption as the Group 29 board (lm12-wenchang)."
+  },
+  "cutoff": "energy",
+  "sma_sigma_km": 5
+ },
+ "header_notes": [
+  "ILLUSTRATIVE. PRE-FLIGHT. LL2 5ce59e3a 'Long March 12 | SatNet LEO Group TBD?', 9 SatNet LEO satellites (LL2 mission text), Hainan Commercial LC-2, NET 2026-12-10T07:00:00Z (Wed 9 Dec 11:00 p.m. PST; 15:00 BJT 10 Dec), window 07:00-10:00Z, status TBC ('Delayed to NET December 10 per new NOTAMs, TBC'). T0 = window open. Not a liftoff.",
+  "Event times BORROWED: CALT TYPICAL LM-12 Y7 sequence (huijiwiki), the same sequence used for SatNet LEO Group 29 (lm12-wenchang): S1 cutoff 196.315, sep 198.315, fairing 209.015, S2 first cutoff 622.505, S2 restart 1622.505-1640.505, first batch separation 1730.505 s. TYPICAL, not this flight's.",
+  "Inclination 50.0 deg BORROWED from Group 29 (2026-253, CelesTrak). 300 km parking ASSUMED. Payload FITTED (not an estimate)."
+ ],
+ "post_cutoff": {
+  "drag": {
+   "cd": {
+    "value": 2.2,
+    "assumption": "free-molecular Cd 2.2"
+   },
+   "area_m2": {
+    "value": 11.34,
+    "derived": "pi x (3.8 m / 2)^2, LM-12 diameter (W)"
+   }
+  },
+  "burns": [
+   {
+    "name": "S2 restart (2x YF-115B)",
+    "t_ign_s": {
+     "value": 1622.505,
+     "src": "https://sat.huijiwiki.com/wiki/\u957f\u5f81\u5341\u4e8c\u53f7 typical sequence '\u4e8c\u7ea7\u53d1\u52a8\u673a\u4e8c\u6b21\u8d77\u52a8 1622.505 s'"
+    },
+    "duration_s": {
+     "value": 18.0,
+     "src": "https://sat.huijiwiki.com/wiki/\u957f\u5f81\u5341\u4e8c\u53f7 typical sequence second cutoff 1640.505 s"
+    },
+    "thrust_N": {
+     "value": 360000.0,
+     "src": "https://sat.huijiwiki.com/wiki/\u957f\u5f81\u5341\u4e8c\u53f7 2x YF-115B 180 kN"
+    },
+    "isp_s": {
+     "value": 341.5,
+     "src": "https://en.wikipedia.org/wiki/YF-115"
+    },
+    "target_perigee_km": null,
+    "basis": "published TYPICAL timing and full published thrust, flown open-loop prograde; purpose (orbit raise vs. other) and this flight's actual restart timing unpublished, so the resulting orbit is ILLUSTRATIVE only"
+   }
+  ],
+  "deploy": {
+   "t_s": {
+    "value": 1730.505,
+    "src": "https://sat.huijiwiki.com/wiki/\u957f\u5f81\u5341\u4e8c\u53f7 typical sequence first satellite batch separation 1730.505 s (second batch 1780.505 s)"
+   },
+   "src": "CALT typical LM-12 Y7 sequence via huijiwiki: first satellite batch separation T+1730.505 s (TYPICAL, not flight-specific)",
+   "label": "Satellite separation, first batch (typical sequence)"
+  },
+  "notes": [
+   "Second satellite batch separation 1780.505 s in the typical sequence is not drawn separately (50 s later on the same coast)."
+  ]
+ },
+ "fitted": {
+  "status": "FITTED",
+  "method": "scipy least_squares (TRF, bounded) vs published knots + target orbit",
+  "params": {
+   "kick_deg": {
+    "value": 0.598123,
+    "bounds": [
+     0.1,
+     5
+    ],
+    "basis": "ASSUMPTION bound; liftoff T/W ~1.18 (5000 kN / 433 t) needs a small kick (larger kicks crash in probes)"
+   },
+   "payload_kg": {
+    "value": 8046.20548,
+    "bounds": [
+     500,
+     12000
+    ],
+    "basis": "upper bound LEO capability 12 t (W); 9 SatNet sats (LL2), mass not published"
+   },
+   "tan0": {
+    "value": 0.345763,
+    "bounds": [
+     -2,
+     5
+    ],
+    "basis": "guidance law"
+   },
+   "tan_rate": {
+    "value": 0.000655,
+    "bounds": [
+     -0.05,
+     0.05
+    ],
+    "basis": "guidance law"
+   }
+  },
+  "fixed": {
+   "vertical_rise_s": 15.0,
+   "cd": 0.66658
+  },
+  "knot_residuals": [],
+  "final": {
+   "alt_km": 300.0000003449768,
+   "fpa_deg": -8.869863917652404e-09,
+   "sma_err_km": 2.1176841109991074e-06,
+   "mass_kg": 14096.6
+  },
+  "cost": 1.6493110739818987e-13,
+  "mass_budget": {
+   "stages": [
+    {
+     "name": "Stage 1 (4x YF-100K)",
+     "loaded_kg": 331609,
+     "burned_kg": 331604,
+     "residual_kg": 5,
+     "dry_kg": 28836,
+     "flag": null
+    },
+    {
+     "name": "Stage 2 (2x YF-115B)",
+     "loaded_kg": 47319,
+     "burned_kg": 45384,
+     "residual_kg": 1935,
+     "dry_kg": 4115,
+     "flag": null
+    }
+   ],
+   "glow_kg": 422425
+  }
+ }
+}

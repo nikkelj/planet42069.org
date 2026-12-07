@@ -6,7 +6,7 @@
     },
     "sim": {
       "title": "First-principles 3DOF sim",
-      "summary": "Point-mass ascent simulator: rotating WGS-84 Earth with J2 gravity, US76 atmosphere drag, pressure-dependent thrust, staging/boosters/fairing/coasts; vertical rise, pitch kick, gravity turn then linear-tangent guidance optimized (Nelder-Mead) to reach the target orbit along the launch azimuth. Stage parameters from OSINT, each number sourced, derived or labelled an assumption. ILLUSTRATIVE, not telemetry. Long March vehicles run in timeline mode: published ignition/cutoff/separation times are hard events, burn rates from published thrust/Isp, and remaining free parameters fitted (bounded least squares) to the CALT manual LM-3B profile (altitude within 3.4 km at all events). Falcon 9 also runs in timeline mode: SpaceX's published MECO, stage-separation, SES-1, fairing and SECO-1 times are hard events, Block 5 masses and Merlin thrust/Isp from open sources, and steering and payload are fitted (bounded least squares) to the parking orbit implied by SpaceX's pre-launch state vector (CelesTrak SupGP), along an azimuth tuned so the orbit plane reaches the state vector's inclination (15-16: 155.87° for 70.007°; 15-18: 155.80° for 70.004°), inside the NAVAREA hazard corridor. Sims run through payload deploy: after final cutoff the stage coasts under the same WGS-84/J2/US76-drag model, with any published restart or kick-stage burn modelled from its published timing, to the provider's published deploy time (Starlink 15-16: SES-2/SECO-2 at T+53:01-53:03, deploy T+1:01:53; Starlink 15-18: SES-2/SECO-2 at T+53:07-53:08, deploy T+1:01:59; Kinetica-2 Y2 and LM-2C Xichang: CAS Space / CALT TYPICAL-sequence payload separation at T+514.7 s and T+545.7 s, not flight-specific). Where no deploy time is published (Electron HawkEye 360, Electron iQPS 9, USSF-432, LM-4B, LM-6A, LM-8A) the stage is propagated from insertion for two revolutions on the inferred insertion orbit (same J2 + drag model) and the file ends labelled 'inferred insertion orbit, +2 revs (deploy time unpublished)'. Ariane 64 Block 2 (VA271) also runs in timeline mode: ESA's booster separation, fairing jettison, core MECO, first Vinci cutoff and the 18 s second Vinci burn are hard events, and the file ends at the published deployment start."
+      "summary": "Point-mass ascent simulator: rotating WGS-84 Earth with J2 gravity, US76 atmosphere drag, pressure-dependent thrust, staging/boosters/fairing/coasts; vertical rise, pitch kick, gravity turn then linear-tangent guidance optimized (Nelder-Mead) to reach the target orbit along the launch azimuth. Stage parameters from OSINT, each number sourced, derived or labelled an assumption. ILLUSTRATIVE, not telemetry. Long March vehicles run in timeline mode: published ignition/cutoff/separation times are hard events, burn rates from published thrust/Isp, and remaining free parameters fitted (bounded least squares) to the CALT manual LM-3B profile (altitude within 3.4 km at all events). Falcon 9 also runs in timeline mode: SpaceX's published MECO, stage-separation, SES-1, fairing and SECO-1 times are hard events, Block 5 masses and Merlin thrust/Isp from open sources, and steering and payload are fitted (bounded least squares) to the parking orbit implied by SpaceX's pre-launch state vector (CelesTrak SupGP), along an azimuth tuned so the orbit plane reaches the state vector's inclination (15-16: 155.87° for 70.007°; 15-18: 155.80° for 70.004°), inside the NAVAREA hazard corridor. Sims run through payload deploy: after final cutoff the stage coasts under the same WGS-84/J2/US76-drag model, with any published restart or kick-stage burn modelled from its published timing, to the provider's published deploy time (Starlink 15-16: SES-2/SECO-2 at T+53:01-53:03, deploy T+1:01:53; Starlink 15-18: SES-2/SECO-2 at T+53:07-53:08, deploy T+1:01:59; Kinetica-2 Y2 and LM-2C Xichang: CAS Space / CALT TYPICAL-sequence payload separation at T+514.7 s and T+545.7 s, not flight-specific). Where no deploy time is published (Electron HawkEye 360, Electron iQPS 9, USSF-432, LM-4B, LM-6A, LM-8A) the stage is propagated from insertion for two revolutions on the inferred insertion orbit (same J2 + drag model) and the file ends labelled 'inferred insertion orbit, +2 revs (deploy time unpublished)'. Ariane 64 Block 2 (VA271) also runs in timeline mode: ESA's booster separation, fairing jettison, core MECO, first Vinci cutoff and the 18 s second Vinci burn are hard events, and the file ends at the published deployment start. 2026-12-07 board: LM-4B (Jiuquan, 9 Dec) and LM-12 (Wenchang, 10 Dec) borrow published/typical sequences and prior-flight catalogued inclinations (CelesTrak 2026-241: 45.0 deg; 2026-253: 50.0 deg) and tune the sim input azimuth to those inclinations; low-kick Long March sims bend the ground track south of the NOTAM bearings, and the miss distances are reported per launch. NROL-53 (F9, retrograde) uses SpaceX's own ascent events, a borrowed RTLS SECO-1 and an assumed 200 x 1100 km transfer, deploy unpublished (+2 revs)."
     },
     "methods_doc": "/launches/METHODS.md"
   },
@@ -1455,6 +1455,101 @@
       "id": "sn-oneweb21",
       "title": "space-notices entry: OneWeb 21 - Falcon 9 (notice index)",
       "url": "https://space-notices.com/entry/launch-f9-oneweb-21"
+    },
+    {
+      "id": "ll2-lm4b-1209",
+      "title": "Launch Library 2: Long March 4B | Unknown Payload (269aaac7), Jiuquan LA-94 (SLS-2/603), NET 2026-12-09T23:25:00Z, window 23:19-23:41Z, Go; 'Added launch per NOTAMs; Payload and launch vehicle identities highly uncertain.'",
+      "url": "https://ll.thespacedevs.com/2.3.0/launches/269aaac7-1875-4fd8-88df-dadfdea16c50/"
+    },
+    {
+      "id": "notam-zlhw-a6358",
+      "title": "NOTAM ZLHW A6358/26: temporary danger area SFC-UNL, 9 Dec 23:19-23:41Z (39-20N 107-10E / 39-13N 107-35E / 39-02N 107-30E / 39-09N 107-05E)",
+      "url": "https://space-notices.com/notice/notam-ZLHW-A6358%2F26"
+    },
+    {
+      "id": "notam-zlhw-a6359",
+      "title": "NOTAM ZLHW A6359/26: temporary danger area SFC-UNL, 9 Dec 23:20-23:45Z (38-50N 109-12E / 38-38N 109-51E / 38-22N 109-43E / 38-33N 109-04E)",
+      "url": "https://space-notices.com/notice/notam-ZLHW-A6359%2F26"
+    },
+    {
+      "id": "notam-rjjj-p6153",
+      "title": "NOTAM RJJJ P6153/26: aerospace flight activity, 9 Dec 23:21-23:48Z, East China Sea (30-35N 125-59E / 30-04N 126-52E / 29-37N 126-31E / 30-08N 125-38E)",
+      "url": "https://space-notices.com/notice/notam-RJJJ-P6153%2F26"
+    },
+    {
+      "id": "sn-lm4b-1209",
+      "title": "space-notices entry: Long March 4B Unknown Payload (269aaac7) notice index",
+      "url": "https://space-notices.com/entry/launch-long-march-4b-unknown-payload-269aaac7"
+    },
+    {
+      "id": "celestrak-2026-241",
+      "title": "CelesTrak SATCAT 2026-241 (YAOGAN OBJECT A-G, launched 2026-10-23 from JSC on LM-4B): 514 x 520 km, i 45.0 deg",
+      "url": "https://celestrak.org/satcat/records.php?INTDES=2026-241"
+    },
+    {
+      "id": "ll2-lm12-1210",
+      "title": "Launch Library 2: Long March 12 | SatNet LEO Group TBD? (5ce59e3a), 9 satellites, Hainan Commercial LC-2, NET 2026-12-10T07:00:00Z, window 07:00-10:00Z, TBC ('Delayed to NET December 10 per new NOTAMs, TBC')",
+      "url": "https://ll.thespacedevs.com/2.3.0/launches/5ce59e3a-c343-430f-ae4e-e608ba536754/"
+    },
+    {
+      "id": "notam-rphi-b6158",
+      "title": "NOTAM RPHI B6158/26: special ops (aerospace flight activity) by China, est. fall area of unburned debris 27 NM SE of Puerto Princesa, 10-13 Dec 0700-1000Z",
+      "url": "https://space-notices.com/notice/notam-RPHI-B6158%2F26"
+    },
+    {
+      "id": "sn-lm12-tbd",
+      "title": "space-notices entry: Long March 12 SatNet LEO Group TBD (notice index: RPHI B5831/26, B6158/26)",
+      "url": "https://space-notices.com/entry/launch-long-march-12-satnet-leo-group-tbd"
+    },
+    {
+      "id": "celestrak-2026-253",
+      "title": "CelesTrak SATCAT 2026-253 (HULIANWANG DIGUI-232.., SatNet LEO Group 29, LM-12, launched 2026-11-08 from WSC): i 49.99 deg (977 x 987 km on 2026-12-07, still raising)",
+      "url": "https://celestrak.org/satcat/records.php?INTDES=2026-253"
+    },
+    {
+      "id": "ll2-nrol-53",
+      "title": "Launch Library 2: Falcon 9 Block 5 | NROL-53 (8fca9e92), SLC-4E, NET 2026-12-10T14:01:00Z, window 14:01-15:21Z, Go; 'suspected to be a next-generation radar imaging satellite based on the launch azimuth ... retrograde orbit'",
+      "url": "https://ll.thespacedevs.com/2.3.0/launches/8fca9e92-5fe8-405e-8713-a4c9ccff9c95/"
+    },
+    {
+      "id": "spacex-nrol53",
+      "title": "SpaceX: NROL-53 Mission (Thu 10 Dec, 80-min window opens 6:01 a.m. PT, backup Fri 11 Dec; booster 15th flight, LZ-4; timeline max-Q 1:04, MECO 2:11, sep 2:15, SES-1 2:22, fairing 2:57, boostback 2:28-3:25, entry 6:09-6:26, landing 7:52; no SECO/deploy) (content API mirror content.spacex.com/api/spacex-website/missions/nrol53)",
+      "url": "https://www.spacex.com/launches/nrol53"
+    },
+    {
+      "id": "lnm-59719",
+      "title": "USCG LNM 59719: hazardous operations for Space X NROL-53 launch operations, Hazard Areas A/B (10 Dec 1350Z primary, backups to 16 Dec)",
+      "url": "https://space-notices.com/notice/lnm-59719"
+    },
+    {
+      "id": "bnm-cgdsw-9162",
+      "title": "USCG BNM CGD-SW 9162-26: launch hazard area, SpaceX NROL-53 (10 Dec 1350-1553Z, backups to 16 Dec)",
+      "url": "https://space-notices.com/notice/bnm-CGD-SW%20BNM%209162-26"
+    },
+    {
+      "id": "faa-adv-nrol53",
+      "title": "FAA operations advisory: SpaceX NROL-53 (primary 12/10/26 1350Z-1553Z, backup 12/11 1350Z-1553Z)",
+      "url": "https://space-notices.com/notice/infopage-faa-operations-advisory-spacex-nrol-53"
+    },
+    {
+      "id": "hydropac-3613-26",
+      "title": "HYDROPAC 3613/26: hazardous operations, space debris, eastern Indian Ocean, 1600Z-1753Z daily 10-15 Dec",
+      "url": "https://space-notices.com/notice/nav-warning-HYDROPAC%203613%2F26"
+    },
+    {
+      "id": "sn-nrol53",
+      "title": "space-notices entry: NROL-53 - Falcon 9 (notice index)",
+      "url": "https://space-notices.com/entry/launch-f9-nrol-53"
+    },
+    {
+      "id": "wp-topaz",
+      "title": "Wikipedia: Topaz (satellite) (NRO radar imaging satellites, ~1100 km, ~123 deg retrograde)",
+      "url": "https://en.wikipedia.org/wiki/Topaz_(satellite)"
+    },
+    {
+      "id": "bsky-nrol53-topaz",
+      "title": "Bluesky @gewoonlukas (via subium): NROL-53 hazard areas point to a retrograde orbit, 'approximately 123 deg ... ~1100 km' if a next-gen Topaz (speculation)",
+      "url": "https://subium.com/profile/snow-tonic.bsky.social/post/3n3pbpw7uns2w"
     }
   ],
   "launches": [
@@ -3240,12 +3335,12 @@
       "slug": "kinetica1-sea-2026-12-01",
       "name": "Unknown Payload (Kinetica-1, first sea launch, South China Sea)",
       "vehicle": "Kinetica-1 (Lijian-1)",
-      "t0_utc": "2026-12-01T01:45:00Z",
-      "t0_kind": "net",
+      "t0_utc": "2026-12-01T01:49:00Z",
+      "t0_kind": "actual",
       "window_open_utc": "2026-12-01T01:38:00Z",
       "window_close_utc": "2026-12-01T02:03:00Z",
-      "status": "Go",
-      "phase": "upcoming",
+      "status": "Success",
+      "phase": "flown",
       "files": {
         "csv": "/launches/kinetica1-sea-2026-12-01/kinetica1-sea-2026-12-01_2026-12-01_trajectory.csv",
         "kml": "/launches/kinetica1-sea-2026-12-01/kinetica1-sea-2026-12-01_2026-12-01_trajectory.kml",
@@ -3256,6 +3351,7 @@
       "illustrative": true,
       "confidence": "low",
       "sources": [
+        "https://www.xinhuanet.com/20261201/b068596d8c43420f9fa47209644e813a/c.html",
         "https://ll.thespacedevs.com/2.3.0/launches/8b46d360-6b3b-423f-9036-d5568e485624/",
         "https://space-notices.com/entry/launch-kinetica-1-unknown-payload-8b46d360",
         "https://space-notices.com/notice/notam-WSJC-A3590%2F26",
@@ -3286,18 +3382,18 @@
         "TIMES: the event sequence is CAS Space's TYPICAL Kinetica-1 sequence (huijiwiki, citing the maiden-flight documentary), not this flight's. First sea launch: sea-platform pad position is LL2's nominal 21.1333N 112.6833E.",
         "T0: LL2 NET 2026-12-01T01:45:00Z ('NET December 1 UTC per new NOTAMs', last_updated 2026-11-23T15:39:32Z); no CAS Space/Xinhua confirmation found 2026-11-28."
       ],
-      "note": "Pre-flight ILLUSTRATIVE. Kinetica-1 first sea launch from the South China Sea (LL2 'Haiyang Oriental Spaceport, launch location 4'; en.wikipedia says barge Dong Fang Hang Tian Gang, 'offshore waters of Haiyang Port'). LL2 id 8b46d360-6b3b-423f-9036-d5568e485624, Go, NET 2026-12-01T01:45:00Z (Mon 30 Nov 6:45 p.m. MST), window 01:38-02:03Z. Debris NOTAMs WSJC A3590/A3591 (Natuna Sea, 1 Dec 01:40-02:28Z) and YMMM F4755 (40.5S 95.3E, 01:42-02:30Z). Payload and orbit unannounced."
+      "note": "FLOWN 2026-12-01 (noted on the 2026-12-07 board). T0 is the actual liftoff 2026-12-01T01:49:00Z (Mon 30 Nov 5:49 p.m. PST; +240 s from the pre-flight NET 01:45Z). LL2 8b46d360 'Kinetica 1 | Tiangang Group 01' Launch Successful, net 01:49Z (https://ll.thespacedevs.com/2.3.0/launches/8b46d360-6b3b-423f-9036-d5568e485624/); Xinhua report of the 09:49 BJT sea launch off Yangjiang (https://www.xinhuanet.com/20261201/b068596d8c43420f9fa47209644e813a/c.html). UTC columns and KML when tags shifted; elapsed times and ECEF unchanged. Sim not re-run. ILLUSTRATIVE. Previous note: Pre-flight ILLUSTRATIVE. Kinetica-1 first sea launch from the South China Sea (LL2 'Haiyang Oriental Spaceport, launch location 4'; en.wikipedia says barge Dong Fang Hang Tian Gang, 'offshore waters of Haiyang Port'). LL2 id 8b46d360-6b3b-423f-9036-d5568e485624, Go, NET 2026-12-01T01:45:00Z (Mon 30 Nov 6:45 p.m. MST), window 01:38-02:03Z. Debris NOTAMs WSJC A3590/A3591 (Natuna Sea, 1 Dec 01:40-02:28Z) and YMMM F4755 (40.5S 95.3E, 01:42-02:30Z). Payload and orbit unannounced."
     },
     {
       "slug": "kz11-jiuquan-2026-12-02",
       "name": "Unknown Payload (Kuaizhou-11, Jiuquan LA-95A)",
       "vehicle": "Kuaizhou-11 (KZ-11)",
-      "t0_utc": "2026-12-02T11:55:00Z",
-      "t0_kind": "net",
+      "t0_utc": "2026-12-02T11:56:00Z",
+      "t0_kind": "actual",
       "window_open_utc": "2026-12-02T11:48:00Z",
       "window_close_utc": "2026-12-02T12:33:00Z",
-      "status": "Go",
-      "phase": "upcoming",
+      "status": "Success",
+      "phase": "flown",
       "files": {
         "csv": "/launches/kz11-jiuquan-2026-12-02/kz11-jiuquan-2026-12-02_2026-12-02_trajectory.csv",
         "kml": "/launches/kz11-jiuquan-2026-12-02/kz11-jiuquan-2026-12-02_2026-12-02_trajectory.kml",
@@ -3308,6 +3404,7 @@
       "illustrative": true,
       "confidence": "low",
       "sources": [
+        "https://english.news.cn/20261202/bada6f1622eb48d1902293beece2b5e4/c.html",
         "https://ll.thespacedevs.com/2.3.0/launches/e2523821-9760-4cb4-ad1f-7ce2e30419bd/",
         "https://space-notices.com/notice/notam-ZSHA-A6234%2F26",
         "https://sat.huijiwiki.com/wiki/快舟十一号",
@@ -3341,19 +3438,19 @@
         "TIMES: every event time is DERIVED from assumed burns or ASSUMED; S4 ignition 360 s chosen from three trial values (360/400/450 s) because it converged (cost ~0) with a 4 deg kick bound; 0.3 deg bound gave a near-vertical S1 (impact 8 km from pad).",
         "T0: LL2 NET 2026-12-02T11:55:00Z, hour precision ('NET December 2 per new NOTAMs', last_updated 2026-11-27T05:58:50Z). No ExPace/Xinhua confirmation found 2026-11-29."
       ],
-      "note": "Pre-flight ILLUSTRATIVE. Kuaizhou-11 from Jiuquan LA-95A, LL2 id e2523821-9760-4cb4-ad1f-7ce2e30419bd, Go, NET 2026-12-02T11:55:00Z (Wed 2 Dec 3:55 a.m. PST), window 11:48-12:33Z. Payload and orbit unannounced. Azimuth from a Yellow Sea NOTAM (ZSHA A6234/26) whose window matches exactly; the link is inferred. Vehicle data mostly assumed; LOW confidence."
+      "note": "FLOWN 2026-12-02 (noted on the 2026-12-07 board). T0 is the actual liftoff 2026-12-02T11:56:00Z (Wed 2 Dec 3:56 a.m. PST; +60 s from the pre-flight NET 11:55Z). Xinhua (2 Dec 2026): Kuaizhou-11 Y10 lifted off at 7:56 p.m. Beijing Time from Jiuquan, placing the DEAR-6 / DEAR-11 space experiment complex into its planned orbit (https://english.news.cn/20261202/bada6f1622eb48d1902293beece2b5e4/c.html). LL2 e2523821 'Kuaizhou 11 | DEAR-6 & DEAR-11' Launch Successful, net 11:56Z (https://ll.thespacedevs.com/2.3.0/launches/e2523821-9760-4cb4-ad1f-7ce2e30419bd/). UTC columns and KML when tags shifted; elapsed times and ECEF unchanged. Sim not re-run; azimuth, orbit and vehicle data stay ASSUMED/inferred (LOW confidence). ILLUSTRATIVE. Previous note: Pre-flight ILLUSTRATIVE. Kuaizhou-11 from Jiuquan LA-95A, LL2 id e2523821-9760-4cb4-ad1f-7ce2e30419bd, Go, NET 2026-12-02T11:55:00Z (Wed 2 Dec 3:55 a.m. PST), window 11:48-12:33Z. Payload and orbit unannounced. Azimuth from a Yellow Sea NOTAM (ZSHA A6234/26) whose window matches exactly; the link is inferred. Vehicle data mostly assumed; LOW confidence."
     },
     {
       "slug": "nrol-132-2026-12-02",
       "name": "NROL-132",
       "vehicle": "Falcon 9 Block 5",
       "t0_utc": "2026-12-05T21:00:00Z",
-      "t0_kind": "window_open",
+      "t0_kind": "actual",
       "window_open_utc": "2026-12-05T21:00:00Z",
       "window_close_utc": "2026-12-06T00:00:00Z",
       "backup_utc": "2026-12-06T19:34:00Z",
-      "status": "Go",
-      "phase": "upcoming",
+      "status": "Success",
+      "phase": "flown",
       "files": {
         "csv": "/launches/nrol-132-2026-12-02/nrol-132-2026-12-02_2026-12-05_trajectory.csv",
         "kml": "/launches/nrol-132-2026-12-02/nrol-132-2026-12-02_2026-12-05_trajectory.kml",
@@ -3421,19 +3518,19 @@
         "PAYLOAD mass FITTED at 14,333 kg inside Falcon 9 config bounds (a Starlink V2 mini band). Classified; not an estimate; no satellite count used.",
         "Pad elevation 0 m; LL2 SLC-4E 34.632N 120.611W, same pad point as USSF-380."
       ],
-      "note": "PRE-FLIGHT. RETIMED on the 2026-12-05 board to SpaceX window open 2026-12-05T21:00:00Z (from 19:48Z) after SpaceX slipped the Saturday window by 1 h 12 min. Window 21:00-00:00Z, backup Sun 19:34Z. SOURCE CONFLICT: LL2 NET 21:01Z with an instantaneous 21:01-21:01Z window. Surrogate utc-shifted (+4320 s), filenames kept as _2026-12-05_. ILLUSTRATIVE. Not a liftoff."
+      "note": "FLOWN 2026-12-05 (noted on the 2026-12-07 board): LL2 5591cfa3 'Liftoff' at 2026-12-05T21:00:00Z (Sat 5 Dec 1:00 p.m. PST) and 'Launch success' (status Success, net 21:00Z), equal to the files' T0 (SpaceX window open), so no shift. Orbit, deploy time and payload remain unpublished; geometry ILLUSTRATIVE. Previous note: PRE-FLIGHT. RETIMED on the 2026-12-05 board to SpaceX window open 2026-12-05T21:00:00Z (from 19:48Z) after SpaceX slipped the Saturday window by 1 h 12 min. Window 21:00-00:00Z, backup Sun 19:34Z. SOURCE CONFLICT: LL2 NET 21:01Z with an instantaneous 21:01-21:01Z window. Surrogate utc-shifted (+4320 s), filenames kept as _2026-12-05_. ILLUSTRATIVE. Not a liftoff."
     },
     {
       "slug": "chorus-2026-12-04",
       "name": "MDA CHORUS (CHORUS-C + CHORUS-X; rideshare ICEYE-1, ICEYE-2, Rose)",
       "vehicle": "Falcon 9 Block 5",
       "t0_utc": "2026-12-04T12:55:00Z",
-      "t0_kind": "window_open",
+      "t0_kind": "actual",
       "window_open_utc": "2026-12-04T12:55:00Z",
       "window_close_utc": "2026-12-04T13:24:00Z",
       "backup_utc": "2026-12-05T12:55:00Z",
-      "status": "Go",
-      "phase": "upcoming",
+      "status": "Success",
+      "phase": "flown",
       "files": {
         "csv": "/launches/chorus-2026-12-04/chorus-2026-12-04_2026-12-04_trajectory.csv",
         "kml": "/launches/chorus-2026-12-04/chorus-2026-12-04_2026-12-04_trajectory.kml",
@@ -3491,7 +3588,7 @@
         "Deploy = SpaceX 'MDA CHORUS C-Band deploys' T+51:04. Later SES-3/SECO-3 and X-band/ICEYE/Rose deploys not modelled. Booster boostback/RTLS and stage-2 disposal (NTTT A1542/26, HYDROPAC 3533/26) not modelled.",
         "Pad elevation 0 m ASSUMED; LL2 SLC-40 28.56194N 80.57736W. Cd 0.4 fixed (vehicle config assumption)."
       ],
-      "note": "PRE-FLIGHT, added 2026-12-02 board. ILLUSTRATIVE. Not a liftoff."
+      "note": "FLOWN 2026-12-04 (noted on the 2026-12-07 board): LL2 8bf5f61e 'Launch Successful' (net 2026-12-04T12:55:00Z = files' T0; 'All satellites separated', 'Launch success with both main satellites in contact'), so no shift. Geometry ILLUSTRATIVE. Previous note: PRE-FLIGHT, added 2026-12-02 board. ILLUSTRATIVE. Not a liftoff."
     },
     {
       "slug": "oneweb-21-2026-12-06",
@@ -3559,6 +3656,183 @@
         "Pad elevation 0 m ASSUMED; LL2 SLC-4E 34.632N 120.611W. Cd 0.4 fixed (vehicle config assumption)."
       ],
       "note": "PRE-FLIGHT, added 2026-12-04 board (inside 72 h); RETIMED 2026-12-05 board to 7 Dec 15:50Z. ILLUSTRATIVE. Not a liftoff."
+    },
+    {
+      "slug": "lm4b-jiuquan-2026-12-09",
+      "name": "Unknown Payload (Long March 4B, Jiuquan LA-94)",
+      "vehicle": "Long March 4B",
+      "t0_utc": "2026-12-09T23:25:00Z",
+      "t0_kind": "net",
+      "window_open_utc": "2026-12-09T23:19:00Z",
+      "window_close_utc": "2026-12-09T23:41:00Z",
+      "status": "Go",
+      "phase": "upcoming",
+      "files": {
+        "csv": "/launches/lm4b-jiuquan-2026-12-09/lm4b-jiuquan-2026-12-09_2026-12-09_trajectory.csv",
+        "kml": "/launches/lm4b-jiuquan-2026-12-09/lm4b-jiuquan-2026-12-09_2026-12-09_trajectory.kml",
+        "csv_sim": "/launches/lm4b-jiuquan-2026-12-09/lm4b-jiuquan-2026-12-09_2026-12-09_trajectory_sim.csv",
+        "kml_sim": "/launches/lm4b-jiuquan-2026-12-09/lm4b-jiuquan-2026-12-09_2026-12-09_trajectory_sim.kml",
+        "track_lite": "/launches/lm4b-jiuquan-2026-12-09/track_lite.json"
+      },
+      "illustrative": true,
+      "confidence": "low",
+      "sources": [
+        "https://ll.thespacedevs.com/2.3.0/launches/269aaac7-1875-4fd8-88df-dadfdea16c50/",
+        "https://space-notices.com/notice/notam-ZLHW-A6358%2F26",
+        "https://space-notices.com/notice/notam-ZLHW-A6359%2F26",
+        "https://space-notices.com/notice/notam-RJJJ-P6153%2F26",
+        "https://space-notices.com/entry/launch-long-march-4b-unknown-payload-269aaac7",
+        "https://celestrak.org/satcat/records.php?INTDES=2026-241",
+        "https://sat.huijiwiki.com/wiki/长征四号乙",
+        "https://en.wikipedia.org/wiki/Long_March_4B"
+      ],
+      "method": {
+        "csv": "event-surrogate parametric: knot TIMES BORROWED from the published LM-4B Y51/LEO Jiuquan sequence (huijiwiki; S1 153.059, sep 154.259, fairing 198.558, S2 282.494, sep 293.294, S3 shutdown 648.684 s; same borrowed sequence as the 23 Oct 2026 LM-4B); knot altitudes ASSUMED from this board's sim; final 517 km BORROWED (mean of 2026-241's 514 x 520 km); constant ground azimuth 105.98 deg = initial great-circle bearing to the centroid of NOTAM ZLHW A6358/26 (9 Dec 23:19-23:41Z = LL2 window; 630 km). Surrogate passes ZLHW A6358/26 26 km; ZLHW A6359/26 39 km; RJJJ P6153/26 559 km from the three NOTAM centroids. UNTUNED; ILLUSTRATIVE",
+        "csv_sim": "first-principles 3DOF sim, TIMELINE mode (vehicles/lm4b.json): BORROWED Y51 sequence as hard events; Cd from LM-3B fit; vertical rise 20 s (Y43). Target BORROWED from the previous LM-4B Jiuquan flight (2026-241, CelesTrak 514 x 520 km, i 45.0 deg): S3 shutdown at 514 km perigee, FPA 0. Sim input azimuth 108.87 deg TUNED so the orbit plane reaches i=45.0 deg. Result at S3 shutdown T+648.7 s: geodetic 514.00 km (target 514), FPA -0.0000 deg, SMA error +0.000 km; osculating 508.9 x 525.1 km, i=44.987 deg, RAAN 47.59 deg. Payload FITTED 1501 kg (bounds 500-4200; NOT an estimate). Cost 2.75e-15. NOTAM check (sim ground track closest approach): ZLHW A6358/26 168 km; ZLHW A6359/26 213 km; RJJJ P6153/26 392 km; the low-kick gravity turn bends the sim track ~10-15 deg south of the NOTAM bearings (known sim bias for low T/W Long March ascents), so inclination was prioritised over track. Deploy unpublished: deploy_coast propagates +2 revs (J2 + drag), file ends T+12045 s at 508.9 x 525.4 km, i=44.988 deg, RAAN 46.88 deg. Y51 14 s velocity-trim burn not modelled. ILLUSTRATIVE."
+      },
+      "reference_ids": [
+        "ll2-lm4b-1209",
+        "notam-zlhw-a6358",
+        "notam-zlhw-a6359",
+        "notam-rjjj-p6153",
+        "sn-lm4b-1209",
+        "celestrak-2026-241",
+        "huiji-lm4b",
+        "wp-lm4b",
+        "wp-lm3b",
+        "ll2",
+        "kml"
+      ],
+      "assumptions": [
+        "T0 = LL2 NET 2026-12-09T23:25:00Z (Wed 9 Dec 3:25 p.m. PST), window 23:19-23:41Z, Go. Vehicle and payload identities 'highly uncertain' per LL2 (added per NOTAMs); no CASC announcement.",
+        "EVENT TIMES BORROWED from the published LM-4B Y51/LEO Jiuquan sequence (huijiwiki), not this flight's.",
+        "ORBIT BORROWED from the 23 Oct 2026 LM-4B Jiuquan flight (2026-241: 514 x 520 km, 45.0 deg, current CelesTrak catalogue, not insertion elements).",
+        "AZIMUTH: surrogate 105.98 deg from NOTAM ZLHW A6358/26 centroid; sim input 108.87 deg tuned to the borrowed inclination (NOTAM bearings 105.6-109.1 deg imply ~43.3-44.5 deg non-rotating).",
+        "PAYLOAD mass FITTED 1501 kg; not an estimate. Fairing 1650 kg (C-type, ASSUMED). Pad elevation 0 m ASSUMED.",
+        "RAAN is a consequence of T0 and the borrowed orbit: 47.59 deg at insertion.",
+        "No deploy time published: deploy.t_s null, +2 revs on the inferred insertion orbit."
+      ],
+      "note": "PRE-FLIGHT, added on the 2026-12-07 board (inside 72 h). ILLUSTRATIVE. Not a liftoff."
+    },
+    {
+      "slug": "lm12-wenchang-2026-12-10",
+      "name": "SatNet LEO Group (9 sats) (Long March 12, Wenchang)",
+      "vehicle": "Long March 12",
+      "t0_utc": "2026-12-10T07:00:00Z",
+      "t0_kind": "window_open",
+      "window_open_utc": "2026-12-10T07:00:00Z",
+      "window_close_utc": "2026-12-10T10:00:00Z",
+      "status": "TBC",
+      "phase": "upcoming",
+      "files": {
+        "csv": "/launches/lm12-wenchang-2026-12-10/lm12-wenchang-2026-12-10_2026-12-10_trajectory.csv",
+        "kml": "/launches/lm12-wenchang-2026-12-10/lm12-wenchang-2026-12-10_2026-12-10_trajectory.kml",
+        "csv_sim": "/launches/lm12-wenchang-2026-12-10/lm12-wenchang-2026-12-10_2026-12-10_trajectory_sim.csv",
+        "kml_sim": "/launches/lm12-wenchang-2026-12-10/lm12-wenchang-2026-12-10_2026-12-10_trajectory_sim.kml",
+        "track_lite": "/launches/lm12-wenchang-2026-12-10/track_lite.json"
+      },
+      "illustrative": true,
+      "confidence": "low",
+      "sources": [
+        "https://ll.thespacedevs.com/2.3.0/launches/5ce59e3a-c343-430f-ae4e-e608ba536754/",
+        "https://space-notices.com/notice/notam-RPHI-B6158%2F26",
+        "https://space-notices.com/entry/launch-long-march-12-satnet-leo-group-tbd",
+        "https://celestrak.org/satcat/records.php?INTDES=2026-253",
+        "https://sat.huijiwiki.com/wiki/长征十二号",
+        "https://en.wikipedia.org/wiki/Long_March_12",
+        "https://en.wikipedia.org/wiki/YF-115"
+      ],
+      "method": {
+        "csv": "event-surrogate parametric: knot TIMES BORROWED from the CALT TYPICAL LM-12 Y7 sequence (huijiwiki; S1 cutoff 196.315, sep 198.315, fairing 209.015, S2 first cutoff 622.505 s; same as the Group 29 files); knot altitudes ASSUMED from this board's sim; 300 km final altitude ASSUMED (LM-12 reference orbit); constant ground azimuth 141.27 deg = initial great-circle bearing to the centroid of NOTAM RPHI B6158/26 (fall area of unburned debris, 10-13 Dec 0700-1000Z = LL2 window; 1471 km). Surrogate passes RPHI B6158/26 31 km from that centroid. UNTUNED; ILLUSTRATIVE",
+        "csv_sim": "first-principles 3DOF sim, TIMELINE mode (vehicles/lm12.json): BORROWED CALT typical sequence as hard events (as Group 29); thrust huijiwiki, YF-115 Isp Wikipedia, stage masses DERIVED with ASSUMED 0.92 structure coefficient, fairing 2.5 t ASSUMED, Cd from LM-3B fit. Target 300 km circular ASSUMED at S2 first cutoff. Sim input azimuth 125.37 deg TUNED so the orbit plane reaches i=50.0 deg, BORROWED from SatNet LEO Group 29 (2026-253, CelesTrak 49.99 deg). Result at S2 first cutoff T+622.5 s: geodetic 300.00 km (target 300), FPA -0.0000 deg, SMA error +0.000 km; osculating 299.9 x 300.1 km, i=49.984 deg, RAAN 129.08 deg. Payload FITTED 8046 kg (bounds 500-12000; NOT an estimate). Cost 1.65e-13. NOTAM check: sim ground track passes RPHI B6158/26 330 km from the B6158 centroid (low-kick gravity-turn track bias; inclination prioritised; a constant 141.27 deg ground bearing physically corresponds to ~50 deg after Earth rotation, so NOTAM and borrowed inclination agree, the sim track does not). deploy_coast: typical S2 restart T+1622.5-1640.5 s flown open-loop prograde at full published thrust (purpose unpublished); file ends at typical first-batch separation T+1730.5 s at 294.5 x 2311.8 km, i=49.948 deg, RAAN 129.03 deg. ILLUSTRATIVE."
+      },
+      "reference_ids": [
+        "ll2-lm12-1210",
+        "notam-rphi-b6158",
+        "sn-lm12-tbd",
+        "celestrak-2026-253",
+        "huiji-lm12",
+        "wp-lm12",
+        "wp-yf115",
+        "wp-lm3b",
+        "ll2",
+        "kml"
+      ],
+      "assumptions": [
+        "T0 = LL2 window open 2026-12-10T07:00:00Z (Wed 9 Dec 11:00 p.m. PST); window 07:00-10:00Z; status TBC; payload identity uncertain (LL2 'SatNet LEO Group TBD?', 9 satellites).",
+        "EVENT TIMES BORROWED: CALT typical LM-12 Y7 sequence incl. S2 restart and first-batch separation (TYPICAL, as used for Group 29), not this flight's.",
+        "INCLINATION 50.0 deg BORROWED from SatNet LEO Group 29 (2026-253). 300 km circular parking ASSUMED. The S2 restart is flown open-loop, so the post-restart orbit is ILLUSTRATIVE (Group 29 is now at 977 x 987 km after raising).",
+        "AZIMUTH: surrogate 141.27 deg from NOTAM RPHI B6158/26; sim input 125.37 deg tuned to the borrowed inclination.",
+        "PAYLOAD mass FITTED 8046 kg; not an estimate. Pad elevation 0 m ASSUMED.",
+        "RAAN is a consequence of T0 (window open) and the borrowed orbit: 129.08 deg at S2 first cutoff."
+      ],
+      "note": "PRE-FLIGHT, added on the 2026-12-07 board (inside 72 h). Status TBC. ILLUSTRATIVE. Not a liftoff."
+    },
+    {
+      "slug": "nrol-53-2026-12-10",
+      "name": "NROL-53",
+      "vehicle": "Falcon 9 Block 5",
+      "t0_utc": "2026-12-10T14:01:00Z",
+      "t0_kind": "window_open",
+      "window_open_utc": "2026-12-10T14:01:00Z",
+      "window_close_utc": "2026-12-10T15:21:00Z",
+      "backup_utc": "2026-12-11T14:01:00Z",
+      "status": "Go",
+      "phase": "upcoming",
+      "files": {
+        "csv": "/launches/nrol-53-2026-12-10/nrol-53-2026-12-10_2026-12-10_trajectory.csv",
+        "kml": "/launches/nrol-53-2026-12-10/nrol-53-2026-12-10_2026-12-10_trajectory.kml",
+        "csv_sim": "/launches/nrol-53-2026-12-10/nrol-53-2026-12-10_2026-12-10_trajectory_sim.csv",
+        "kml_sim": "/launches/nrol-53-2026-12-10/nrol-53-2026-12-10_2026-12-10_trajectory_sim.kml",
+        "track_lite": "/launches/nrol-53-2026-12-10/track_lite.json"
+      },
+      "illustrative": true,
+      "confidence": "low",
+      "sources": [
+        "https://www.spacex.com/launches/nrol53",
+        "https://ll.thespacedevs.com/2.3.0/launches/8fca9e92-5fe8-405e-8713-a4c9ccff9c95/",
+        "https://space-notices.com/notice/lnm-59719",
+        "https://space-notices.com/notice/bnm-CGD-SW%20BNM%209162-26",
+        "https://space-notices.com/notice/infopage-faa-operations-advisory-spacex-nrol-53",
+        "https://space-notices.com/notice/nav-warning-HYDROPAC%203613%2F26",
+        "https://space-notices.com/entry/launch-f9-nrol-53",
+        "https://www.spacex.com/launches/oneweblaunch21",
+        "https://en.wikipedia.org/wiki/Topaz_(satellite)",
+        "https://subium.com/profile/snow-tonic.bsky.social/post/3n3pbpw7uns2w",
+        "https://github.com/shahar603/Telemetry-Data/tree/master/Iridium%20NEXT%207",
+        "https://en.wikipedia.org/wiki/Falcon_9"
+      ],
+      "method": {
+        "csv": "event-surrogate: Falcon 9 family webcast telemetry loft (Iridium NEXT-7 altitude and downrange, same rows as NG-25 / USSF-380 / CHORUS / OneWeb 21) on a constant-azimuth rhumb at 219.46 deg from the LL2 SLC-4E pad; event knots at SpaceX's nrol53 times (MECO 2:11, sep 2:15, SES-1 2:22, fairing 2:57), cut at T+488 s = SECO-1 8:08 BORROWED from SpaceX's OneWeb Launch 21 timeline (RTLS, MECO 2:12). Loft NOT re-timed to this flight's RTLS MECO (ASSUMPTION); reaches 182.5 km at the cut. Azimuth 219.46 deg = bearing to the midpoint of the downrange edge of USCG LNM 59719 Hazard Area A (31.3N 123.6W - 31.55N 123.733W; 456 km); non-rotating i 121.5 deg (retrograde). ILLUSTRATIVE",
+        "csv_sim": "first-principles 3DOF sim, TIMELINE mode: MECO 131 s, sep 135 s, SES-1 142 s, fairing 177 s as hard events from SpaceX's nrol53 timeline; SECO-1 488 s BORROWED (oneweblaunch21). Azimuth 219.46 deg from LNM 59719 Area A, not retuned. Target ASSUMED 200 x 1100 km transfer with SECO-1 at perigee (1100 km BORROWED from NRO Topaz radar satellites; NROL-53 = next-gen radar sat is speculation). Payload FIXED 2800 kg, chosen by scan (1.8-3.0 t) as the heaviest value that still reaches the target at the borrowed SECO-1 (3.0 t falls 13.6 km short in SMA) and best fits the family knots; NOT an estimate. Result at SECO-1: geodetic 200.07 km (target 200), FPA -0.0004 deg, SMA error +0.076 km; osculating 196.3 x 1103.4 km, i=120.187 deg, RAAN 326.97 deg. Inclination 120.19 deg vs ~123 deg of Topaz satellites: the hazard area does not support 123 deg (that needs ~223 deg input azimuth, outside Area A), so not tuned. Family-knot residuals (sim vs loft): MECO alt 60.11 vs 49.89 km, range 56.2 vs 37.4 km; SES-1 alt 71.72 vs 60.07 km, range 73.7 vs 52.1 km; fairing alt 104.04 vs 91.94 km, range 133.7 vs 109.5 km (sigma 8 / 25 km). Cost 4.149. Deploy unpublished (classified): deploy.t_s null; deploy_coast propagates +2 revs on the inferred transfer orbit (J2 + drag), file ends T+12215 s at 196.3 x 1103.8 km, i=120.187 deg, RAAN 327.46 deg. Apogee burn and stage-2 deorbit (HYDROPAC 3613/26, 1600Z-1753Z) not modelled. ILLUSTRATIVE."
+      },
+      "reference_ids": [
+        "spacex-nrol53",
+        "ll2-nrol-53",
+        "lnm-59719",
+        "bnm-cgdsw-9162",
+        "faa-adv-nrol53",
+        "hydropac-3613-26",
+        "sn-nrol53",
+        "spacex-oneweblaunch21",
+        "wp-topaz",
+        "bsky-nrol53-topaz",
+        "shahar603-tel",
+        "wp-falcon9",
+        "wp-falcon9-b5",
+        "ll2",
+        "kml"
+      ],
+      "assumptions": [
+        "T0 = SpaceX nrol53 window open 2026-12-10T14:01:00Z (Thu 10 Dec 6:01 a.m. PST), 80-min window to 15:21Z, backup Fri 11 Dec 14:01Z; LL2 8fca9e92 agrees (Go). FAA/USCG windows open 1350Z.",
+        "SECO-1 T+488 s BORROWED from SpaceX oneweblaunch21 (RTLS, MECO 2:12); SpaceX publishes no NROL-53 SECO.",
+        "ORBIT: ASSUMED 200 x 1100 km transfer; 200 km perigee ASSUMED; 1100 km BORROWED from NRO Topaz radar satellites (payload identity speculative: LL2 'suspected', Bluesky estimate ~123 deg / ~1100 km).",
+        "AZIMUTH 219.46 deg from USCG LNM 59719 Hazard Area A downrange edge (also BNM CGD-SW 9162-26); sim i=120.19 deg.",
+        "PAYLOAD mass FIXED 2800 kg by scan; classified, NOT an estimate.",
+        "RAAN is a consequence of T0 and the assumed orbit: 326.97 deg at SECO-1 for T0 14:01Z (shifts ~0.25 deg per minute of slip within the window).",
+        "SURROGATE LOFT is Iridium NEXT-7 family telemetry (droneship MECO 2:26), not re-timed. Booster RTLS, apogee burn and stage-2 disposal not modelled. Pad elevation 0 m ASSUMED; Cd 0.4 fixed."
+      ],
+      "note": "PRE-FLIGHT, added on the 2026-12-07 board (inside 72 h). ILLUSTRATIVE. Not a liftoff."
     }
   ],
   "globe": {
