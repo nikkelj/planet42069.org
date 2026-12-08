@@ -1,0 +1,133 @@
+{
+ "slug": "lm4b-taiyuan-2026-12-11",
+ "title": "Long March 4B / Unknown Payload (Taiyuan LC-9)",
+ "vehicle": "lm4b",
+ "t0_utc": "2026-12-11T03:10:00Z",
+ "pad": {
+  "lat": 38.863128,
+  "lon": 111.589567,
+  "alt_m": 0,
+  "src": "https://ll.thespacedevs.com/2.3.0/launches/4fa7ff46-0475-41a1-ab4b-3eeea7386f54/ (Taiyuan Launch Complex 9). Elevation 0 m ASSUMED."
+ },
+ "azimuth_deg": {
+  "value": 191.2,
+  "derived": "SIM INPUT azimuth (inertial launch plane at T0) 191.2 deg, tuned on the 2026-12-08 board (scan 190.5->i 96.891, 191.2->97.423, 191.8->97.849 deg) so the simulated orbit plane reaches i=97.46 deg, the inclination BORROWED from the previous LM-4B Taiyuan flight (Ziyuan-3 04, 16 Dec 2025, COSPAR 2025-300A, CelesTrak SATCAT 495 x 509 km, 97.46 deg). Consistency with this flight's NOTAMs (inside LL2's 03:03-03:31Z window): ZHWH/ZLHW A6387/26 danger area 11 Dec 03:03-03:31Z, centroid 33.317N 110.771E (621 km, initial great-circle bearing 187.05 deg); ZHWH A6388/26 11 Dec 03:04-03:36Z, centroid 29.975N 110.783E (991 km, 184.51 deg). The NOTAM bearings alone imply a non-rotating inclination of ~93.5-95.5 deg (Taiyuan SSO ascents typically dogleg; not modelled). Sim ground-track miss distances to these centroids are listed in header_notes.",
+  "src": "https://space-notices.com/notice/notam-ZHWH-A6387%2F26"
+ },
+ "payload_kg": {
+  "fit": true,
+  "value": null,
+  "note": "FITTED inside LM-4B bounds (0.5-4.2 t) so the BORROWED Y51 S3 shutdown reaches the BORROWED orbit. Payload identity and mass unpublished (LL2 'Unknown Payload'; 'Payload and launch vehicle identities highly uncertain'). The fitted value is NOT an estimate."
+ },
+ "target": {
+  "insertion_alt_km": {
+   "value": 495,
+   "assumption": "BORROWED: perigee 495 km of Ziyuan-3 04 (2025-300A, the previous LM-4B Taiyuan flight; CelesTrak SATCAT 495 x 509 km, i 97.46 deg; https://celestrak.org/satcat/records.php?INTDES=2025-300). Current catalogued orbit, not an insertion value; this flight's orbit is unpublished (LL2 orbit N/A)."
+  },
+  "apoapsis_alt_km": {
+   "value": 509,
+   "assumption": "BORROWED: apogee 509 km of 2025-300A (CelesTrak SATCAT)"
+  },
+  "fpa_deg": {
+   "value": 0.0,
+   "derived": "S3 shutdown at perigee of the borrowed orbit (ASSUMPTION)"
+  },
+  "cutoff": "energy",
+  "sma_sigma_km": 5
+ },
+ "header_notes": [
+  "ILLUSTRATIVE. PRE-FLIGHT. LL2 4fa7ff46 'Long March 4B | Unknown Payload', Taiyuan Launch Complex 9, NET 2026-12-11T03:10:00Z (Thu 10 Dec 7:10 p.m. PST; 11:10 BJT 11 Dec), window 03:03-03:31Z, Go. 'Added launch per NOTAMs; Payload and launch vehicle identities highly uncertain.' Not a liftoff.",
+  "Event times BORROWED: no LM-4B flight sequence is published for this flight; the vehicle file's published Y51/LEO Jiuquan sequence (huijiwiki: S1 153.059, sep 154.259, fairing 198.558, S2 main 282.494, sep 293.294, S3 shutdown 648.684 s) is used. Not this flight's times.",
+  "Orbit BORROWED from the previous LM-4B Taiyuan flight (Ziyuan-3 04, 2025-300A, 495 x 509 km, 97.46 deg, CelesTrak). The 14 s Y51 velocity-trim burn is not modelled (thrust unpublished)."
+ ],
+ "post_cutoff": {
+  "deploy": {
+   "t_s": null,
+   "note": "CASC has published no sequence or separation time for this flight (payload unannounced). Propagated 2 revs on the inferred insertion orbit; the Y51 14 s velocity-trim burn to T+662.7 s is not modelled (thrust unpublished)."
+  },
+  "drag": {
+   "cd": 2.2,
+   "area_m2": 6.6,
+   "basis": "ASSUMPTION: free-molecular Cd 2.2, frontal area of 2.9 m-diameter upper stage; drag negligible at these altitudes"
+  }
+ },
+ "fitted": {
+  "status": "FITTED",
+  "method": "scipy least_squares (TRF, bounded) vs published knots + target orbit",
+  "params": {
+   "kick_deg": {
+    "value": 2.091372,
+    "bounds": [
+     0.3,
+     15
+    ],
+    "basis": "ASSUMPTION bound"
+   },
+   "payload_kg": {
+    "value": 928.325197,
+    "bounds": [
+     500,
+     4200
+    ],
+    "basis": "upper bound LM-4B LEO capability 4.2 t (W); 6 Yaogan sats mass not published"
+   },
+   "tan0": {
+    "value": 0.656519,
+    "bounds": [
+     -2,
+     5
+    ],
+    "basis": "guidance law"
+   },
+   "tan_rate": {
+    "value": 0.001844,
+    "bounds": [
+     -0.05,
+     0.05
+    ],
+    "basis": "guidance law"
+   }
+  },
+  "fixed": {
+   "vertical_rise_s": 20.0,
+   "cd": 0.66658
+  },
+  "knot_residuals": [],
+  "final": {
+   "alt_km": 494.99999974698017,
+   "fpa_deg": 1.3850157531592548e-08,
+   "sma_err_km": -2.166709862649441e-06,
+   "mass_kg": 4954.5
+  },
+  "cost": 1.6426752867500738e-13,
+  "mass_budget": {
+   "stages": [
+    {
+     "name": "Stage 1",
+     "loaded_kg": 181900,
+     "burned_kg": 177784,
+     "residual_kg": 4116,
+     "dry_kg": 10058,
+     "flag": null
+    },
+    {
+     "name": "Stage 2",
+     "loaded_kg": 34648,
+     "burned_kg": 34648,
+     "residual_kg": 0,
+     "dry_kg": 3003,
+     "flag": "published load 34267 kg < burned 34648 kg; load raised to burned"
+    },
+    {
+     "name": "Stage 3",
+     "loaded_kg": 14336,
+     "burned_kg": 12028,
+     "residual_kg": 2308,
+     "dry_kg": 1718,
+     "flag": null
+    }
+   ],
+   "glow_kg": 248241
+  }
+ }
+}
