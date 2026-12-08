@@ -2,7 +2,7 @@
  "slug": "lm12-wenchang-2026-12-10",
  "title": "Long March 12 / SatNet LEO Group (9 sats) (Hainan Commercial LC-2, Wenchang)",
  "vehicle": "lm12",
- "t0_utc": "2026-12-10T07:00:00Z",
+ "t0_utc": "2026-12-14T07:25:00Z",
  "pad": {
   "lat": 19.59755,
   "lon": 110.936481,
@@ -28,6 +28,7 @@
   "sma_sigma_km": 5
  },
  "header_notes": [
+  "RETIMED 2026-12-08 (board): T0 moved 2026-12-10T07:00:00Z -> 2026-12-14T07:25:00Z (+347100 s). LL2 5ce59e3a: 'Rescheduled for December 14 per new NOTAMs' (2026-12-07 13:29Z), NET 2026-12-14T07:25:00Z (Sun 13 Dec 11:25 p.m. PST; 15:25 BJT 14 Dec), window 07:18-07:48Z, Go. New NOTAM RPHI B6480/26 (14 Dec 0718-0748Z, exactly the LL2 window; https://space-notices.com/notice/notam-RPHI-B6480%2F26) is the same 'EST FALL AREA OF UNBURNED DEBRIS' box as B6158/26, so azimuth 141.27 deg and the sim input azimuth are kept. Not a liftoff.",
   "ILLUSTRATIVE. PRE-FLIGHT. LL2 5ce59e3a 'Long March 12 | SatNet LEO Group TBD?', 9 SatNet LEO satellites (LL2 mission text), Hainan Commercial LC-2, NET 2026-12-10T07:00:00Z (Wed 9 Dec 11:00 p.m. PST; 15:00 BJT 10 Dec), window 07:00-10:00Z, status TBC ('Delayed to NET December 10 per new NOTAMs, TBC'). T0 = window open. Not a liftoff.",
   "Event times BORROWED: CALT TYPICAL LM-12 Y7 sequence (huijiwiki), the same sequence used for SatNet LEO Group 29 (lm12-wenchang): S1 cutoff 196.315, sep 198.315, fairing 209.015, S2 first cutoff 622.505, S2 restart 1622.505-1640.505, first batch separation 1730.505 s. TYPICAL, not this flight's.",
   "Inclination 50.0 deg BORROWED from Group 29 (2026-253, CelesTrak). 300 km parking ASSUMED. Payload FITTED (not an estimate)."
@@ -148,5 +149,15 @@
    ],
    "glow_kg": 422425
   }
- }
+ },
+ "t0_note": "PRE-FLIGHT. T0 = LL2 NET 2026-12-14T07:25:00Z (Sun 13 Dec 11:25 p.m. PST), window 07:18-07:48Z per LL2 and NOTAM RPHI B6480/26. Not a liftoff.",
+ "retime_log": [
+  {
+   "date": "2026-12-08",
+   "from": "2026-12-10T07:00:00Z",
+   "to": "2026-12-14T07:25:00Z",
+   "shift_s": 347100.0,
+   "note": "RETIMED 2026-12-08 (board): T0 moved 2026-12-10T07:00:00Z -> 2026-12-14T07:25:00Z (+347100 s). LL2 5ce59e3a: 'Rescheduled for December 14 per new NOTAMs' (2026-12-07 13:29Z), NET 2026-12-14T07:25:00Z (Sun 13 Dec 11:25 p.m. PST; 15:25 BJT 14 Dec), window 07:18-07:48Z, Go. New NOTAM RPHI B6480/26 (14 Dec 0718-0748Z, exactly the LL2 window; https://space-notices.com/notice/notam-RPHI-B6480%2F26) is the same 'EST FALL AREA OF UNBURNED DEBRIS' box as B6158/26, so azimuth 141.27 deg and the sim input azimuth are kept. Not a liftoff."
+  }
+ ]
 }
