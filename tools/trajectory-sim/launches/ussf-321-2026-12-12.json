@@ -1,0 +1,217 @@
+{
+ "slug": "ussf-321-2026-12-12",
+ "title": "Falcon 9 USSF-321 (SLC-4E)",
+ "vehicle": "falcon9",
+ "t0_utc": "2026-12-13T00:20:00Z",
+ "pad": {
+  "lat": 34.632,
+  "lon": -120.611,
+  "alt_m": 0,
+  "src": "https://ll.thespacedevs.com/2.3.0/launches/b0d27def-0a88-44c3-a947-1fd5b8503e2c/ (SLC-4E, Vandenberg SFB)"
+ },
+ "azimuth_deg": {
+  "value": 169.12,
+  "derived": "Great-circle bearing from the LL2 SLC-4E pad (34.63211N 120.61066W) to the midpoint of the downrange (south) edge of USCG LNM 59930 Hazard Area A ('Hazardous operations ... Space X, TH-4'). Downrange edge vertices 32.01666667N 120.03333333W and 32N 120W; midpoint 32.0083N 120.0167W; bearing 169.12 deg, distance 297 km. LNM 59930 Hazard Area B centroid 28.886N 119.379W bears 169.34 deg (649 km). Non-rotating inclination from 169.12 deg is 81.07 deg (LL2 lists a Polar Orbit; space-notices 'Polar Orbit').",
+  "src": "https://space-notices.com/notice/lnm-59930"
+ },
+ "payload_kg": {
+  "fit": true,
+  "value": null,
+  "note": "FITTED inside the Falcon 9 config bounds (13.0-21.6 t, a Starlink V2 Mini band) so the BORROWED SECO-1 time can reach the BORROWED parking altitude. USSF-321 mass and satellite count are unpublished. NOT an estimate of the payload."
+ },
+ "target": {
+  "insertion_alt_km": {
+   "value": 177.3,
+   "assumption": "USSF-321 orbit is unpublished (classified). 177.3 km perigee BORROWED from the Starlink Group 15 parking orbit used for USSF-317/USSF-380 (same family timeline through SES-1: MECO 2:26, SES-1 2:36). Not a USSF-321 element."
+  },
+  "apoapsis_alt_km": {
+   "value": 266.2,
+   "assumption": "Same borrowed Group 15 parking apogee (266.2 km) used for USSF-317/USSF-380. Not a USSF-321 source."
+  },
+  "cutoff": "energy",
+  "sma_sigma_km": 2,
+  "altitude_reference": "equatorial-radius (r - 6378.137 km) for SMA; insertion altitude residual uses geodetic altitude"
+ },
+ "header_notes": [
+  "ILLUSTRATIVE. PRE-FLIGHT. USSF-321 ('TH-4'), Falcon 9, SLC-4E. T0 = window open 2026-12-13T00:20:00Z (Sat 12 Dec 4:20 p.m. PST). SpaceX https://www.spacex.com/launches/ussf321: 'targeting Saturday, December 12 ... The four-hour launch window opens at 4:20 p.m. PT. If needed, there is a backup opportunity on Sunday, December 13 at 4:11 p.m. PT.' LL2 204d06d4 Go, NET 00:20Z, window 00:20-04:20Z. FAA ops advisory SPACEX TH-4 primary 12/13 0020Z-0503Z. Booster: eighth flight per SpaceX (SpaceX text changed from 19th flight on 8 Dec 20:12Z); OCISLY droneship landing. Not a liftoff.",
+  "Published timeline (SpaceX ussf321): Max-Q 1:07, MECO 2:26, stage sep 2:29, SES-1 2:36, fairing 2:56, entry burn 6:03-6:26, landing burn 8:01, landing 8:23. SECO, orbit and deploy not published. Payload classified; LL2 'possibly ... Starshield satellites for the SB-AMTI program'. No satellite count used.",
+  "INFERRED/ASSUMED: SECO-1 at T+519 s and a 177.3 x 266.2 km parking orbit borrowed from the Group 15 / USSF-380 config. File ends 2 revs after cutoff (deploy unpublished). Booster entry/landing and stage-2 disposal (Tahiti/NZ/Chile re-entry notices from 13 Dec 0205Z) not modelled."
+ ],
+ "final_cutoff_s": {
+  "value": 519,
+  "assumption": "USSF-321 SECO-1 is unpublished (SpaceX ussf321 timeline ends at the booster landing 8:23). T+8:39 BORROWED from the sl-15-16 / USSF-380 config, whose MECO 2:26 / SES-1 2:36 match this flight's published times."
+ },
+ "knots": [
+  {
+   "event": "MECO (F9 family telemetry, Iridium NEXT-7)",
+   "t_s": 146,
+   "alt_km": 63.98,
+   "range_km": 58.6,
+   "alt_sigma_km": 3,
+   "range_sigma_km": 10,
+   "src": "https://github.com/shahar603/Telemetry-Data/tree/master/Iridium%20NEXT%207 (SpaceX webcast telemetry; FAMILY stand-in, not this flight). This flight's published MECO is also T+146 s."
+  },
+  {
+   "event": "SES-1 (F9 family telemetry)",
+   "t_s": 156,
+   "alt_km": 73.78,
+   "range_km": 74.8,
+   "alt_sigma_km": 3,
+   "range_sigma_km": 10,
+   "src": "same. This flight's published SES-1 is also T+156 s."
+  },
+  {
+   "event": "Fairing sep (F9 family telemetry)",
+   "t_s": 176,
+   "alt_km": 91.15,
+   "range_km": 108.7,
+   "alt_sigma_km": 3,
+   "range_sigma_km": 10,
+   "src": "same. This flight's published fairing separation is T+177 s, one second later; the family sample stays at T+176 s."
+  }
+ ],
+ "post_cutoff": {
+  "drag": {
+   "cd": {
+    "value": 0.4,
+    "assumption": "same Cd as the ascent fit (fixed 0.4)"
+   },
+   "area_m2": {
+    "value": 10.75,
+    "derived": "pi*(3.7 m/2)^2, Falcon 9 diameter (vehicle config)"
+   }
+  },
+  "deploy": {
+   "t_s": null,
+   "note": "SpaceX publishes no SECO, restart or deploy time for USSF-321 (classified). Propagated 2 revs on the inferred insertion orbit. The insertion altitude is borrowed, not a USSF-321 element."
+  }
+ },
+ "fairing_jettison_s": {
+  "value": 176,
+  "src": "https://www.spacex.com/launches/ussf321 fairing separation T+00:02:56"
+ },
+ "stage_event_overrides": {
+  "0": {
+   "cutoff_s": {
+    "value": 146,
+    "src": "https://www.spacex.com/launches/ussf321 MECO T+00:02:26"
+   },
+   "separation_s": {
+    "value": 149,
+    "src": "https://www.spacex.com/launches/ussf321 stage separation T+00:02:29"
+   }
+  },
+  "1": {
+   "ignition_s": {
+    "value": 156,
+    "src": "https://www.spacex.com/launches/ussf321 SES-1 T+00:02:36"
+   }
+  }
+ },
+ "fitted": {
+  "status": "FITTED",
+  "method": "scipy least_squares (TRF, bounded) vs published knots + target orbit",
+  "params": {
+   "vertical_rise_s": {
+    "value": 9.899015,
+    "bounds": [
+     4,
+     30
+    ],
+    "basis": "ASSUMPTION bound (F9 pitch-over time unpublished)"
+   },
+   "kick_deg": {
+    "value": 3.608787,
+    "bounds": [
+     0.2,
+     10
+    ],
+    "basis": "ASSUMPTION bound"
+   },
+   "payload_kg": {
+    "value": 16163.144333,
+    "bounds": [
+     13000,
+     21600
+    ],
+    "basis": "27 V2 Mini Optimized: ~575 kg each community-reported (spacex.com.pl) = 15.5 t; MaxQ lists 800 kg each = 21.6 t (upper bound). Mass not published by SpaceX"
+   },
+   "tan0": {
+    "value": 0.554339,
+    "bounds": [
+     -2,
+     5
+    ],
+    "basis": "guidance law"
+   },
+   "tan_rate": {
+    "value": 0.001366,
+    "bounds": [
+     -0.05,
+     0.05
+    ],
+    "basis": "guidance law"
+   }
+  },
+  "fixed": {
+   "cd": 0.4
+  },
+  "knot_residuals": [
+   {
+    "event": "MECO (F9 family telemetry, Iridium NEXT-7)",
+    "t_pub": 146,
+    "t_sim": 146.0,
+    "alt_pub": 63.98,
+    "alt_sim": 66.65,
+    "rng_pub": 58.6,
+    "rng_sim": 86.1
+   },
+   {
+    "event": "SES-1 (F9 family telemetry)",
+    "t_pub": 156,
+    "t_sim": 156.0,
+    "alt_pub": 73.78,
+    "alt_sim": 76.68,
+    "rng_pub": 74.8,
+    "rng_sim": 108.1
+   },
+   {
+    "event": "Fairing sep (F9 family telemetry)",
+    "t_pub": 176,
+    "t_sim": 176.0,
+    "alt_pub": 91.15,
+    "alt_sim": 94.83,
+    "rng_pub": 108.7,
+    "rng_sim": 153.1
+   }
+  ],
+  "final": {
+   "alt_km": 177.30106020702328,
+   "fpa_deg": 0.00020556910866715203,
+   "sma_err_km": 0.011281415471807122,
+   "mass_kg": 23317.2
+  },
+  "cost": 20.798152700320806,
+  "mass_budget": {
+   "stages": [
+    {
+     "name": "Stage 1 (9x Merlin 1D)",
+     "loaded_kg": 410900,
+     "burned_kg": 392572,
+     "residual_kg": 18328,
+     "dry_kg": 22200,
+     "flag": null
+    },
+    {
+     "name": "Stage 2 (1x Merlin Vacuum)",
+     "loaded_kg": 107500,
+     "burned_kg": 104346,
+     "residual_kg": 3154,
+     "dry_kg": 4000,
+     "flag": null
+    }
+   ],
+   "glow_kg": 562663
+  }
+ }
+}

@@ -2,7 +2,7 @@
  "slug": "nrol-53-2026-12-10",
  "title": "Falcon 9 NROL-53 (SLC-4E)",
  "vehicle": "falcon9",
- "t0_utc": "2026-12-10T14:01:00Z",
+ "t0_utc": "2026-12-10T14:00:00Z",
  "pad": {
   "lat": 34.632,
   "lon": -120.611,
@@ -113,7 +113,7 @@
    }
   }
  },
- "t0_note": "PRE-FLIGHT. T0 = 2026-12-10T14:01:00Z (SpaceX nrol53 window open 6:01 a.m. PT, 80 min; LL2 NET 14:01Z Go). Not a liftoff.",
+ "t0_note": "PRE-FLIGHT. T0 = 2026-12-10T14:00:00Z (SpaceX nrol53 window open 6:00 a.m. PT, 80 min; LL2 NET 14:00Z Go). Retimed 2026-12-09 from 14:01Z. Not a liftoff.",
  "fitted": {
   "status": "FITTED",
   "method": "scipy least_squares (TRF, bounded) vs published knots + target orbit",
@@ -212,5 +212,8 @@
    ],
    "glow_kg": 549300
   }
- }
+ },
+ "retime_log": [
+  "RETIMED 2026-12-09 (board): T0 moved 2026-12-10T14:01:00Z -> 2026-12-10T14:00:00Z (-60 s). SpaceX nrol53 mission text now reads 'The 80-minute launch window opens at 6:00 a.m. PT' (space-notices change log 12/08/2026 04:06 PM UTC = 8:06 a.m. PST 8 Dec: 6:01 -> 6:00 a.m. PT); LL2 8fca9e92 NET 2026-12-10T14:00:00Z, window 14:00-15:20Z, Go ('Tweaked T-0' 2026-12-08 23:56Z). CONFLICT: SpaceX launches-page tile still shows launchTime 06:01:00 (local PT), Next Spaceflight and the lldev mirror still list 14:01Z, RocketLaunch.Live t0 14:00Z but win_open 14:01Z; Spaceflight Now gives 14:00Z but a window 13:50-15:10Z. utc_iso and KML when tags shifted by -60 s; elapsed times and ECEF geometry unchanged; sim not re-run (RAAN moves ~-0.25 deg for a 1-minute earlier T0). Not a liftoff."
+ ]
 }
