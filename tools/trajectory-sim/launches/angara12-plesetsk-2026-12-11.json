@@ -1,0 +1,89 @@
+{
+ "slug": "angara12-plesetsk-2026-12-11",
+ "title": "Angara 1.2 / Kosmos (unknown military payload), Plesetsk Site 35/1 (TBC)",
+ "vehicle": "angara12",
+ "t0_utc": "2026-12-11T06:00:00Z",
+ "t0_note": "PRE-FLIGHT. T0 = ASSUMPTION: opening of the day-precision window. LL2 a2987e9d NET 2026-12-11T06:00:00Z, window 06:00-21:00Z (precision Day), Go; NOTAM ENOB B2006/26 and KZAK A5922/26 are 'DAILY 0600-2100' from 11 Dec 0600Z to 15 Dec 2100Z. There is no published T-0; Russia announces none. LL2 update 2026-12-10 13:09Z 'Added launch per NOTAMs and marine navigation warnings; Payload identities uncertain' citing https://forum.nasaspaceflight.com/index.php?topic=66693.msg2847901#msg2847901. Not a liftoff.",
+ "pad": {
+  "lat": 62.927319,
+  "lon": 40.574897,
+  "alt_m": 0,
+  "src": "https://ll.thespacedevs.com/2.3.0/launches/a2987e9d-6996-4d39-a386-4de61b3f122d/ (LL2 pad '35/1', Plesetsk Cosmodrome; ILS brochure gives 62 55 32 N, 40 34 40 E). Elevation 0 m ASSUMED."
+ },
+ "azimuth_deg": {
+  "value": 348.8,
+  "derived": "SIM INPUT azimuth 348.8 deg, TUNED on the 2026-12-10 board so the simulated orbit plane reaches i = 96.65 deg, the inclination of the previous Angara 1.2 Kosmos SSO payloads (GCAT initial orbit Kosmos-2615..2618, 2026-090). Scan: 340->i 101.73, 342.9->100.08, 345->98.86, 348->97.10 deg (interpolated to 96.65 at 348.8). Hazard basis (surrogate azimuth 342.9 deg): mean of great-circle bearings from the pad to the vertex-average centroids of the two Barents Sea polygons of NOTAM ENOB B2006/26: activated polygon 724711N 0292753E - 725238N 0300000E - 722936N 0300000E (centroid 72.719N 29.822E, 1,174 km, bearing 342.40 deg) and 'similar activities' polygon 713933N 0312513E ... 714500N 0320500E (centroid 72.365N 31.082E, 1,120 km, bearing 343.41 deg) = 342.90 deg. Non-rotating inclination for 342.9 deg at the pad latitude would be 97.8 deg; the sim's fixed-plane guidance leaves the Earth-rotation cross-plane velocity uncorrected, hence the larger tuned input (same practice as electron-blacksky-gen3-6 and lm4b-jiuquan configs).",
+  "src": "https://space-notices.com/notice/notam-ENOB-B2006%2F26"
+ },
+ "payload_kg": {
+  "value": 2900,
+  "derived": "GLOW budget: ~171,500 kg published liftoff mass (Roscosmos via Wikipedia Angara-1.2) - 142,400 kg URM-1 - 25,200 kg second stage (kozmo-data.sk) - 1,000 kg fairing = 2,900 kg for spacecraft + Aggregate Module (AM propellant 600 kg per ILS brochure). The real payload is unannounced; NOT a fitted or measured value."
+ },
+ "target": {
+  "insertion_alt_km": {
+   "value": 250,
+   "src": "https://www.ilslaunch.com/wp-content/uploads/pdf/Angara12-Brochure.pdf",
+   "note": "BORROWED from the ILS Angara 1.2 'typical mission' SSO profile: second-stage cutoff on a sub-orbital trajectory Ha = 250 km, Hp = -350 km, i = 97.5 deg (for a 505 km target orbit). Cutoff modelled at the 250 km apogee with FPA 0; the real cutoff point on that trajectory is unpublished."
+  },
+  "apoapsis_alt_km": {
+   "value": -350,
+   "src": "https://www.ilslaunch.com/wp-content/uploads/pdf/Angara12-Brochure.pdf",
+   "note": "sub-orbital 'perigee' -350 km (energy target: a = Re - 50 km)"
+  },
+  "cutoff": "energy"
+ },
+ "header_notes": [
+  "UNTUNED / PRE-FLIGHT: Russia publishes no timeline, payload or orbit for this launch. T0 = window open 06:00Z (ASSUMPTION; LL2 precision Day, window 06:00-21:00Z).",
+  "Azimuth from the pad to the centroids of the Barents Sea hazard polygons of NOTAM ENOB B2006/26 (activated polygon 342.4 deg, 'similar activities' polygon 343.4 deg; mean 342.9 deg). See the launch config.",
+  "Stage-2 cutoff modelled on the ILS 'typical mission' sub-orbital trajectory (Ha 250 / Hp -350 km, i 97.5 deg); the Aggregate Module (4 x 11D458, 1.57 kN, Isp 252 s, 600 kg MON+MMH) then flies two finite burns, solved to reach the borrowed target orbit. Burn times are not published.",
+  "Target orbit BORROWED from the previous Angara 1.2 Kosmos SSO payloads: GCAT initial orbits Kosmos-2615..2618 (2026-090, Angara 1.2, 23 Apr 2026) 318-321 x 336-337 km, i 96.65 deg; Kosmos-2577/2578 (2024-166) 328 x 343, 96.77 deg; Kosmos-2560 (2022-135) 328 x 343, 96.35 deg."
+ ],
+ "post_cutoff": {
+  "burns": [
+   {
+    "name": "AM MES #1 (transfer orbit)",
+    "t_ign_s": {
+     "value": 490,
+     "assumption": "AM separates from the spent second stage at cutoff (T+475.5 s in the sim) and MES #1 ignites after a ~15 s settling coast; AM timeline unpublished"
+    },
+    "thrust_N": {
+     "value": 1569,
+     "derived": "4 x 11D458 at 40 kgf = 4 x 392.3 N (Wikipedia Angara-1.2 / NIIMash)"
+    },
+    "isp_s": {
+     "value": 252,
+     "src": "https://www.kozmo-data.sk/rakety/rusko/angara/?info=7 (11D458 Isp 252 s; also Encyclopedia Astronautica 'Angara Briz M' 11D458 Isp 252 s)"
+    },
+    "target_perigee_km": 198.3,
+    "mass_after_drop_kg": {
+     "value": 2900,
+     "derived": "Stage-2 dry mass and residual propellant dropped at AM separation; AM + spacecraft = payload_kg 2,900 kg (GLOW budget)"
+    },
+    "basis": "ILS 'typical mission' sequence: AM separation on the sub-orbital trajectory, MES #1 into a transfer orbit, MES #2 into the target orbit. Burn starts just after the cutoff apoapsis; duration SOLVED (not published) so perigee reaches the tuned intermediate value 198.3 km."
+   },
+   {
+    "name": "AM MES #2 (circularization)",
+    "t_ign_s": "apoapsis",
+    "thrust_N": {
+     "value": 1569,
+     "derived": "4 x 11D458 at 40 kgf = 4 x 392.3 N (Wikipedia Angara-1.2 / NIIMash)"
+    },
+    "isp_s": {
+     "value": 252,
+     "src": "https://www.kozmo-data.sk/rakety/rusko/angara/?info=7 (11D458 Isp 252 s; also Encyclopedia Astronautica 'Angara Briz M' 11D458 Isp 252 s)"
+    },
+    "target_perigee_km": 321.0,
+    "basis": "Second AM burn at the transfer-orbit apoapsis; duration SOLVED to reach the borrowed target perigee 321 km (Kosmos-2615..2618 GCAT initial orbit 318-321 x 336-337 km). Not published."
+   }
+  ],
+  "deploy": {
+   "t_s": null,
+   "note": "Russia has not announced the payloads or a deploy time; propagated 2 revs on the inferred insertion orbit"
+  },
+  "drag": {
+   "cd": 2.2,
+   "area_m2": 3.0,
+   "basis": "ASSUMPTION: free-molecular Cd 2.2; ~3 m2 frontal area of the spacecraft + Aggregate Module stack (2.9 m fairing removed); drag is negligible at these altitudes"
+  }
+ }
+}

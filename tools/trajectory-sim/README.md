@@ -84,3 +84,10 @@ Note: the site's LM-8A files use T0 2026-10-25T02:03Z (retimed); the public date
 A launch file may carry `stage_event_overrides`, keyed by stage index, to replace the vehicle file's event times with that
 mission's published ones, e.g. Starlink 15-18 (SpaceX sl-15-18: MECO 2:26, sep 2:29, SES-1 2:36):
 `"stage_event_overrides": {"0": {"cutoff_s": {"value": 146, "src": "..."}, "separation_s": {"value": 149, "src": "..."}}, "1": {"ignition_s": {"value": 156, "src": "..."}}}`. Without it the vehicle defaults apply.
+
+## Angara 1.2 (added 2026-12-10, untuned / pre-flight)
+`vehicles/angara12.json`: URM-1 + RD-191 (Wikipedia Universal Rocket Module / RD-191, burn 214 s), Block-I-derived second stage with RD-0124A
+(kozmo-data.sk stage masses; secondary source), 1,000 kg fairing; separation T+222 s and fairing T+232 s BORROWED from the 2014 Angara-1.2PP flight.
+Modelled liftoff mass 171,680 kg vs ~171,500 kg published (+0.1 %) with the 2,900 kg payload + Aggregate Module figure derived from that budget.
+Energy-cutoff mode on the ILS brochure sub-orbital trajectory (Ha 250 / Hp -350 km), then the Aggregate Module (4 x 11D458, 1.57 kN, Isp 252 s)
+is flown with two `post_cutoff.burns` in `deploy_coast.py` (starts, durations and transfer perigee are solved/tuned, not published). No flight data exists to validate against.
