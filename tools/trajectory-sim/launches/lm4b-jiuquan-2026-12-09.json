@@ -2,7 +2,7 @@
  "slug": "lm4b-jiuquan-2026-12-09",
  "title": "Long March 4B / Unknown Payload (Jiuquan LA-94, SLS-2/603)",
  "vehicle": "lm4b",
- "t0_utc": "2026-12-09T23:25:00Z",
+ "t0_utc": "2026-12-09T23:27:00Z",
  "pad": {
   "lat": 40.960482,
   "lon": 100.298059,
@@ -129,5 +129,9 @@
    ],
    "glow_kg": 248814
   }
- }
+ },
+ "t0_note": "FLOWN. T0 = actual liftoff 2026-12-09T23:27:00Z (LL2 269aaac7 Launch Successful; Xinhua via CNSpaceflight). Retimed 2026-12-10 from NET 23:25Z. Not pre-flight any more.",
+ "retime_log": [
+  "FLOWN 2026-12-09 (noted on the 2026-12-10 board): LL2 269aaac7 Launch Successful, liftoff 2026-12-09T23:27:00Z (Wed 9 Dec 3:27 p.m. PST), +120 s from the pre-flight NET 23:25Z; LL2 now names the payload Yaogan-56 22-27. Xinhua via CNSpaceflight: https://x.com/CNSpaceflight/status/2130828897877147728. utc_iso and KML when tags shifted +120 s; elapsed times and ECEF unchanged; sim not re-run (inertial RAAN at insertion would advance ~0.5 deg for the 2 min); orbit and payload mass stay ASSUMED/inferred. ILLUSTRATIVE."
+ ]
 }

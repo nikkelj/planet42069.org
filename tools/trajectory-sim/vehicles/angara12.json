@@ -1,0 +1,127 @@
+{
+ "id": "angara12",
+ "name": "Angara 1.2 (URM-1 + Block-I-derived second stage + Aggregate Module)",
+ "cd": {
+  "value": 0.4,
+  "assumption": "Cd mid of 0.3-0.5 range, not published (same as electron.json / falcon9 energy-mode)"
+ },
+ "glow_kg": {
+  "value": 171500,
+  "src": "https://en.wikipedia.org/wiki/Angara-1.2",
+  "note": "launch mass ~171.5 t (Roscosmos https://www.roscosmos.ru/36319/ via Wikipedia); model GLOW is the sum of stage masses below, see header_notes for the check"
+ },
+ "stages": [
+  {
+   "name": "Stage 1 (URM-1, 1 x RD-191)",
+   "count": 1,
+   "diameter_m": {
+    "value": 2.9,
+    "src": "https://en.wikipedia.org/wiki/Universal_Rocket_Module"
+   },
+   "propellant_kg": {
+    "value": 132600,
+    "src": "https://en.wikipedia.org/wiki/Universal_Rocket_Module",
+    "note": "URM-1 propellant 132,600 kg (infobox). Conflict: kozmo-data.sk lists 130,000 kg and Russianspaceweb 130 t (Angara-1.2PP); the Wikipedia value is used"
+   },
+   "dry_kg": {
+    "value": 9800,
+    "derived": "142,400 kg URM-1 mass (Wikipedia Universal Rocket Module infobox) - 132,600 kg propellant = 9,800 kg; kozmo-data.sk lists 10,000 kg empty",
+    "src": "https://en.wikipedia.org/wiki/Universal_Rocket_Module"
+   },
+   "thrust_sl_N": {
+    "value": 1920000,
+    "src": "https://en.wikipedia.org/wiki/RD-191",
+    "note": "RD-191 1,920 kN sea level"
+   },
+   "thrust_vac_N": {
+    "value": 2090000,
+    "src": "https://en.wikipedia.org/wiki/RD-191",
+    "note": "RD-191 2,090 kN vacuum"
+   },
+   "isp_vac_s": {
+    "value": 337,
+    "src": "https://en.wikipedia.org/wiki/RD-191",
+    "note": "RD-191 vacuum Isp 337 s (310.7 s sea level)"
+   },
+   "burn_time_s": {
+    "value": 214,
+    "src": "https://en.wikipedia.org/wiki/Angara-1.2",
+    "note": "Angara 1.2 first-stage burn time 214 s (infobox; same on Universal Rocket Module page)"
+   },
+   "mdot_from_burn_time": true,
+   "mdot_note": "Published thrust/Isp would burn 132,600 kg in 210 s; mdot = propellant/214 s and thrust scaled to mdot*Isp*g0 (effective average, ~2 % below nameplate). DERIVED."
+  },
+  {
+   "name": "Stage 2 (Block-I-derived, 1 x RD-0124A)",
+   "count": 1,
+   "diameter_m": {
+    "value": 2.9,
+    "src": "https://en.wikipedia.org/wiki/Angara-1.2",
+    "note": "Angara-1.2 second stage has the same 2.9 m diameter as URM-1"
+   },
+   "coast_before_s": {
+    "value": 8,
+    "src": "https://www.russianspaceweb.com/angara1pp.html",
+    "note": "BORROWED from Angara-1.2PP: stage-1 separation T+222 s vs 214 s URM-1 burn time; S2 ignition assumed at separation. Operational 1.2 sequence not published"
+   },
+   "propellant_kg": {
+    "value": 22845,
+    "src": "https://www.kozmo-data.sk/rakety/rusko/angara/?info=7",
+    "note": "kozmo-data.sk Angara 1.2 second stage (Blok-I URM): propellant 22,845 kg, full 25,200 kg, empty 2,355 kg. Secondary source; Khrunichev publishes only 'smaller fuel reserve' than URM-2's 36 t"
+   },
+   "dry_kg": {
+    "value": 2355,
+    "src": "https://www.kozmo-data.sk/rakety/rusko/angara/?info=7",
+    "note": "empty mass 2,355 kg (secondary source)"
+   },
+   "thrust_vac_N": {
+    "value": 294300,
+    "src": "https://en.wikipedia.org/wiki/RD-0124",
+    "note": "RD-0124A 294.3 kN vacuum"
+   },
+   "isp_vac_s": {
+    "value": 359,
+    "src": "https://en.wikipedia.org/wiki/RD-0124",
+    "note": "359 s vacuum"
+   }
+  }
+ ],
+ "fairing": {
+  "mass_kg": {
+   "value": 1000,
+   "src": "https://www.kozmo-data.sk/rakety/rusko/angara/?info=7",
+   "note": "fairing 9.2 m x 2.9 m, 1,000 kg (kozmo-data.sk); 710 kg ('?') quoted for the 1.2PP fairing by Russianspaceweb"
+  },
+  "jettison_time_s": {
+   "value": 232,
+   "src": "https://www.russianspaceweb.com/angara1pp.html",
+   "note": "BORROWED from Angara-1.2PP: fairing separation T+232 s (3:52). Operational 1.2 value not published"
+  }
+ },
+ "guidance": {
+  "vertical_rise_until_vrel_mps": {
+   "value": 60,
+   "assumption": "T/W at liftoff ~1.14 (1,920 kN / 171.5 t); pitch-over once Earth-relative speed reaches 60 m/s; not published (same rule as LM-6A/8A and falcon9 energy-mode configs)"
+  },
+  "kick_duration_s": {
+   "value": 10,
+   "assumption": "not published"
+  },
+  "linear_tangent_from_stage": 1,
+  "kick_grid": [
+   0.5,
+   1.5,
+   3
+  ],
+  "x0": [
+   1.5,
+   0.5,
+   0.002
+  ]
+ },
+ "header_notes": [
+  "Angara 1.2 (URM-1 + Block-I-derived second stage + Aggregate Module). Stage 1: URM-1 mass 142,400 kg / propellant 132,600 kg (Wikipedia Universal Rocket Module), RD-191 1,920/2,090 kN, Isp 337 s vac (Wikipedia RD-191), burn 214 s (Wikipedia Angara-1.2). Stage 2: kozmo-data.sk Blok-I-derived stage 22,845 kg propellant / 2,355 kg dry, RD-0124A 294.3 kN / 359 s; no first-party (Khrunichev/Roscosmos) stage masses are published.",
+  "BORROWED from the 9 Jul 2014 Angara-1.2PP flight (Russianspaceweb): stage separation T+222 s, fairing T+232 s. The operational 1.2 sequence is unpublished; 1.2PP flew the larger URM-2.",
+  "The Aggregate Module (AM: 4 x 11D458, 40 kgf, Isp 252 s, 600 kg MON+MMH per ILS) is NOT part of this ascent stack as a stage: it rides as payload mass and its burns are flown in the post-cutoff (deploy_coast) block."
+ ]
+}
