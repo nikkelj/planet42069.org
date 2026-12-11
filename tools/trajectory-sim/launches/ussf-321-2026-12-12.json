@@ -2,7 +2,7 @@
  "slug": "ussf-321-2026-12-12",
  "title": "Falcon 9 USSF-321 (SLC-4E)",
  "vehicle": "falcon9",
- "t0_utc": "2026-12-13T00:20:00Z",
+ "t0_utc": "2026-12-14T00:11:00Z",
  "pad": {
   "lat": 34.632,
   "lon": -120.611,
@@ -213,5 +213,9 @@
    ],
    "glow_kg": 562663
   }
- }
+ },
+ "t0_note": "PRE-FLIGHT. T0 = 2026-12-14T00:11:00Z (SpaceX: Sun 13 Dec, four-hour window opens 4:11 p.m. PT; backup Mon 14 Dec 4:02 p.m. PT = 15 Dec 00:02Z; LL2 NET 00:11Z Go; RocketLaunch.Live 00:11Z). Retimed 2026-12-11 from 2026-12-13T00:20:00Z. Not a liftoff.",
+ "retime_log": [
+  "RETIMED 2026-12-11 (board): T0 moved 2026-12-13T00:20:00Z -> 2026-12-14T00:11:00Z (+85860 s). Sources now agree: SpaceX ussf321 mission page (content API, read 2026-12-11 ~15:52Z): 'targeting Sunday, December 13 ... The four-hour launch window opens at 4:11 p.m. PT. If needed, there is a backup opportunity on Monday, December 14 at 4:02 p.m. PT'; LL2 204d06d4 NET 2026-12-14T00:11:00Z, window 00:11-04:11Z, Go; RocketLaunch.Live 2026-12-14T00:11Z. The 10 Dec conflict (SpaceX 13 Dec 00:20Z vs LL2 14 Dec 00:11Z) is resolved in LL2's favour. utc_iso and KML when tags shifted; ECEF geometry unchanged; sim not re-run (Earth-fixed track; inertial RAAN ~ -2.2 deg vs the 00:20Z run). Files renamed _2026-12-13_ -> _2026-12-14_ (OneWeb 21 precedent), folder slug unchanged. Not a liftoff."
+ ]
 }

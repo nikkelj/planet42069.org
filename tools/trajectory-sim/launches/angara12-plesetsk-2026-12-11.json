@@ -2,8 +2,8 @@
  "slug": "angara12-plesetsk-2026-12-11",
  "title": "Angara 1.2 / Kosmos (unknown military payload), Plesetsk Site 35/1 (TBC)",
  "vehicle": "angara12",
- "t0_utc": "2026-12-11T06:00:00Z",
- "t0_note": "PRE-FLIGHT. T0 = ASSUMPTION: opening of the day-precision window. LL2 a2987e9d NET 2026-12-11T06:00:00Z, window 06:00-21:00Z (precision Day), Go; NOTAM ENOB B2006/26 and KZAK A5922/26 are 'DAILY 0600-2100' from 11 Dec 0600Z to 15 Dec 2100Z. There is no published T-0; Russia announces none. LL2 update 2026-12-10 13:09Z 'Added launch per NOTAMs and marine navigation warnings; Payload identities uncertain' citing https://forum.nasaspaceflight.com/index.php?topic=66693.msg2847901#msg2847901. Not a liftoff.",
+ "t0_utc": "2026-12-11T12:00:00Z",
+ "t0_note": "FLOWN. T0 = APPROXIMATE 2026-12-11T12:00:00Z (Russianspaceweb '~15:00 Moscow Time'; MoD gave no time). Success per Russian MoD. Retimed 2026-12-11 from the 06:00Z window-open assumption.",
  "pad": {
   "lat": 62.927319,
   "lon": 40.574897,
@@ -85,5 +85,8 @@
    "area_m2": 3.0,
    "basis": "ASSUMPTION: free-molecular Cd 2.2; ~3 m2 frontal area of the spacecraft + Aggregate Module stack (2.9 m fairing removed); drag is negligible at these altitudes"
   }
- }
+ },
+ "retime_log": [
+  "FLOWN 2026-12-11 (board): Russian MoD reported a successful Angara-1.2 launch from Plesetsk with MoD spacecraft delivered to the planned orbit and taken under control, but did not give the liftoff time (Russianspaceweb angara1-flight8.html). Russianspaceweb 2026 launch list gives '~15:00 Moscow Time' (~12:00Z, Fri 11 Dec ~4:00 a.m. PST); MoD-sourced reports appeared on X from 14:46Z. T0 moved 2026-12-11T06:00:00Z (window-open ASSUMPTION) -> 2026-12-11T12:00:00Z (+21600 s), APPROXIMATE (+/- tens of minutes; RSW '~'). Payload count CONFLICT: Nicolas Pillet (X) 'four small MKA EO sats', Jonathan McDowell (X) 'probably 4 Kosmos sats', a Russian blogger (AnatolyVlasov87) 'three'. LL2 a2987e9d still shows Go / NET 06:00Z (stale). utc_iso and KML when tags shifted; ECEF geometry unchanged; sim not re-run (inertial RAAN of the sim orbit would rotate +90 deg; the Earth-fixed track does not). ILLUSTRATIVE."
+ ]
 }

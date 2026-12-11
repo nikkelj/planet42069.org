@@ -113,7 +113,7 @@
    }
   }
  },
- "t0_note": "PRE-FLIGHT. T0 = 2026-12-11T14:00:00Z (SpaceX nrol53 window open 6:00 a.m. PT Fri 11 Dec, 80 min; backup Sat 12 Dec; LL2 NET 14:00Z Go). Retimed 2026-12-10 from 2026-12-10T14:00:00Z after a stand-down (vessel in keep-out zone). Not a liftoff.",
+ "t0_note": "FLOWN. T0 = actual liftoff 2026-12-11T14:00:00Z (LL2 8fca9e92 Launch Successful; NRO mission success on X). Not pre-flight any more.",
  "fitted": {
   "status": "FITTED",
   "method": "scipy least_squares (TRF, bounded) vs published knots + target orbit",
@@ -214,6 +214,7 @@
   }
  },
  "retime_log": [
+  "FLOWN. T0 = actual liftoff 2026-12-11T14:00:00Z (LL2 8fca9e92 Launch Successful; NRO mission success on X). Not pre-flight any more.",
   "RETIMED 2026-12-10 (board): T0 moved 2026-12-10T14:00:00Z -> 2026-12-11T14:00:00Z (+86400 s) after SpaceX stood down. SpaceX on X (https://x.com/SpaceX/status/2131031101661683831, 10 Dec 14:19Z): 'Standing down from today's launch due to a vessel in the keep out zone. Now targeting tomorrow, Friday December 11'; SpaceX nrol53 mission page (content API, 10 Dec): 'targeting Friday, December 11 ... The 80-minute launch window opens at 6:00 a.m. PT with a backup opportunity on Saturday, December 12 at the same time'; LL2 8fca9e92 NET 2026-12-11T14:00:00Z, window 14:00-15:20Z, Go (updated 10 Dec 14:52Z). CONFLICT: SpaceX launches-page tile still shows 2026-12-10 06:01 (stale); RocketLaunch.Live shows 2026-12-11T14:01Z. utc_iso and KML when tags shifted +86400 s; elapsed times and ECEF geometry unchanged; sim not re-run (RAAN at SECO-1 326.72 -> ~327.71 deg: Earth-fixed track, +0.986 deg per solar day of sidereal drift). Files renamed _2026-12-10_ -> _2026-12-11_ (as OneWeb 21). Folder slug keeps its name. Not a liftoff.",
   "RETIMED 2026-12-09 (board): T0 moved 2026-12-10T14:01:00Z -> 2026-12-10T14:00:00Z (-60 s). SpaceX nrol53 mission text now reads 'The 80-minute launch window opens at 6:00 a.m. PT' (space-notices change log 12/08/2026 04:06 PM UTC = 8:06 a.m. PST 8 Dec: 6:01 -> 6:00 a.m. PT); LL2 8fca9e92 NET 2026-12-10T14:00:00Z, window 14:00-15:20Z, Go ('Tweaked T-0' 2026-12-08 23:56Z). CONFLICT: SpaceX launches-page tile still shows launchTime 06:01:00 (local PT), Next Spaceflight and the lldev mirror still list 14:01Z, RocketLaunch.Live t0 14:00Z but win_open 14:01Z; Spaceflight Now gives 14:00Z but a window 13:50-15:10Z. utc_iso and KML when tags shifted by -60 s; elapsed times and ECEF geometry unchanged; sim not re-run (RAAN moves ~-0.25 deg for a 1-minute earlier T0). Not a liftoff."
  ]
