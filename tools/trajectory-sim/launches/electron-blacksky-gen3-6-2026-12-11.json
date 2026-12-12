@@ -2,8 +2,8 @@
  "slug": "electron-blacksky-gen3-6-2026-12-11",
  "title": "Electron / BlackSky Gen-3 6 (TBC; Rocket Lab LC-1, Mahia)",
  "vehicle": "electron",
- "t0_utc": "2026-12-12T12:45:00Z",
- "t0_note": "PRE-FLIGHT. T0 = LL2 NET 2026-12-12T12:45:00Z (Sat 12 Dec 4:45 a.m. PST; 1:45 a.m. NZDT Sun 13 Dec), window 12:45-14:35Z, precision Hour, 'Delayed to December 12 per new NOTAMs' (LL2 update 2026-12-10 21:44Z); RocketLaunch.Live agrees. Rocket Lab has not announced the mission; status TBC. Retimed 2026-12-11 from 13:15Z 11 Dec. Not a liftoff.",
+ "t0_utc": "2026-12-13T12:15:00Z",
+ "t0_note": "PRE-FLIGHT. T0 = LL2 NET 2026-12-13T12:15:00Z (Sun 13 Dec 4:15 a.m. PST; 1:15 a.m. NZDT Mon 14 Dec), window 12:15-14:35Z, precision Hour, 'Delayed to December 13 UTC per new NOTAMs' (LL2 update 2026-12-11 20:05Z); RocketLaunch.Live agrees. Rocket Lab has not announced the mission; status TBC. Retimed 2026-12-12 from 12:45Z 12 Dec. Not a liftoff.",
  "pad": {
   "lat": -39.260881,
   "lon": 177.865826,
@@ -48,6 +48,7 @@
   }
  },
  "retime_log": [
+  "RETIMED 2026-12-12 (board): T0 moved 2026-12-12T12:45:00Z -> 2026-12-13T12:15:00Z (+84600 s). LL2 548df42c NET 2026-12-13T12:15:00Z, window 12:15-14:35Z, precision Hour, Go; update 2026-12-11 20:05Z 'Delayed to December 13 UTC per new NOTAMs' citing https://forum.nasaspaceflight.com/index.php?topic=66605.msg2848256#msg2848256. RocketLaunch.Live API (read 2026-12-12 ~15:58Z) agrees: 2026-12-13T12:15Z ('BlackSky Gen-3 6?'). Rocket Lab still has not announced the mission (no @RocketLab post about it through 2026-12-12 ~15:55Z), so status stays TBC; it did NOT fly on 12 Dec. utc_iso and KML when tags shifted; ECEF geometry unchanged; sim not re-run. Files renamed _2026-12-12_ -> _2026-12-13_ (OneWeb 21 precedent), folder slug unchanged. Not a liftoff.",
   "RETIMED 2026-12-11 (board): T0 moved 2026-12-11T13:15:00Z -> 2026-12-12T12:45:00Z (+84600 s). LL2 548df42c NET 2026-12-12T12:45:00Z, window 12:45-14:35Z, precision Hour, Go; update 2026-12-10 21:44Z 'Delayed to December 12 per new NOTAMs' citing https://forum.nasaspaceflight.com/index.php?topic=66605.msg2848016#msg2848016. RocketLaunch.Live (11 Dec) agrees: 2026-12-12T12:45Z ('BlackSky Gen-3 6?'). Rocket Lab has still not announced the mission (no X post or mission page by 11 Dec 15:55Z), so status stays TBC. utc_iso and KML when tags shifted; ECEF geometry unchanged; sim not re-run (inertial RAAN advances ~ -7.5 deg vs the 13:15Z run: +23.5 h shift = 352.5 deg of Earth rotation). Files renamed _2026-12-11_ -> _2026-12-12_ (OneWeb 21 precedent), folder slug unchanged. Not a liftoff.",
   "RETIMED 2026-12-10 (board): T0 moved 2026-12-11T06:00:00Z -> 2026-12-11T13:15:00Z (+26100 s). LL2 548df42c NET 2026-12-11T13:15:00Z, window 13:15-14:35Z, precision Hour, update 2026-12-09 20:29Z 'Refined launch window per NOTAMs.' citing https://forum.nasaspaceflight.com/index.php?topic=66605.msg2847812#msg2847812. CONFLICT: RocketLaunch.Live still lists 2026-12-11T06:00Z; Rocket Lab has not announced this mission (no mission page, no time). Status stays TBC / unconfirmed (LL2 now shows Go). utc_iso and KML when tags shifted; ECEF geometry unchanged; sim not re-run (inertial RAAN +109.0 deg for the +7 h 15 min shift: cutoff 104.37 -> ~213.4 deg). The HYDROPAC 3623/3624 windows (110600Z-241430Z DEC) still contain the new T0. Not a liftoff."
  ]

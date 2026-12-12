@@ -1578,7 +1578,7 @@
     },
     {
       "id": "ll2-blacksky-gen3-6",
-      "title": "Launch Library 2: Electron | BlackSky Gen-3 6 (548df42c), Rocket Lab LC-1 Mahia, NET 2026-12-12T12:45:00Z, window 12:45-14:35Z, precision Hour, Go; update 2026-12-10 21:44Z 'Delayed to December 12 per new NOTAMs'; earlier NET 2026-12-11T13:15Z and 06:00Z",
+      "title": "Launch Library 2: Electron | BlackSky Gen-3 6 (548df42c), Rocket Lab LC-1 Mahia, NET 2026-12-13T12:15:00Z, window 12:15-14:35Z, precision Hour, Go; update 2026-12-11 20:05Z 'Delayed to December 13 UTC per new NOTAMs'; earlier NETs 12 Dec 12:45Z, 11 Dec 13:15Z and 06:00Z",
       "url": "https://ll.thespacedevs.com/2.3.0/launches/548df42c-ae26-4cc9-921a-f0042941911a/"
     },
     {
@@ -1835,6 +1835,46 @@
       "id": "x-vlasov-angara-1211",
       "title": "AnatolyVlasov87 on X, 11 Dec 2026 15:00Z: Angara-1.2AM from Plesetsk 'with three military optical reconnaissance satellites' (conflicts with the four reported elsewhere)",
       "url": "https://x.com/AnatolyVlasov87/status/2131403835004579905"
+    },
+    {
+      "id": "rll-1212",
+      "title": "RocketLaunch.Live API next/5 (checked 2026-12-12 ~15:58Z): BlackSky Gen-3 6? 2026-12-13T12:15Z; USSF-321 ('TH-4') 2026-12-14T00:11Z; Long March 12 SatNet window 2026-12-14T07:25Z; Blizzard (HASTE) 2026-12-14T17:30Z; CAS Space 'Unconfirmed Vehicle' TBD, Yellow Sea, 2026-12-15T03:15Z",
+      "url": "https://fdo.rocketlaunch.live/json/launches/next/5"
+    },
+    {
+      "id": "nsf-blacksky-gen3-6-1213",
+      "title": "NASASpaceflight forum, Electron / BlackSky Gen-3 6 thread, post cited by LL2 for 'Delayed to December 13 UTC per new NOTAMs' (not opened here)",
+      "url": "https://forum.nasaspaceflight.com/index.php?topic=66605.msg2848256#msg2848256"
+    },
+    {
+      "id": "ll2-kinetica1-yellowsea",
+      "title": "Launch Library 2: Kinetica 1 | Unknown Payload (987c220c), Yellow Sea (launch location 6) 35.15N 120.7667E, NET 2026-12-15T03:15:00Z, window 03:11-04:26Z, Go; updates 2026-12-09 16:00Z 'Added launch per NOTAMs; payload and launch vehicle identities highly uncertain' and 2026-12-10 13:30Z 'Moved up to NET December 15 per new NOTAMs; also updated possible launch vehicle and LSP identities'",
+      "url": "https://ll.thespacedevs.com/2.3.0/launches/987c220c-0e1f-41ed-95b4-5980efa8e907/"
+    },
+    {
+      "id": "spacenotices-kinetica1-yellowsea",
+      "title": "Space Notices: Unknown Payload - Kinetica 1 (Yellow Sea, Haiyang Oriental Spaceport): NOTAMs AYPM A1837/A1892/A1901/26, ZSHA A6472/26, RJJJ P6145/26; NAVWARNING HYDROPAC 3668/26",
+      "url": "https://space-notices.com/entry/launch-kinetica-1-unknown-payload-987c220c"
+    },
+    {
+      "id": "notam-zsha-a6472",
+      "title": "NOTAM ZSHA A6472/26 (copy on space-notices): temporary danger area SFC-UNL 2026-12-15 03:12-04:28Z bounded by N3424E12152-N3413E12137-N3426E12123-N3437E12139",
+      "url": "https://space-notices.com/notice/notam-ZSHA-A6472%2F26"
+    },
+    {
+      "id": "notam-aypm-a1901",
+      "title": "NOTAM AYPM A1901/26 (replaces A1892/26, A1837/26; copy on space-notices): foreign unburned debris expected to fall, Solomon Sea, 2026-12-15 03:15-04:46Z, box 09 15S 154 50E - 09 25S 154 37E - 06 49S 152 51E - 06 40S 153 04E",
+      "url": "https://space-notices.com/notice/notam-AYPM-A1901%2F26"
+    },
+    {
+      "id": "hydropac-3668",
+      "title": "NGA HYDROPAC 3668/26 (copy on space-notices): Solomon Sea / Papua New Guinea, hazardous operations, space debris, 150200Z-150800Z Dec 26, same box as AYPM A1901/26",
+      "url": "https://space-notices.com/notice/nav-warning-HYDROPAC%203668%2F26"
+    },
+    {
+      "id": "notam-rjjj-p6145",
+      "title": "NOTAM RJJJ P6145/26 (copy on space-notices): aerospace flight activity, two boxes near 26.2-26.4N 129.6-129.9E, SFC-UNL, 17-22 Dec 2026 daily 02:00-06:00Z (dated for the earlier 17-22 Dec window; no 15 Dec replacement found)",
+      "url": "https://space-notices.com/notice/notam-RJJJ-P6145%2F26"
     }
   ],
   "launches": [
@@ -4052,7 +4092,8 @@
         "wp-yf115",
         "wp-lm3b",
         "ll2",
-        "kml"
+        "kml",
+        "rll-1212"
       ],
       "assumptions": [
         "T0 = LL2 NET 2026-12-14T07:25:00Z (Sun 13 Dec 11:25 p.m. PST), window 07:18-07:48Z, Go (retimed 2026-12-08 from 10 Dec 07:00Z; 'Rescheduled for December 14 per new NOTAMs'); NOTAM RPHI B6480/26 matches the window. Payload identity uncertain (LL2 'SatNet LEO Group TBD?', 9 satellites).",
@@ -4062,7 +4103,7 @@
         "PAYLOAD mass FITTED 8046 kg; not an estimate. Pad elevation 0 m ASSUMED.",
         "RAAN is a consequence of T0 and the borrowed orbit: 139.29 deg at S2 first cutoff (after the 2026-12-08 retime)."
       ],
-      "note": "PRE-FLIGHT, added on the 2026-12-07 board; RETIMED on the 2026-12-08 board to 14 Dec 07:25Z (LL2, NOTAM RPHI B6480/26). ILLUSTRATIVE. Not a liftoff."
+      "note": "RECHECKED 2026-12-12 board: unchanged. LL2 5ce59e3a NET 14 Dec 07:25Z (Sun 13 Dec 11:25 p.m. PST), window 07:18-07:48Z, Go (last LL2 update 7 Dec); RocketLaunch.Live window 07:25Z. No CASC/Xinhua announcement found. | PRE-FLIGHT, added on the 2026-12-07 board; RETIMED on the 2026-12-08 board to 14 Dec 07:25Z (LL2, NOTAM RPHI B6480/26). ILLUSTRATIVE. Not a liftoff."
     },
     {
       "slug": "nrol-53-2026-12-10",
@@ -4203,17 +4244,17 @@
       "slug": "electron-blacksky-gen3-6-2026-12-11",
       "name": "BlackSky Gen-3 6 (TBC; Electron, Rocket Lab LC-1)",
       "vehicle": "Electron",
-      "t0_utc": "2026-12-12T12:45:00Z",
+      "t0_utc": "2026-12-13T12:15:00Z",
       "t0_kind": "window_open",
-      "window_open_utc": "2026-12-12T12:45:00Z",
-      "window_close_utc": "2026-12-12T14:35:00Z",
+      "window_open_utc": "2026-12-13T12:15:00Z",
+      "window_close_utc": "2026-12-13T14:35:00Z",
       "status": "TBC",
       "phase": "upcoming",
       "files": {
-        "csv": "/launches/electron-blacksky-gen3-6-2026-12-11/electron-blacksky-gen3-6-2026-12-11_2026-12-12_trajectory.csv",
-        "kml": "/launches/electron-blacksky-gen3-6-2026-12-11/electron-blacksky-gen3-6-2026-12-11_2026-12-12_trajectory.kml",
-        "csv_sim": "/launches/electron-blacksky-gen3-6-2026-12-11/electron-blacksky-gen3-6-2026-12-11_2026-12-12_trajectory_sim.csv",
-        "kml_sim": "/launches/electron-blacksky-gen3-6-2026-12-11/electron-blacksky-gen3-6-2026-12-11_2026-12-12_trajectory_sim.kml",
+        "csv": "/launches/electron-blacksky-gen3-6-2026-12-11/electron-blacksky-gen3-6-2026-12-11_2026-12-13_trajectory.csv",
+        "kml": "/launches/electron-blacksky-gen3-6-2026-12-11/electron-blacksky-gen3-6-2026-12-11_2026-12-13_trajectory.kml",
+        "csv_sim": "/launches/electron-blacksky-gen3-6-2026-12-11/electron-blacksky-gen3-6-2026-12-11_2026-12-13_trajectory_sim.csv",
+        "kml_sim": "/launches/electron-blacksky-gen3-6-2026-12-11/electron-blacksky-gen3-6-2026-12-11_2026-12-13_trajectory_sim.kml",
         "track_lite": "/launches/electron-blacksky-gen3-6-2026-12-11/track_lite.json"
       },
       "illustrative": true,
@@ -4227,7 +4268,8 @@
         "https://rocketlabcorp.com/assets/Rocket-Lab-Electron-Payload-User-Guide-8.0.pdf",
         "https://en.wikipedia.org/wiki/Rocket_Lab_Electron",
         "https://forum.nasaspaceflight.com/index.php?topic=66605.msg2847812#msg2847812",
-        "https://www.rocketlaunch.live/"
+        "https://www.rocketlaunch.live/",
+        "https://forum.nasaspaceflight.com/index.php?topic=66605.msg2848256#msg2848256"
       ],
       "method": {
         "csv": "event-surrogate parametric: Electron User Guide 8.0 GENERIC knots (0 s / 0 km, 155 s / 78 km, 162 s / 82 km, 184 s / 126 km, 535 s / 500 km BORROWED from BlackSky Gen-3 5), linear between knots, constant-azimuth spherical rhumb at 103.61 deg = mean bearing from LC-1 to the centroids of HYDROPAC 3623/26 area B (102.86 deg, 712 km) and HYDROPAC 3624/26 (104.36 deg, 1831 km). Horizontal speed ASSUMED linear to circular-minus-rotation at T+535 s. Ends at S2 cutoff. Surrogate passes HYDROPAC 3623/26 B 42 km; HYDROPAC 3624/26 191 km from the debris-area centroids. UNTUNED; ILLUSTRATIVE RETIMED 2026-12-10 (board): T0 2026-12-11T06:00:00Z -> 2026-12-11T13:15:00Z (+26100 s). LL2 548df42c NET 2026-12-11T13:15:00Z, window 13:15-14:35Z, precision Hour, update 2026-12-09 20:29Z 'Refined launch window per NOTAMs' citing https://forum.nasaspaceflight.com/index.php?topic=66605.msg2847812#msg2847812 (not opened; Cloudflare). CONFLICT: RocketLaunch.Live still lists 2026-12-11T06:00Z; Rocket Lab has not announced the mission. Status stays TBC / unconfirmed (LL2 now shows Go). The 13:15Z NOTAM text itself was not found, so the NOTAM azimuth could not be checked against the files' 103.61 deg / 111.5 deg; the HYDROPAC 3623/3624 windows (110600Z-241430Z DEC) still contain the new T0. utc shifted +26100 s; ECEF unchanged; sim not re-run (inertial RAAN +109.0 deg for the 7 h 15 min shift: ~213.4 deg at cutoff, ~212.6 deg at the end of the file).",
@@ -4246,7 +4288,9 @@
         "nsf-blacksky-gen3-6-notam",
         "rll-nrol53-blacksky",
         "nsf-blacksky-gen3-6-1212",
-        "rll-1211"
+        "rll-1211",
+        "nsf-blacksky-gen3-6-1213",
+        "rll-1212"
       ],
       "assumptions": [
         "T0 = LL2 NET 2026-12-12T12:45:00Z (Sat 12 Dec 4:45 a.m. PST; 1:45 a.m. NZDT 13 Dec), window 12:45-14:35Z, precision Hour, 'Delayed to December 12 per new NOTAMs' (LL2 update 2026-12-10 21:44Z); RocketLaunch.Live agrees. The new NOTAM text was not read, so its azimuth was not checked. Rocket Lab has not announced the mission; status TBC. Sim not re-run for the new T0 (inertial RAAN off by ~ -7.5 deg).",
@@ -4257,7 +4301,7 @@
         "No deploy time published: deploy.t_s null, +2 revs on the inferred insertion orbit. Kick Stage circularization not modelled.",
         "RAAN is a consequence of T0 and the borrowed orbit: the stored sim values (104.37 deg at cutoff for T0 06:00Z) are stale for T0 13:15Z; inertial RAAN is ~+109.0 deg later (~213.4 deg). Sim not re-run."
       ],
-      "note": "RETIMED 2026-12-11 (board): T0 2026-12-11T13:15:00Z -> 2026-12-12T12:45:00Z (+84600 s). LL2 548df42c NET 12 Dec 12:45Z, window 12:45-14:35Z, 'Delayed to December 12 per new NOTAMs' (10 Dec 21:44Z); RocketLaunch.Live now agrees (12:45Z). Rocket Lab still has not announced the mission; status TBC. Files renamed _2026-12-11_ -> _2026-12-12_; utc_iso/KML shifted; sim not re-run. Not a liftoff. | RETIMED 2026-12-10 (board): T0 2026-12-11T06:00:00Z -> 2026-12-11T13:15:00Z (+26100 s). LL2 548df42c NET 2026-12-11T13:15:00Z, window 13:15-14:35Z, precision Hour, update 2026-12-09 20:29Z 'Refined launch window per NOTAMs' citing https://forum.nasaspaceflight.com/index.php?topic=66605.msg2847812#msg2847812 (not opened; Cloudflare). CONFLICT: RocketLaunch.Live still lists 2026-12-11T06:00Z; Rocket Lab has not announced the mission. Status stays TBC / unconfirmed (LL2 now shows Go). The 13:15Z NOTAM text itself was not found, so the NOTAM azimuth could not be checked against the files' 103.61 deg / 111.5 deg; the HYDROPAC 3623/3624 windows (110600Z-241430Z DEC) still contain the new T0. utc shifted +26100 s; ECEF unchanged; sim not re-run (inertial RAAN +109.0 deg for the 7 h 15 min shift: ~213.4 deg at cutoff, ~212.6 deg at the end of the file). PRE-FLIGHT, added on the 2026-12-08 board (inside 72 h). Status TBC. ILLUSTRATIVE. Not a liftoff."
+      "note": "RETIMED 2026-12-12 (board): T0 2026-12-12T12:45:00Z -> 2026-12-13T12:15:00Z (+84600 s). LL2 548df42c NET 13 Dec 12:15Z (Sun 13 Dec 4:15 a.m. PST), window 12:15-14:35Z, 'Delayed to December 13 UTC per new NOTAMs' (11 Dec 20:05Z); RocketLaunch.Live agrees (12:15Z). Did NOT fly on 12 Dec. Rocket Lab still has not announced the mission; status TBC. Files renamed _2026-12-12_ -> _2026-12-13_; utc_iso/KML shifted; sim not re-run. Not a liftoff. | RETIMED 2026-12-11 (board): T0 2026-12-11T13:15:00Z -> 2026-12-12T12:45:00Z (+84600 s). LL2 548df42c NET 12 Dec 12:45Z, window 12:45-14:35Z, 'Delayed to December 12 per new NOTAMs' (10 Dec 21:44Z); RocketLaunch.Live now agrees (12:45Z). Rocket Lab still has not announced the mission; status TBC. Files renamed _2026-12-11_ -> _2026-12-12_; utc_iso/KML shifted; sim not re-run. Not a liftoff. | RETIMED 2026-12-10 (board): T0 2026-12-11T06:00:00Z -> 2026-12-11T13:15:00Z (+26100 s). LL2 548df42c NET 2026-12-11T13:15:00Z, window 13:15-14:35Z, precision Hour, update 2026-12-09 20:29Z 'Refined launch window per NOTAMs' citing https://forum.nasaspaceflight.com/index.php?topic=66605.msg2847812#msg2847812 (not opened; Cloudflare). CONFLICT: RocketLaunch.Live still lists 2026-12-11T06:00Z; Rocket Lab has not announced the mission. Status stays TBC / unconfirmed (LL2 now shows Go). The 13:15Z NOTAM text itself was not found, so the NOTAM azimuth could not be checked against the files' 103.61 deg / 111.5 deg; the HYDROPAC 3623/3624 windows (110600Z-241430Z DEC) still contain the new T0. utc shifted +26100 s; ECEF unchanged; sim not re-run (inertial RAAN +109.0 deg for the 7 h 15 min shift: ~213.4 deg at cutoff, ~212.6 deg at the end of the file). PRE-FLIGHT, added on the 2026-12-08 board (inside 72 h). Status TBC. ILLUSTRATIVE. Not a liftoff."
     },
     {
       "slug": "ussf-321-2026-12-12",
@@ -4315,7 +4359,8 @@
         "ll2",
         "kml",
         "spacex-ussf321-1211",
-        "rll-1211"
+        "rll-1211",
+        "rll-1212"
       ],
       "assumptions": [
         "T0 = SpaceX ussf321 four-hour window open 2026-12-14T00:11:00Z (Sun 13 Dec 4:11 p.m. PST), window to 04:11Z; backup Mon 14 Dec 4:02 p.m. PST (15 Dec 00:02Z). LL2 204d06d4 and RocketLaunch.Live agree. Retimed 2026-12-11 from 13 Dec 00:20Z. Sim not re-run for the new T0 (Earth-fixed track unchanged; inertial RAAN ~ -2.2 deg off).",
@@ -4326,7 +4371,7 @@
         "SURROGATE LOFT is Iridium NEXT-7 family telemetry (droneship profile; MECO 2:26 matches). Booster droneship landing and stage-2 disposal not modelled. Pad elevation 0 m ASSUMED; Cd 0.4 fixed.",
         "No deploy time published: deploy.t_s null, +2 revs on the inferred insertion orbit."
       ],
-      "note": "RETIMED 2026-12-11 (board): T0 2026-12-13T00:20:00Z -> 2026-12-14T00:11:00Z (+85860 s). Conflict resolved: SpaceX page now 'Sunday, December 13 ... four-hour launch window opens at 4:11 p.m. PT ... backup Monday, December 14 at 4:02 p.m. PT'; LL2 NET 14 Dec 00:11Z Go; RocketLaunch.Live 00:11Z. Files renamed _2026-12-13_ -> _2026-12-14_; utc_iso/KML shifted; sim not re-run. Not a liftoff. | CONFLICT NOTE 2026-12-10 board (files NOT retimed): SpaceX content API (16:05Z 10 Dec) still says Sat 12 Dec 4:20 p.m. PT = 13 Dec 00:20Z, backup Sun 4:11 p.m. PT, but LL2 204d06d4 now reads 'Now targeting Dec 14 at 00:11 UTC' citing spacex.com (update 14:54Z, NET 14 Dec 00:11Z, window to 04:11Z). Files stay at 2026-12-13T00:20:00Z until SpaceX/FAA confirm. PRE-FLIGHT, added on the 2026-12-09 board (borderline ~80 h out, ~8 h past the 72 h mark). ILLUSTRATIVE. Not a liftoff."
+      "note": "RECHECKED 2026-12-12 board: unchanged. SpaceX ussf321 page (content API, ~15:57Z) still 'Sunday, December 13 ... window opens at 4:11 p.m. PT ... backup Monday, December 14 at 4:02 p.m. PT'; LL2 204d06d4 NET 14 Dec 00:11Z Go (updated 12 Dec 12:29Z); RocketLaunch.Live 00:11Z. CONFLICT (stale tile): spacex.com upcoming-launches tile still lists 2026-12-12 19:20. | RETIMED 2026-12-11 (board): T0 2026-12-13T00:20:00Z -> 2026-12-14T00:11:00Z (+85860 s). Conflict resolved: SpaceX page now 'Sunday, December 13 ... four-hour launch window opens at 4:11 p.m. PT ... backup Monday, December 14 at 4:02 p.m. PT'; LL2 NET 14 Dec 00:11Z Go; RocketLaunch.Live 00:11Z. Files renamed _2026-12-13_ -> _2026-12-14_; utc_iso/KML shifted; sim not re-run. Not a liftoff. | CONFLICT NOTE 2026-12-10 board (files NOT retimed): SpaceX content API (16:05Z 10 Dec) still says Sat 12 Dec 4:20 p.m. PT = 13 Dec 00:20Z, backup Sun 4:11 p.m. PT, but LL2 204d06d4 now reads 'Now targeting Dec 14 at 00:11 UTC' citing spacex.com (update 14:54Z, NET 14 Dec 00:11Z, window to 04:11Z). Files stay at 2026-12-13T00:20:00Z until SpaceX/FAA confirm. PRE-FLIGHT, added on the 2026-12-09 board (borderline ~80 h out, ~8 h past the 72 h mark). ILLUSTRATIVE. Not a liftoff."
     },
     {
       "slug": "angara12-plesetsk-2026-12-11",
@@ -4366,7 +4411,8 @@
         "https://planet4589.org/space/gcat/tsv/cat/satcat.tsv",
         "https://ll.thespacedevs.com/2.3.0/launches/previous/?search=Angara%201.2",
         "https://www.russianspaceweb.com/angara1-flight8.html",
-        "https://www.russianspaceweb.com/2026.html"
+        "https://www.russianspaceweb.com/2026.html",
+        "https://ria.ru/20261211/raketa-2137825751.html"
       ],
       "reference_ids": [
         "ll2-angara12-1211",
@@ -4410,7 +4456,67 @@
         "No deploy time published: deploy.t_s null, +2 revs on the inferred insertion orbit. Drag Cd 2.2 x 3.0 m2 ASSUMED (negligible).",
         "Stage-1 and stage-2 fall points are ballistic estimates from the sim states (no steering, drag Cd 0.5 x 6.6 m2, stage-1 mass 10,100 kg, stage-2 2,755 kg ASSUMED); they are checks, not predictions."
       ],
-      "note": "FLOWN 2026-12-11 (board): Russian MoD reported a successful launch with spacecraft in the planned orbit and under control, but gave no liftoff time (Russianspaceweb). T0 moved 06:00Z (window-open ASSUMPTION) -> APPROXIMATE 2026-12-11T12:00:00Z (Russianspaceweb list '~15:00 Moscow Time'; Fri 11 Dec ~4:00 a.m. PST), +21600 s; MoD-sourced reports appeared on X from 14:46Z. CONFLICTS: LL2 a2987e9d still Go / NET 06:00Z (stale); payload count four (Pillet; McDowell 'probably 4') vs three (AnatolyVlasov87). UTC/KML shifted; sim not re-run. ILLUSTRATIVE. | PRE-FLIGHT, added on the 2026-12-10 board (~20 h before the window opens). Added to LL2 on 10 Dec 13:09Z from NOTAMs ENOB B2006/26 and KZAK A5922/26 only; Russia announces no time or payload. ILLUSTRATIVE. Not a liftoff."
+      "note": "CONFLICT NOTE 2026-12-12 board (files NOT retimed): LL2 a2987e9d now shows Launch Successful with NET 2026-12-11T13:30:00Z, flagged 'Launch time is an approximation based on news release timing, TBC' (update 15:59Z citing RIA Novosti https://ria.ru/20261211/raketa-2137825751.html), vs Russianspaceweb '~15:00 Moscow Time' (~12:00Z) used here. Neither is an official liftoff time; T0 stays APPROXIMATE 12:00Z. An X trending summary (Grok-generated) says 06:00Z, which is LL2's old window-open and not a source. | FLOWN 2026-12-11 (board): Russian MoD reported a successful launch with spacecraft in the planned orbit and under control, but gave no liftoff time (Russianspaceweb). T0 moved 06:00Z (window-open ASSUMPTION) -> APPROXIMATE 2026-12-11T12:00:00Z (Russianspaceweb list '~15:00 Moscow Time'; Fri 11 Dec ~4:00 a.m. PST), +21600 s; MoD-sourced reports appeared on X from 14:46Z. CONFLICTS: LL2 a2987e9d still Go / NET 06:00Z (stale); payload count four (Pillet; McDowell 'probably 4') vs three (AnatolyVlasov87). UTC/KML shifted; sim not re-run. ILLUSTRATIVE. | PRE-FLIGHT, added on the 2026-12-10 board (~20 h before the window opens). Added to LL2 on 10 Dec 13:09Z from NOTAMs ENOB B2006/26 and KZAK A5922/26 only; Russia announces no time or payload. ILLUSTRATIVE. Not a liftoff."
+    },
+    {
+      "slug": "kinetica1-yellowsea-2026-12-15",
+      "name": "Unknown Payload (Kinetica-1, Yellow Sea sea launch)",
+      "vehicle": "Kinetica-1 (Lijian-1)",
+      "t0_utc": "2026-12-15T03:15:00Z",
+      "t0_kind": "net",
+      "window_open_utc": "2026-12-15T03:11:00Z",
+      "window_close_utc": "2026-12-15T04:26:00Z",
+      "status": "Go",
+      "phase": "upcoming",
+      "files": {
+        "csv": "/launches/kinetica1-yellowsea-2026-12-15/kinetica1-yellowsea-2026-12-15_2026-12-15_trajectory.csv",
+        "kml": "/launches/kinetica1-yellowsea-2026-12-15/kinetica1-yellowsea-2026-12-15_2026-12-15_trajectory.kml",
+        "csv_sim": "/launches/kinetica1-yellowsea-2026-12-15/kinetica1-yellowsea-2026-12-15_2026-12-15_trajectory_sim.csv",
+        "kml_sim": "/launches/kinetica1-yellowsea-2026-12-15/kinetica1-yellowsea-2026-12-15_2026-12-15_trajectory_sim.kml",
+        "track_lite": "/launches/kinetica1-yellowsea-2026-12-15/track_lite.json"
+      },
+      "illustrative": true,
+      "confidence": "low",
+      "sources": [
+        "https://ll.thespacedevs.com/2.3.0/launches/987c220c-0e1f-41ed-95b4-5980efa8e907/",
+        "https://space-notices.com/entry/launch-kinetica-1-unknown-payload-987c220c",
+        "https://space-notices.com/notice/notam-ZSHA-A6472%2F26",
+        "https://space-notices.com/notice/notam-AYPM-A1901%2F26",
+        "https://space-notices.com/notice/nav-warning-HYDROPAC%203668%2F26",
+        "https://space-notices.com/notice/notam-RJJJ-P6145%2F26",
+        "https://fdo.rocketlaunch.live/json/launches/next/5",
+        "https://sat.huijiwiki.com/wiki/力箭一号",
+        "https://zh.wikipedia.org/wiki/力箭一号运载火箭",
+        "https://en.wikipedia.org/wiki/Kinetica_1"
+      ],
+      "method": {
+        "csv": "event-surrogate parametric (2026-11-28 Kinetica-1 sea-launch method): CAS Space TYPICAL Kinetica-1 sequence times via huijiwiki (S1/S2 sep 84.810, S2/S3 sep 180.430, fairing 205.430, S3 ign 225.430, S3/S4 sep 304.865, S4 ign 605.335 s; S4 burnout 677.89 s DERIVED from 1.99 t load, 78 kN and ASSUMED 290 s Isp); altitudes unpublished, so knot altitudes ASSUMED from this board's sim; 500 km final altitude ASSUMED; constant ground azimuth 136.68 deg = mean bearing to the 15 Dec hazard-area centroids ZSHA A6472/26 (135.74 deg, 113 km) and AYPM A1901/26 (137.61 deg, 5924 km); rhumb line, so the far end bends ~4 deg left of the great circle; UNTUNED; ILLUSTRATIVE",
+        "csv_sim": "first-principles 3DOF sim, TIMELINE mode (vehicles/kinetica1.json, unchanged): published loads/thrusts and typical event times (huijiwiki/zh.wikipedia); S2-S4 Isp 290 s ASSUMED; Cd and vertical rise from LM-3B fit; commanded azimuth 134.1 deg TUNED so vacuum-ballistic S2/S3 impacts fall on the NOTAM debris bearings (136.92/137.20 vs 136.5 (RJJJ, 17-22 Dec dated)/137.61 deg; ranges 1215/5304 km vs ~1286-1324/5924 km, NOT matched); S1 impact 32 km at 157.6 deg vs ZSHA A6472 centroid 113 km at 135.7 deg (NOT matched); target 500 km circular ASSUMED; S4 burnout T+677.89 s at 500.0 km, FPA 0.000 deg; payload fitted 1977 kg (NOT an estimate; at the 2000 kg bound); deploy_coast to the TYPICAL main-payload separation T+743.565 s at 498.1 x 503.0 km, i=53.21 deg; ILLUSTRATIVE"
+      },
+      "reference_ids": [
+        "ll2-kinetica1-yellowsea",
+        "spacenotices-kinetica1-yellowsea",
+        "notam-zsha-a6472",
+        "notam-aypm-a1901",
+        "hydropac-3668",
+        "notam-rjjj-p6145",
+        "rll-1212",
+        "huiji-kinetica1",
+        "zhwp-kinetica1",
+        "wp-kinetica1",
+        "wp-lm3b",
+        "ll2",
+        "kml"
+      ],
+      "assumptions": [
+        "VEHICLE: Kinetica-1 per LL2 987c220c and space-notices; LL2 itself first called the vehicle 'highly uncertain' (9 Dec) and RocketLaunch.Live lists 'Unconfirmed Vehicle' (CAS Space). If it is another CAS Space vehicle (e.g. Kinetica-2), both files are wrong in profile, not just detail.",
+        "AZIMUTH: from hazard areas, not published by CAS Space. Surrogate uses the mean ground bearing 136.68 deg of the two 15-Dec-dated areas; the sim's commanded inertial azimuth 134.1 deg is tuned so the sim's spent S2/S3 vacuum-ballistic impacts lie on the debris bearings. The ~137 deg corridor implies i~53-56 deg, NOT the SSO of earlier Kinetica-1 flights. RJJJ P6145/26 is dated 17-22 Dec (earlier window) and is used only as a bearing cross-check.",
+        "TARGET ORBIT ASSUMED: 500 km circular (CAS Space 1.5 t to 500 km SSO reference). LL2 orbit 'Unknown'. Payload unannounced; fitted 1977 kg is NOT an estimate.",
+        "VEHICLE MODEL: unchanged from kinetica1-sea-2026-12-01 (S2-S4 Isp 290 s ASSUMED; dry masses from published motor mass ratios ASSUMED whole-stage; fairing 1 t ASSUMED; modelled GLOW 131.1 t vs published 134.9 t).",
+        "TIMES: CAS Space's TYPICAL Kinetica-1 sequence (huijiwiki), not this flight's; deploy at the typical main-payload separation T+743.565 s. Sea-platform pad position is LL2's nominal 35.15N 120.7667E.",
+        "T0: LL2 NET 2026-12-15T03:15:00Z (Mon 14 Dec 7:15 p.m. PST); no CAS Space/Xinhua announcement found 2026-12-12."
+      ],
+      "note": "PRE-FLIGHT, added on the 2026-12-12 board (~67 h before NET). Kinetica-1 (TBC) sea launch from the Yellow Sea, LL2 987c220c, Go, NET 15 Dec 03:15Z (Mon 14 Dec 7:15 p.m. PST), window 03:11-04:26Z. Hazard areas: ZSHA A6472/26 off Jiangsu (03:12-04:28Z) and AYPM A1901/26 + HYDROPAC 3668/26 in the Solomon Sea; corridor ~137 deg (south-east, not SSO). Payload and orbit unannounced. ILLUSTRATIVE. Not a liftoff."
     }
   ],
   "globe": {

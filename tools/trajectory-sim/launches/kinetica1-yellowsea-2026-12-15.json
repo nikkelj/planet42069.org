@@ -1,0 +1,147 @@
+{
+ "slug": "kinetica1-yellowsea-2026-12-15",
+ "title": "Kinetica-1 / Unknown Payload (Yellow Sea sea launch, Haiyang Oriental Spaceport launch location 6)",
+ "vehicle": "kinetica1",
+ "t0_utc": "2026-12-15T03:15:00Z",
+ "pad": {
+  "lat": 35.15,
+  "lon": 120.766667,
+  "alt_m": 0,
+  "src": "https://ll.thespacedevs.com/2.3.0/launches/987c220c-0e1f-41ed-95b4-5980efa8e907/",
+  "note": "LL2 pad 'Yellow Sea (launch location 6)', Haiyang Oriental Spaceport; sea platform, position is LL2's nominal point, not a surveyed pad."
+ },
+ "azimuth_deg": {
+  "value": 134.1,
+  "src": "https://space-notices.com/entry/launch-kinetica-1-unknown-payload-987c220c",
+  "note": "Commanded inertial azimuth TUNED so that vacuum-ballistic impact points of the sim's spent S2/S3 line up with the NOTAM debris corridor: a 136.0 deg trial put S2/S3 impacts at ground bearings 138.83/139.08 deg (Earth-rotation offset ~+2.9 deg), so 134.1 deg is chosen to put them near the RJJJ P6145/26 (136.5 deg) and AYPM A1901/26 (137.6 deg) bearings. ASSUMPTION; dogleg steering not modelled."
+ },
+ "payload_kg": {
+  "fit": true,
+  "value": null,
+  "note": "FITTED to reach the assumed orbit at the derived S4 burnout; payload unannounced (LL2 'Unknown Payload'); fitted value is NOT an estimate"
+ },
+ "target": {
+  "insertion_alt_km": {
+   "value": 500,
+   "assumption": "orbit unpublished (LL2 orbit 'Unknown'). 500 km circular ASSUMED = CAS Space's published reference orbit (1.5 t to 500 km SSO). NOTE the NOTAM corridor (~137 deg) implies i~56-60 deg, NOT SSO."
+  },
+  "cutoff": "energy",
+  "sma_sigma_km": 5
+ },
+ "header_notes": [
+  "ILLUSTRATIVE. PRE-FLIGHT. Kinetica-1 (vehicle per LL2/space-notices; RocketLaunch.Live lists 'Unconfirmed Vehicle', CAS Space), unknown payload, Yellow Sea sea launch. LL2 id 987c220c-0e1f-41ed-95b4-5980efa8e907, Go, NET 2026-12-15T03:15:00Z (Mon 14 Dec 7:15 p.m. PST), window 03:11-04:26Z, last_updated 2026-12-10T13:30Z ('Moved up to NET December 15 per new NOTAMs; also updated possible launch vehicle and LSP identities'). No CAS Space / Xinhua announcement found 2026-12-12.",
+  "Hazard areas (space-notices / FAA NOTAM and NGA copies): ZSHA A6472/26 (15 Dec 03:12-04:28Z) danger area centred 34.42N 121.63E (113 km, ground bearing 135.7 deg from pad); AYPM A1901/26 (15 Dec 03:15-04:46Z, replaces A1892/A1837) 'foreign unburned debris', Solomon Sea, centred 8.04S 153.84E (5924 km, 137.6 deg); HYDROPAC 3668/26 same Solomon Sea box 15 Dec 02:00-08:00Z. RJJJ P6145/26 (two boxes ~26.2-26.4N 129.6-129.9E, 1286-1324 km, 136.5 deg) is dated 17-22 Dec 02:00-06:00Z (earlier/backup window; no 15 Dec replacement found)."
+ ],
+ "post_cutoff": {
+  "deploy": {
+   "t_s": {
+    "value": 743.565,
+    "src": "https://sat.huijiwiki.com/wiki/\u529b\u7bad\u4e00\u53f7 typical sequence '\u4e3b\u661f\u5206\u79bb 743.565 s' (secondary payloads 767.565 s)"
+   },
+   "src": "CAS Space TYPICAL Kinetica-1 sequence via huijiwiki: main payload separation T+743.565 s (TYPICAL, not flight-specific; no restart burn: Kinetica-1 S4 is a single-burn solid motor)",
+   "label": "Main payload separation (typical sequence)"
+  },
+  "drag": {
+   "cd": {
+    "value": 2.2,
+    "assumption": "free-molecular Cd 2.2, same as other post-cutoff blocks"
+   },
+   "area_m2": {
+    "value": 1.368,
+    "derived": "pi*(1.32 m/2)^2, Stage 4 diameter (huijiwiki)"
+   }
+  },
+  "notes": [
+   "No provider restart/kick burn: S4 is a single-burn solid; the liquid trim/attitude system (\u672b\u4fee\u59ff\u63a7) is not modelled.",
+   "Secondary payload separation at typical T+767.565 s is not separately placemarked."
+  ]
+ },
+ "t0_note": "PRE-FLIGHT. T0 = LL2 NET 2026-12-15T03:15:00Z (Mon 14 Dec 7:15 p.m. PST), window 03:11-04:26Z, Go, precision Hour; 'Moved up to NET December 15 per new NOTAMs' (LL2 update 2026-12-10 13:30Z). Not a liftoff.",
+ "fitted": {
+  "status": "FITTED",
+  "method": "scipy least_squares (TRF, bounded) vs published knots + target orbit",
+  "params": {
+   "kick_deg": {
+    "value": 1.51217,
+    "bounds": [
+     0.3,
+     15
+    ],
+    "basis": "ASSUMPTION bound"
+   },
+   "payload_kg": {
+    "value": 1977.481297,
+    "bounds": [
+     100,
+     2000
+    ],
+    "basis": "upper bound 2000 kg LEO capability (huijiwiki/en.wikipedia); 1500 kg to 500 km SSO published"
+   },
+   "tan0": {
+    "value": 0.465293,
+    "bounds": [
+     -2,
+     5
+    ],
+    "basis": "guidance law"
+   },
+   "tan_rate": {
+    "value": 0.000909,
+    "bounds": [
+     -0.05,
+     0.05
+    ],
+    "basis": "guidance law"
+   }
+  },
+  "fixed": {
+   "vertical_rise_s": 8.79153,
+   "cd": 0.66658
+  },
+  "knot_residuals": [],
+  "final": {
+   "alt_km": 500.00000082936043,
+   "fpa_deg": -2.6811017489079633e-08,
+   "sma_err_km": 2.0300730131566523e-05,
+   "mass_kg": 2174.5
+  },
+  "cost": 8.730078385461222e-12,
+  "mass_budget": {
+   "stages": [
+    {
+     "name": "Stage 1 (SP70 solid)",
+     "loaded_kg": 70740,
+     "burned_kg": 69541,
+     "residual_kg": 1199,
+     "dry_kg": 6151,
+     "flag": null
+    },
+    {
+     "name": "Stage 2 (solid)",
+     "loaded_kg": 35090,
+     "burned_kg": 35090,
+     "residual_kg": 0,
+     "dry_kg": 3051,
+     "flag": "published load 35090 kg < burned 35090 kg; load raised to burned"
+    },
+    {
+     "name": "Stage 3 (solid)",
+     "loaded_kg": 9990,
+     "burned_kg": 9990,
+     "residual_kg": 0,
+     "dry_kg": 869,
+     "flag": null
+    },
+    {
+     "name": "Stage 4 (spherical solid motor)",
+     "loaded_kg": 1990,
+     "burned_kg": 1990,
+     "residual_kg": 0,
+     "dry_kg": 197,
+     "flag": null
+    }
+   ],
+   "glow_kg": 131056
+  }
+ }
+}
