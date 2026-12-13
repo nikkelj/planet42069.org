@@ -1875,6 +1875,11 @@
       "id": "notam-rjjj-p6145",
       "title": "NOTAM RJJJ P6145/26 (copy on space-notices): aerospace flight activity, two boxes near 26.2-26.4N 129.6-129.9E, SFC-UNL, 17-22 Dec 2026 daily 02:00-06:00Z (dated for the earlier 17-22 Dec window; no 15 Dec replacement found)",
       "url": "https://space-notices.com/notice/notam-RJJJ-P6145%2F26"
+    },
+    {
+      "id": "rocketlab-launch-safety",
+      "title": "Rocket Lab: Launch Safety page (Electron LC-1 mission name, NET, safety zones)",
+      "url": "https://rocketlabcorp.com/launch/launch-safety/"
     }
   ],
   "launches": [
@@ -4242,24 +4247,26 @@
     },
     {
       "slug": "electron-blacksky-gen3-6-2026-12-11",
-      "name": "BlackSky Gen-3 6 (TBC; Electron, Rocket Lab LC-1)",
+      "name": "Electron Flight 102 (payload not disclosed; trackers: BlackSky Gen-3 6) (Rocket Lab LC-1)",
       "vehicle": "Electron",
-      "t0_utc": "2026-12-13T12:15:00Z",
+      "t0_utc": "2026-12-14T12:00:00Z",
       "t0_kind": "window_open",
-      "window_open_utc": "2026-12-13T12:15:00Z",
-      "window_close_utc": "2026-12-13T14:35:00Z",
-      "status": "TBC",
+      "window_open_utc": "2026-12-14T12:00:00Z",
+      "window_close_utc": null,
+      "status": "Go",
       "phase": "upcoming",
       "files": {
-        "csv": "/launches/electron-blacksky-gen3-6-2026-12-11/electron-blacksky-gen3-6-2026-12-11_2026-12-13_trajectory.csv",
-        "kml": "/launches/electron-blacksky-gen3-6-2026-12-11/electron-blacksky-gen3-6-2026-12-11_2026-12-13_trajectory.kml",
-        "csv_sim": "/launches/electron-blacksky-gen3-6-2026-12-11/electron-blacksky-gen3-6-2026-12-11_2026-12-13_trajectory_sim.csv",
-        "kml_sim": "/launches/electron-blacksky-gen3-6-2026-12-11/electron-blacksky-gen3-6-2026-12-11_2026-12-13_trajectory_sim.kml",
+        "csv": "/launches/electron-blacksky-gen3-6-2026-12-11/electron-blacksky-gen3-6-2026-12-11_2026-12-14_trajectory.csv",
+        "kml": "/launches/electron-blacksky-gen3-6-2026-12-11/electron-blacksky-gen3-6-2026-12-11_2026-12-14_trajectory.kml",
+        "csv_sim": "/launches/electron-blacksky-gen3-6-2026-12-11/electron-blacksky-gen3-6-2026-12-11_2026-12-14_trajectory_sim.csv",
+        "kml_sim": "/launches/electron-blacksky-gen3-6-2026-12-11/electron-blacksky-gen3-6-2026-12-11_2026-12-14_trajectory_sim.kml",
         "track_lite": "/launches/electron-blacksky-gen3-6-2026-12-11/track_lite.json"
       },
       "illustrative": true,
       "confidence": "low",
       "sources": [
+        "https://fdo.rocketlaunch.live/json/launches/next/5",
+        "https://rocketlabcorp.com/launch/launch-safety/",
         "https://ll.thespacedevs.com/2.3.0/launches/548df42c-ae26-4cc9-921a-f0042941911a/",
         "https://space-notices.com/notice/nav-warning-HYDROPAC%203623%2F26",
         "https://space-notices.com/notice/nav-warning-HYDROPAC%203624%2F26",
@@ -4293,6 +4300,7 @@
         "rll-1212"
       ],
       "assumptions": [
+        "Window close not published by Rocket Lab (launch-safety page gives NET only); window_close_utc left null. Payload identity BlackSky Gen-3 6 is a tracker attribution (LL2/RLL), not a Rocket Lab statement.",
         "T0 = LL2 NET 2026-12-12T12:45:00Z (Sat 12 Dec 4:45 a.m. PST; 1:45 a.m. NZDT 13 Dec), window 12:45-14:35Z, precision Hour, 'Delayed to December 12 per new NOTAMs' (LL2 update 2026-12-10 21:44Z); RocketLaunch.Live agrees. The new NOTAM text was not read, so its azimuth was not checked. Rocket Lab has not announced the mission; status TBC. Sim not re-run for the new T0 (inertial RAAN off by ~ -7.5 deg).",
         "PAYLOAD IDENTITY unconfirmed (LL2: 'Payload identity not confirmed'; space-notices: 'Electron Unknown launch'). The BlackSky Gen-3 6 label is LL2's.",
         "ORBIT: apogee 500 km BORROWED from BlackSky Gen-3 5 (Rocket Lab page). Its published 36 deg inclination is not reachable from Mahia (pad 39.26S) and conflicts with the hazard areas (~41.2 deg); the hazard geometry is used.",
@@ -4301,7 +4309,7 @@
         "No deploy time published: deploy.t_s null, +2 revs on the inferred insertion orbit. Kick Stage circularization not modelled.",
         "RAAN is a consequence of T0 and the borrowed orbit: the stored sim values (104.37 deg at cutoff for T0 06:00Z) are stale for T0 13:15Z; inertial RAAN is ~+109.0 deg later (~213.4 deg). Sim not re-run."
       ],
-      "note": "RETIMED 2026-12-12 (board): T0 2026-12-12T12:45:00Z -> 2026-12-13T12:15:00Z (+84600 s). LL2 548df42c NET 13 Dec 12:15Z (Sun 13 Dec 4:15 a.m. PST), window 12:15-14:35Z, 'Delayed to December 13 UTC per new NOTAMs' (11 Dec 20:05Z); RocketLaunch.Live agrees (12:15Z). Did NOT fly on 12 Dec. Rocket Lab still has not announced the mission; status TBC. Files renamed _2026-12-12_ -> _2026-12-13_; utc_iso/KML shifted; sim not re-run. Not a liftoff. | RETIMED 2026-12-11 (board): T0 2026-12-11T13:15:00Z -> 2026-12-12T12:45:00Z (+84600 s). LL2 548df42c NET 12 Dec 12:45Z, window 12:45-14:35Z, 'Delayed to December 12 per new NOTAMs' (10 Dec 21:44Z); RocketLaunch.Live now agrees (12:45Z). Rocket Lab still has not announced the mission; status TBC. Files renamed _2026-12-11_ -> _2026-12-12_; utc_iso/KML shifted; sim not re-run. Not a liftoff. | RETIMED 2026-12-10 (board): T0 2026-12-11T06:00:00Z -> 2026-12-11T13:15:00Z (+26100 s). LL2 548df42c NET 2026-12-11T13:15:00Z, window 13:15-14:35Z, precision Hour, update 2026-12-09 20:29Z 'Refined launch window per NOTAMs' citing https://forum.nasaspaceflight.com/index.php?topic=66605.msg2847812#msg2847812 (not opened; Cloudflare). CONFLICT: RocketLaunch.Live still lists 2026-12-11T06:00Z; Rocket Lab has not announced the mission. Status stays TBC / unconfirmed (LL2 now shows Go). The 13:15Z NOTAM text itself was not found, so the NOTAM azimuth could not be checked against the files' 103.61 deg / 111.5 deg; the HYDROPAC 3623/3624 windows (110600Z-241430Z DEC) still contain the new T0. utc shifted +26100 s; ECEF unchanged; sim not re-run (inertial RAAN +109.0 deg for the 7 h 15 min shift: ~213.4 deg at cutoff, ~212.6 deg at the end of the file). PRE-FLIGHT, added on the 2026-12-08 board (inside 72 h). Status TBC. ILLUSTRATIVE. Not a liftoff."
+      "note": "RETIMED 2026-12-13 (board): T0 moved 2026-12-13T12:15:00Z -> 2026-12-14T12:00:00Z (+85500 s). Rocket Lab launch-safety page (https://rocketlabcorp.com/launch/launch-safety/, read 2026-12-13 ~15:50Z): 'Electron Operations are now scheduled for Tuesday 15th December'; Mission Name FLIGHT 102, LC-1 Mahia, NET 12:00 UTC | 01:00 NZDT Tuesday 15 December 2026 [NZDT], backups 16-25 Dec NZDT, marine safety zone 23:00 NZDT 14 Dec - 03:30 NZDT 15 Dec. Earlier the same page listed NET 12:45 UTC 13 Dec; it did NOT fly on 13 Dec. RocketLaunch.Live API agrees 2026-12-14T12:00Z ('BlackSky Gen-3 6?'). Rocket Lab does not name the payload; 'BlackSky Gen-3 6' is a tracker attribution, unconfirmed. LL2 could not be rechecked (HTTP 429). utc_iso and KML when tags shifted; ECEF geometry unchanged; sim not re-run. Files renamed _2026-12-13_ -> _2026-12-14_. Not a liftoff. | RETIMED 2026-12-12 (board): T0 2026-12-12T12:45:00Z -> 2026-12-13T12:15:00Z (+84600 s). LL2 548df42c NET 13 Dec 12:15Z (Sun 13 Dec 4:15 a.m. PST), window 12:15-14:35Z, 'Delayed to December 13 UTC per new NOTAMs' (11 Dec 20:05Z); RocketLaunch.Live agrees (12:15Z). Did NOT fly on 12 Dec. Rocket Lab still has not announced the mission; status TBC. Files renamed _2026-12-12_ -> _2026-12-13_; utc_iso/KML shifted; sim not re-run. Not a liftoff. | RETIMED 2026-12-11 (board): T0 2026-12-11T13:15:00Z -> 2026-12-12T12:45:00Z (+84600 s). LL2 548df42c NET 12 Dec 12:45Z, window 12:45-14:35Z, 'Delayed to December 12 per new NOTAMs' (10 Dec 21:44Z); RocketLaunch.Live now agrees (12:45Z). Rocket Lab still has not announced the mission; status TBC. Files renamed _2026-12-11_ -> _2026-12-12_; utc_iso/KML shifted; sim not re-run. Not a liftoff. | RETIMED 2026-12-10 (board): T0 2026-12-11T06:00:00Z -> 2026-12-11T13:15:00Z (+26100 s). LL2 548df42c NET 2026-12-11T13:15:00Z, window 13:15-14:35Z, precision Hour, update 2026-12-09 20:29Z 'Refined launch window per NOTAMs' citing https://forum.nasaspaceflight.com/index.php?topic=66605.msg2847812#msg2847812 (not opened; Cloudflare). CONFLICT: RocketLaunch.Live still lists 2026-12-11T06:00Z; Rocket Lab has not announced the mission. Status stays TBC / unconfirmed (LL2 now shows Go). The 13:15Z NOTAM text itself was not found, so the NOTAM azimuth could not be checked against the files' 103.61 deg / 111.5 deg; the HYDROPAC 3623/3624 windows (110600Z-241430Z DEC) still contain the new T0. utc shifted +26100 s; ECEF unchanged; sim not re-run (inertial RAAN +109.0 deg for the 7 h 15 min shift: ~213.4 deg at cutoff, ~212.6 deg at the end of the file). PRE-FLIGHT, added on the 2026-12-08 board (inside 72 h). Status TBC. ILLUSTRATIVE. Not a liftoff."
     },
     {
       "slug": "ussf-321-2026-12-12",
