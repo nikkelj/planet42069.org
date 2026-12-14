@@ -1,9 +1,9 @@
 {
  "slug": "electron-blacksky-gen3-6-2026-12-11",
- "title": "Electron / BlackSky Gen-3 6 (TBC; Rocket Lab LC-1, Mahia)",
+ "title": "Electron Flight 102 'Insight In Shining Armor' (confidential customer; trackers: BlackSky Gen-3 6) (Rocket Lab LC-1, Mahia)",
  "vehicle": "electron",
- "t0_utc": "2026-12-14T12:00:00Z",
- "t0_note": "PRE-FLIGHT. T0 = Rocket Lab launch-safety page NET 2026-12-14T12:00:00Z (Mon 14 Dec 4:00 a.m. PST; 1:00 a.m. NZDT Tue 15 Dec), Mission 'FLIGHT 102', payload not disclosed by Rocket Lab. Retimed 2026-12-13 from 12:15Z 13 Dec. Not a liftoff.",
+ "t0_utc": "2026-12-14T12:34:00Z",
+ "t0_note": "FLOWN. T0 = actual liftoff 2026-12-14T12:34:00Z (1:34 a.m. NZDT 15 Dec, Rocket Lab). Retimed 2026-12-14 from NET 12:00Z.",
  "pad": {
   "lat": -39.260881,
   "lon": 177.865826,
@@ -25,21 +25,20 @@
    "assumption": "S2 inserts the Kick Stage into a 'low elliptical orbit' (Electron user guide). Perigee ASSUMED 230 km, the same assumption as electron-iqps10/strix14/hawkeye360."
   },
   "apoapsis_alt_km": {
-   "value": 500,
-   "assumption": "BORROWED: 500 km from Rocket Lab's BlackSky Gen-3 5 mission page (https://rocketlabcorp.com/missions/launches/happily-ever-faster/, 'Orbit 500km, Inclination 36 degrees'). This flight's orbit is unpublished."
+   "value": 470,
+   "src": "https://rocketlabcorp.com/updates/mission-success-rocket-lab-launches-102nd-electron-mission-and-23rd-launch-in-2026/ 'Electron deployed a single Earth observation satellite to a 470 km low Earth orbit'. Used as the S2 apogee of the Kick Stage transfer; the Kick Stage circularization to 470 km is not modelled. Replaces the 500 km borrowed from BlackSky Gen-3 5 (re-run 2026-12-14)."
   },
   "cutoff": "energy"
  },
  "header_notes": [
-  "UNTUNED: Rocket Lab has not announced this mission and has published no timeline. Electron Payload User Guide 8.0 generic event times are the hard times (S1 cutoff L+155 s, S2 ignition L+162 s, fairing L+184 s, S2 cutoff L+535 s).",
-  "T0 = LL2 NET 2026-12-11T06:00:00Z (TBC), = opening of HYDROPAC 3623/3624 (110600Z-241430Z DEC). Payload identity per LL2 'not confirmed'; space-notices files these warnings under 'Electron Unknown launch'.",
-  "Sim input azimuth 111.5 deg TUNED to the hazard-implied inclination ~41.2 deg (mean bearing 103.61 deg to the HYDROPAC 3623/26 area B and 3624/26 debris-area centroids). Orbit apogee 500 km borrowed from BlackSky Gen-3 5 (Rocket Lab, 500 km / 36 deg); the 36 deg is not reachable from Mahia and is not used.",
-  "File ends 2 revs after S2 cutoff on the inferred insertion orbit. No deploy time and no Kick Stage burn time published. Kick Stage circularization is not modelled."
+  "FLOWN 2026-12-14. Rocket Lab 'Insight In Shining Armor' (Electron Flight 102), confidential customer, single Earth observation satellite to a 470 km LEO; liftoff 1:34 a.m. NZDT 15 Dec = 2026-12-14T12:34:00Z (Rocket Lab mission-success release; LL2 548df42c Launch Successful, tracker payload attribution BlackSky Gen-3 6).",
+  "Event times: Electron User Guide 8.0 GENERIC profile (S1 cutoff 155 s, S2 ignition 162 s, fairing 184 s, S2 cutoff 535 s), not this flight's; Rocket Lab published no timeline.",
+  "Sim input azimuth 111.5 deg TUNED (2026-12-08) to the hazard-implied inclination ~41.2 deg (HYDROPAC 3623/26 area B and 3624/26 centroids, mean bearing 103.61 deg). Apogee 470 km from Rocket Lab (re-run 2026-12-14); perigee 230 km ASSUMED; payload stack 190 kg ASSUMED. Kick Stage circularization and deploy time unpublished: +2 revs on the inferred S2 orbit. ILLUSTRATIVE."
  ],
  "post_cutoff": {
   "deploy": {
    "t_s": null,
-   "note": "Rocket Lab has not announced this mission (no mission page, no deploy time, no Kick Stage burn time as of 2026-12-08); propagated 2 revs on the inferred insertion orbit"
+   "note": "Rocket Lab published no deploy time or Kick Stage burn time (mission-success release gives only the 470 km orbit); propagated 2 revs on the inferred S2 insertion orbit; Kick Stage circularization to 470 km not modelled"
   },
   "drag": {
    "cd": 2.2,
@@ -48,6 +47,7 @@
   }
  },
  "retime_log": [
+  "FLOWN 2026-12-14 (board): 'Insight In Shining Armor' (Electron Flight 102) lifted off 1:34 a.m. NZDT 15 Dec = 2026-12-14T12:34:00Z (Mon 14 Dec 4:34 a.m. PST); T0 moved 2026-12-14T12:00:00Z -> 2026-12-14T12:34:00Z (+2040 s). Rocket Lab MISSION SUCCESS (https://rocketlabcorp.com/updates/mission-success-rocket-lab-launches-102nd-electron-mission-and-23rd-launch-in-2026/ ; on X https://x.com/RocketLab/status/2132477014527598702): single Earth observation satellite for a confidential customer deployed to a 470 km low Earth orbit (Motorized Lightband). LL2 548df42c 'Launch Successful' 12:34Z, names it BlackSky Gen-3 6 (Rocket Lab does not). Surrogate: utc_iso/KML shifted, ECEF unchanged. Sim RE-RUN with apogee target 470 km (Rocket Lab) instead of the borrowed 500 km. ILLUSTRATIVE.",
   "RETIMED 2026-12-13 (board): T0 moved 2026-12-13T12:15:00Z -> 2026-12-14T12:00:00Z (+85500 s). Rocket Lab launch-safety page (https://rocketlabcorp.com/launch/launch-safety/, read 2026-12-13 ~15:50Z): 'Electron Operations are now scheduled for Tuesday 15th December'; Mission Name FLIGHT 102, LC-1 Mahia, NET 12:00 UTC | 01:00 NZDT Tuesday 15 December 2026 [NZDT], backups 16-25 Dec NZDT, marine safety zone 23:00 NZDT 14 Dec - 03:30 NZDT 15 Dec. Earlier the same page listed NET 12:45 UTC 13 Dec; it did NOT fly on 13 Dec. RocketLaunch.Live API agrees 2026-12-14T12:00Z ('BlackSky Gen-3 6?'). Rocket Lab does not name the payload; 'BlackSky Gen-3 6' is a tracker attribution, unconfirmed. LL2 could not be rechecked (HTTP 429). utc_iso and KML when tags shifted; ECEF geometry unchanged; sim not re-run. Files renamed _2026-12-13_ -> _2026-12-14_. Not a liftoff.",
   "RETIMED 2026-12-12 (board): T0 moved 2026-12-12T12:45:00Z -> 2026-12-13T12:15:00Z (+84600 s). LL2 548df42c NET 2026-12-13T12:15:00Z, window 12:15-14:35Z, precision Hour, Go; update 2026-12-11 20:05Z 'Delayed to December 13 UTC per new NOTAMs' citing https://forum.nasaspaceflight.com/index.php?topic=66605.msg2848256#msg2848256. RocketLaunch.Live API (read 2026-12-12 ~15:58Z) agrees: 2026-12-13T12:15Z ('BlackSky Gen-3 6?'). Rocket Lab still has not announced the mission (no @RocketLab post about it through 2026-12-12 ~15:55Z), so status stays TBC; it did NOT fly on 12 Dec. utc_iso and KML when tags shifted; ECEF geometry unchanged; sim not re-run. Files renamed _2026-12-12_ -> _2026-12-13_ (OneWeb 21 precedent), folder slug unchanged. Not a liftoff.",
   "RETIMED 2026-12-11 (board): T0 moved 2026-12-11T13:15:00Z -> 2026-12-12T12:45:00Z (+84600 s). LL2 548df42c NET 2026-12-12T12:45:00Z, window 12:45-14:35Z, precision Hour, Go; update 2026-12-10 21:44Z 'Delayed to December 12 per new NOTAMs' citing https://forum.nasaspaceflight.com/index.php?topic=66605.msg2848016#msg2848016. RocketLaunch.Live (11 Dec) agrees: 2026-12-12T12:45Z ('BlackSky Gen-3 6?'). Rocket Lab has still not announced the mission (no X post or mission page by 11 Dec 15:55Z), so status stays TBC. utc_iso and KML when tags shifted; ECEF geometry unchanged; sim not re-run (inertial RAAN advances ~ -7.5 deg vs the 13:15Z run: +23.5 h shift = 352.5 deg of Earth rotation). Files renamed _2026-12-11_ -> _2026-12-12_ (OneWeb 21 precedent), folder slug unchanged. Not a liftoff.",

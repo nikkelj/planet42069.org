@@ -1,0 +1,231 @@
+{
+ "slug": "metop-sgb1-kourou-2026-12-18",
+ "title": "Ariane 62 VA272 / Metop-SGB1 (ELA-4)",
+ "vehicle": "ariane62",
+ "t0_utc": "2026-12-18T00:36:00Z",
+ "t0_note": "PRE-FLIGHT. T0 = Arianespace VA272 liftoff 'at exactly' 2026-12-18T00:36:00Z (17 Dec 21:36 Kourou; 17 Dec 4:36 p.m. PST); instantaneous. LL2 22e117bf Go; RocketLaunch.Live and NextSpaceflight agree. Not a liftoff.",
+ "pad": {
+  "lat": 5.256319,
+  "lon": -52.786838,
+  "alt_m": 0,
+  "src": "https://ll.thespacedevs.com/2.3.0/launches/7bdc412b-c965-4517-a131-f57a01189803/ Ariane Launch Area 4 (ELA-4) (same pad record as ariane64-le04). Altitude 0 m ASSUMED."
+ },
+ "azimuth_deg": {
+  "value": 352.9,
+  "assumption": "SIM azimuth TUNED (not published) so the 3DOF orbit reaches the sun-synchronous inclination for 820 km (98.69 deg derived from J2 nodal-rate = 0.9856 deg/day; kit 'Inclination: 99 deg'). The VA272 hazard areas show a dog-leg the constant-plane sim cannot fly: NAVAREA IV 2010/26 areas A/B (booster fall) centroids bear 22.5/16.8 deg from ELA-4, area C (main-stage fall, 25.53N 53.53W, 2256 km) bears 358.08 deg; the event surrogate uses 358.08 deg."
+ },
+ "payload_kg": {
+  "value": 3851,
+  "src": "https://www.ariane.group/app/uploads/2026/12/launch-kit-va272-en_final.pdf Metop-SGB1 mass 3851 kg. Launch vehicle adapter mass not published and not added (ASSUMPTION); VA264 (Metop-SGA1) kit gave 'total payload of approximately 4.1 tons'."
+ },
+ "target": {
+  "insertion_alt_km": {
+   "value": 341.2,
+   "derived": "Geodetic-ish height at Vinci cutoff 1 on the ASSUMED 245 x 820 km transfer orbit at the point from which a coast reaches apogee at the published 2nd Vinci ignition T+3270 s (Kepler, no J2): cutoff T+1150.0 s, true anomaly 50.09 deg. Transfer perigee 245 km ASSUMED = the kit's main-stage-separation altitude line (245 km); apogee 820 km = kit SSO altitude ('approximately 820 km', the 2nd Vinci ignition is drawn at the 820 km line)."
+  },
+  "sma_km": {
+   "value": 6910.637,
+   "derived": "(2*6378.137 + 245 + 820)/2 km for the ASSUMED 245 x 820 km transfer"
+  },
+  "apoapsis_alt_km": {
+   "value": 820.0,
+   "src": "https://www.ariane.group/app/uploads/2026/12/launch-kit-va272-en_final.pdf SSO 'approximately 820 km'"
+  },
+  "fpa_deg": {
+   "value": 1.7804,
+   "derived": "flight-path angle at true anomaly 50.09 deg on the assumed transfer"
+  },
+  "cutoff": "energy",
+  "sma_sigma_km": 3,
+  "altitude_reference": "equatorial-radius (r - 6378.137 km) for SMA; insertion altitude residual uses geodetic altitude"
+ },
+ "final_cutoff_s": {
+  "value": 1150.0,
+  "assumption": "VA272 Vinci cutoff 1 NOT published (kit gives ignition T+7:53 only). T+1150.0 s chosen by scan (fit cost vs the assumed transfer); NOT a published time."
+ },
+ "knots": [
+  {
+   "event": "Booster separation (kit altitude line)",
+   "t_s": 135,
+   "alt_km": 60,
+   "alt_sigma_km": 15,
+   "src": "https://www.ariane.group/app/uploads/2026/12/launch-kit-va272-fr_final.pdf 'Les \u00e9tapes du vol': 60 KM line at 'S\u00e9paration des boosters H0 +2 min 15 s' (schematic, not to scale)"
+  },
+  {
+   "event": "Fairing separation (kit altitude line)",
+   "t_s": 208,
+   "alt_km": 110,
+   "alt_sigma_km": 15,
+   "src": "https://www.ariane.group/app/uploads/2026/12/launch-kit-va272-fr_final.pdf 110 KM line at 'Largage de la coiffe H0 +3 min 28 s' (schematic)"
+  },
+  {
+   "event": "Main stage separation (kit altitude line)",
+   "t_s": 465,
+   "alt_km": 245,
+   "alt_sigma_km": 15,
+   "src": "https://www.ariane.group/app/uploads/2026/12/launch-kit-va272-fr_final.pdf 245 KM line at 'S\u00e9paration de l'\u00e9tage principal H0 +7 min 45 s' (schematic)"
+  }
+ ],
+ "fairing_jettison_s": {
+  "value": 208,
+  "src": "https://www.ariane.group/app/uploads/2026/12/launch-kit-va272-en_final.pdf fairing separation H0 +3 min 28 s"
+ },
+ "post_cutoff": {
+  "drag": {
+   "cd": {
+    "value": 0.4,
+    "assumption": "same Cd as ascent (fixed 0.4); not published"
+   },
+   "area_m2": {
+    "value": 22.902,
+    "derived": "pi*(5.4 m/2)^2, Ariane 6 stage diameter (VA272 kit 5.4 m)"
+   }
+  },
+  "burns": [
+   {
+    "name": "Vinci boost 2 (circularization)",
+    "t_ign_s": {
+     "value": 3270,
+     "src": "https://www.ariane.group/app/uploads/2026/12/launch-kit-va272-en_final.pdf Vinci-powered upper stage 2nd ignition H0 +54 min 30 s"
+    },
+    "thrust_N": {
+     "value": 180000,
+     "src": "https://www.ariane.group/app/uploads/2026/12/launch-kit-va272-en_final.pdf Vinci thrust 180 kN (also https://en.wikipedia.org/wiki/Vinci_(rocket_engine))"
+    },
+    "isp_s": {
+     "value": 457.2,
+     "src": "https://en.wikipedia.org/wiki/Vinci_(rocket_engine)"
+    },
+    "target_perigee_km": {
+     "value": 820.0,
+     "assumption": "burn duration SOLVED so perigee rises to the kit's ~820 km (circular SSO); duration not published"
+    },
+    "basis": "Kit 2nd-ignition time; rated Vinci thrust; duration solved to circularize at the kit's ~820 km. Not published."
+   }
+  ],
+  "deploy": {
+   "t_s": {
+    "value": 3900,
+    "src": "https://www.ariane.group/app/uploads/2026/12/launch-kit-va272-en_final.pdf Metop-SGB1 separation H0 +1 h 05 min"
+   },
+   "src": "VA272 launch kit: Metop-SGB1 separation H0 +1 h 05 min (3900 s); 'nominal duration of the mission, from liftoff to separation of the satellite ... 1 hour and 5 minutes'",
+   "label": "Metop-SGB1 separation"
+  },
+  "notes": [
+   "Vinci 3rd ignition for deorbitation at H0 +1 h 59 min (VA272 kit) is after separation and not modelled; HYDROPAC 3682/26 / NOTAM YMMM E4647/26 (13-38S 85-93E, daily 0255-0411Z) is the upper-stage debris area.",
+   "The transfer orbit (245 x 820 km) and Vinci cutoff 1 time are ASSUMED/scan-chosen; only ignition times, separation time, ~820 km and 99 deg are published."
+  ]
+ },
+ "header_notes": [
+  "ILLUSTRATIVE. PRE-FLIGHT. Ariane 62 flight VA272, Metop-SGB1 (EUMETSAT/ESA), ELA-4 Kourou. T0 2026-12-18T00:36:00Z (Arianespace: 17 Dec 21:36 Kourou, 00:36 UTC 18 Dec, 'at exactly'). LL2 22e117bf Go; RocketLaunch.Live and NextSpaceflight 00:36Z. Not a liftoff.",
+  "Published sequence (VA272 launch kit): Vulcain 2.1 ignition H0-7 s, booster sep 2:15, fairing 3:28, main stage sep 7:45, Vinci ign 1 7:53, Vinci ign 2 54:30, Metop-SGB1 separation 1:05:00, Vinci ign 3 (deorbit) 1:59:00. Target: SSO ~820 km (ariane.group kit; Arianespace 25 Nov release 'around 800 km'), inclination 99 deg. Satellite 3851 kg.",
+  "ASSUMED: MECO 459 s (VA271 6 s gap), P120C burnout = separation 135 s, Vinci cutoff 1 (scan-chosen), 245 x 820 km transfer, fairing 1.8 t, sim azimuth tuned to SSO inclination (hazard areas show a dog-leg). Burn-2 duration solved to circularize at 820 km."
+ ],
+ "fitted": {
+  "status": "FITTED",
+  "method": "scipy least_squares (TRF, bounded) vs published knots + target orbit",
+  "params": {
+   "vertical_rise_s": {
+    "value": 14.145275,
+    "bounds": [
+     4,
+     25
+    ],
+    "basis": "ASSUMPTION bound (pitch-over time unpublished)"
+   },
+   "kick_deg": {
+    "value": 3.188757,
+    "bounds": [
+     0.2,
+     12
+    ],
+    "basis": "ASSUMPTION bound"
+   },
+   "tan0": {
+    "value": 3.024886,
+    "bounds": [
+     -2,
+     5
+    ],
+    "basis": "guidance law"
+   },
+   "tan_rate": {
+    "value": 0.004578,
+    "bounds": [
+     -0.02,
+     0.02
+    ],
+    "basis": "guidance law"
+   }
+  },
+  "fixed": {
+   "cd": 0.4,
+   "payload_kg": 3851.0
+  },
+  "knot_residuals": [
+   {
+    "event": "Booster separation (kit altitude line)",
+    "t_pub": 135,
+    "t_sim": 135.0,
+    "alt_pub": 60,
+    "alt_sim": 67.77,
+    "rng_pub": null,
+    "rng_sim": 28.3
+   },
+   {
+    "event": "Fairing separation (kit altitude line)",
+    "t_pub": 208,
+    "t_sim": 208.0,
+    "alt_pub": 110,
+    "alt_sim": 161.19,
+    "rng_pub": null,
+    "rng_sim": 101.6
+   },
+   {
+    "event": "Main stage separation (kit altitude line)",
+    "t_pub": 465,
+    "t_sim": 465.0,
+    "alt_pub": 245,
+    "alt_sim": 347.79,
+    "rng_pub": null,
+    "rng_sim": 734.6
+   }
+  ],
+  "final": {
+   "alt_km": 341.11271922811585,
+   "fpa_deg": 1.7828460504788703,
+   "sma_err_km": -0.1007380416719243,
+   "mass_kg": 12671.9
+  },
+  "cost": 29.442398496550496,
+  "mass_budget": {
+   "stages": [
+    {
+     "name": "P120C",
+     "loaded_kg": 282800,
+     "burned_kg": 282800,
+     "residual_kg": 0,
+     "dry_kg": 22400,
+     "flag": null
+    },
+    {
+     "name": "LLPM (Vulcain 2.1)",
+     "loaded_kg": 150000,
+     "burned_kg": 148432,
+     "residual_kg": 1568,
+     "dry_kg": 23000,
+     "flag": null
+    },
+    {
+     "name": "ULPM (Vinci)",
+     "loaded_kg": 30000,
+     "burned_kg": 27179,
+     "residual_kg": 2821,
+     "dry_kg": 6000,
+     "flag": null
+    }
+   ],
+   "glow_kg": 519851
+  }
+ }
+}

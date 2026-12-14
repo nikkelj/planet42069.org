@@ -6,7 +6,7 @@
     },
     "sim": {
       "title": "First-principles 3DOF sim",
-      "summary": "Point-mass ascent simulator: rotating WGS-84 Earth with J2 gravity, US76 atmosphere drag, pressure-dependent thrust, staging/boosters/fairing/coasts; vertical rise, pitch kick, gravity turn then linear-tangent guidance optimized (Nelder-Mead) to reach the target orbit along the launch azimuth. Stage parameters from OSINT, each number sourced, derived or labelled an assumption. ILLUSTRATIVE, not telemetry. Long March vehicles run in timeline mode: published ignition/cutoff/separation times are hard events, burn rates from published thrust/Isp, and remaining free parameters fitted (bounded least squares) to the CALT manual LM-3B profile (altitude within 3.4 km at all events). Falcon 9 also runs in timeline mode: SpaceX's published MECO, stage-separation, SES-1, fairing and SECO-1 times are hard events, Block 5 masses and Merlin thrust/Isp from open sources, and steering and payload are fitted (bounded least squares) to the parking orbit implied by SpaceX's pre-launch state vector (CelesTrak SupGP), along an azimuth tuned so the orbit plane reaches the state vector's inclination (15-16: 155.87° for 70.007°; 15-18: 155.80° for 70.004°), inside the NAVAREA hazard corridor. Sims run through payload deploy: after final cutoff the stage coasts under the same WGS-84/J2/US76-drag model, with any published restart or kick-stage burn modelled from its published timing, to the provider's published deploy time (Starlink 15-16: SES-2/SECO-2 at T+53:01-53:03, deploy T+1:01:53; Starlink 15-18: SES-2/SECO-2 at T+53:07-53:08, deploy T+1:01:59; Kinetica-2 Y2 and LM-2C Xichang: CAS Space / CALT TYPICAL-sequence payload separation at T+514.7 s and T+545.7 s, not flight-specific). Where no deploy time is published (Electron HawkEye 360, Electron iQPS 9, USSF-432, LM-4B, LM-6A, LM-8A) the stage is propagated from insertion for two revolutions on the inferred insertion orbit (same J2 + drag model) and the file ends labelled 'inferred insertion orbit, +2 revs (deploy time unpublished)'. Ariane 64 Block 2 (VA271) also runs in timeline mode: ESA's booster separation, fairing jettison, core MECO, first Vinci cutoff and the 18 s second Vinci burn are hard events, and the file ends at the published deployment start. 2026-12-07 board: LM-4B (Jiuquan, 9 Dec) and LM-12 (Wenchang, 10 Dec) borrow published/typical sequences and prior-flight catalogued inclinations (CelesTrak 2026-241: 45.0 deg; 2026-253: 50.0 deg) and tune the sim input azimuth to those inclinations; low-kick Long March sims bend the ground track south of the NOTAM bearings, and the miss distances are reported per launch. NROL-53 (F9, retrograde) uses SpaceX's own ascent events, a borrowed RTLS SECO-1 and an assumed 200 x 1100 km transfer, deploy unpublished (+2 revs). 2026-12-08 board: LM-4B (Taiyuan, 11 Dec) borrows the Y51 sequence and the previous LM-4B Taiyuan flight's catalogued orbit (CelesTrak 2025-300A: 495 x 509 km, 97.46 deg) and tunes the sim input azimuth to that inclination; Electron (BlackSky Gen-3 6, TBC, 11 Dec) uses the User Guide generic profile with the sim input azimuth tuned to the HYDROPAC 3623/3624 hazard-implied inclination (~41.2 deg); LM-12 SatNet retimed to 14 Dec 07:25Z and re-run. 2026-12-09 board: USSF-321 ('TH-4', 13 Dec 00:20Z) borrows the USSF-380 / Group 15 config (SECO-1 519 s, 177.3 x 266.2 km) on the USCG LNM 59930 southbound hazard azimuth 169.12 deg; NROL-53 retimed -60 s to SpaceX/LL2 14:00Z (utc shift only). 2026-12-10 board: new Angara 1.2 vehicle (published URM-1/RD-191 + Block-I-derived second stage + Aggregate Module burns via deploy_coast) for the 11 Dec Plesetsk Kosmos SSO launch, azimuth from NOTAM ENOB B2006/26; NROL-53 retimed +24 h to 11 Dec 14:00Z (stand-down), Electron BlackSky Gen-3 6 retimed to 13:15Z (utc shift only), LM-4B Jiuquan marked flown. 2026-12-11 board: no new builds; USSF-321 retimed to SpaceX/LL2 14 Dec 00:11Z and Electron BlackSky Gen-3 6 to 12 Dec 12:45Z (utc shift + file rename only, sims not re-run); NROL-53, LM-4B Taiyuan (Gaofen-7 02, actual 03:11Z) and Angara 1.2 (approximate ~12:00Z, MoD gave no time) marked flown."
+      "summary": "Point-mass ascent simulator: rotating WGS-84 Earth with J2 gravity, US76 atmosphere drag, pressure-dependent thrust, staging/boosters/fairing/coasts; vertical rise, pitch kick, gravity turn then linear-tangent guidance optimized (Nelder-Mead) to reach the target orbit along the launch azimuth. Stage parameters from OSINT, each number sourced, derived or labelled an assumption. ILLUSTRATIVE, not telemetry. Long March vehicles run in timeline mode: published ignition/cutoff/separation times are hard events, burn rates from published thrust/Isp, and remaining free parameters fitted (bounded least squares) to the CALT manual LM-3B profile (altitude within 3.4 km at all events). Falcon 9 also runs in timeline mode: SpaceX's published MECO, stage-separation, SES-1, fairing and SECO-1 times are hard events, Block 5 masses and Merlin thrust/Isp from open sources, and steering and payload are fitted (bounded least squares) to the parking orbit implied by SpaceX's pre-launch state vector (CelesTrak SupGP), along an azimuth tuned so the orbit plane reaches the state vector's inclination (15-16: 155.87° for 70.007°; 15-18: 155.80° for 70.004°), inside the NAVAREA hazard corridor. Sims run through payload deploy: after final cutoff the stage coasts under the same WGS-84/J2/US76-drag model, with any published restart or kick-stage burn modelled from its published timing, to the provider's published deploy time (Starlink 15-16: SES-2/SECO-2 at T+53:01-53:03, deploy T+1:01:53; Starlink 15-18: SES-2/SECO-2 at T+53:07-53:08, deploy T+1:01:59; Kinetica-2 Y2 and LM-2C Xichang: CAS Space / CALT TYPICAL-sequence payload separation at T+514.7 s and T+545.7 s, not flight-specific). Where no deploy time is published (Electron HawkEye 360, Electron iQPS 9, USSF-432, LM-4B, LM-6A, LM-8A) the stage is propagated from insertion for two revolutions on the inferred insertion orbit (same J2 + drag model) and the file ends labelled 'inferred insertion orbit, +2 revs (deploy time unpublished)'. Ariane 64 Block 2 (VA271) also runs in timeline mode: ESA's booster separation, fairing jettison, core MECO, first Vinci cutoff and the 18 s second Vinci burn are hard events, and the file ends at the published deployment start. 2026-12-07 board: LM-4B (Jiuquan, 9 Dec) and LM-12 (Wenchang, 10 Dec) borrow published/typical sequences and prior-flight catalogued inclinations (CelesTrak 2026-241: 45.0 deg; 2026-253: 50.0 deg) and tune the sim input azimuth to those inclinations; low-kick Long March sims bend the ground track south of the NOTAM bearings, and the miss distances are reported per launch. NROL-53 (F9, retrograde) uses SpaceX's own ascent events, a borrowed RTLS SECO-1 and an assumed 200 x 1100 km transfer, deploy unpublished (+2 revs). 2026-12-08 board: LM-4B (Taiyuan, 11 Dec) borrows the Y51 sequence and the previous LM-4B Taiyuan flight's catalogued orbit (CelesTrak 2025-300A: 495 x 509 km, 97.46 deg) and tunes the sim input azimuth to that inclination; Electron (BlackSky Gen-3 6, TBC, 11 Dec) uses the User Guide generic profile with the sim input azimuth tuned to the HYDROPAC 3623/3624 hazard-implied inclination (~41.2 deg); LM-12 SatNet retimed to 14 Dec 07:25Z and re-run. 2026-12-09 board: USSF-321 ('TH-4', 13 Dec 00:20Z) borrows the USSF-380 / Group 15 config (SECO-1 519 s, 177.3 x 266.2 km) on the USCG LNM 59930 southbound hazard azimuth 169.12 deg; NROL-53 retimed -60 s to SpaceX/LL2 14:00Z (utc shift only). 2026-12-10 board: new Angara 1.2 vehicle (published URM-1/RD-191 + Block-I-derived second stage + Aggregate Module burns via deploy_coast) for the 11 Dec Plesetsk Kosmos SSO launch, azimuth from NOTAM ENOB B2006/26; NROL-53 retimed +24 h to 11 Dec 14:00Z (stand-down), Electron BlackSky Gen-3 6 retimed to 13:15Z (utc shift only), LM-4B Jiuquan marked flown. 2026-12-11 board: no new builds; USSF-321 retimed to SpaceX/LL2 14 Dec 00:11Z and Electron BlackSky Gen-3 6 to 12 Dec 12:45Z (utc shift + file rename only, sims not re-run); NROL-53, LM-4B Taiyuan (Gaofen-7 02, actual 03:11Z) and Angara 1.2 (approximate ~12:00Z, MoD gave no time) marked flown. 2026-12-14 board: USSF-491 ('R-8', 17 Dec 02:21Z) borrows the USSF-380/USSF-321 Group 15 config on the USCG LNM 60117 SSE hazard azimuth 153.89 deg; Ariane 62 VA272 / Metop-SGB1 (18 Dec 00:36Z) on the new vehicles/ariane62.json (timeline mode, VA272 launch-kit events); USSF-321, Electron 'Insight In Shining Armor' (sim re-run to Rocket Lab's 470 km) and LM-12 SatNet Group 31 marked flown."
     },
     "methods_doc": "/launches/METHODS.md"
   },
@@ -1578,7 +1578,7 @@
     },
     {
       "id": "ll2-blacksky-gen3-6",
-      "title": "Launch Library 2: Electron | BlackSky Gen-3 6 (548df42c), Rocket Lab LC-1 Mahia, NET 2026-12-13T12:15:00Z, window 12:15-14:35Z, precision Hour, Go; update 2026-12-11 20:05Z 'Delayed to December 13 UTC per new NOTAMs'; earlier NETs 12 Dec 12:45Z, 11 Dec 13:15Z and 06:00Z",
+      "title": "Launch Library 2: Electron | Insight In Shining Armor (BlackSky Gen-3 6) (548df42c), Rocket Lab LC-1 Mahia, Launch Successful, liftoff 2026-12-14T12:34:00Z (window 11:45-14:35Z); 'Launch success' 14:09Z citing Rocket Lab; payload and customer not publicly announced",
       "url": "https://ll.thespacedevs.com/2.3.0/launches/548df42c-ae26-4cc9-921a-f0042941911a/"
     },
     {
@@ -1603,7 +1603,7 @@
     },
     {
       "id": "ll2-lm12-1214",
-      "title": "Launch Library 2: Long March 12 | SatNet LEO Group TBD? (5ce59e3a), 'Rescheduled for December 14 per new NOTAMs', NET 2026-12-14T07:25:00Z, window 07:18-07:48Z, Go",
+      "title": "Launch Library 2: Long March 12 | SatNet LEO Group 31 (5ce59e3a), Wenchang commercial LC-2, Launch Successful, liftoff 2026-12-14T07:25:00Z (window 07:18-07:48Z); 9 satellites; success update citing https://m.weibo.cn/detail/5376072452672965",
       "url": "https://ll.thespacedevs.com/2.3.0/launches/5ce59e3a-c343-430f-ae4e-e608ba536754/"
     },
     {
@@ -1633,7 +1633,7 @@
     },
     {
       "id": "ll2-ussf321",
-      "title": "Launch Library 2: Falcon 9 Block 5 | USSF-321 (204d06d4), SLC-4E, NET 2026-12-14T00:11:00Z, window 00:11-04:11Z, Go (update 2026-12-10 14:54Z 'Now targeting Dec 14 at 00:11 UTC' citing spacex.com); Polar Orbit",
+      "title": "Launch Library 2: Falcon 9 Block 5 | USSF-321 (204d06d4), SLC-4E, Launch Successful, liftoff 2026-12-14T02:10:58Z (LL2 window 00:11-04:11Z stale; 13 Dec 12:30Z 'Now targeting Dec 14 at 02:10 UTC' citing spacex.com); 'Liftoff' 02:11Z, 'Launch success' 03:56Z",
       "url": "https://ll.thespacedevs.com/2.3.0/launches/204d06d4-dc38-4551-9f8b-129db30504c5/"
     },
     {
@@ -1848,7 +1848,7 @@
     },
     {
       "id": "ll2-kinetica1-yellowsea",
-      "title": "Launch Library 2: Kinetica 1 | Unknown Payload (987c220c), Yellow Sea (launch location 6) 35.15N 120.7667E, NET 2026-12-15T03:15:00Z, window 03:11-04:26Z, Go; updates 2026-12-09 16:00Z 'Added launch per NOTAMs; payload and launch vehicle identities highly uncertain' and 2026-12-10 13:30Z 'Moved up to NET December 15 per new NOTAMs; also updated possible launch vehicle and LSP identities'",
+      "title": "Launch Library 2: Kinetica 1 | Unknown Payload (987c220c), Yellow Sea, NET 2026-12-16T03:15:00Z, window 03:11-04:26Z, Go; 14 Dec 02:51Z 'Delayed to December 16 per new NOTAMs' (earlier NET 2026-12-15T03:15Z)",
       "url": "https://ll.thespacedevs.com/2.3.0/launches/987c220c-0e1f-41ed-95b4-5980efa8e907/"
     },
     {
@@ -1880,6 +1880,171 @@
       "id": "rocketlab-launch-safety",
       "title": "Rocket Lab: Launch Safety page (Electron LC-1 mission name, NET, safety zones)",
       "url": "https://rocketlabcorp.com/launch/launch-safety/"
+    },
+    {
+      "id": "rll-1214",
+      "title": "RocketLaunch.Live API next/5 (checked 2026-12-14 ~15:55Z): Kinetica-1 ('TBD', Unconfirmed Vehicle, Yellow Sea) 2026-12-15T03:15Z; Electron 'Blizzard' (HASTE?) 15 Dec 17:30Z; USSF-491 ('R-8') 2026-12-17T02:21Z; Metop-SG B1 Ariane 6 2026-12-18T00:36Z; Starlink 15-21 18 Dec 21:14Z",
+      "url": "https://fdo.rocketlaunch.live/json/launches/next/5"
+    },
+    {
+      "id": "ll2-prev-1214",
+      "title": "Launch Library 2 previous launches (checked 2026-12-14 ~15:55Z): Electron 'Insight In Shining Armor (BlackSky Gen-3 6)' 2026-12-14T12:34:00Z Success; Long March 12 SatNet LEO Group 31 07:25:00Z Success; Falcon 9 USSF-321 02:10:58Z Success",
+      "url": "https://ll.thespacedevs.com/2.3.0/launches/previous/?limit=8&mode=list"
+    },
+    {
+      "id": "ll2-up-1214",
+      "title": "Launch Library 2 upcoming (checked 2026-12-14 ~15:55Z): Kinetica 1 987c220c NET 2026-12-16T03:15Z ('Delayed to December 16 per new NOTAMs', 14 Dec 02:51Z); USSF-491 05ffd064 NET 2026-12-17T02:21Z window 02:21-06:21Z Go; Ariane 62 Metop-SG B1 22e117bf NET 2026-12-18T00:36Z Go",
+      "url": "https://ll.thespacedevs.com/2.3.0/launches/upcoming/?limit=10&mode=list"
+    },
+    {
+      "id": "spacex-ussf491",
+      "title": "SpaceX: USSF-491 Mission (content API content.spacex.com/api/spacex-website/missions/ussf491, read 2026-12-14 ~15:50Z): 'targeting Wednesday, December 16 ... The four-hour launch window opens at 6:21 p.m. PT. If needed, there is a backup opportunity on Thursday, December 17 at 6:07 p.m. PT'; booster 19th flight (SDA-T1TL-B, SDA-T1TL-C, Transporter-16, 15 Starlink); OCISLY. Timeline: Max-Q 1:07, MECO 2:26, sep 2:29, SES-1 2:36, fairing 2:57, entry burn 6:04-6:27, landing burn 7:59, landing 8:22",
+      "url": "https://www.spacex.com/launches/ussf491"
+    },
+    {
+      "id": "ll2-ussf491",
+      "title": "Launch Library 2: Falcon 9 Block 5 | USSF-491 (05ffd064), SLC-4E, NET 2026-12-17T02:21:00Z, window 02:21-06:21Z, Go",
+      "url": "https://ll.thespacedevs.com/2.3.0/launches/05ffd064-8ad7-417e-a36c-905f046c602f/"
+    },
+    {
+      "id": "lnm-60117",
+      "title": "USCG Local Notice to Mariners 60117: hazardous operations for Space X, R-8 Launch Operations — Hazard Area A (SSE of SLC-4E, downrange edge 32.0833N 119.133-119.15W), Areas B and C (~28-31N 117-119W); primary 160235Z-160658Z DEC, backup days 17-22 Dec (170221Z-170644Z ...)",
+      "url": "https://space-notices.com/notice/lnm-60117"
+    },
+    {
+      "id": "bnm-cgdsw-9165",
+      "title": "USCG CGD-SW BNM 9165-26: Launch Hazard Area, Space X R-8 (16-22 Dec windows)",
+      "url": "https://space-notices.com/notice/bnm-CGD-SW%20BNM%209165-26"
+    },
+    {
+      "id": "faa-adv-r8",
+      "title": "FAA Operations Advisory: SPACEX R-8, Vandenberg SFB — PRIMARY 12/17/26 0221Z-0704Z, BACKUP 12/18/26 0207Z-0650Z (changed 2026-12-10 22:26Z from primary 12/16 0235Z-0718Z)",
+      "url": "https://space-notices.com/notice/infopage-faa-operations-advisory-spacex-r-8"
+    },
+    {
+      "id": "notam-mmfr-b5591",
+      "title": "NOTAM MMFR B5591/26: dangerous area for re-entry of rocket SpaceX R-8 stage 1 (~28-32N 117-119W), 16-22 Dec",
+      "url": "https://space-notices.com/notice/notam-MMFR-B5591%2F26"
+    },
+    {
+      "id": "notam-nttt-a1594",
+      "title": "NOTAM NTTT A1594/26 (and A1604/26): temporary danger area, space debris return of SpaceX R-8, Tahiti FIR 27-30S 120-123W, 16 Dec 0422-0900Z and daily backups (17 Dec 0408-0846Z)",
+      "url": "https://space-notices.com/notice/notam-NTTT-A1594%2F26"
+    },
+    {
+      "id": "notam-sciz-r0246",
+      "title": "NOTAM SCIZ R0246/26 (and R0252/26): Santiago Oceanic zone active due to SpaceX R-8 (30S 122W to 60S 95W), 16-22 Dec",
+      "url": "https://space-notices.com/notice/notam-SCIZ-R0246%2F26"
+    },
+    {
+      "id": "sn-ussf491",
+      "title": "space-notices entry: Falcon 9 USSF-491 (NOTAMs, BNM, LNM, FAA advisory, Cadena OIS advisories 2928/2935, SpaceX mission page)",
+      "url": "https://space-notices.com/entry/launch-f9-ussf-491"
+    },
+    {
+      "id": "nsf-nextspaceflight-ussf491",
+      "title": "NextSpaceflight USSF-491 listing (as reported 2026-12-14): 2026-12-16T02:35Z — CONFLICT, matches the superseded first FAA/USCG primary day; not used",
+      "url": "https://nextspaceflight.com/launches/"
+    },
+    {
+      "id": "x-spacex-ussf321-liftoff",
+      "title": "SpaceX on X, 14 Dec 2026 02:11:54Z: USSF-321 liftoff post",
+      "url": "https://x.com/SpaceX/status/2132297500321051126"
+    },
+    {
+      "id": "x-spacex-ussf321-orbit",
+      "title": "SpaceX on X, 14 Dec 2026: 'Falcon 9 launches USSF-321 to orbit' (OCISLY landing)",
+      "url": "https://x.com/SpaceX/status/2132379375354232869"
+    },
+    {
+      "id": "rl-insight-success",
+      "title": "Rocket Lab: MISSION SUCCESS — 102nd Electron mission, 23rd launch in 2026 (15 Dec 2026 NZDT): 'Insight In Shining Armor' for a confidential customer lifted off from LC-1 at 1:34 a.m. NZDT on December 15; single Earth observation satellite deployed to a 470 km low Earth orbit",
+      "url": "https://rocketlabcorp.com/updates/mission-success-rocket-lab-launches-102nd-electron-mission-and-23rd-launch-in-2026/"
+    },
+    {
+      "id": "x-rocketlab-insight",
+      "title": "Rocket Lab on X, 14 Dec 2026: MISSION SUCCESS, 'Insight In Shining Armor'",
+      "url": "https://x.com/RocketLab/status/2132477014527598702"
+    },
+    {
+      "id": "xinhua-lm12-group31",
+      "title": "Xinhua, 14 Dec 2026: China launches new internet satellite group — Long March-12 lifted off at 3:25 p.m. Beijing Time from the Hainan commercial spacecraft launch site; the 31st group of low-orbit internet satellites entered their designated orbits",
+      "url": "http://english.news.cn/20261214/d2400e73388d47eb9a2e1bb6ee0f0fd0/c.html"
+    },
+    {
+      "id": "notam-zsha-a6505",
+      "title": "NOTAM ZSHA A6505/26: temporary danger area off Jiangsu (34.2-34.6N 121.4-121.9E, same polygon as A6472/26), 16 Dec 0312-0428Z",
+      "url": "https://space-notices.com/notice/notam-ZSHA-A6505%2F26"
+    },
+    {
+      "id": "arianespace-va272-kit",
+      "title": "Arianespace/ArianeGroup VA272 launch kit (EN, Dec 2026): liftoff 17 Dec 21:36 Kourou = 18 Dec 00:36 UTC 'at exactly'; separation 1 h 05 min; SSO approximately 820 km, inclination 99 deg; Metop-SGB1 3851 kg; Ariane 62 (2x P120C 3,700 kN each, Vulcain 2.1 1,370 kN, Vinci 180 kN, short fairing 14 m), liftoff weight 500 t; flight sequence: booster sep 2:15, fairing 3:28, main stage sep 7:45, Vinci ign 1 7:53, ign 2 54:30, separation 1:05:00, ign 3 deorbit 1:59:00",
+      "url": "https://www.ariane.group/app/uploads/2026/12/launch-kit-va272-en_final.pdf"
+    },
+    {
+      "id": "arianespace-va272-kit-fr",
+      "title": "Arianespace/ArianeGroup VA272 dossier de vol (FR): same sequence with altitude lines 60 km (boosters), 110 km (coiffe), 245 km (étage principal), 820 km (2e allumage Vinci); 'Orbite héliosynchrone à environ 820 km'",
+      "url": "https://www.ariane.group/app/uploads/2026/12/launch-kit-va272-fr_final.pdf"
+    },
+    {
+      "id": "arianespace-va272-release",
+      "title": "Arianespace press release 25 Nov 2026: Metop-SGB1 on Ariane 62 VA272, 17 Dec 21:36 local (00:36 UTC 18 Dec); ~1 h 05 min to separation; SSO 'at an altitude of around 800 km'",
+      "url": "https://newsroom.arianespace.com/arianespace-to-launch-europes-metop-sgb1-weather-satellite-aboard-ariane-6-on-17-december-2026/?lang=eng"
+    },
+    {
+      "id": "arianespace-va272-newsroom",
+      "title": "Arianespace newsroom: Ariane 6 Flight VA272 (launch kit downloads, 10 Dec 2026)",
+      "url": "https://newsroom.arianespace.com/ariane-6-flight-va272/?lang=eng"
+    },
+    {
+      "id": "ll2-metop-sgb1",
+      "title": "Launch Library 2: Ariane 62 | Metop-SG B1 (22e117bf), ELA-4, NET 2026-12-18T00:36:00Z (instantaneous), Go",
+      "url": "https://ll.thespacedevs.com/2.3.0/launches/22e117bf-041c-49d5-9d09-7b180036e143/"
+    },
+    {
+      "id": "navarea-iv-2010-26",
+      "title": "NAVAREA IV 2010/26: rocket launching, areas A/B (8-11N 51-52W, daily 2336-0106Z 17 Dec-16 Jan) and C (24-27N 53-54W, daily 0034-0150Z from 18 Dec)",
+      "url": "https://space-notices.com/notice/nav-warning-NAVAREA%20IV%202010%2F26"
+    },
+    {
+      "id": "hydropac-3682-26",
+      "title": "HYDROPAC 3682/26: rocket launching, Eastern Indian Ocean 13-38S 85-93E, daily 0255-0411Z 18 Dec-16 Jan (VA272 upper-stage debris area)",
+      "url": "https://space-notices.com/notice/nav-warning-HYDROPAC%203682%2F26"
+    },
+    {
+      "id": "notam-sooo-g0417",
+      "title": "NOTAM SOOO G0417/26 and G0420/26: risk of elements fallout during Ariane 6 launch, ZA/VA272 and ZB/VA272 (= NAVAREA IV 2010/26 A/B), 2336-0106Z",
+      "url": "https://space-notices.com/notice/notam-SOOO-G0417%2F26"
+    },
+    {
+      "id": "notam-ttzp-a2010",
+      "title": "NOTAM TTZP A2010/26: danger area for Ariane 6 launch VA272, 9.5-11.6N 50-52.6W, 18 Dec 0035-0110Z, backups 19-27 Dec",
+      "url": "https://space-notices.com/notice/notam-TTZP-A2010%2F26"
+    },
+    {
+      "id": "notam-ymmm-e4647",
+      "title": "NOTAM YMMM E4647/26: Ariane 6 VA272 debris falling area ZD, Melbourne FIR (= HYDROPAC 3682/26), daily 0255-0411Z from 18 Dec",
+      "url": "https://space-notices.com/notice/notam-YMMM-E4647%2F26"
+    },
+    {
+      "id": "sn-metop-sgb1",
+      "title": "space-notices entry: Ariane 62 Metop-SG B1 (NAVAREA IV 2010/26, HYDROPAC 3682/26, NOTAMs SOOO G0417/G0420, TTZP A2010, YMMM E4647)",
+      "url": "https://space-notices.com/entry/launch-ariane-62-metop-sg-b1"
+    },
+    {
+      "id": "wp-p120c",
+      "title": "Wikipedia: P120C (propellant 141,400 kg, empty 11,200 kg, Isp 280 s citing Avio; gross 153,000 kg citing ESA; 4,780 kN; 140 s 2018 qualification firing)",
+      "url": "https://en.wikipedia.org/wiki/P120C"
+    },
+    {
+      "id": "avio-vega-c",
+      "title": "Avio: Vega C (P120C data cited by Wikipedia)",
+      "url": "https://www.avio.com/vega-c"
+    },
+    {
+      "id": "arianespace-va264-kit",
+      "title": "Arianespace VA264 (Metop-SGA1) launch kit, Aug 2025: total payload ~4.1 t; SSO ~800 km, i 99 deg; ESR sep 2:15, fairing 3:32 (not used for times; cross-check only)",
+      "url": "https://www.arianespace.com/app/uploads/sites/4/2025/08/LAUNCH-KIT-VA264-EN-FINAL_updated-07-08-2025.pdf"
     }
   ],
   "launches": [
@@ -4054,14 +4219,14 @@
     },
     {
       "slug": "lm12-wenchang-2026-12-10",
-      "name": "SatNet LEO Group (9 sats) (Long March 12, Wenchang)",
+      "name": "SatNet LEO Group 31 (9 sats) (Long March 12, Wenchang commercial LC-2)",
       "vehicle": "Long March 12",
       "t0_utc": "2026-12-14T07:25:00Z",
-      "t0_kind": "net",
+      "t0_kind": "actual",
       "window_open_utc": "2026-12-14T07:18:00Z",
       "window_close_utc": "2026-12-14T07:48:00Z",
-      "status": "Go",
-      "phase": "upcoming",
+      "status": "Success",
+      "phase": "flown",
       "files": {
         "csv": "/launches/lm12-wenchang-2026-12-10/lm12-wenchang-2026-12-10_2026-12-14_trajectory.csv",
         "kml": "/launches/lm12-wenchang-2026-12-10/lm12-wenchang-2026-12-10_2026-12-14_trajectory.kml",
@@ -4079,11 +4244,12 @@
         "https://sat.huijiwiki.com/wiki/长征十二号",
         "https://en.wikipedia.org/wiki/Long_March_12",
         "https://en.wikipedia.org/wiki/YF-115",
-        "https://space-notices.com/notice/notam-RPHI-B6480%2F26"
+        "https://space-notices.com/notice/notam-RPHI-B6480%2F26",
+        "http://english.news.cn/20261214/d2400e73388d47eb9a2e1bb6ee0f0fd0/c.html"
       ],
       "method": {
-        "csv": "event-surrogate parametric: knot TIMES BORROWED from the CALT TYPICAL LM-12 Y7 sequence (huijiwiki; S1 cutoff 196.315, sep 198.315, fairing 209.015, S2 first cutoff 622.505 s; same as the Group 29 files); knot altitudes ASSUMED from this board's sim; 300 km final altitude ASSUMED (LM-12 reference orbit); constant ground azimuth 141.27 deg = initial great-circle bearing to the centroid of NOTAM RPHI B6158/26 (fall area of unburned debris, 10-13 Dec 0700-1000Z = LL2 window; 1471 km). Surrogate passes RPHI B6158/26 31 km from that centroid. UNTUNED; ILLUSTRATIVE RETIMED 2026-12-08 (board): T0 moved 2026-12-10T07:00:00Z -> 2026-12-14T07:25:00Z (+347100 s). LL2 5ce59e3a: 'Rescheduled for December 14 per new NOTAMs' (2026-12-07 13:29Z), NET 2026-12-14T07:25:00Z (Sun 13 Dec 11:25 p.m. PST; 15:25 BJT 14 Dec), window 07:18-07:48Z, Go. New NOTAM RPHI B6480/26 (14 Dec 0718-0748Z, exactly the LL2 window; https://space-notices.com/notice/notam-RPHI-B6480%2F26) is the same 'EST FALL AREA OF UNBURNED DEBRIS' box as B6158/26, so azimuth 141.27 deg and the sim input azimuth are kept. Not a liftoff. Surrogate utc-shifted; ECEF unchanged.",
-        "csv_sim": "first-principles 3DOF sim, TIMELINE mode (vehicles/lm12.json): BORROWED CALT typical sequence as hard events (as Group 29); thrust huijiwiki, YF-115 Isp Wikipedia, stage masses DERIVED with ASSUMED 0.92 structure coefficient, fairing 2.5 t ASSUMED, Cd from LM-3B fit. Target 300 km circular ASSUMED at S2 first cutoff. Sim input azimuth 125.37 deg TUNED so the orbit plane reaches i=50.0 deg, BORROWED from SatNet LEO Group 29 (2026-253, CelesTrak 49.99 deg). Result at S2 first cutoff T+622.5 s: geodetic 300.00 km (target 300), FPA -0.0000 deg, SMA error +0.000 km; osculating 299.9 x 300.1 km, i=49.984 deg, RAAN 129.08 deg. Payload FITTED 8046 kg (bounds 500-12000; NOT an estimate). Cost 1.65e-13. NOTAM check: sim ground track passes RPHI B6158/26 330 km from the B6158 centroid (low-kick gravity-turn track bias; inclination prioritised; a constant 141.27 deg ground bearing physically corresponds to ~50 deg after Earth rotation, so NOTAM and borrowed inclination agree, the sim track does not). deploy_coast: typical S2 restart T+1622.5-1640.5 s flown open-loop prograde at full published thrust (purpose unpublished); file ends at typical first-batch separation T+1730.5 s at 294.5 x 2311.8 km, i=49.948 deg, RAAN 129.03 deg. ILLUSTRATIVE. RETIMED 2026-12-08 (board): T0 moved 2026-12-10T07:00:00Z -> 2026-12-14T07:25:00Z (+347100 s). LL2 5ce59e3a: 'Rescheduled for December 14 per new NOTAMs' (2026-12-07 13:29Z), NET 2026-12-14T07:25:00Z (Sun 13 Dec 11:25 p.m. PST; 15:25 BJT 14 Dec), window 07:18-07:48Z, Go. New NOTAM RPHI B6480/26 (14 Dec 0718-0748Z, exactly the LL2 window; https://space-notices.com/notice/notam-RPHI-B6480%2F26) is the same 'EST FALL AREA OF UNBURNED DEBRIS' box as B6158/26, so azimuth 141.27 deg and the sim input azimuth are kept. Not a liftoff. Sim re-run at the new T0: S2 first cutoff osculating 299.9 x 300.1 km, i=49.984 deg, RAAN 139.29 deg; file ends T+1731 s at 294.5 x 2311.8 km, i=49.948 deg, RAAN 139.24 deg."
+        "csv": "event-surrogate parametric: knot TIMES BORROWED from the CALT TYPICAL LM-12 Y7 sequence (huijiwiki; S1 cutoff 196.315, sep 198.315, fairing 209.015, S2 first cutoff 622.505 s; same as the Group 29 files); knot altitudes ASSUMED from this board's sim; 300 km final altitude ASSUMED (LM-12 reference orbit); constant ground azimuth 141.27 deg = initial great-circle bearing to the centroid of NOTAM RPHI B6158/26 (fall area of unburned debris, 10-13 Dec 0700-1000Z = LL2 window; 1471 km). Surrogate passes RPHI B6158/26 31 km from that centroid. UNTUNED; ILLUSTRATIVE RETIMED 2026-12-08 (board): T0 moved 2026-12-10T07:00:00Z -> 2026-12-14T07:25:00Z (+347100 s). LL2 5ce59e3a: 'Rescheduled for December 14 per new NOTAMs' (2026-12-07 13:29Z), NET 2026-12-14T07:25:00Z (Sun 13 Dec 11:25 p.m. PST; 15:25 BJT 14 Dec), window 07:18-07:48Z, Go. New NOTAM RPHI B6480/26 (14 Dec 0718-0748Z, exactly the LL2 window; https://space-notices.com/notice/notam-RPHI-B6480%2F26) is the same 'EST FALL AREA OF UNBURNED DEBRIS' box as B6158/26, so azimuth 141.27 deg and the sim input azimuth are kept. Not a liftoff. Surrogate utc-shifted; ECEF unchanged. FLOWN 2026-12-14 (board): Long March 12 lifted off 3:25 p.m. Beijing Time = 2026-12-14T07:25:00Z (Sun 13 Dec 11:25 p.m. PST) from the Hainan commercial spacecraft launch site; Xinhua: the 31st group of low-orbit internet satellites 'entered their designated orbits' (http://english.news.cn/20261214/d2400e73388d47eb9a2e1bb6ee0f0fd0/c.html). LL2 5ce59e3a 'Launch Successful' 07:25:00Z (SatNet LEO Group 31, 9 satellites; success update citing Weibo). T0 unchanged (no shift); sim not re-run; orbit/event times remain BORROWED (Group 29 / CALT typical). ILLUSTRATIVE.",
+        "csv_sim": "first-principles 3DOF sim, TIMELINE mode (vehicles/lm12.json): BORROWED CALT typical sequence as hard events (as Group 29); thrust huijiwiki, YF-115 Isp Wikipedia, stage masses DERIVED with ASSUMED 0.92 structure coefficient, fairing 2.5 t ASSUMED, Cd from LM-3B fit. Target 300 km circular ASSUMED at S2 first cutoff. Sim input azimuth 125.37 deg TUNED so the orbit plane reaches i=50.0 deg, BORROWED from SatNet LEO Group 29 (2026-253, CelesTrak 49.99 deg). Result at S2 first cutoff T+622.5 s: geodetic 300.00 km (target 300), FPA -0.0000 deg, SMA error +0.000 km; osculating 299.9 x 300.1 km, i=49.984 deg, RAAN 129.08 deg. Payload FITTED 8046 kg (bounds 500-12000; NOT an estimate). Cost 1.65e-13. NOTAM check: sim ground track passes RPHI B6158/26 330 km from the B6158 centroid (low-kick gravity-turn track bias; inclination prioritised; a constant 141.27 deg ground bearing physically corresponds to ~50 deg after Earth rotation, so NOTAM and borrowed inclination agree, the sim track does not). deploy_coast: typical S2 restart T+1622.5-1640.5 s flown open-loop prograde at full published thrust (purpose unpublished); file ends at typical first-batch separation T+1730.5 s at 294.5 x 2311.8 km, i=49.948 deg, RAAN 129.03 deg. ILLUSTRATIVE. RETIMED 2026-12-08 (board): T0 moved 2026-12-10T07:00:00Z -> 2026-12-14T07:25:00Z (+347100 s). LL2 5ce59e3a: 'Rescheduled for December 14 per new NOTAMs' (2026-12-07 13:29Z), NET 2026-12-14T07:25:00Z (Sun 13 Dec 11:25 p.m. PST; 15:25 BJT 14 Dec), window 07:18-07:48Z, Go. New NOTAM RPHI B6480/26 (14 Dec 0718-0748Z, exactly the LL2 window; https://space-notices.com/notice/notam-RPHI-B6480%2F26) is the same 'EST FALL AREA OF UNBURNED DEBRIS' box as B6158/26, so azimuth 141.27 deg and the sim input azimuth are kept. Not a liftoff. Sim re-run at the new T0: S2 first cutoff osculating 299.9 x 300.1 km, i=49.984 deg, RAAN 139.29 deg; file ends T+1731 s at 294.5 x 2311.8 km, i=49.948 deg, RAAN 139.24 deg. FLOWN 2026-12-14 (board): Long March 12 lifted off 3:25 p.m. Beijing Time = 2026-12-14T07:25:00Z (Sun 13 Dec 11:25 p.m. PST) from the Hainan commercial spacecraft launch site; Xinhua: the 31st group of low-orbit internet satellites 'entered their designated orbits' (http://english.news.cn/20261214/d2400e73388d47eb9a2e1bb6ee0f0fd0/c.html). LL2 5ce59e3a 'Launch Successful' 07:25:00Z (SatNet LEO Group 31, 9 satellites; success update citing Weibo). T0 unchanged (no shift); sim not re-run; orbit/event times remain BORROWED (Group 29 / CALT typical). ILLUSTRATIVE."
       },
       "reference_ids": [
         "notam-rphi-b6480",
@@ -4098,9 +4264,12 @@
         "wp-lm3b",
         "ll2",
         "kml",
-        "rll-1212"
+        "rll-1212",
+        "xinhua-lm12-group31",
+        "ll2-prev-1214"
       ],
       "assumptions": [
+        "T0 = ACTUAL liftoff 2026-12-14T07:25:00Z (Xinhua 3:25 p.m. Beijing Time; LL2 Launch Successful). Group number 31 per Xinhua/LL2; satellite count 9 per LL2.",
         "T0 = LL2 NET 2026-12-14T07:25:00Z (Sun 13 Dec 11:25 p.m. PST), window 07:18-07:48Z, Go (retimed 2026-12-08 from 10 Dec 07:00Z; 'Rescheduled for December 14 per new NOTAMs'); NOTAM RPHI B6480/26 matches the window. Payload identity uncertain (LL2 'SatNet LEO Group TBD?', 9 satellites).",
         "EVENT TIMES BORROWED: CALT typical LM-12 Y7 sequence incl. S2 restart and first-batch separation (TYPICAL, as used for Group 29), not this flight's.",
         "INCLINATION 50.0 deg BORROWED from SatNet LEO Group 29 (2026-253). 300 km circular parking ASSUMED. The S2 restart is flown open-loop, so the post-restart orbit is ILLUSTRATIVE (Group 29 is now at 977 x 987 km after raising).",
@@ -4108,7 +4277,7 @@
         "PAYLOAD mass FITTED 8046 kg; not an estimate. Pad elevation 0 m ASSUMED.",
         "RAAN is a consequence of T0 and the borrowed orbit: 139.29 deg at S2 first cutoff (after the 2026-12-08 retime)."
       ],
-      "note": "RECHECKED 2026-12-12 board: unchanged. LL2 5ce59e3a NET 14 Dec 07:25Z (Sun 13 Dec 11:25 p.m. PST), window 07:18-07:48Z, Go (last LL2 update 7 Dec); RocketLaunch.Live window 07:25Z. No CASC/Xinhua announcement found. | PRE-FLIGHT, added on the 2026-12-07 board; RETIMED on the 2026-12-08 board to 14 Dec 07:25Z (LL2, NOTAM RPHI B6480/26). ILLUSTRATIVE. Not a liftoff."
+      "note": "FLOWN 2026-12-14 (board): Long March 12 lifted off 3:25 p.m. Beijing Time = 2026-12-14T07:25:00Z (Sun 13 Dec 11:25 p.m. PST) from the Hainan commercial spacecraft launch site; Xinhua: the 31st group of low-orbit internet satellites 'entered their designated orbits' (http://english.news.cn/20261214/d2400e73388d47eb9a2e1bb6ee0f0fd0/c.html). LL2 5ce59e3a 'Launch Successful' 07:25:00Z (SatNet LEO Group 31, 9 satellites; success update citing Weibo). T0 unchanged (no shift); sim not re-run; orbit/event times remain BORROWED (Group 29 / CALT typical). ILLUSTRATIVE. | RECHECKED 2026-12-12 board: unchanged. LL2 5ce59e3a NET 14 Dec 07:25Z (Sun 13 Dec 11:25 p.m. PST), window 07:18-07:48Z, Go (last LL2 update 7 Dec); RocketLaunch.Live window 07:25Z. No CASC/Xinhua announcement found. | PRE-FLIGHT, added on the 2026-12-07 board; RETIMED on the 2026-12-08 board to 14 Dec 07:25Z (LL2, NOTAM RPHI B6480/26). ILLUSTRATIVE. Not a liftoff."
     },
     {
       "slug": "nrol-53-2026-12-10",
@@ -4247,14 +4416,14 @@
     },
     {
       "slug": "electron-blacksky-gen3-6-2026-12-11",
-      "name": "Electron Flight 102 (payload not disclosed; trackers: BlackSky Gen-3 6) (Rocket Lab LC-1)",
+      "name": "Insight In Shining Armor (Electron Flight 102; confidential customer, trackers: BlackSky Gen-3 6) (Rocket Lab LC-1)",
       "vehicle": "Electron",
-      "t0_utc": "2026-12-14T12:00:00Z",
-      "t0_kind": "window_open",
-      "window_open_utc": "2026-12-14T12:00:00Z",
-      "window_close_utc": null,
-      "status": "Go",
-      "phase": "upcoming",
+      "t0_utc": "2026-12-14T12:34:00Z",
+      "t0_kind": "actual",
+      "window_open_utc": "2026-12-14T11:45:00Z",
+      "window_close_utc": "2026-12-14T14:35:00Z",
+      "status": "Success",
+      "phase": "flown",
       "files": {
         "csv": "/launches/electron-blacksky-gen3-6-2026-12-11/electron-blacksky-gen3-6-2026-12-11_2026-12-14_trajectory.csv",
         "kml": "/launches/electron-blacksky-gen3-6-2026-12-11/electron-blacksky-gen3-6-2026-12-11_2026-12-14_trajectory.kml",
@@ -4276,11 +4445,13 @@
         "https://en.wikipedia.org/wiki/Rocket_Lab_Electron",
         "https://forum.nasaspaceflight.com/index.php?topic=66605.msg2847812#msg2847812",
         "https://www.rocketlaunch.live/",
-        "https://forum.nasaspaceflight.com/index.php?topic=66605.msg2848256#msg2848256"
+        "https://forum.nasaspaceflight.com/index.php?topic=66605.msg2848256#msg2848256",
+        "https://rocketlabcorp.com/updates/mission-success-rocket-lab-launches-102nd-electron-mission-and-23rd-launch-in-2026/",
+        "https://x.com/RocketLab/status/2132477014527598702"
       ],
       "method": {
-        "csv": "event-surrogate parametric: Electron User Guide 8.0 GENERIC knots (0 s / 0 km, 155 s / 78 km, 162 s / 82 km, 184 s / 126 km, 535 s / 500 km BORROWED from BlackSky Gen-3 5), linear between knots, constant-azimuth spherical rhumb at 103.61 deg = mean bearing from LC-1 to the centroids of HYDROPAC 3623/26 area B (102.86 deg, 712 km) and HYDROPAC 3624/26 (104.36 deg, 1831 km). Horizontal speed ASSUMED linear to circular-minus-rotation at T+535 s. Ends at S2 cutoff. Surrogate passes HYDROPAC 3623/26 B 42 km; HYDROPAC 3624/26 191 km from the debris-area centroids. UNTUNED; ILLUSTRATIVE RETIMED 2026-12-10 (board): T0 2026-12-11T06:00:00Z -> 2026-12-11T13:15:00Z (+26100 s). LL2 548df42c NET 2026-12-11T13:15:00Z, window 13:15-14:35Z, precision Hour, update 2026-12-09 20:29Z 'Refined launch window per NOTAMs' citing https://forum.nasaspaceflight.com/index.php?topic=66605.msg2847812#msg2847812 (not opened; Cloudflare). CONFLICT: RocketLaunch.Live still lists 2026-12-11T06:00Z; Rocket Lab has not announced the mission. Status stays TBC / unconfirmed (LL2 now shows Go). The 13:15Z NOTAM text itself was not found, so the NOTAM azimuth could not be checked against the files' 103.61 deg / 111.5 deg; the HYDROPAC 3623/3624 windows (110600Z-241430Z DEC) still contain the new T0. utc shifted +26100 s; ECEF unchanged; sim not re-run (inertial RAAN +109.0 deg for the 7 h 15 min shift: ~213.4 deg at cutoff, ~212.6 deg at the end of the file).",
-        "csv_sim": "first-principles 3DOF sim, energy-cutoff mode (no published timeline): vehicles/electron.json. Sim input azimuth 111.5 deg TUNED (scan 103.61->39.09, 106.5->39.72, 108.5->40.27, 111.5->41.14, 113.5->41.86 deg) to the hazard-implied inclination ~41.2 deg. Target perigee 230 km ASSUMED, apogee 500 km BORROWED (BlackSky Gen-3 5). Cutoff T+525.0 s: osculating 220.8 x 551.8 km, i=41.141 deg, RAAN 104.37 deg (apogee residual +51.8 km vs 500; i residual -0.06 deg vs 41.2). Hazard check (closest approach): HYDROPAC 3623/26 B 11 km; HYDROPAC 3624/26 15 km. Payload stack 190 kg ASSUMED, not fitted. Deploy unpublished, so +2 revs (J2 + drag), file ends T+11599 s at 220.8 x 551.7 km, i=41.141 deg, RAAN 103.58 deg. Kick Stage not modelled. ILLUSTRATIVE. RETIMED 2026-12-10 (board): T0 2026-12-11T06:00:00Z -> 2026-12-11T13:15:00Z (+26100 s). LL2 548df42c NET 2026-12-11T13:15:00Z, window 13:15-14:35Z, precision Hour, update 2026-12-09 20:29Z 'Refined launch window per NOTAMs' citing https://forum.nasaspaceflight.com/index.php?topic=66605.msg2847812#msg2847812 (not opened; Cloudflare). CONFLICT: RocketLaunch.Live still lists 2026-12-11T06:00Z; Rocket Lab has not announced the mission. Status stays TBC / unconfirmed (LL2 now shows Go). The 13:15Z NOTAM text itself was not found, so the NOTAM azimuth could not be checked against the files' 103.61 deg / 111.5 deg; the HYDROPAC 3623/3624 windows (110600Z-241430Z DEC) still contain the new T0. utc shifted +26100 s; ECEF unchanged; sim not re-run (inertial RAAN +109.0 deg for the 7 h 15 min shift: ~213.4 deg at cutoff, ~212.6 deg at the end of the file)."
+        "csv": "event-surrogate parametric: Electron User Guide 8.0 GENERIC knots (0 s / 0 km, 155 s / 78 km, 162 s / 82 km, 184 s / 126 km, 535 s / 500 km BORROWED from BlackSky Gen-3 5), linear between knots, constant-azimuth spherical rhumb at 103.61 deg = mean bearing from LC-1 to the centroids of HYDROPAC 3623/26 area B (102.86 deg, 712 km) and HYDROPAC 3624/26 (104.36 deg, 1831 km). Horizontal speed ASSUMED linear to circular-minus-rotation at T+535 s. Ends at S2 cutoff. Surrogate passes HYDROPAC 3623/26 B 42 km; HYDROPAC 3624/26 191 km from the debris-area centroids. UNTUNED; ILLUSTRATIVE RETIMED 2026-12-10 (board): T0 2026-12-11T06:00:00Z -> 2026-12-11T13:15:00Z (+26100 s). LL2 548df42c NET 2026-12-11T13:15:00Z, window 13:15-14:35Z, precision Hour, update 2026-12-09 20:29Z 'Refined launch window per NOTAMs' citing https://forum.nasaspaceflight.com/index.php?topic=66605.msg2847812#msg2847812 (not opened; Cloudflare). CONFLICT: RocketLaunch.Live still lists 2026-12-11T06:00Z; Rocket Lab has not announced the mission. Status stays TBC / unconfirmed (LL2 now shows Go). The 13:15Z NOTAM text itself was not found, so the NOTAM azimuth could not be checked against the files' 103.61 deg / 111.5 deg; the HYDROPAC 3623/3624 windows (110600Z-241430Z DEC) still contain the new T0. utc shifted +26100 s; ECEF unchanged; sim not re-run (inertial RAAN +109.0 deg for the 7 h 15 min shift: ~213.4 deg at cutoff, ~212.6 deg at the end of the file). FLOWN 2026-12-14 (board): Rocket Lab 'Insight In Shining Armor' (Electron Flight 102) lifted off 1:34 a.m. NZDT 15 Dec = 2026-12-14T12:34:00Z (Mon 14 Dec 4:34 a.m. PST), +2040 s from the 12:00Z NET used before. Rocket Lab MISSION SUCCESS (https://rocketlabcorp.com/updates/mission-success-rocket-lab-launches-102nd-electron-mission-and-23rd-launch-in-2026/; on X https://x.com/RocketLab/status/2132477014527598702): a single Earth observation satellite for a confidential customer deployed to a 470 km low Earth orbit. LL2 548df42c 'Launch Successful' 12:34Z (window 11:45-14:35Z) and attributes the payload to BlackSky Gen-3 6; Rocket Lab does not name it. Surrogate UTC/KML shifted, ECEF unchanged. Sim RE-RUN with the S2 apogee target set to Rocket Lab's 470 km (was 500 km borrowed from Gen-3 5): S2 orbit 220.8 x 486.7 km, i=41.141 deg, RAAN 206.08 deg (energy-cutoff residual +16.7 km apogee vs 470); Kick Stage circularization not modelled; +2 revs end T+11518 s. ILLUSTRATIVE.",
+        "csv_sim": "first-principles 3DOF sim (Electron energy-cutoff mode, generic User Guide 8.0 event times), sim input azimuth 111.5 deg tuned to the HYDROPAC 3623/3624 hazard-implied inclination ~41.2 deg; target 230 km perigee (ASSUMED) x 470 km apogee (Rocket Lab mission-success release), payload stack 190 kg ASSUMED. RE-RUN 2026-12-14 at T0 2026-12-14T12:34:00Z: S2 cutoff T+524.5 s, osculating 220.8 x 486.7 km, i=41.141 deg, RAAN 206.08 deg; apogee residual +16.7 km vs 470 km. Deploy time unpublished: deploy.t_s null, +2 revs on the inferred S2 orbit, file ends T+11518 s at 220.8 x 486.6 km, i=41.141 deg, RAAN 205.29 deg. Kick Stage circularization to 470 km not modelled. ILLUSTRATIVE. FLOWN 2026-12-14 (board): Rocket Lab 'Insight In Shining Armor' (Electron Flight 102) lifted off 1:34 a.m. NZDT 15 Dec = 2026-12-14T12:34:00Z (Mon 14 Dec 4:34 a.m. PST), +2040 s from the 12:00Z NET used before. Rocket Lab MISSION SUCCESS (https://rocketlabcorp.com/updates/mission-success-rocket-lab-launches-102nd-electron-mission-and-23rd-launch-in-2026/; on X https://x.com/RocketLab/status/2132477014527598702): a single Earth observation satellite for a confidential customer deployed to a 470 km low Earth orbit. LL2 548df42c 'Launch Successful' 12:34Z (window 11:45-14:35Z) and attributes the payload to BlackSky Gen-3 6; Rocket Lab does not name it. Surrogate UTC/KML shifted, ECEF unchanged. Sim RE-RUN with the S2 apogee target set to Rocket Lab's 470 km (was 500 km borrowed from Gen-3 5): S2 orbit 220.8 x 486.7 km, i=41.141 deg, RAAN 206.08 deg (energy-cutoff residual +16.7 km apogee vs 470); Kick Stage circularization not modelled; +2 revs end T+11518 s. ILLUSTRATIVE."
       },
       "reference_ids": [
         "ll2-blacksky-gen3-6",
@@ -4297,31 +4468,34 @@
         "nsf-blacksky-gen3-6-1212",
         "rll-1211",
         "nsf-blacksky-gen3-6-1213",
-        "rll-1212"
+        "rll-1212",
+        "rl-insight-success",
+        "x-rocketlab-insight",
+        "ll2-prev-1214"
       ],
       "assumptions": [
+        "T0 = ACTUAL liftoff 2026-12-14T12:34:00Z (Rocket Lab 1:34 a.m. NZDT 15 Dec; LL2 Launch Successful). Window 11:45-14:35Z is LL2's. ORBIT: S2 apogee 470 km from Rocket Lab's mission-success release (single satellite to 470 km LEO); perigee 230 km still ASSUMED; inclination not published (sim 41.14 deg from the hazard-tuned azimuth). Payload identity: Rocket Lab says 'confidential customer'; BlackSky Gen-3 6 is LL2's attribution.",
         "Window close not published by Rocket Lab (launch-safety page gives NET only); window_close_utc left null. Payload identity BlackSky Gen-3 6 is a tracker attribution (LL2/RLL), not a Rocket Lab statement.",
         "T0 = LL2 NET 2026-12-12T12:45:00Z (Sat 12 Dec 4:45 a.m. PST; 1:45 a.m. NZDT 13 Dec), window 12:45-14:35Z, precision Hour, 'Delayed to December 12 per new NOTAMs' (LL2 update 2026-12-10 21:44Z); RocketLaunch.Live agrees. The new NOTAM text was not read, so its azimuth was not checked. Rocket Lab has not announced the mission; status TBC. Sim not re-run for the new T0 (inertial RAAN off by ~ -7.5 deg).",
         "PAYLOAD IDENTITY unconfirmed (LL2: 'Payload identity not confirmed'; space-notices: 'Electron Unknown launch'). The BlackSky Gen-3 6 label is LL2's.",
-        "ORBIT: apogee 500 km BORROWED from BlackSky Gen-3 5 (Rocket Lab page). Its published 36 deg inclination is not reachable from Mahia (pad 39.26S) and conflicts with the hazard areas (~41.2 deg); the hazard geometry is used.",
         "Perigee 230 km (S2 low elliptical orbit) ASSUMED, as on electron-iqps10/strix14. Payload stack 190 kg ASSUMED.",
         "Event times: Electron User Guide 8.0 GENERIC profile (S1 cutoff 155 s, S2 ignition 162 s, fairing 184 s, S2 cutoff 535 s), not this flight's.",
         "No deploy time published: deploy.t_s null, +2 revs on the inferred insertion orbit. Kick Stage circularization not modelled.",
         "RAAN is a consequence of T0 and the borrowed orbit: the stored sim values (104.37 deg at cutoff for T0 06:00Z) are stale for T0 13:15Z; inertial RAAN is ~+109.0 deg later (~213.4 deg). Sim not re-run."
       ],
-      "note": "RETIMED 2026-12-13 (board): T0 moved 2026-12-13T12:15:00Z -> 2026-12-14T12:00:00Z (+85500 s). Rocket Lab launch-safety page (https://rocketlabcorp.com/launch/launch-safety/, read 2026-12-13 ~15:50Z): 'Electron Operations are now scheduled for Tuesday 15th December'; Mission Name FLIGHT 102, LC-1 Mahia, NET 12:00 UTC | 01:00 NZDT Tuesday 15 December 2026 [NZDT], backups 16-25 Dec NZDT, marine safety zone 23:00 NZDT 14 Dec - 03:30 NZDT 15 Dec. Earlier the same page listed NET 12:45 UTC 13 Dec; it did NOT fly on 13 Dec. RocketLaunch.Live API agrees 2026-12-14T12:00Z ('BlackSky Gen-3 6?'). Rocket Lab does not name the payload; 'BlackSky Gen-3 6' is a tracker attribution, unconfirmed. LL2 could not be rechecked (HTTP 429). utc_iso and KML when tags shifted; ECEF geometry unchanged; sim not re-run. Files renamed _2026-12-13_ -> _2026-12-14_. Not a liftoff. | RETIMED 2026-12-12 (board): T0 2026-12-12T12:45:00Z -> 2026-12-13T12:15:00Z (+84600 s). LL2 548df42c NET 13 Dec 12:15Z (Sun 13 Dec 4:15 a.m. PST), window 12:15-14:35Z, 'Delayed to December 13 UTC per new NOTAMs' (11 Dec 20:05Z); RocketLaunch.Live agrees (12:15Z). Did NOT fly on 12 Dec. Rocket Lab still has not announced the mission; status TBC. Files renamed _2026-12-12_ -> _2026-12-13_; utc_iso/KML shifted; sim not re-run. Not a liftoff. | RETIMED 2026-12-11 (board): T0 2026-12-11T13:15:00Z -> 2026-12-12T12:45:00Z (+84600 s). LL2 548df42c NET 12 Dec 12:45Z, window 12:45-14:35Z, 'Delayed to December 12 per new NOTAMs' (10 Dec 21:44Z); RocketLaunch.Live now agrees (12:45Z). Rocket Lab still has not announced the mission; status TBC. Files renamed _2026-12-11_ -> _2026-12-12_; utc_iso/KML shifted; sim not re-run. Not a liftoff. | RETIMED 2026-12-10 (board): T0 2026-12-11T06:00:00Z -> 2026-12-11T13:15:00Z (+26100 s). LL2 548df42c NET 2026-12-11T13:15:00Z, window 13:15-14:35Z, precision Hour, update 2026-12-09 20:29Z 'Refined launch window per NOTAMs' citing https://forum.nasaspaceflight.com/index.php?topic=66605.msg2847812#msg2847812 (not opened; Cloudflare). CONFLICT: RocketLaunch.Live still lists 2026-12-11T06:00Z; Rocket Lab has not announced the mission. Status stays TBC / unconfirmed (LL2 now shows Go). The 13:15Z NOTAM text itself was not found, so the NOTAM azimuth could not be checked against the files' 103.61 deg / 111.5 deg; the HYDROPAC 3623/3624 windows (110600Z-241430Z DEC) still contain the new T0. utc shifted +26100 s; ECEF unchanged; sim not re-run (inertial RAAN +109.0 deg for the 7 h 15 min shift: ~213.4 deg at cutoff, ~212.6 deg at the end of the file). PRE-FLIGHT, added on the 2026-12-08 board (inside 72 h). Status TBC. ILLUSTRATIVE. Not a liftoff."
+      "note": "FLOWN 2026-12-14 (board): Rocket Lab 'Insight In Shining Armor' (Electron Flight 102) lifted off 1:34 a.m. NZDT 15 Dec = 2026-12-14T12:34:00Z (Mon 14 Dec 4:34 a.m. PST), +2040 s from the 12:00Z NET used before. Rocket Lab MISSION SUCCESS (https://rocketlabcorp.com/updates/mission-success-rocket-lab-launches-102nd-electron-mission-and-23rd-launch-in-2026/; on X https://x.com/RocketLab/status/2132477014527598702): a single Earth observation satellite for a confidential customer deployed to a 470 km low Earth orbit. LL2 548df42c 'Launch Successful' 12:34Z (window 11:45-14:35Z) and attributes the payload to BlackSky Gen-3 6; Rocket Lab does not name it. Surrogate UTC/KML shifted, ECEF unchanged. Sim RE-RUN with the S2 apogee target set to Rocket Lab's 470 km (was 500 km borrowed from Gen-3 5): S2 orbit 220.8 x 486.7 km, i=41.141 deg, RAAN 206.08 deg (energy-cutoff residual +16.7 km apogee vs 470); Kick Stage circularization not modelled; +2 revs end T+11518 s. ILLUSTRATIVE. | RETIMED 2026-12-13 (board): T0 moved 2026-12-13T12:15:00Z -> 2026-12-14T12:00:00Z (+85500 s). Rocket Lab launch-safety page (https://rocketlabcorp.com/launch/launch-safety/, read 2026-12-13 ~15:50Z): 'Electron Operations are now scheduled for Tuesday 15th December'; Mission Name FLIGHT 102, LC-1 Mahia, NET 12:00 UTC | 01:00 NZDT Tuesday 15 December 2026 [NZDT], backups 16-25 Dec NZDT, marine safety zone 23:00 NZDT 14 Dec - 03:30 NZDT 15 Dec. Earlier the same page listed NET 12:45 UTC 13 Dec; it did NOT fly on 13 Dec. RocketLaunch.Live API agrees 2026-12-14T12:00Z ('BlackSky Gen-3 6?'). Rocket Lab does not name the payload; 'BlackSky Gen-3 6' is a tracker attribution, unconfirmed. LL2 could not be rechecked (HTTP 429). utc_iso and KML when tags shifted; ECEF geometry unchanged; sim not re-run. Files renamed _2026-12-13_ -> _2026-12-14_. Not a liftoff. | RETIMED 2026-12-12 (board): T0 2026-12-12T12:45:00Z -> 2026-12-13T12:15:00Z (+84600 s). LL2 548df42c NET 13 Dec 12:15Z (Sun 13 Dec 4:15 a.m. PST), window 12:15-14:35Z, 'Delayed to December 13 UTC per new NOTAMs' (11 Dec 20:05Z); RocketLaunch.Live agrees (12:15Z). Did NOT fly on 12 Dec. Rocket Lab still has not announced the mission; status TBC. Files renamed _2026-12-12_ -> _2026-12-13_; utc_iso/KML shifted; sim not re-run. Not a liftoff. | RETIMED 2026-12-11 (board): T0 2026-12-11T13:15:00Z -> 2026-12-12T12:45:00Z (+84600 s). LL2 548df42c NET 12 Dec 12:45Z, window 12:45-14:35Z, 'Delayed to December 12 per new NOTAMs' (10 Dec 21:44Z); RocketLaunch.Live now agrees (12:45Z). Rocket Lab still has not announced the mission; status TBC. Files renamed _2026-12-11_ -> _2026-12-12_; utc_iso/KML shifted; sim not re-run. Not a liftoff. | RETIMED 2026-12-10 (board): T0 2026-12-11T06:00:00Z -> 2026-12-11T13:15:00Z (+26100 s). LL2 548df42c NET 2026-12-11T13:15:00Z, window 13:15-14:35Z, precision Hour, update 2026-12-09 20:29Z 'Refined launch window per NOTAMs' citing https://forum.nasaspaceflight.com/index.php?topic=66605.msg2847812#msg2847812 (not opened; Cloudflare). CONFLICT: RocketLaunch.Live still lists 2026-12-11T06:00Z; Rocket Lab has not announced the mission. Status stays TBC / unconfirmed (LL2 now shows Go). The 13:15Z NOTAM text itself was not found, so the NOTAM azimuth could not be checked against the files' 103.61 deg / 111.5 deg; the HYDROPAC 3623/3624 windows (110600Z-241430Z DEC) still contain the new T0. utc shifted +26100 s; ECEF unchanged; sim not re-run (inertial RAAN +109.0 deg for the 7 h 15 min shift: ~213.4 deg at cutoff, ~212.6 deg at the end of the file). PRE-FLIGHT, added on the 2026-12-08 board (inside 72 h). Status TBC. ILLUSTRATIVE. Not a liftoff."
     },
     {
       "slug": "ussf-321-2026-12-12",
       "name": "USSF-321 ('TH-4')",
       "vehicle": "Falcon 9 Block 5",
-      "t0_utc": "2026-12-14T00:11:00Z",
-      "t0_kind": "window_open",
-      "window_open_utc": "2026-12-14T00:11:00Z",
-      "window_close_utc": "2026-12-14T04:11:00Z",
+      "t0_utc": "2026-12-14T02:10:58Z",
+      "t0_kind": "actual",
+      "window_open_utc": "2026-12-14T02:10:00Z",
+      "window_close_utc": null,
       "backup_utc": "2026-12-15T00:02:00Z",
-      "status": "Go",
-      "phase": "upcoming",
+      "status": "Success",
+      "phase": "flown",
       "files": {
         "csv": "/launches/ussf-321-2026-12-12/ussf-321-2026-12-12_2026-12-14_trajectory.csv",
         "kml": "/launches/ussf-321-2026-12-12/ussf-321-2026-12-12_2026-12-14_trajectory.kml",
@@ -4344,11 +4518,13 @@
         "https://space-notices.com/notice/notam-SCIZ-W4327%2F26",
         "https://space-notices.com/entry/launch-f9-ussf-321",
         "https://github.com/shahar603/Telemetry-Data/tree/master/Iridium%20NEXT%207",
-        "https://en.wikipedia.org/wiki/Falcon_9"
+        "https://en.wikipedia.org/wiki/Falcon_9",
+        "https://x.com/SpaceX/status/2132297500321051126",
+        "https://x.com/SpaceX/status/2132379375354232869"
       ],
       "method": {
-        "csv": "event-surrogate: Falcon 9 family webcast telemetry loft (Iridium NEXT-7 altitude and downrange, same rows as USSF-380 / USSF-317 / USSF-627) on a constant-azimuth rhumb at 169.12 deg from the LL2 SLC-4E pad; event knots at SpaceX's ussf321 times (MECO 2:26, sep 2:29, SES-1 2:36, fairing 2:56); file ends T+508 s (family telemetry end). Azimuth 169.12 deg = bearing to the midpoint of the downrange (south) edge of USCG LNM 59930 Hazard Area A (32.0167N 120.0333W - 32N 120W; 297 km); non-rotating i 81.07 deg. Surrogate passes LNM 59930 Area A downrange-edge midpoint 5 km; LNM 59930 Area B centroid 7 km. ILLUSTRATIVE",
-        "csv_sim": "first-principles 3DOF sim, TIMELINE mode: MECO 146 s, sep 149 s, SES-1 156 s, fairing 176 s as hard events from SpaceX's ussf321 timeline; SECO-1 519 s and 177.3 x 266.2 km parking orbit BORROWED from the sl-15-16 / USSF-380 config. Azimuth 169.12 deg from LNM 59930 Area A, not retuned. Result at SECO-1: geodetic 177.30 km (target 177.3), FPA +0.0002 deg, SMA error +0.011 km; osculating 174.8 x 268.5 km, i=80.233 deg, RAAN 153.73 deg. Payload FITTED 16163 kg (bounds 13-21.6 t; NOT an estimate). Cost 20.80. Hazard check (sim ground-track closest approach): LNM 59930 Area A downrange-edge midpoint 27 km; LNM 59930 Area B centroid 52 km; sim ground track runs ~4-5 deg east of the commanded azimuth (pad->insertion bearing ~173 deg vs 169.12 deg, the known F9 sim residual seen on USSF-627/317). Deploy unpublished (classified): deploy.t_s null; deploy_coast propagates +2 revs (J2 + drag), file ends T+11191 s at 174.7 x 268.6 km, i=80.233 deg, RAAN 153.55 deg. Booster (OCISLY) entry/landing and stage-2 disposal (NTTT A1580/NZZO B5915/SCIZ W4327 re-entry notices from 13 Dec 0205Z) not modelled. ILLUSTRATIVE."
+        "csv": "event-surrogate: Falcon 9 family webcast telemetry loft (Iridium NEXT-7 altitude and downrange, same rows as USSF-380 / USSF-317 / USSF-627) on a constant-azimuth rhumb at 169.12 deg from the LL2 SLC-4E pad; event knots at SpaceX's ussf321 times (MECO 2:26, sep 2:29, SES-1 2:36, fairing 2:56); file ends T+508 s (family telemetry end). Azimuth 169.12 deg = bearing to the midpoint of the downrange (south) edge of USCG LNM 59930 Hazard Area A (32.0167N 120.0333W - 32N 120W; 297 km); non-rotating i 81.07 deg. Surrogate passes LNM 59930 Area A downrange-edge midpoint 5 km; LNM 59930 Area B centroid 7 km. ILLUSTRATIVE FLOWN 2026-12-14 (board): liftoff 2026-12-14T02:10:58Z (Sun 13 Dec 6:10:58 p.m. PST), +7198 s from the 00:11Z window open used before. LL2 204d06d4 'Launch Successful' (T-0 02:10:58Z; 13 Dec 12:30Z update 'Now targeting Dec 14 at 02:10 UTC' citing spacex.com; success update 03:56Z). SpaceX window opened 6:10 p.m. PT; SpaceX on X: liftoff post 02:11:54Z (https://x.com/SpaceX/status/2132297500321051126), OCISLY landing, 'Falcon 9 launches USSF-321 to orbit' (https://x.com/SpaceX/status/2132379375354232869). Reached orbit per SpaceX; payload and orbit classified. UTC/KML shifted; ECEF unchanged; sim not re-run; orbit/deploy remain BORROWED/inferred. ILLUSTRATIVE.",
+        "csv_sim": "first-principles 3DOF sim, TIMELINE mode: MECO 146 s, sep 149 s, SES-1 156 s, fairing 176 s as hard events from SpaceX's ussf321 timeline; SECO-1 519 s and 177.3 x 266.2 km parking orbit BORROWED from the sl-15-16 / USSF-380 config. Azimuth 169.12 deg from LNM 59930 Area A, not retuned. Result at SECO-1: geodetic 177.30 km (target 177.3), FPA +0.0002 deg, SMA error +0.011 km; osculating 174.8 x 268.5 km, i=80.233 deg, RAAN 153.73 deg. Payload FITTED 16163 kg (bounds 13-21.6 t; NOT an estimate). Cost 20.80. Hazard check (sim ground-track closest approach): LNM 59930 Area A downrange-edge midpoint 27 km; LNM 59930 Area B centroid 52 km; sim ground track runs ~4-5 deg east of the commanded azimuth (pad->insertion bearing ~173 deg vs 169.12 deg, the known F9 sim residual seen on USSF-627/317). Deploy unpublished (classified): deploy.t_s null; deploy_coast propagates +2 revs (J2 + drag), file ends T+11191 s at 174.7 x 268.6 km, i=80.233 deg, RAAN 153.55 deg. Booster (OCISLY) entry/landing and stage-2 disposal (NTTT A1580/NZZO B5915/SCIZ W4327 re-entry notices from 13 Dec 0205Z) not modelled. ILLUSTRATIVE. FLOWN 2026-12-14 (board): liftoff 2026-12-14T02:10:58Z (Sun 13 Dec 6:10:58 p.m. PST), +7198 s from the 00:11Z window open used before. LL2 204d06d4 'Launch Successful' (T-0 02:10:58Z; 13 Dec 12:30Z update 'Now targeting Dec 14 at 02:10 UTC' citing spacex.com; success update 03:56Z). SpaceX window opened 6:10 p.m. PT; SpaceX on X: liftoff post 02:11:54Z (https://x.com/SpaceX/status/2132297500321051126), OCISLY landing, 'Falcon 9 launches USSF-321 to orbit' (https://x.com/SpaceX/status/2132379375354232869). Reached orbit per SpaceX; payload and orbit classified. UTC/KML shifted; ECEF unchanged; sim not re-run; orbit/deploy remain BORROWED/inferred. ILLUSTRATIVE."
       },
       "reference_ids": [
         "spacex-ussf321",
@@ -4368,9 +4544,13 @@
         "kml",
         "spacex-ussf321-1211",
         "rll-1211",
-        "rll-1212"
+        "rll-1212",
+        "x-spacex-ussf321-liftoff",
+        "x-spacex-ussf321-orbit",
+        "ll2-prev-1214"
       ],
       "assumptions": [
+        "T0 = ACTUAL liftoff 2026-12-14T02:10:58Z (LL2 Launch Successful; SpaceX 'Falcon 9 launches USSF-321 to orbit'). Window open 6:10 p.m. PT (02:10Z) per SpaceX/LL2; window close not re-read (left null). RAAN values quoted below are for earlier T0s; at 02:10:58Z the inertial RAAN is ~+30 deg higher (0.25 deg/min x ~120 min from 00:11Z).",
         "T0 = SpaceX ussf321 four-hour window open 2026-12-14T00:11:00Z (Sun 13 Dec 4:11 p.m. PST), window to 04:11Z; backup Mon 14 Dec 4:02 p.m. PST (15 Dec 00:02Z). LL2 204d06d4 and RocketLaunch.Live agree. Retimed 2026-12-11 from 13 Dec 00:20Z. Sim not re-run for the new T0 (Earth-fixed track unchanged; inertial RAAN ~ -2.2 deg off).",
         "SECO-1 T+519 s and 177.3 x 266.2 km parking orbit BORROWED from the Starlink Group 15 / USSF-380 config; SpaceX publishes no USSF-321 SECO or orbit.",
         "AZIMUTH 169.12 deg from USCG LNM 59930 Hazard Area A downrange edge (Area B centroid 169.34 deg); sim orbit i=80.23 deg (LL2 'Polar Orbit').",
@@ -4379,7 +4559,7 @@
         "SURROGATE LOFT is Iridium NEXT-7 family telemetry (droneship profile; MECO 2:26 matches). Booster droneship landing and stage-2 disposal not modelled. Pad elevation 0 m ASSUMED; Cd 0.4 fixed.",
         "No deploy time published: deploy.t_s null, +2 revs on the inferred insertion orbit."
       ],
-      "note": "RECHECKED 2026-12-12 board: unchanged. SpaceX ussf321 page (content API, ~15:57Z) still 'Sunday, December 13 ... window opens at 4:11 p.m. PT ... backup Monday, December 14 at 4:02 p.m. PT'; LL2 204d06d4 NET 14 Dec 00:11Z Go (updated 12 Dec 12:29Z); RocketLaunch.Live 00:11Z. CONFLICT (stale tile): spacex.com upcoming-launches tile still lists 2026-12-12 19:20. | RETIMED 2026-12-11 (board): T0 2026-12-13T00:20:00Z -> 2026-12-14T00:11:00Z (+85860 s). Conflict resolved: SpaceX page now 'Sunday, December 13 ... four-hour launch window opens at 4:11 p.m. PT ... backup Monday, December 14 at 4:02 p.m. PT'; LL2 NET 14 Dec 00:11Z Go; RocketLaunch.Live 00:11Z. Files renamed _2026-12-13_ -> _2026-12-14_; utc_iso/KML shifted; sim not re-run. Not a liftoff. | CONFLICT NOTE 2026-12-10 board (files NOT retimed): SpaceX content API (16:05Z 10 Dec) still says Sat 12 Dec 4:20 p.m. PT = 13 Dec 00:20Z, backup Sun 4:11 p.m. PT, but LL2 204d06d4 now reads 'Now targeting Dec 14 at 00:11 UTC' citing spacex.com (update 14:54Z, NET 14 Dec 00:11Z, window to 04:11Z). Files stay at 2026-12-13T00:20:00Z until SpaceX/FAA confirm. PRE-FLIGHT, added on the 2026-12-09 board (borderline ~80 h out, ~8 h past the 72 h mark). ILLUSTRATIVE. Not a liftoff."
+      "note": "FLOWN 2026-12-14 (board): liftoff 2026-12-14T02:10:58Z (Sun 13 Dec 6:10:58 p.m. PST), +7198 s from the 00:11Z window open used before. LL2 204d06d4 'Launch Successful' (T-0 02:10:58Z; 13 Dec 12:30Z update 'Now targeting Dec 14 at 02:10 UTC' citing spacex.com; success update 03:56Z). SpaceX window opened 6:10 p.m. PT; SpaceX on X: liftoff post 02:11:54Z (https://x.com/SpaceX/status/2132297500321051126), OCISLY landing, 'Falcon 9 launches USSF-321 to orbit' (https://x.com/SpaceX/status/2132379375354232869). Reached orbit per SpaceX; payload and orbit classified. UTC/KML shifted; ECEF unchanged; sim not re-run; orbit/deploy remain BORROWED/inferred. ILLUSTRATIVE. | RECHECKED 2026-12-12 board: unchanged. SpaceX ussf321 page (content API, ~15:57Z) still 'Sunday, December 13 ... window opens at 4:11 p.m. PT ... backup Monday, December 14 at 4:02 p.m. PT'; LL2 204d06d4 NET 14 Dec 00:11Z Go (updated 12 Dec 12:29Z); RocketLaunch.Live 00:11Z. CONFLICT (stale tile): spacex.com upcoming-launches tile still lists 2026-12-12 19:20. | RETIMED 2026-12-11 (board): T0 2026-12-13T00:20:00Z -> 2026-12-14T00:11:00Z (+85860 s). Conflict resolved: SpaceX page now 'Sunday, December 13 ... four-hour launch window opens at 4:11 p.m. PT ... backup Monday, December 14 at 4:02 p.m. PT'; LL2 NET 14 Dec 00:11Z Go; RocketLaunch.Live 00:11Z. Files renamed _2026-12-13_ -> _2026-12-14_; utc_iso/KML shifted; sim not re-run. Not a liftoff. | CONFLICT NOTE 2026-12-10 board (files NOT retimed): SpaceX content API (16:05Z 10 Dec) still says Sat 12 Dec 4:20 p.m. PT = 13 Dec 00:20Z, backup Sun 4:11 p.m. PT, but LL2 204d06d4 now reads 'Now targeting Dec 14 at 00:11 UTC' citing spacex.com (update 14:54Z, NET 14 Dec 00:11Z, window to 04:11Z). Files stay at 2026-12-13T00:20:00Z until SpaceX/FAA confirm. PRE-FLIGHT, added on the 2026-12-09 board (borderline ~80 h out, ~8 h past the 72 h mark). ILLUSTRATIVE. Not a liftoff."
     },
     {
       "slug": "angara12-plesetsk-2026-12-11",
@@ -4495,7 +4675,8 @@
         "https://fdo.rocketlaunch.live/json/launches/next/5",
         "https://sat.huijiwiki.com/wiki/力箭一号",
         "https://zh.wikipedia.org/wiki/力箭一号运载火箭",
-        "https://en.wikipedia.org/wiki/Kinetica_1"
+        "https://en.wikipedia.org/wiki/Kinetica_1",
+        "https://space-notices.com/notice/notam-ZSHA-A6505%2F26"
       ],
       "method": {
         "csv": "event-surrogate parametric (2026-11-28 Kinetica-1 sea-launch method): CAS Space TYPICAL Kinetica-1 sequence times via huijiwiki (S1/S2 sep 84.810, S2/S3 sep 180.430, fairing 205.430, S3 ign 225.430, S3/S4 sep 304.865, S4 ign 605.335 s; S4 burnout 677.89 s DERIVED from 1.99 t load, 78 kN and ASSUMED 290 s Isp); altitudes unpublished, so knot altitudes ASSUMED from this board's sim; 500 km final altitude ASSUMED; constant ground azimuth 136.68 deg = mean bearing to the 15 Dec hazard-area centroids ZSHA A6472/26 (135.74 deg, 113 km) and AYPM A1901/26 (137.61 deg, 5924 km); rhumb line, so the far end bends ~4 deg left of the great circle; UNTUNED; ILLUSTRATIVE",
@@ -4514,7 +4695,10 @@
         "wp-kinetica1",
         "wp-lm3b",
         "ll2",
-        "kml"
+        "kml",
+        "notam-zsha-a6505",
+        "rll-1214",
+        "ll2-up-1214"
       ],
       "assumptions": [
         "VEHICLE: Kinetica-1 per LL2 987c220c and space-notices; LL2 itself first called the vehicle 'highly uncertain' (9 Dec) and RocketLaunch.Live lists 'Unconfirmed Vehicle' (CAS Space). If it is another CAS Space vehicle (e.g. Kinetica-2), both files are wrong in profile, not just detail.",
@@ -4524,7 +4708,158 @@
         "TIMES: CAS Space's TYPICAL Kinetica-1 sequence (huijiwiki), not this flight's; deploy at the typical main-payload separation T+743.565 s. Sea-platform pad position is LL2's nominal 35.15N 120.7667E.",
         "T0: LL2 NET 2026-12-15T03:15:00Z (Mon 14 Dec 7:15 p.m. PST); no CAS Space/Xinhua announcement found 2026-12-12."
       ],
-      "note": "PRE-FLIGHT, added on the 2026-12-12 board (~67 h before NET). Kinetica-1 (TBC) sea launch from the Yellow Sea, LL2 987c220c, Go, NET 15 Dec 03:15Z (Mon 14 Dec 7:15 p.m. PST), window 03:11-04:26Z. Hazard areas: ZSHA A6472/26 off Jiangsu (03:12-04:28Z) and AYPM A1901/26 + HYDROPAC 3668/26 in the Solomon Sea; corridor ~137 deg (south-east, not SSO). Payload and orbit unannounced. ILLUSTRATIVE. Not a liftoff."
+      "note": "RECHECKED 2026-12-14 board: T0 unchanged at 2026-12-15T03:15Z (RocketLaunch.Live 15 Dec 03:15Z; NextSpaceflight 03:15Z as reported to the board). CONFLICT: LL2 987c220c now NET 2026-12-16T03:15Z, window 03:11-04:26Z ('Delayed to December 16 per new NOTAMs', 14 Dec 02:51Z). Newer notice found: NOTAM ZSHA A6505/26 (same Jiangsu polygon as A6472/26) for 16 Dec 0312-0428Z; RJJJ P6145/26 (17-22 Dec 0200-0600Z) and AYPM A1837/26 (17-22 Dec) are later-dated. But the 15 Dec notices (ZSHA A6472/26, AYPM A1901/26, HYDROPAC 3668/26) show no cancellation on space-notices, so A6505 reads as a backup day; not retimed. Re-check before the 15 Dec window. | PRE-FLIGHT, added on the 2026-12-12 board (~67 h before NET). Kinetica-1 (TBC) sea launch from the Yellow Sea, LL2 987c220c, Go, NET 15 Dec 03:15Z (Mon 14 Dec 7:15 p.m. PST), window 03:11-04:26Z. Hazard areas: ZSHA A6472/26 off Jiangsu (03:12-04:28Z) and AYPM A1901/26 + HYDROPAC 3668/26 in the Solomon Sea; corridor ~137 deg (south-east, not SSO). Payload and orbit unannounced. ILLUSTRATIVE. Not a liftoff."
+    },
+    {
+      "slug": "ussf491-vsfb-2026-12-17",
+      "name": "USSF-491 ('R-8')",
+      "vehicle": "Falcon 9 Block 5",
+      "t0_utc": "2026-12-17T02:21:00Z",
+      "t0_kind": "window_open",
+      "window_open_utc": "2026-12-17T02:21:00Z",
+      "window_close_utc": "2026-12-17T06:21:00Z",
+      "backup_utc": "2026-12-18T02:07:00Z",
+      "status": "Go",
+      "phase": "upcoming",
+      "files": {
+        "csv": "/launches/ussf491-vsfb-2026-12-17/ussf491-vsfb-2026-12-17_2026-12-17_trajectory.csv",
+        "kml": "/launches/ussf491-vsfb-2026-12-17/ussf491-vsfb-2026-12-17_2026-12-17_trajectory.kml",
+        "csv_sim": "/launches/ussf491-vsfb-2026-12-17/ussf491-vsfb-2026-12-17_2026-12-17_trajectory_sim.csv",
+        "kml_sim": "/launches/ussf491-vsfb-2026-12-17/ussf491-vsfb-2026-12-17_2026-12-17_trajectory_sim.kml",
+        "track_lite": "/launches/ussf491-vsfb-2026-12-17/track_lite.json"
+      },
+      "illustrative": true,
+      "confidence": "low",
+      "sources": [
+        "https://www.spacex.com/launches/ussf491",
+        "https://content.spacex.com/api/spacex-website/missions/ussf491",
+        "https://ll.thespacedevs.com/2.3.0/launches/05ffd064-8ad7-417e-a36c-905f046c602f/",
+        "https://space-notices.com/notice/lnm-60117",
+        "https://space-notices.com/notice/bnm-CGD-SW%20BNM%209165-26",
+        "https://space-notices.com/notice/infopage-faa-operations-advisory-spacex-r-8",
+        "https://space-notices.com/notice/notam-MMFR-B5591%2F26",
+        "https://space-notices.com/notice/notam-NTTT-A1594%2F26",
+        "https://space-notices.com/notice/notam-NTTT-A1604%2F26",
+        "https://space-notices.com/notice/notam-SCIZ-R0246%2F26",
+        "https://space-notices.com/notice/notam-SCIZ-R0252%2F26",
+        "https://space-notices.com/entry/launch-f9-ussf-491",
+        "https://fdo.rocketlaunch.live/json/launches/next/5",
+        "https://github.com/shahar603/Telemetry-Data/tree/master/Iridium%20NEXT%207",
+        "https://en.wikipedia.org/wiki/Falcon_9"
+      ],
+      "method": {
+        "csv": "event-surrogate: Falcon 9 family webcast telemetry loft (Iridium NEXT-7 altitude and downrange, same rows as USSF-380 / USSF-321 / USSF-317) on a constant-azimuth rhumb at 153.89 deg from the LL2 SLC-4E pad; event knots at SpaceX's ussf491 times (MECO 2:26, sep 2:29, SES-1 2:36, fairing 2:57); file ends T+508 s (family telemetry end). Azimuth 153.89 deg = bearing to the midpoint of the downrange (south) edge of USCG LNM 60117 Hazard Area A (32.0833N 119.1333W - 32.0833N 119.15W; 314.5 km); Area B centroid 154.32 deg, Area C centroid 155.11 deg; non-rotating i 68.77 deg. Surrogate passes LNM 60117 Area A downrange-edge midpoint 4 km; LNM 60117 Area B centroid 13 km. ILLUSTRATIVE",
+        "csv_sim": "first-principles 3DOF sim, TIMELINE mode: MECO 146 s, sep 149 s, SES-1 156 s, fairing 177 s as hard events from SpaceX's ussf491 timeline; SECO-1 519 s and 177.3 x 266.2 km parking orbit BORROWED from the sl-15-16 / USSF-380 / USSF-321 config. Azimuth 153.89 deg from LNM 60117 Area A, not retuned. Result at SECO-1: geodetic 177.23 km (target 177.3), FPA +0.0001 deg, SMA error -0.082 km; osculating 174.5 x 268.5 km, i=68.481 deg, RAAN 196.71 deg. Payload FITTED 16861 kg (bounds 13-21.6 t; NOT an estimate). Cost 21.47. Family-knot residuals (sim vs Iridium NEXT-7 loft): MECO alt 66.40 vs 63.98 km, range 85.8 vs 58.6 km; SES-1 alt 76.39 vs 73.78 km, range 107.7 vs 74.8 km; Fairing sep alt 95.34 vs 91.15 km, range 154.9 vs 108.7 km. Hazard check (sim ground-track closest approach): LNM 60117 Area A downrange-edge midpoint 38 km; LNM 60117 Area B centroid 57 km; the sim track runs east of the commanded azimuth (known F9 sim residual, as on USSF-321/627/317). Deploy unpublished (classified): deploy.t_s null; deploy_coast propagates +2 revs (J2 + drag), file ends T+11190 s at 174.5 x 268.7 km, i=68.482 deg, RAAN 196.30 deg. Booster (OCISLY) entry/landing and stage-2 disposal (NTTT A1594/A1604, SCIZ R0246/R0252 debris areas ~28-30S 120-122W from ~T+1:47) not modelled. ILLUSTRATIVE."
+      },
+      "reference_ids": [
+        "spacex-ussf491",
+        "ll2-ussf491",
+        "lnm-60117",
+        "bnm-cgdsw-9165",
+        "faa-adv-r8",
+        "notam-mmfr-b5591",
+        "notam-nttt-a1594",
+        "notam-sciz-r0246",
+        "sn-ussf491",
+        "rll-1214",
+        "ll2-up-1214",
+        "nsf-nextspaceflight-ussf491",
+        "shahar603-tel",
+        "wp-falcon9",
+        "ll2",
+        "kml"
+      ],
+      "assumptions": [
+        "T0 = SpaceX ussf491 four-hour window open 2026-12-17T02:21:00Z (Wed 16 Dec 6:21 p.m. PST), window to 06:21Z; backup Thu 17 Dec 6:07 p.m. PST (2026-12-18T02:07:00Z). LL2 05ffd064 and RocketLaunch.Live agree. FAA advisory primary 0221Z-0704Z. CONFLICT recorded, not used: NextSpaceflight 2026-12-16T02:35Z.",
+        "ORBIT ASSUMED: SECO-1 T+519 s and 177.3 x 266.2 km parking orbit BORROWED from the Starlink Group 15 / USSF-380 / USSF-321 config; SpaceX publishes no USSF-491 SECO or orbit (classified).",
+        "AZIMUTH 153.89 deg from USCG LNM 60117 Hazard Area A downrange edge (Area B 154.32, Area C 155.11 deg); sim orbit i=68.48 deg is a consequence of that azimuth, not a published inclination.",
+        "PAYLOAD mass FITTED 16861 kg within the Starlink-band F9 bounds; classified, NOT an estimate.",
+        "RAAN is a consequence of T0 and the borrowed orbit: 196.71 deg at SECO-1 for T0 02:21Z (shifts ~0.25 deg per minute of slip within the 4-hour window).",
+        "SURROGATE LOFT is Iridium NEXT-7 family telemetry (droneship profile; MECO 2:26 matches). Booster droneship landing and stage-2 disposal not modelled. Pad elevation 0 m ASSUMED; Cd 0.4 fixed.",
+        "No deploy time published: deploy.t_s null, +2 revs on the inferred insertion orbit."
+      ],
+      "note": "PRE-FLIGHT, added on the 2026-12-14 board (~66 h before the window opens). ILLUSTRATIVE. Not a liftoff."
+    },
+    {
+      "slug": "metop-sgb1-kourou-2026-12-18",
+      "name": "Metop-SGB1 (Ariane 62 VA272, ELA-4 Kourou)",
+      "vehicle": "Ariane 62",
+      "t0_utc": "2026-12-18T00:36:00Z",
+      "t0_kind": "net",
+      "window_open_utc": "2026-12-18T00:36:00Z",
+      "window_close_utc": "2026-12-18T00:36:00Z",
+      "status": "Go",
+      "phase": "upcoming",
+      "files": {
+        "csv": "/launches/metop-sgb1-kourou-2026-12-18/metop-sgb1-kourou-2026-12-18_2026-12-18_trajectory.csv",
+        "kml": "/launches/metop-sgb1-kourou-2026-12-18/metop-sgb1-kourou-2026-12-18_2026-12-18_trajectory.kml",
+        "csv_sim": "/launches/metop-sgb1-kourou-2026-12-18/metop-sgb1-kourou-2026-12-18_2026-12-18_trajectory_sim.csv",
+        "kml_sim": "/launches/metop-sgb1-kourou-2026-12-18/metop-sgb1-kourou-2026-12-18_2026-12-18_trajectory_sim.kml",
+        "track_lite": "/launches/metop-sgb1-kourou-2026-12-18/track_lite.json"
+      },
+      "illustrative": true,
+      "confidence": "low",
+      "sources": [
+        "https://www.ariane.group/app/uploads/2026/12/launch-kit-va272-en_final.pdf",
+        "https://www.ariane.group/app/uploads/2026/12/launch-kit-va272-fr_final.pdf",
+        "https://newsroom.arianespace.com/arianespace-to-launch-europes-metop-sgb1-weather-satellite-aboard-ariane-6-on-17-december-2026/?lang=eng",
+        "https://newsroom.arianespace.com/ariane-6-flight-va272/?lang=eng",
+        "https://ll.thespacedevs.com/2.3.0/launches/22e117bf-041c-49d5-9d09-7b180036e143/",
+        "https://space-notices.com/notice/nav-warning-NAVAREA%20IV%202010%2F26",
+        "https://space-notices.com/notice/nav-warning-HYDROPAC%203682%2F26",
+        "https://space-notices.com/notice/notam-SOOO-G0417%2F26",
+        "https://space-notices.com/notice/notam-SOOO-G0420%2F26",
+        "https://space-notices.com/notice/notam-TTZP-A2010%2F26",
+        "https://space-notices.com/notice/notam-YMMM-E4647%2F26",
+        "https://space-notices.com/entry/launch-ariane-62-metop-sg-b1",
+        "https://fdo.rocketlaunch.live/json/launches/next/5",
+        "https://en.wikipedia.org/wiki/P120C",
+        "https://www.avio.com/vega-c",
+        "https://en.wikipedia.org/wiki/Ariane_6",
+        "https://en.wikipedia.org/wiki/Vinci_(rocket_engine)",
+        "https://www.beyondgravity.com/en/news/shaping-next-generation-european-launch-vehicles-contract-won-ariane-6",
+        "https://www.arianespace.com/app/uploads/sites/4/2025/08/LAUNCH-KIT-VA264-EN-FINAL_updated-07-08-2025.pdf"
+      ],
+      "method": {
+        "csv": "event-surrogate parametric: VA272 launch-kit times with the kit's flight-sequence altitude lines as knots (135 s: 60 km booster sep; 208 s: 110 km fairing; 465 s: 245 km main stage sep; schematic) and an ASSUMED Vinci cutoff 1 at T+1150 s, 341.2 km (height on the ASSUMED 245 x 820 km transfer from which a Kepler coast reaches apogee at the published 2nd ignition T+3270 s), linear between knots, on a constant-azimuth spherical rhumb at 358.08 deg (bearing to the NAVAREA IV 2010/26 area C main-stage fallout centroid, 2256 km). Horizontal speed ASSUMED linear to 7.820 km/s at T+1150. Ends at Vinci cutoff 1. The real ascent dog-legs (booster areas A/B bear 22.5/16.8 deg) and yaws to SSO; neither is on this rhumb. Surrogate passes NAVAREA IV 2010/26 area A centroid 149 km; area B centroid 170 km; area C centroid 4 km. ILLUSTRATIVE",
+        "csv_sim": "first-principles 3DOF sim, TIMELINE mode on NEW vehicles/ariane62.json (2x P120C 141.4 t / 11.2 t / Isp 280 s, average thrust over an ASSUMED 135 s burn; LLPM/ULPM from ariane64_block2.json; short fairing 1.8 t ASSUMED): booster sep 135 s, fairing 208 s, MECO 459 s (BORROWED VA271 6 s gap), core sep 465 s, Vinci ignition 473 s from the VA272 kit; Vinci cutoff 1 T+1150 s chosen by scan (1000/1050 s cannot reach the transfer, cost >1e4; 1100 s cost 48.7; 1150 s 29.4; 1200 s 24.7 but leaves 0.8 t Vinci reserve and hits the tan0 bound) - NOT published. Payload fixed 3851 kg (kit). Fit target ASSUMED 245 x 820 km transfer at the point that coasts to apogee at T+3270 s (geodetic 341.2 km, FPA +1.780 deg). Result at cutoff 1: alt 341.11 km, FPA +1.783 deg, SMA error -0.101 km; osculating 238.1 x 826.5 km, i=98.624 deg, RAAN 44.33 deg. Cost 29.44. Kit altitude-line residuals (sim vs kit): Booster separation 67.8 vs 60 km; Fairing separation 161.2 vs 110 km; Main stage separation 347.8 vs 245 km (kit lines are schematic; sigma 15 km). Sim azimuth 352.9 deg TUNED to the 820 km SSO inclination 98.69 deg (scan 349.0 -> 102.69, 350.5 -> 101.18, 353.2 -> 98.36 deg); reached i=98.624 deg (-0.07). Second Vinci burn at the kit's T+3270 s, rated 180 kN, duration solved to raise perigee to 820 km: 10.9 s, after burn 820.0 x 840.3 km. Deploy at the kit's Metop-SGB1 separation T+3900 s: osculating 812.8 x 838.9 km, i=98.622 deg, RAAN 44.36 deg (kit ~820 km SSO, i 99 deg). Vinci 3rd (deorbit) burn T+7140 s not modelled. Hazard check (sim track closest approach): NAVAREA IV 2010/26 area A centroid 221 km; area B centroid 283 km; area C centroid 506 km. ILLUSTRATIVE."
+      },
+      "reference_ids": [
+        "arianespace-va272-kit",
+        "arianespace-va272-kit-fr",
+        "arianespace-va272-release",
+        "arianespace-va272-newsroom",
+        "ll2-metop-sgb1",
+        "navarea-iv-2010-26",
+        "hydropac-3682-26",
+        "notam-sooo-g0417",
+        "notam-ttzp-a2010",
+        "notam-ymmm-e4647",
+        "sn-metop-sgb1",
+        "rll-1214",
+        "ll2-up-1214",
+        "wp-p120c",
+        "avio-vega-c",
+        "arianespace-va264-kit",
+        "wp-ariane6",
+        "wp-vinci",
+        "beyondgravity-ariane6-fairing",
+        "cnes-ariane6",
+        "eoportal-ariane6",
+        "esa-ariane6-made-of",
+        "ll2",
+        "kml"
+      ],
+      "assumptions": [
+        "T0 = Arianespace VA272 liftoff 'at exactly' 2026-12-18T00:36:00Z (Thu 17 Dec 4:36 p.m. PST), instantaneous; LL2, RocketLaunch.Live and NextSpaceflight agree.",
+        "ORBIT: SSO ~820 km (ariane.group VA272 kit; Arianespace's 25 Nov release says 'around 800 km'), inclination 99 deg (kit) -> sim targets 820 km and the J2 sun-synchronous inclination 98.69 deg (derived). EUMETSAT/ESA orbit elements not used.",
+        "TRANSFER ORBIT 245 x 820 km ASSUMED (perigee = kit's 245 km main-stage-separation line); Vinci cutoff 1 T+1150 s scan-chosen, NOT published; second-burn duration solved (10.9 s), NOT published.",
+        "P120C burn ASSUMED to end at separation 135 s (constant average thrust, not the kit's 3,700 kN peak); MECO 459 s BORROWED from VA271's 6 s MECO-to-separation gap; short fairing 1.8 t ASSUMED (bottom of Beyond Gravity's 1.8-2.6 t range); adapter mass not modelled; pad elevation 0 m; Cd 0.4.",
+        "AZIMUTH: surrogate 358.08 deg from NAVAREA IV 2010/26 area C (main-stage fall); sim 352.9 deg TUNED to the SSO inclination. The booster areas (22.5/16.8 deg) show a dog-leg neither model flies.",
+        "RAAN is a consequence of T0 and the assumed orbit: 44.36 deg at separation (instantaneous window, so no in-window drift).",
+        "Kit altitude lines (60/110/245 km) are from a not-to-scale graphic; the sim misses the 110/245 km lines by ~51/~103 km with a single gravity-turn + linear-tangent law."
+      ],
+      "note": "PRE-FLIGHT, added on the 2026-12-14 board (~89 h before liftoff; built early per the daily-board brief). Ariane 62 VA272, 11th Ariane 6 flight. ILLUSTRATIVE. Not a liftoff."
     }
   ],
   "globe": {
