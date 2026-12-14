@@ -1,0 +1,194 @@
+{
+ "id": "ariane62",
+ "name": "Ariane 62 (2x P120C, Vulcain 2.1, Vinci, short fairing) — TIMELINE mode",
+ "stages": [
+  {
+   "name": "P120C",
+   "count": 2,
+   "parallel": true,
+   "propellant_kg": {
+    "value": 141400,
+    "src": "https://en.wikipedia.org/wiki/P120C infobox propellant mass 141,400 kg (citing Avio, https://www.avio.com/vega-c); P120C text 'nearly 142 tonnes'"
+   },
+   "dry_kg": {
+    "value": 11200,
+    "src": "https://en.wikipedia.org/wiki/P120C infobox empty mass 11,200 kg (citing Avio, https://www.avio.com/vega-c). Wikipedia gross 153,000 kg (ESA 22 Apr 2025) is 400 kg above 141,400+11,200; the Avio pair is used."
+   },
+   "thrust_vac_N": {
+    "value": 2876036,
+    "derived": "Average thrust that consumes the published load in the assumed burn: 141400 kg * 280 s * 9.80665 m/s^2 / 135 s = 2,876,036 N. The launch kit's '3,700 kN (for each)' and Wikipedia's 4,780 kN are peak/rated figures; at Isp 280 s either would burn 141.4 t in well under 135 s."
+   },
+   "thrust_sl_N": {
+    "value": 2876036,
+    "assumption": "P120C sea-level thrust not published separately; constant-thrust model uses the same average for SL and vacuum (nozzle back-pressure loss not modelled), as for P160C in ariane64_block2.json."
+   },
+   "isp_vac_s": {
+    "value": 280,
+    "src": "https://en.wikipedia.org/wiki/P120C infobox specific impulse 280 s (citing Avio)"
+   },
+   "diameter_m": {
+    "value": 3.4,
+    "src": "https://www.ariane.group/app/uploads/2026/12/launch-kit-va272-en_final.pdf (booster diameter 3.4 m); https://en.wikipedia.org/wiki/P120C"
+   },
+   "ignition_s": {
+    "value": 0,
+    "src": "https://www.ariane.group/app/uploads/2026/12/launch-kit-va272-en_final.pdf flight sequence: liftoff H0; boosters burn from T0"
+   },
+   "cutoff_s": {
+    "value": 135,
+    "assumption": "P120C burn time on Ariane 62 not published in the sources used. ASSUMED to end at the VA272 booster separation H0+2 min 15 s (135 s, https://www.ariane.group/app/uploads/2026/12/launch-kit-va272-en_final.pdf); tail-off not modelled. The 2018 full-duration qualification firing lasted 140 s (https://en.wikipedia.org/wiki/P120C)."
+   },
+   "note": "TIMELINE: constant average thrust. Two boosters in parallel with the LLPM from T0.",
+   "separation_s": {
+    "value": 135,
+    "src": "https://www.ariane.group/app/uploads/2026/12/launch-kit-va272-en_final.pdf flight sequence: separation of the boosters H0 +2 min 15 seconds"
+   }
+  },
+  {
+   "name": "LLPM (Vulcain 2.1)",
+   "propellant_kg": {
+    "value": 150000,
+    "src": "https://cnes.fr/projets/ariane-6/modeles (LLPM '150 tonnes' of LOX/LH2). Wikipedia's infobox says 140,000 kg and eoPortal 140,000 kg; those do not close with 1,370 kN at 432 s over the 465 s VA271 MECO (that product is 150,373 kg). CNES 150 t is the figure used."
+   },
+   "dry_kg": {
+    "value": 23000,
+    "src": "https://www.esa.int/fr/articles/about-us/directorates/space-transportation/ariane/ariane-6-what-s-it-made-of (main stage 'weighing 23000kg without propellants')"
+   },
+   "thrust_vac_N": {
+    "value": 1370000,
+    "src": "https://en.wikipedia.org/wiki/Ariane_6 (Vulcain 2.1 maximum thrust 1,370 kN). eoPortal quotes 1,371 kN vacuum."
+   },
+   "thrust_sl_N": {
+    "value": 1323898,
+    "derived": "CNES 'poussée au décollage de 135 tonnes' for Vulcain 2.1: 135 * 9.80665e3 = 1,323,898 N. https://cnes.fr/projets/ariane-6/modeles"
+   },
+   "isp_vac_s": {
+    "value": 432,
+    "src": "https://www.eoportal.org/other-space-activities/ariane6 (Vulcain 2.1 vacuum specific impulse 432 s)"
+   },
+   "diameter_m": {
+    "value": 5.4,
+    "src": "https://en.wikipedia.org/wiki/Ariane_6"
+   },
+   "ignition_s": {
+    "value": 0,
+    "src": "https://www.ariane.group/app/uploads/2026/12/launch-kit-va272-en_final.pdf: Vulcain 2.1 ignition H0-7 s; core burns from liftoff (pre-liftoff 7 s not modelled)"
+   },
+   "cutoff_s": {
+    "value": 459,
+    "assumption": "VA272 MECO not published; kit gives main stage separation H0+7 min 45 s (465 s, https://www.ariane.group/app/uploads/2026/12/launch-kit-va272-en_final.pdf). MECO ASSUMED 6 s before separation, BORROWED from the ESA VA271 timeline (MECO T+7:45, core sep T+7:51) used in ariane64_block2.json."
+   },
+   "separation_s": {
+    "value": 465,
+    "src": "https://www.ariane.group/app/uploads/2026/12/launch-kit-va272-en_final.pdf flight sequence: main stage separation H0 +7 min 45 seconds"
+   }
+  },
+  {
+   "name": "ULPM (Vinci)",
+   "propellant_kg": {
+    "value": 30000,
+    "src": "https://www.esa.int/fr/articles/about-us/directorates/space-transportation/ariane/ariane-6-what-s-it-made-of (upper stage 'fuelled by 30 tonnes'). Wikipedia infobox says 32,000 kg; eoPortal 31,000 kg. 30 t covers the VA271 burns (about 24.5 t at 180 kN / 457.2 s) with residual for the APU and deorbit."
+   },
+   "dry_kg": {
+    "value": 6000,
+    "src": "https://en.wikipedia.org/wiki/Ariane_6 ULPM empty mass 6,000 kg"
+   },
+   "thrust_vac_N": {
+    "value": 180000,
+    "src": "https://en.wikipedia.org/wiki/Vinci_(rocket_engine) vacuum thrust 180 kN"
+   },
+   "thrust_sl_N": {
+    "value": 180000,
+    "assumption": "Vinci ignites after core separation, above the atmosphere. Sea-level thrust is not used; set equal to vacuum so Ae is 0."
+   },
+   "isp_vac_s": {
+    "value": 457.2,
+    "src": "https://en.wikipedia.org/wiki/Vinci_(rocket_engine) vacuum specific impulse 457.2 s"
+   },
+   "diameter_m": {
+    "value": 5.4,
+    "src": "https://en.wikipedia.org/wiki/Ariane_6"
+   },
+   "ignition_s": {
+    "value": 473,
+    "src": "https://www.ariane.group/app/uploads/2026/12/launch-kit-va272-en_final.pdf flight sequence: Vinci-powered upper stage 1st ignition H0 +7 min 53 seconds"
+   },
+   "cutoff_s": {
+    "value": null,
+    "assumption": "VA272 Vinci cutoff 1 is not published; set per launch by final_cutoff_s."
+   }
+  }
+ ],
+ "fairing": {
+  "mass_kg": {
+   "value": 1800,
+   "assumption": "Short (14 m, 5.4 m dia, per the VA272 kit) fairing mass not published. Beyond Gravity gives Ariane 6 fairings as 1.8 to 2.6 t (https://www.beyondgravity.com/en/news/shaping-next-generation-european-launch-vehicles-contract-won-ariane-6); ariane64_block2.json assumed the 20 m shell is the 2.6 t top of the range, so the 14 m short shell is ASSUMED to be the 1.8 t bottom of the range."
+  },
+  "jettison_time_s": {
+   "value": 208,
+   "src": "https://www.ariane.group/app/uploads/2026/12/launch-kit-va272-en_final.pdf flight sequence: fairing separation H0 +3 min 28 seconds"
+  }
+ },
+ "guidance": {
+  "kick_duration_s": {
+   "value": 10,
+   "assumption": "pitch-kick duration not published"
+  },
+  "linear_tangent_from_stage": 2
+ },
+ "header_notes": [
+  "Ariane 62 (two P120C boosters, short fairing), created 2026-12-14 for VA272 / Metop-SGB1 from ariane64_block2.json. LLPM (Vulcain 2.1) and ULPM (Vinci) stage numbers are unchanged from that file (CNES/ESA/Wikipedia/eoPortal, each cited there).",
+  "P120C: propellant 141,400 kg, empty 11,200 kg, Isp 280 s (Wikipedia P120C citing Avio). Constant thrust is the average that consumes the load in the ASSUMED 135 s burn (= VA272 booster separation), not the kit's 3,700 kN or Wikipedia's 4,780 kN peak.",
+  "Kit cross-check: liftoff weight 500 t, liftoff thrust 8,000 kN (VA272 launch kit). Wikipedia gives ~530 t for Ariane 62. Modelled GLOW is reported by the sim mass budget.",
+  "TIMELINE mode: ignition, cutoff, separation and fairing times are hard events from the VA272 launch kit; MECO (459 s) is BORROWED (VA271 6 s MECO-to-sep gap); Vinci cutoff 1 is per launch. mdot = F_vac/(Isp_vac*g0). Full thrust; throttle unpublished."
+ ],
+ "timeline": true,
+ "fixed_params": {
+  "cd": {
+   "value": 0.4,
+   "assumption": "drag coefficient not published; same generic slender-launcher Cd used for Falcon 9 in this repo. Not fitted."
+  }
+ },
+ "fit": {
+  "vertical_rise_s": {
+   "x0": 13.95,
+   "bounds": [
+    4,
+    25
+   ],
+   "basis": "ASSUMPTION bound (pitch-over time unpublished)"
+  },
+  "kick_deg": {
+   "x0": 3.11,
+   "bounds": [
+    0.2,
+    12
+   ],
+   "basis": "ASSUMPTION bound"
+  },
+  "tan0": {
+   "x0": 3.03,
+   "bounds": [
+    -2,
+    5
+   ],
+   "basis": "guidance law"
+  },
+  "tan_rate": {
+   "x0": 0.0046,
+   "bounds": [
+    -0.02,
+    0.02
+   ],
+   "basis": "guidance law"
+  },
+  "note": "x0 set from the 2026-12-14 VA272 scan (bounded least squares at Vinci cutoff 1 = 1000-1250 s, azimuth 349-353.2 deg); the ariane64_block2 x0 crashes this lighter Ariane 62 stack."
+ },
+ "sources": [
+  "https://www.ariane.group/app/uploads/2026/12/launch-kit-va272-en_final.pdf",
+  "https://www.ariane.group/app/uploads/2026/12/launch-kit-va272-fr_final.pdf",
+  "https://en.wikipedia.org/wiki/P120C",
+  "https://www.avio.com/vega-c",
+  "https://en.wikipedia.org/wiki/Ariane_6"
+ ]
+}

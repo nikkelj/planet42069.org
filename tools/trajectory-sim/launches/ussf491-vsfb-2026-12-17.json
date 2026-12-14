@@ -1,0 +1,218 @@
+{
+ "slug": "ussf491-vsfb-2026-12-17",
+ "title": "Falcon 9 USSF-491 (SLC-4E)",
+ "vehicle": "falcon9",
+ "t0_utc": "2026-12-17T02:21:00Z",
+ "pad": {
+  "lat": 34.632,
+  "lon": -120.611,
+  "alt_m": 0,
+  "src": "https://ll.thespacedevs.com/2.3.0/launches/b0d27def-0a88-44c3-a947-1fd5b8503e2c/ (SLC-4E, Vandenberg SFB)"
+ },
+ "azimuth_deg": {
+  "value": 153.89,
+  "derived": "Great-circle bearing from the LL2 SLC-4E pad (34.63211N 120.61066W) to the midpoint of the downrange (south) edge of USCG LNM 60117 Hazard Area A ('Hazardous operations will be conducted for Space X, R-8 Launch Operations'). Downrange edge vertices 32.08333333N 119.13333333W and 32.08333333N 119.15W; midpoint 32.0833N 119.1417W; bearing 153.89 deg, 314.5 km. LNM 60117 Hazard Area B centroid (30.306N 118.217W, 531 km) bears 154.32 deg and Area C centroid (29.156N 117.724W, 667 km) 155.11 deg (booster / OCISLY zone; NOTAM MMFR B5591/26 stage-1 re-entry area overlaps). Non-rotating inclination from 153.89 deg is 68.77 deg. Orbit is classified; no published inclination.",
+  "src": "https://space-notices.com/notice/lnm-60117"
+ },
+ "payload_kg": {
+  "fit": true,
+  "value": null,
+  "note": "FITTED inside the Falcon 9 config bounds (13.0-21.6 t, a Starlink V2 Mini band) so the BORROWED SECO-1 time reaches the BORROWED parking altitude. USSF-491 mass and payload are classified/unpublished. NOT an estimate of the payload."
+ },
+ "target": {
+  "insertion_alt_km": {
+   "value": 177.3,
+   "assumption": "USSF-491 orbit is classified/unpublished. 177.3 km perigee BORROWED from the Starlink Group 15 parking orbit used for USSF-317/USSF-380/USSF-321 (same SpaceX timeline through SES-1: MECO 2:26, sep 2:29, SES-1 2:36). Not a USSF-491 element."
+  },
+  "apoapsis_alt_km": {
+   "value": 266.2,
+   "assumption": "Same borrowed Group 15 parking apogee (266.2 km) used for USSF-317/USSF-380/USSF-321. Not a USSF-491 element."
+  },
+  "cutoff": "energy",
+  "sma_sigma_km": 2,
+  "altitude_reference": "equatorial-radius (r - 6378.137 km) for SMA; insertion altitude residual uses geodetic altitude"
+ },
+ "header_notes": [
+  "ILLUSTRATIVE. PRE-FLIGHT. USSF-491 ('R-8'), Falcon 9, SLC-4E. T0 = window open 2026-12-17T02:21:00Z (Wed 16 Dec 6:21 p.m. PST). SpaceX ussf491 (content API read 2026-12-14 ~15:50Z): 'targeting Wednesday, December 16 ... The four-hour launch window opens at 6:21 p.m. PT. If needed, there is a backup opportunity on Thursday, December 17 at 6:07 p.m. PT.' LL2 05ffd064 Go (02:21-06:21Z); RocketLaunch.Live 02:21Z. FAA advisory SPACEX R-8 primary 12/17 0221Z-0704Z (changed 10 Dec 22:26Z from 12/16 0235Z). CONFLICT not used: NextSpaceflight 2026-12-16T02:35Z. Booster 19th flight; OCISLY droneship landing. Not a liftoff.",
+  "Published timeline (SpaceX ussf491): Max-Q 1:07, MECO 2:26, stage sep 2:29, SES-1 2:36, fairing 2:57, entry burn 6:04-6:27, landing burn 7:59, landing 8:22. SECO, orbit and deploy not published. Payload classified.",
+  "INFERRED/ASSUMED: SECO-1 at T+519 s and a 177.3 x 266.2 km parking orbit borrowed from the Group 15 / USSF-380 / USSF-321 config. File ends 2 revs after cutoff (deploy unpublished). Booster entry/landing and stage-2 disposal (NOTAM NTTT A1594/26 / A1604/26 and SCIZ R0246/26 / R0252/26 space-debris areas ~28-30S 120-122W from ~T+1:47) not modelled."
+ ],
+ "final_cutoff_s": {
+  "value": 519,
+  "assumption": "USSF-491 SECO-1 is unpublished (SpaceX ussf491 timeline ends at booster landing 8:22). T+8:39 BORROWED from the sl-15-16 / USSF-380 / USSF-321 config, whose MECO 2:26 / SES-1 2:36 match this flight's published times."
+ },
+ "knots": [
+  {
+   "event": "MECO (F9 family telemetry, Iridium NEXT-7)",
+   "t_s": 146,
+   "alt_km": 63.98,
+   "range_km": 58.6,
+   "alt_sigma_km": 3,
+   "range_sigma_km": 10,
+   "src": "https://github.com/shahar603/Telemetry-Data/tree/master/Iridium%20NEXT%207 (SpaceX webcast telemetry; FAMILY stand-in, not this flight). This flight's published MECO is also T+146 s."
+  },
+  {
+   "event": "SES-1 (F9 family telemetry)",
+   "t_s": 156,
+   "alt_km": 73.78,
+   "range_km": 74.8,
+   "alt_sigma_km": 3,
+   "range_sigma_km": 10,
+   "src": "same. This flight's published SES-1 is also T+156 s."
+  },
+  {
+   "event": "Fairing sep (F9 family telemetry)",
+   "t_s": 176,
+   "alt_km": 91.15,
+   "range_km": 108.7,
+   "alt_sigma_km": 3,
+   "range_sigma_km": 10,
+   "src": "same. This flight's published fairing separation is T+177 s, one second later; the family sample stays at T+176 s."
+  }
+ ],
+ "post_cutoff": {
+  "drag": {
+   "cd": {
+    "value": 0.4,
+    "assumption": "same Cd as the ascent fit (fixed 0.4)"
+   },
+   "area_m2": {
+    "value": 10.75,
+    "derived": "pi*(3.7 m/2)^2, Falcon 9 diameter (vehicle config)"
+   }
+  },
+  "deploy": {
+   "t_s": null,
+   "note": "SpaceX publishes no SECO, restart or deploy time for USSF-491 (classified). Propagated 2 revs on the inferred insertion orbit. The insertion orbit is borrowed, not a USSF-491 element."
+  }
+ },
+ "fairing_jettison_s": {
+  "value": 177,
+  "src": "https://www.spacex.com/launches/ussf491 fairing separation T+00:02:57"
+ },
+ "stage_event_overrides": {
+  "0": {
+   "cutoff_s": {
+    "value": 146,
+    "src": "https://www.spacex.com/launches/ussf491 MECO T+00:02:26"
+   },
+   "separation_s": {
+    "value": 149,
+    "src": "https://www.spacex.com/launches/ussf491 stage separation T+00:02:29"
+   }
+  },
+  "1": {
+   "ignition_s": {
+    "value": 156,
+    "src": "https://www.spacex.com/launches/ussf491 SES-1 T+00:02:36"
+   }
+  }
+ },
+ "t0_note": "PRE-FLIGHT. T0 = SpaceX ussf491 four-hour window open 2026-12-17T02:21:00Z (Wed 16 Dec 6:21 p.m. PST), backup Thu 17 Dec 6:07 p.m. PST (2026-12-18T02:07:00Z). LL2 05ffd064 Go, window 02:21-06:21Z; RocketLaunch.Live 02:21Z. CONFLICT recorded, not used: NextSpaceflight 2026-12-16T02:35Z (matches the superseded first FAA/USCG primary day). Not a liftoff.",
+ "fitted": {
+  "status": "FITTED",
+  "method": "scipy least_squares (TRF, bounded) vs published knots + target orbit",
+  "params": {
+   "vertical_rise_s": {
+    "value": 10.171201,
+    "bounds": [
+     4,
+     30
+    ],
+    "basis": "ASSUMPTION bound (F9 pitch-over time unpublished)"
+   },
+   "kick_deg": {
+    "value": 3.836294,
+    "bounds": [
+     0.2,
+     10
+    ],
+    "basis": "ASSUMPTION bound"
+   },
+   "payload_kg": {
+    "value": 16860.792859,
+    "bounds": [
+     13000,
+     21600
+    ],
+    "basis": "27 V2 Mini Optimized: ~575 kg each community-reported (spacex.com.pl) = 15.5 t; MaxQ lists 800 kg each = 21.6 t (upper bound). Mass not published by SpaceX"
+   },
+   "tan0": {
+    "value": 0.55166,
+    "bounds": [
+     -2,
+     5
+    ],
+    "basis": "guidance law"
+   },
+   "tan_rate": {
+    "value": 0.00136,
+    "bounds": [
+     -0.05,
+     0.05
+    ],
+    "basis": "guidance law"
+   }
+  },
+  "fixed": {
+   "cd": 0.4
+  },
+  "knot_residuals": [
+   {
+    "event": "MECO (F9 family telemetry, Iridium NEXT-7)",
+    "t_pub": 146,
+    "t_sim": 146.0,
+    "alt_pub": 63.98,
+    "alt_sim": 66.4,
+    "rng_pub": 58.6,
+    "rng_sim": 85.8
+   },
+   {
+    "event": "SES-1 (F9 family telemetry)",
+    "t_pub": 156,
+    "t_sim": 156.0,
+    "alt_pub": 73.78,
+    "alt_sim": 76.39,
+    "rng_pub": 74.8,
+    "rng_sim": 107.7
+   },
+   {
+    "event": "Fairing sep (F9 family telemetry)",
+    "t_pub": 176,
+    "t_sim": 177.0,
+    "alt_pub": 91.15,
+    "alt_sim": 95.34,
+    "rng_pub": 108.7,
+    "rng_sim": 154.9
+   }
+  ],
+  "final": {
+   "alt_km": 177.23313976929524,
+   "fpa_deg": 9.641753792030979e-05,
+   "sma_err_km": -0.08242088187299669,
+   "mass_kg": 24014.8
+  },
+  "cost": 21.46568059915881,
+  "mass_budget": {
+   "stages": [
+    {
+     "name": "Stage 1 (9x Merlin 1D)",
+     "loaded_kg": 410900,
+     "burned_kg": 392572,
+     "residual_kg": 18328,
+     "dry_kg": 22200,
+     "flag": null
+    },
+    {
+     "name": "Stage 2 (1x Merlin Vacuum)",
+     "loaded_kg": 107500,
+     "burned_kg": 104346,
+     "residual_kg": 3154,
+     "dry_kg": 4000,
+     "flag": null
+    }
+   ],
+   "glow_kg": 563361
+  }
+ }
+}
