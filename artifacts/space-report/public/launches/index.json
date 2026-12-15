@@ -2045,6 +2045,21 @@
       "id": "arianespace-va264-kit",
       "title": "Arianespace VA264 (Metop-SGA1) launch kit, Aug 2025: total payload ~4.1 t; SSO ~800 km, i 99 deg; ESR sep 2:15, fairing 3:32 (not used for times; cross-check only)",
       "url": "https://www.arianespace.com/app/uploads/sites/4/2025/08/LAUNCH-KIT-VA264-EN-FINAL_updated-07-08-2025.pdf"
+    },
+    {
+      "id": "hydropac-3706",
+      "title": "NGA HYDROPAC 3706/26: Solomon Sea, hazardous operations, space debris, 16 Dec 0200-0800Z (cancels HYDROPAC 3687/26)",
+      "url": "https://space-notices.com/notice/nav-warning-HYDROPAC%203706%2F26"
+    },
+    {
+      "id": "nsf-1215",
+      "title": "NextSpaceflight launches list (checked 2026-12-15 ~16:00Z): Kinetica 1 Unknown Payload, Haiyang Oriental Spaceport, 16 Dec 03:15Z",
+      "url": "https://nextspaceflight.com/launches/"
+    },
+    {
+      "id": "x-cnspaceflight-kinetica1-y16",
+      "title": "@CNSpaceflight 15 Dec 2026: Kinetica-1 Y16 second sea launch tomorrow, Yellow Sea off Rizhao",
+      "url": "https://x.com/CNSpaceflight/status/2132722471438889111"
     }
   ],
   "launches": [
@@ -4650,17 +4665,17 @@
       "slug": "kinetica1-yellowsea-2026-12-15",
       "name": "Unknown Payload (Kinetica-1, Yellow Sea sea launch)",
       "vehicle": "Kinetica-1 (Lijian-1)",
-      "t0_utc": "2026-12-15T03:15:00Z",
+      "t0_utc": "2026-12-16T03:15:00Z",
       "t0_kind": "net",
-      "window_open_utc": "2026-12-15T03:11:00Z",
-      "window_close_utc": "2026-12-15T04:26:00Z",
+      "window_open_utc": "2026-12-16T03:11:00Z",
+      "window_close_utc": "2026-12-16T04:26:00Z",
       "status": "Go",
       "phase": "upcoming",
       "files": {
-        "csv": "/launches/kinetica1-yellowsea-2026-12-15/kinetica1-yellowsea-2026-12-15_2026-12-15_trajectory.csv",
-        "kml": "/launches/kinetica1-yellowsea-2026-12-15/kinetica1-yellowsea-2026-12-15_2026-12-15_trajectory.kml",
-        "csv_sim": "/launches/kinetica1-yellowsea-2026-12-15/kinetica1-yellowsea-2026-12-15_2026-12-15_trajectory_sim.csv",
-        "kml_sim": "/launches/kinetica1-yellowsea-2026-12-15/kinetica1-yellowsea-2026-12-15_2026-12-15_trajectory_sim.kml",
+        "csv": "/launches/kinetica1-yellowsea-2026-12-15/kinetica1-yellowsea-2026-12-15_2026-12-16_trajectory.csv",
+        "kml": "/launches/kinetica1-yellowsea-2026-12-15/kinetica1-yellowsea-2026-12-15_2026-12-16_trajectory.kml",
+        "csv_sim": "/launches/kinetica1-yellowsea-2026-12-15/kinetica1-yellowsea-2026-12-15_2026-12-16_trajectory_sim.csv",
+        "kml_sim": "/launches/kinetica1-yellowsea-2026-12-15/kinetica1-yellowsea-2026-12-15_2026-12-16_trajectory_sim.kml",
         "track_lite": "/launches/kinetica1-yellowsea-2026-12-15/track_lite.json"
       },
       "illustrative": true,
@@ -4676,7 +4691,10 @@
         "https://sat.huijiwiki.com/wiki/力箭一号",
         "https://zh.wikipedia.org/wiki/力箭一号运载火箭",
         "https://en.wikipedia.org/wiki/Kinetica_1",
-        "https://space-notices.com/notice/notam-ZSHA-A6505%2F26"
+        "https://space-notices.com/notice/notam-ZSHA-A6505%2F26",
+        "https://space-notices.com/notice/nav-warning-HYDROPAC%203706%2F26",
+        "https://nextspaceflight.com/launches/",
+        "https://x.com/CNSpaceflight/status/2132722471438889111"
       ],
       "method": {
         "csv": "event-surrogate parametric (2026-11-28 Kinetica-1 sea-launch method): CAS Space TYPICAL Kinetica-1 sequence times via huijiwiki (S1/S2 sep 84.810, S2/S3 sep 180.430, fairing 205.430, S3 ign 225.430, S3/S4 sep 304.865, S4 ign 605.335 s; S4 burnout 677.89 s DERIVED from 1.99 t load, 78 kN and ASSUMED 290 s Isp); altitudes unpublished, so knot altitudes ASSUMED from this board's sim; 500 km final altitude ASSUMED; constant ground azimuth 136.68 deg = mean bearing to the 15 Dec hazard-area centroids ZSHA A6472/26 (135.74 deg, 113 km) and AYPM A1901/26 (137.61 deg, 5924 km); rhumb line, so the far end bends ~4 deg left of the great circle; UNTUNED; ILLUSTRATIVE",
@@ -4698,7 +4716,10 @@
         "kml",
         "notam-zsha-a6505",
         "rll-1214",
-        "ll2-up-1214"
+        "ll2-up-1214",
+        "hydropac-3706",
+        "nsf-1215",
+        "x-cnspaceflight-kinetica1-y16"
       ],
       "assumptions": [
         "VEHICLE: Kinetica-1 per LL2 987c220c and space-notices; LL2 itself first called the vehicle 'highly uncertain' (9 Dec) and RocketLaunch.Live lists 'Unconfirmed Vehicle' (CAS Space). If it is another CAS Space vehicle (e.g. Kinetica-2), both files are wrong in profile, not just detail.",
@@ -4706,9 +4727,9 @@
         "TARGET ORBIT ASSUMED: 500 km circular (CAS Space 1.5 t to 500 km SSO reference). LL2 orbit 'Unknown'. Payload unannounced; fitted 1977 kg is NOT an estimate.",
         "VEHICLE MODEL: unchanged from kinetica1-sea-2026-12-01 (S2-S4 Isp 290 s ASSUMED; dry masses from published motor mass ratios ASSUMED whole-stage; fairing 1 t ASSUMED; modelled GLOW 131.1 t vs published 134.9 t).",
         "TIMES: CAS Space's TYPICAL Kinetica-1 sequence (huijiwiki), not this flight's; deploy at the typical main-payload separation T+743.565 s. Sea-platform pad position is LL2's nominal 35.15N 120.7667E.",
-        "T0: LL2 NET 2026-12-15T03:15:00Z (Mon 14 Dec 7:15 p.m. PST); no CAS Space/Xinhua announcement found 2026-12-12."
+        "T0: LL2 NET 2026-12-16T03:15:00Z (Tue 15 Dec 7:15 p.m. PST), backed by NOTAM ZSHA A6505/26 and HYDROPAC 3706/26; no CAS Space/Xinhua time announcement found 2026-12-15."
       ],
-      "note": "RECHECKED 2026-12-14 board: T0 unchanged at 2026-12-15T03:15Z (RocketLaunch.Live 15 Dec 03:15Z; NextSpaceflight 03:15Z as reported to the board). CONFLICT: LL2 987c220c now NET 2026-12-16T03:15Z, window 03:11-04:26Z ('Delayed to December 16 per new NOTAMs', 14 Dec 02:51Z). Newer notice found: NOTAM ZSHA A6505/26 (same Jiangsu polygon as A6472/26) for 16 Dec 0312-0428Z; RJJJ P6145/26 (17-22 Dec 0200-0600Z) and AYPM A1837/26 (17-22 Dec) are later-dated. But the 15 Dec notices (ZSHA A6472/26, AYPM A1901/26, HYDROPAC 3668/26) show no cancellation on space-notices, so A6505 reads as a backup day; not retimed. Re-check before the 15 Dec window. | PRE-FLIGHT, added on the 2026-12-12 board (~67 h before NET). Kinetica-1 (TBC) sea launch from the Yellow Sea, LL2 987c220c, Go, NET 15 Dec 03:15Z (Mon 14 Dec 7:15 p.m. PST), window 03:11-04:26Z. Hazard areas: ZSHA A6472/26 off Jiangsu (03:12-04:28Z) and AYPM A1901/26 + HYDROPAC 3668/26 in the Solomon Sea; corridor ~137 deg (south-east, not SSO). Payload and orbit unannounced. ILLUSTRATIVE. Not a liftoff."
+      "note": "RETIMED 2026-12-15 board: T0 2026-12-15T03:15:00Z -> 2026-12-16T03:15:00Z (+86400 s; Tue 15 Dec 7:15 p.m. PST). The 15 Dec window passed with no launch. Sources now agree on 16 Dec 03:15Z: LL2 987c220c NET (from 14 Dec), NextSpaceflight 'Tomorrow, 03:15' (checked 15 Dec ~16:00Z), NOTAM ZSHA A6505/26 (16 Dec 0312-0428Z, Jiangsu polygon) and new NGA HYDROPAC 3706/26 (Solomon Sea space debris 16 Dec 0200-0800Z; cancels HYDROPAC 3687/26). CONFLICT (not resolved): LL2/NextSpaceflight say Haiyang Oriental Spaceport sea launch; @CNSpaceflight (15 Dec 06:20Z) says off Rizhao. Pad position kept at LL2 nominal. Vehicle (Kinetica-1 Y16 per @CNSpaceflight) consistent with model. utc_iso and KML when tags shifted; ECEF geometry unchanged; sim not re-run. ILLUSTRATIVE. | RECHECKED 2026-12-14 board: T0 unchanged at 2026-12-15T03:15Z (RocketLaunch.Live 15 Dec 03:15Z; NextSpaceflight 03:15Z as reported to the board). CONFLICT: LL2 987c220c now NET 2026-12-16T03:15Z, window 03:11-04:26Z ('Delayed to December 16 per new NOTAMs', 14 Dec 02:51Z). Newer notice found: NOTAM ZSHA A6505/26 (same Jiangsu polygon as A6472/26) for 16 Dec 0312-0428Z; RJJJ P6145/26 (17-22 Dec 0200-0600Z) and AYPM A1837/26 (17-22 Dec) are later-dated. But the 15 Dec notices (ZSHA A6472/26, AYPM A1901/26, HYDROPAC 3668/26) show no cancellation on space-notices, so A6505 reads as a backup day; not retimed. Re-check before the 15 Dec window. | PRE-FLIGHT, added on the 2026-12-12 board (~67 h before NET). Kinetica-1 (TBC) sea launch from the Yellow Sea, LL2 987c220c, Go, NET 15 Dec 03:15Z (Mon 14 Dec 7:15 p.m. PST), window 03:11-04:26Z. Hazard areas: ZSHA A6472/26 off Jiangsu (03:12-04:28Z) and AYPM A1901/26 + HYDROPAC 3668/26 in the Solomon Sea; corridor ~137 deg (south-east, not SSO). Payload and orbit unannounced. ILLUSTRATIVE. Not a liftoff."
     },
     {
       "slug": "ussf491-vsfb-2026-12-17",
