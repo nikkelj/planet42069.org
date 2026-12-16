@@ -1,0 +1,245 @@
+{
+ "slug": "amazon-leo-lf04-2026-12-19",
+ "title": "Falcon 9 Amazon Leo LF-04 (SLC-40)",
+ "vehicle": "falcon9",
+ "t0_utc": "2026-12-19T08:53:00Z",
+ "pad": {
+  "lat": 28.56194122,
+  "lon": -80.57735736,
+  "alt_m": 0,
+  "src": "https://ll.thespacedevs.com/2.3.0/launches/9b9db235-8ffb-4569-b09b-0e852ad231a0/ (Space Launch Complex 40, Cape Canaveral SFS). LL2 gives no elevation; 0 m is an ASSUMPTION."
+ },
+ "azimuth_deg": {
+  "value": 43.93,
+  "derived": "Great-circle bearing from the LL2 SLC-40 pad (28.56194N 80.57736W) to the midpoint (33.525N 74.700W) of the far (NE) edge of NAVAREA IV 2016/26 Area B ('HAZARDOUS OPERATIONS, ROCKET LAUNCHING', 190849Z-191216Z DEC; far-edge vertices 33-35.00N 074-47.00W and 33-28.00N 074-37.00W): 43.93 deg, 786 km; same far-edge convention as amazon-leo-lv01 and cygnus-ng25. Area B centroid (32.904N 75.613W, 677 km) bears 43.26 deg; Area A (near-shore box, ~25 km) not used. Non-rotating inclination from 43.93 deg is 52.46 deg vs the 51.9 deg Amazon Leo shell (geometric azimuth for 51.9 deg is 44.63 deg). Not retuned to 51.9 deg (NOTAM-first); residual reported.",
+  "src": "https://space-notices.com/notice/nav-warning-NAVAREA%20IV%202016%2F26"
+ },
+ "payload_kg": {
+  "fit": true,
+  "value": null,
+  "note": "FITTED inside the Falcon 9 config bounds (13.0-21.6 t, the Starlink V2 Mini band) so the published SECO-1 time reaches the ASSUMED 180 x 460 km transfer. 24 Amazon Leo satellites (LL2); stack mass unpublished. NOT an estimate of the payload."
+ },
+ "target": {
+  "insertion_alt_km": {
+   "value": 180,
+   "assumption": "LF-04 SECO-1 orbit unpublished. 180 km perigee is the same labelled stand-in as amazon-leo-lv01 (two-burn ascent: transfer, then a short circularization at SES-2). Not an LF-04 element."
+  },
+  "apoapsis_alt_km": {
+   "value": 460,
+   "src": "https://x.com/ulalaunch/status/2120895023067639859",
+   "assumption": "BORROWED: ULA's published Amazon Leo LV-01 insertion, 'near-circular low Earth orbit of approximately 285 miles (460 km) inclined at 51.9 degrees'. LF-04's own insertion altitude is unpublished. Consistency check: SES-2 at T+52:49 is ~44 min after SECO-1, close to half a period of a 180 x 460 km orbit (~45.4 min), i.e. near apoapsis, and a ~3 s MVac burn is about the circularization delta-v; both are consistent with, not proof of, this assumption."
+  },
+  "cutoff": "energy",
+  "sma_sigma_km": 2,
+  "altitude_reference": "equatorial-radius (r - 6378.137 km) for SMA; insertion altitude residual uses geodetic altitude"
+ },
+ "header_notes": [
+  "ILLUSTRATIVE. PRE-FLIGHT. Amazon Leo LF-04 (24 Amazon Leo satellites per LL2), Falcon 9, SLC-40. T0 = SpaceX lf-04 liftoff target 2026-12-19T08:53:00Z (3:53 a.m. ET Sat 19 Dec; Sat 12:53 a.m. PST), opportunities until 6:18 a.m. ET; backup Sun 20 Dec 3:32 a.m. ET. LL2 9b9db235 Go. FAA advisory SPACEX KF-4 primary 12/19 0849Z-1216Z. Booster 30th flight; ASOG droneship landing. Not a liftoff.",
+  "Published timeline (SpaceX lf-04, all times approximate): Max-Q 1:13, MECO 2:26, sep 2:30, SES-1 2:37, fairing 3:22 (duplicate entry 3:25), entry burn 6:02-6:30, landing burn 7:59, landing 8:24, SECO-1 8:30, SES-2 52:49, SECO-2 52:52, Leo satellite deployment sequence 58:27-1:06:07.",
+  "INFERRED/ASSUMED: 180 x 460 km SECO-1 transfer (180 km stand-in; 460 km borrowed from ULA's LV-01 Amazon Leo insertion); SES-2 modelled at the published T+3169 s with MVac thrust, duration solved to raise perigee to 460 km (compare with SpaceX's ~3 s). File ends at the published start of the deployment sequence T+3507 s. Booster entry/landing and stage-2 disposal (HYDROPAC 3694/26, Indian Ocean 41-53S 83-141E) not modelled."
+ ],
+ "final_cutoff_s": {
+  "value": 510,
+  "src": "https://www.spacex.com/launches/lf-04 SECO-1 T+00:08:30 (content.spacex.com/api/spacex-website/missions/lf-04)"
+ },
+ "knots": [
+  {
+   "event": "MECO (F9 family telemetry, Iridium NEXT-7)",
+   "t_s": 146,
+   "alt_km": 63.98,
+   "range_km": 58.6,
+   "alt_sigma_km": 3,
+   "range_sigma_km": 10,
+   "src": "https://github.com/shahar603/Telemetry-Data/tree/master/Iridium%20NEXT%207 (SpaceX webcast telemetry; FAMILY stand-in, not this flight). This flight's published MECO is also T+146 s."
+  },
+  {
+   "event": "SES-1 (F9 family telemetry)",
+   "t_s": 156,
+   "alt_km": 73.78,
+   "range_km": 74.8,
+   "alt_sigma_km": 3,
+   "range_sigma_km": 10,
+   "src": "same. This flight's published SES-1 is also T+156 s."
+  },
+  {
+   "event": "Fairing sep (F9 family telemetry)",
+   "t_s": 176,
+   "alt_km": 91.15,
+   "range_km": 108.7,
+   "alt_sigma_km": 3,
+   "range_sigma_km": 10,
+   "src": "same. This flight's published fairing separation is T+177 s, one second later; the family sample stays at T+176 s."
+  }
+ ],
+ "post_cutoff": {
+  "drag": {
+   "cd": {
+    "value": 0.4,
+    "assumption": "same Cd as the ascent fit (fixed 0.4)"
+   },
+   "area_m2": {
+    "value": 10.75,
+    "derived": "pi*(3.7 m/2)^2, Falcon 9 diameter (vehicle config)"
+   }
+  },
+  "deploy": {
+   "t_s": {
+    "value": 3507,
+    "src": "https://www.spacex.com/launches/lf-04 'Leo satellite deployment sequence begins' T+00:58:27"
+   },
+   "src": "https://www.spacex.com/launches/lf-04 'Leo satellite deployment sequence begins' T+00:58:27 (sequence ends T+01:06:07)",
+   "label": "Leo satellite deployment sequence begins"
+  },
+  "burns": [
+   {
+    "name": "SES-2 (MVac circularization)",
+    "t_ign_s": {
+     "value": 3169,
+     "src": "https://www.spacex.com/launches/lf-04 SES-2 T+00:52:49"
+    },
+    "isp_s": {
+     "value": 348,
+     "src": "https://en.wikipedia.org/wiki/Falcon_9#Specifications (348 s)"
+    },
+    "target_perigee_km": {
+     "value": 460,
+     "assumption": "BORROWED ULA LV-01 460 km near-circular Amazon Leo insertion. Burn duration fixed at SpaceX's published ~3 s; modelled thrust is SOLVED to reach 460 km perigee and is reported against the MVac 981 kN (Wikipedia) as a consistency residual."
+    },
+    "basis": "SpaceX lf-04 timeline SES-2 T+52:49 / SECO-2 T+52:52: ignition and 3 s duration published; thrust solved to the borrowed 460 km perigee (deploy_coast duration-fixed mode). A thrust-fixed/duration-solved attempt diverged (bisection upper bound 3000 s, non-monotonic), so it was not used.",
+    "duration_s": {
+     "value": 3,
+     "src": "https://www.spacex.com/launches/lf-04 SES-2 T+00:52:49 to SECO-2 T+00:52:52 (3 s; 'All Times Approximate')"
+    }
+   }
+  ]
+ },
+ "fairing_jettison_s": {
+  "value": 202,
+  "src": "https://www.spacex.com/launches/lf-04 fairing separation T+00:03:22 (the page also lists a duplicate 'Fairing separation' at T+00:03:25; 3:22 used)"
+ },
+ "stage_event_overrides": {
+  "0": {
+   "cutoff_s": {
+    "value": 146,
+    "src": "https://www.spacex.com/launches/lf-04 MECO T+00:02:26"
+   },
+   "separation_s": {
+    "value": 150,
+    "src": "https://www.spacex.com/launches/lf-04 stage separation T+00:02:30"
+   }
+  },
+  "1": {
+   "ignition_s": {
+    "value": 157,
+    "src": "https://www.spacex.com/launches/lf-04 SES-1 T+00:02:37"
+   }
+  }
+ },
+ "t0_note": "PRE-FLIGHT. T0 = SpaceX lf-04 liftoff target 3:53 a.m. ET Sat 19 Dec = 2026-12-19T08:53:00Z (Sat 19 Dec 12:53 a.m. PST), opportunities until 6:18 a.m. ET (11:18Z); backup Sun 20 Dec from 3:32 a.m. ET (2026-12-20T08:32:00Z). LL2 9b9db235 Go, NET 08:53Z, window 08:53-11:18Z. FAA advisory SPACEX KF-4 primary 12/19 0849Z-1216Z; NAVAREA IV 2016/26 190849Z-191216Z. Not a liftoff.",
+ "fitted": {
+  "status": "FITTED",
+  "method": "scipy least_squares (TRF, bounded) vs published knots + target orbit",
+  "params": {
+   "vertical_rise_s": {
+    "value": 9.532742,
+    "bounds": [
+     4,
+     30
+    ],
+    "basis": "ASSUMPTION bound (F9 pitch-over time unpublished)"
+   },
+   "kick_deg": {
+    "value": 4.556797,
+    "bounds": [
+     0.2,
+     10
+    ],
+    "basis": "ASSUMPTION bound"
+   },
+   "payload_kg": {
+    "value": 14398.469994,
+    "bounds": [
+     13000,
+     21600
+    ],
+    "basis": "27 V2 Mini Optimized: ~575 kg each community-reported (spacex.com.pl) = 15.5 t; MaxQ lists 800 kg each = 21.6 t (upper bound). Mass not published by SpaceX"
+   },
+   "tan0": {
+    "value": 0.356987,
+    "bounds": [
+     -2,
+     5
+    ],
+    "basis": "guidance law"
+   },
+   "tan_rate": {
+    "value": 0.000715,
+    "bounds": [
+     -0.05,
+     0.05
+    ],
+    "basis": "guidance law"
+   }
+  },
+  "fixed": {
+   "cd": 0.4
+  },
+  "knot_residuals": [
+   {
+    "event": "MECO (F9 family telemetry, Iridium NEXT-7)",
+    "t_pub": 146,
+    "t_sim": 146.0,
+    "alt_pub": 63.98,
+    "alt_sim": 70.01,
+    "rng_pub": 58.6,
+    "rng_sim": 83.9
+   },
+   {
+    "event": "SES-1 (F9 family telemetry)",
+    "t_pub": 156,
+    "t_sim": 157.0,
+    "alt_pub": 73.78,
+    "alt_sim": 82.08,
+    "rng_pub": 74.8,
+    "rng_sim": 107.5
+   },
+   {
+    "event": "Fairing sep (F9 family telemetry)",
+    "t_pub": 176,
+    "t_sim": 157.0,
+    "alt_pub": 91.15,
+    "alt_sim": 82.08,
+    "rng_pub": 108.7,
+    "rng_sim": 107.5
+   }
+  ],
+  "final": {
+   "alt_km": 180.00063320889603,
+   "fpa_deg": -0.0006686567043663361,
+   "sma_err_km": -0.028699796453118324,
+   "mass_kg": 24427.0
+  },
+  "cost": 18.97183702506842,
+  "mass_budget": {
+   "stages": [
+    {
+     "name": "Stage 1 (9x Merlin 1D)",
+     "loaded_kg": 410900,
+     "burned_kg": 392572,
+     "residual_kg": 18328,
+     "dry_kg": 22200,
+     "flag": null
+    },
+    {
+     "name": "Stage 2 (1x Merlin Vacuum)",
+     "loaded_kg": 107500,
+     "burned_kg": 101471,
+     "residual_kg": 6029,
+     "dry_kg": 4000,
+     "flag": null
+    }
+   ],
+   "glow_kg": 560898
+  }
+ }
+}
