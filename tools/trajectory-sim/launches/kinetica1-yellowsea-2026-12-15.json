@@ -2,7 +2,7 @@
  "slug": "kinetica1-yellowsea-2026-12-15",
  "title": "Kinetica-1 / Unknown Payload (Yellow Sea sea launch, Haiyang Oriental Spaceport launch location 6)",
  "vehicle": "kinetica1",
- "t0_utc": "2026-12-16T03:15:00Z",
+ "t0_utc": "2026-12-16T03:21:00Z",
  "pad": {
   "lat": 35.15,
   "lon": 120.766667,
@@ -56,7 +56,7 @@
    "Secondary payload separation at typical T+767.565 s is not separately placemarked."
   ]
  },
- "t0_note": "NET 2026-12-16T03:15Z (LL2 987c220c, NOTAM ZSHA A6505/26, HYDROPAC 3706/26). Retimed 2026-12-15 from 15 Dec 03:15Z.",
+ "t0_note": "FLOWN. T0 = actual liftoff 2026-12-16T03:21:00Z (Xinhua 11:21 BJT; LL2 Launch Successful). Retimed 2026-12-16 from 03:15Z NET.",
  "fitted": {
   "status": "FITTED",
   "method": "scipy least_squares (TRF, bounded) vs published knots + target orbit",
@@ -145,6 +145,7 @@
   }
  },
  "retime_log": [
+  "FLOWN 2026-12-16 (board): liftoff 2026-12-16T03:21:00Z (11:21 Beijing; Tue 15 Dec 7:21 p.m. PST), +360 s from the 03:15Z NET used before. Xinhua (Rizhao dateline, 16 Dec 12:02 BJT): Taiyuan Satellite Launch Center launched Kinetica-1 Y16 (力箭一号遥十六) from the sea area near Rizhao, Shandong; China Mobile-03 and Taijing-6 entered the planned orbit; complete success. CAS Space on X confirms. LL2 987c220c 'Launch Successful' 03:21:00Z, now '2 satellites ... ride-share to 530 km, 55 deg LEO'. LAUNCH POINT: the Haiyang-vs-Rizhao conflict is resolved toward Rizhao per Xinhua. The files keep LL2's nominal sea point 35.15N 120.767E ('Yellow Sea (launch location 6)', unchanged by LL2 after the launch), which lies offshore ~120 km ESE of Rizhao city and ~180 km S of Haiyang; ASSUMED close enough, not rebuilt. ORBIT: sim/surrogate keep the ASSUMED 500 km (sim i=53.21 deg from the NOTAM azimuth); LL2's post-launch 530 km / 55 deg is NOT modelled (difference noted, not re-run). UTC columns and KML <when> tags shifted +360 s; ECEF geometry unchanged; sim not re-run. ILLUSTRATIVE.",
   "RETIMED 2026-12-15 board: T0 2026-12-15T03:15:00Z -> 2026-12-16T03:15:00Z (+86400 s; Tue 15 Dec 7:15 p.m. PST). The 15 Dec window passed with no launch. Sources now agree on 16 Dec 03:15Z: LL2 987c220c NET (from 14 Dec), NextSpaceflight 'Tomorrow, 03:15' (checked 15 Dec ~16:00Z), NOTAM ZSHA A6505/26 (16 Dec 0312-0428Z, Jiangsu polygon) and new NGA HYDROPAC 3706/26 (Solomon Sea space debris 16 Dec 0200-0800Z; cancels HYDROPAC 3687/26). CONFLICT (not resolved): LL2/NextSpaceflight say Haiyang Oriental Spaceport sea launch; @CNSpaceflight (15 Dec 06:20Z) says off Rizhao. Pad position kept at LL2 nominal. Vehicle (Kinetica-1 Y16 per @CNSpaceflight) consistent with model. utc_iso and KML when tags shifted; ECEF geometry unchanged; sim not re-run. ILLUSTRATIVE."
  ]
 }

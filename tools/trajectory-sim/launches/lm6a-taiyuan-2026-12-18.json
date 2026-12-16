@@ -1,0 +1,52 @@
+{
+ "slug": "lm6a-taiyuan-2026-12-18",
+ "title": "Long March 6A / Unknown Payload (Taiyuan LC-9A)",
+ "vehicle": "lm6a",
+ "t0_utc": "2026-12-18T17:10:00Z",
+ "pad": {
+  "lat": 38.8583,
+  "lon": 111.5802,
+  "alt_m": 0,
+  "src": "https://ll.thespacedevs.com/2.3.0/launches/71b49ac5-941f-4804-9943-e9346877914a/ (Launch Complex 9A, 38.8583N 111.5802E). LL2 gives no elevation; alt_m 0 is an ASSUMPTION."
+ },
+ "azimuth_deg": {
+  "value": 255.12,
+  "derived": "Great-circle bearing from the LL2 LC-9A pad (38.8583N 111.5802E) to the centroid (37.9917N 107.7417E) of NOTAM ZLHW A6507/26 ('A TEMPORARY DANGER AREA ESTABLISHED', 18 Dec 1704-1725Z, SFC-UNL; vertices 38-02N 107-29E, 38-08N 107-56E, 37-57N 108-00E, 37-51N 107-33E), linked to this launch by space-notices. Bearing 255.12 deg, 348 km (vertex bearings 253.2-256.9 deg, 327-369 km; read as a lower-stage/booster drop area, ASSUMPTION). Non-rotating inclination from 255.12 deg at LC-9A is 138.8 deg (retrograde), consistent with GCAT's 142.0 deg for Yaogan-50 01 and 02 (2026-006A, 2026-051A). Only one polygon found; no downrange ocean notices retrieved, so the far-field direction is not confirmed.",
+  "src": "https://space-notices.com/notice/notam-ZLHW-A6507%2F26"
+ },
+ "payload_kg": {
+  "value": 3000,
+  "assumption": "Payload unannounced (LL2 'Unknown Payload'). 3000 kg is the LM-6A vehicle-budget figure used for lm6a-yaogan50-03 and lm6a-taiyuan-2026-11-27; not an estimate, not fitted (energy-cutoff mode)."
+ },
+ "target": {
+  "insertion_alt_km": {
+   "value": 701,
+   "assumption": "LL2 orbit Unknown. 701 km perigee BORROWED from GCAT satcat for Yaogan-50 01 (2026-006A: 701 x 944 km, 142.0 deg; Yaogan-50 02 2026-051A: 731 x 945 km, 142.0 deg) because LL2 says 'probably Yaogan-50 series' and the NOTAM azimuth gives a matching retrograde inclination. Not a published element of this flight; GCAT values are post-insertion operational orbits, not the LM-6A insertion orbit."
+  },
+  "apoapsis_alt_km": {
+   "value": 944,
+   "assumption": "Same GCAT Yaogan-50 01 apogee (944 km). BORROWED, see insertion_alt_km."
+  },
+  "cutoff": "energy",
+  "sma_sigma_km": 5
+ },
+ "header_notes": [
+  "ILLUSTRATIVE. PRE-FLIGHT. Long March 6A, Taiyuan LC-9A, payload not announced. LL2 71b49ac5 Go, NET 2026-12-18T17:10:00Z (Fri 18 Dec 9:10 a.m. PST), window 17:04-17:25Z, net precision Hour, orbit Unknown; update 14 Dec: 'Added launch per NOTAMs; payload and launch vehicle identities uncertain, probably with Yaogan-50 series reconnaissance satellites.' Not a liftoff.",
+  "No published LM-6A timeline. Energy-cutoff mode. Cd 0.667 is the fitted LM-3B value, transferred for aero only.",
+  "AZIMUTH 255.12 deg from NOTAM ZLHW A6507/26 centroid (18 Dec 1704-1725Z; 348 km WSW of the pad); non-rotating i 138.8 deg (retrograde). First LM-6A in this repo with a NOTAM azimuth; earlier Taiyuan LM-6A entries used an ASSUMED 190 deg.",
+  "TARGET 701 x 944 km BORROWED from GCAT Yaogan-50 01 (142.0 deg). Payload 3000 kg is the vehicle-budget figure, not an estimate.",
+  "Deploy time unpublished. deploy.t_s null. Coast +2 revs on the inferred insertion orbit."
+ ],
+ "post_cutoff": {
+  "deploy": {
+   "t_s": null,
+   "note": "No payload-separation time is published (LL2 'Details TBD'; no CASC/Xinhua clock pre-flight). Propagated 2 revs on the inferred insertion orbit."
+  },
+  "drag": {
+   "cd": 2.2,
+   "area_m2": 8.8,
+   "basis": "ASSUMPTION: free-molecular Cd 2.2, frontal area of the 3.35 m-diameter upper stage, the same coast drag as lm6a-yaogan50-03"
+  }
+ },
+ "t0_note": "PRE-FLIGHT. T0 = LL2 71b49ac5 NET 2026-12-18T17:10:00Z (Fri 18 Dec 9:10 a.m. PST; 01:10 BJT 19 Dec), window 17:04-17:25Z, net precision Hour, Go, last_updated 2026-12-14T07:36Z ('Added launch per NOTAMs ... probably with Yaogan-50 series'). NextSpaceflight NET 17:10Z (as reported to the board). NOTAM ZLHW A6507/26 window 1704-1725Z matches. Not a liftoff."
+}
