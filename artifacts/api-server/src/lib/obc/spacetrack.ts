@@ -1,4 +1,5 @@
 import { logger } from "../logger";
+import { assertSpacetrackEnabled } from "./spacetrackGate";
 
 const BASE = "https://www.space-track.org";
 const FETCH_TIMEOUT_MS = 120_000;
@@ -19,6 +20,7 @@ export interface SpacetrackRow {
 }
 
 async function login(): Promise<string> {
+  assertSpacetrackEnabled("satcat login");
   const user = process.env["SPACETRACK_USERNAME"];
   const pass = process.env["SPACETRACK_PASSWORD"];
   if (!user || !pass) throw new Error("SPACETRACK_USERNAME / SPACETRACK_PASSWORD not set");
@@ -40,6 +42,7 @@ async function login(): Promise<string> {
  * One request per day; well within space-track rate limits.
  */
 export async function fetchSpacetrackSatcat(): Promise<SpacetrackRow[]> {
+  assertSpacetrackEnabled("satcat download");
   const cookie = await login();
   const url = `${BASE}/basicspacedata/query/class/satcat/orderby/NORAD_CAT_ID%20asc/format/json`;
   logger.info({ url }, "spacetrack: fetching satcat");

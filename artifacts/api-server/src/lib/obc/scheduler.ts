@@ -6,6 +6,7 @@ import { catalogNeedsSync, CATALOG_SYNC_INTERVAL_MS } from "./catalogPolicy";
 import { runRecentElsetWatch, runTleBackfill } from "./tleArchive";
 import { syncStarlinkManifest } from "./starlinkEphem";
 import { createWorkerGuard } from "./workerGuard";
+import { isSpacetrackEnabled } from "./spacetrackGate";
 import { startDbDiagnostics } from "../dbDiagnostics";
 import {
   runRpodScan, latestRpodScanFreshness, rpodScanIsDue,
@@ -38,7 +39,7 @@ async function syncIfStale(): Promise<void> {
     try {
       const f = await getFreshness();
       const nowMs = Date.now();
-      if (!catalogNeedsSync(f, nowMs)) {
+      if (!catalogNeedsSync(f, nowMs, SYNC_INTERVAL_MS, isSpacetrackEnabled())) {
         logger.info(
           {
             mergeAgeHours: ageHours(f.mergeSyncedAt, nowMs),
@@ -268,8 +269,15 @@ export function startObcScheduler(): void {
   // is purely local (DB + CPU). It re-checks lastScanAt every few minutes
   // so a stale board recovers on the next tick instead of waiting for a
   // 60-minute timer that started at this process's boot.
-  setTimeout(() => safeTick("tle-recent", runRecentElsetWatchWithRetry), 10_000);
-  setInterval(() => safeTick("tle-recent", runRecentElsetWatchWithRetry), TLE_RECENT_INTERVAL_MS).unref();
+  // Kill switch: the 20-minute space-track recent watcher is not scheduled at
+  // all unless SPACETRACK_ENABLED === "true" (default off since the
+  // 2026-12-16 suspension).
+  if (isSpacetrackEnabled()) {
+    setTimeout(() => safeTick("tle-recent", runRecentElsetWatchWithRetry), 10_000);
+    setInterval(() => safeTick("tle-recent", runRecentElsetWatchWithRetry), TLE_RECENT_INTERVAL_MS).unref();
+  } else {
+    logger.warn("obc-scheduler: space-track disabled (SPACETRACK_ENABLED != \"true\"); tle-recent watcher not scheduled");
+  }
 
   setTimeout(() => safeTick("tle-backfill", runTleBackfillWithRetry), 3 * 60_000);
   setInterval(() => safeTick("tle-backfill", runTleBackfillWithRetry), TLE_BACKFILL_INTERVAL_MS).unref();

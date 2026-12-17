@@ -3,6 +3,7 @@ import { obcTleHistory, obcWorkerState, obcSyncLog, type InsertObcTleHistory } f
 import { sql, asc, and, gte, eq, inArray, type SQL } from "drizzle-orm";
 import { PgDialect } from "drizzle-orm/pg-core";
 import { logger } from "../logger";
+import { assertSpacetrackEnabled, isSpacetrackEnabled } from "./spacetrackGate";
 import { activeLockClient, failLockClient, runLockedSession, waitForLockRecovery } from "./advisorySession";
 import {
   ensureLatestElsetReady,
@@ -123,6 +124,7 @@ async function throttled<T>(fn: () => Promise<T>): Promise<T> {
 }
 
 async function getCookie(): Promise<string> {
+  assertSpacetrackEnabled("tle-archive login");
   if (cookie && cookie.expires > Date.now()) return cookie.value;
   const user = process.env["SPACETRACK_USERNAME"];
   const pass = process.env["SPACETRACK_PASSWORD"];
@@ -141,6 +143,7 @@ async function getCookie(): Promise<string> {
 }
 
 async function fetchJson<T>(path: string): Promise<T> {
+  assertSpacetrackEnabled("tle-archive query");
   return throttled(async () => {
     const c = await getCookie();
     const res = await fetch(`${BASE}${path}`, {
@@ -429,6 +432,7 @@ function stFmt(ms: number): string {
  * objects appear first). One request per run.
  */
 export async function runRecentElsetWatch(): Promise<void> {
+  if (!isSpacetrackEnabled()) return; // kill switch: no gp CREATION_DATE poll
   if (await backoffActive()) return;
   return withAdvisoryLock(LOCK_TLE_RECENT, "tle-recent", doRecentElsetWatch);
 }
@@ -518,7 +522,7 @@ async function doTleBackfill(): Promise<void> {
     const horizonMs = backfillHorizonMs();
     const s = await getWorkerState<{ cursorMs: number }>(STATE_BACKFILL);
     let cursorMs = s?.cursorMs ?? Date.now();
-    if (cursorMs <= horizonMs) {
+    if (cursorMs <= horizonMs || !isSpacetrackEnabled()) {
       // Horizon reached: backfill is done. Keep pruning so retention holds
       // as the horizon slides forward with time.
       const pruned = await pruneTleHistory(horizonMs);
