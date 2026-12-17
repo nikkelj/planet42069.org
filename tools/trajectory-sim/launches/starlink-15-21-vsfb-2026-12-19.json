@@ -1,0 +1,250 @@
+{
+ "slug": "starlink-15-21-vsfb-2026-12-19",
+ "title": "Falcon 9 Starlink Group 15-21 (27 Starlink, SLC-4E)",
+ "vehicle": "falcon9",
+ "t0_utc": "2026-12-19T16:35:00Z",
+ "pad": {
+  "lat": 34.63211069532254,
+  "lon": -120.6106592531192,
+  "alt_m": 0,
+  "src": "LL2 SLC-4E Vandenberg SFB pad (same coordinates as ussf491-vsfb-2026-12-17); elevation 0 m ASSUMED"
+ },
+ "azimuth_deg": {
+  "value": 155.85,
+  "derived": "launch-plane azimuth TUNED to the SpaceX pre-launch state vector inclination 70.0068 deg (CelesTrak SupGP starlink-g15-21): textbook 180-asin(cos i/cos lat)=155.45 deg; same pad and inclination as starlink-15-18, whose sim gave i=70.004 deg at 155.80 deg (di/daz ~1.5), run 1 at 155.80 deg gave i=69.934 deg at deploy (-0.073), so retuned +0.05 deg to 155.85 deg.",
+  "src": "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g15-21&FORMAT=json (CelesTrak SupGP 'STARLINK-G15-21 STACK' 2026-290A, DATA_SOURCE SpaceX-SV, pre-launch state vector provided by SpaceX; epoch 2026-12-19T17:37:08.94Z = T+3728.9 s for T0 16:35:00Z; mean motion 16.05985483 rev/day, e 0.0009047 -> a 6636.0 km = 251.9 x 263.9 km above equatorial radius; i 70.0068 deg; RAAN 52.4844 deg; fetched 2026-12-17 ~16:10Z)",
+  "check": "inside the hazard corridor: NAVAREA XII 887/26 (= USCG LNM 60385 / CGD-SW BNM 9166-26) Area B, 191635Z-192059Z DEC, far edge 29-48N 117-39W / 29-35N 118-12W bears 151.79-157.33 deg from the pad; far-edge midpoint 154.56 deg (605 km), used for the surrogate. https://space-notices.com/notice/nav-warning-NAVAREA%20XII%20887%2F26"
+ },
+ "payload_kg": {
+  "fit": true,
+  "value": null,
+  "note": "FITTED within 13.0-21.6 t so the published SECO-1 time delivers the SpaceX-derived parking orbit; 27 Starlink satellites (SpaceX); stack mass not published. NOT an estimate."
+ },
+ "target": {
+  "insertion_alt_km": {
+   "value": 189.5,
+   "derived": "perigee of the SECO-1 parking orbit: SECO-1 (T+8:38) at perigee and SES-2 (T+53:09) at apogee per SpaceX sl-15-21 timeline -> coast 2671 s = half period -> a=6604.8 km; r_p = 2a - r_a with r_a = 6378.137+263.9 km (SupGP deploy apogee) -> 189.5 km (same method as starlink-15-18: 177.3 km)"
+  },
+  "apoapsis_alt_km": {
+   "value": 263.9,
+   "src": "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g15-21&FORMAT=json (CelesTrak SupGP 'STARLINK-G15-21 STACK' 2026-290A, DATA_SOURCE SpaceX-SV, pre-launch state vector provided by SpaceX; epoch 2026-12-19T17:37:08.94Z = T+3728.9 s for T0 16:35:00Z; mean motion 16.05985483 rev/day, e 0.0009047 -> a 6636.0 km = 251.9 x 263.9 km above equatorial radius; i 70.0068 deg; RAAN 52.4844 deg; fetched 2026-12-17 ~16:10Z): deploy orbit 251.9 x 263.9 km; SES-2 at apogee raises perigee only, so parking apogee = deploy apogee (DERIVED)"
+  },
+  "cutoff": "energy",
+  "sma_sigma_km": 2,
+  "altitude_reference": "equatorial-radius (r - 6378.137 km) for SMA; insertion altitude residual uses geodetic altitude (~3 km difference at insertion latitude, accepted via 1 km-weight)"
+ },
+ "header_notes": [
+  "ILLUSTRATIVE. PRE-FLIGHT. Starlink Group 15-21 (27 Starlink satellites, SpaceX), Falcon 9, SLC-4E Vandenberg. T0 = LL2/nextspaceflight NET 2026-12-19T16:35:00Z (Sat 19 Dec 8:35 a.m. PST); FAA advisory primary 12/19 1635Z-2118Z; NAVAREA XII 887/26 191635Z. CONFLICT not used: SpaceX launches-page tile 2026-12-18 16:14 PT (= 19 Dec 00:14Z), unchanged since 12 Dec (stale). Booster 30th flight; OCISLY droneship. Not a liftoff.",
+  "Published timeline (SpaceX sl-15-21, all times approximate): Max-Q 1:08, MECO 2:26, stage sep 2:29, SES-1 2:36, fairing 2:58, entry burn 6:01-6:24, landing burn 8:01, landing 8:23, SECO-1 8:38, SES-2 53:09, SECO-2 53:11, Starlink deploy 1:02:01.",
+  "Target orbit: SpaceX pre-launch state vector (CelesTrak SupGP starlink-g15-21): deploy 251.9 x 263.9 km, i 70.0068 deg, RAAN 52.4844 deg, epoch 17:37:08.94Z (T+1:02:09, 8 s after the published deploy). Parking orbit 189.5 x 263.9 km DERIVED from the SECO-1/SES-2 half-period. Stage-2 disposal (HYDROPAC 3697/26, South Pacific 27-60S 95-123W, 191822Z-192300Z) and booster landing not modelled."
+ ],
+ "final_cutoff_s": {
+  "value": 518,
+  "src": "https://www.spacex.com/launches/sl-15-21 SECO-1 T+00:08:38 (content.spacex.com/api/spacex-website/missions/sl-15-21, read 2026-12-16)"
+ },
+ "knots": [
+  {
+   "event": "MECO (F9 family telemetry, Iridium NEXT-7)",
+   "t_s": 146,
+   "alt_km": 63.98,
+   "range_km": 58.6,
+   "alt_sigma_km": 3,
+   "range_sigma_km": 10,
+   "src": "https://github.com/shahar603/Telemetry-Data/tree/master/Iridium%20NEXT%207 (SpaceX webcast telemetry; FAMILY stand-in, not this flight)"
+  },
+  {
+   "event": "SES-1 (F9 family telemetry)",
+   "t_s": 156,
+   "alt_km": 73.78,
+   "range_km": 74.8,
+   "alt_sigma_km": 3,
+   "range_sigma_km": 10,
+   "src": "same"
+  },
+  {
+   "event": "Fairing sep (F9 family telemetry)",
+   "t_s": 176,
+   "alt_km": 91.15,
+   "range_km": 108.7,
+   "alt_sigma_km": 3,
+   "range_sigma_km": 10,
+   "src": "same"
+  }
+ ],
+ "post_cutoff": {
+  "drag": {
+   "cd": {
+    "value": 0.4,
+    "assumption": "same Cd as the ascent fit (fixed 0.4)"
+   },
+   "area_m2": {
+    "value": 10.75,
+    "derived": "pi*(3.7 m/2)^2, Falcon 9 diameter (vehicle config)"
+   }
+  },
+  "burns": [
+   {
+    "name": "SES-2/SECO-2 (MVac restart)",
+    "t_ign_s": {
+     "value": 3189,
+     "src": "https://www.spacex.com/launches/sl-15-21 SES-2 T+00:53:09"
+    },
+    "duration_s": {
+     "value": 2,
+     "src": "https://www.spacex.com/launches/sl-15-21 SECO-2 T+00:53:11 (SES-2 to SECO-2)"
+    },
+    "thrust_N": null,
+    "isp_s": {
+     "value": 348,
+     "src": "https://en.wikipedia.org/wiki/Falcon_9#Specifications"
+    },
+    "target_perigee_km": {
+     "value": 251.9,
+     "src": "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g15-21&FORMAT=json deploy orbit 251.9 x 263.9 km (SpaceX pre-launch state vector)"
+    },
+    "basis": "timing from SpaceX sl-15-21 timeline; thrust solved (throttle unpublished) so the 2 s burn raises perigee to the SpaceX/CelesTrak deploy perigee 251.9 km."
+   }
+  ],
+  "deploy": {
+   "t_s": {
+    "value": 3721,
+    "src": "https://www.spacex.com/launches/sl-15-21 Starlink satellites deploy T+01:02:01"
+   },
+   "src": "SpaceX sl-15-21 timeline: deploy T+01:02:01",
+   "label": "Starlink stack deploy"
+  },
+  "notes": [
+   "CelesTrak SupGP deploy-state epoch 2026-12-19T17:37:08.94Z = T+3728.9 s for T0 16:35:00Z, 8 s after SpaceX's published deploy; SpaceX time used.",
+   "Perigee/apogee are osculating (r - 6378.137 km) and will differ by a few km from CelesTrak mean elements."
+  ]
+ },
+ "fairing_jettison_s": {
+  "value": 178,
+  "src": "https://www.spacex.com/launches/sl-15-21 fairing separation T+00:02:58"
+ },
+ "stage_event_overrides": {
+  "0": {
+   "cutoff_s": {
+    "value": 146,
+    "src": "https://www.spacex.com/launches/sl-15-21 MECO T+00:02:26"
+   },
+   "separation_s": {
+    "value": 149,
+    "src": "https://www.spacex.com/launches/sl-15-21 1st and 2nd stages separate T+00:02:29"
+   }
+  },
+  "1": {
+   "ignition_s": {
+    "value": 156,
+    "src": "https://www.spacex.com/launches/sl-15-21 SES-1 T+00:02:36"
+   }
+  }
+ },
+ "t0_note": "PRE-FLIGHT. T0 = LL2 3cdb9dee NET 2026-12-19T16:35:00Z (Sat 19 Dec 8:35 a.m. PST; Go, precision Minute, window to 20:35Z) = nextspaceflight; FAA advisory SPACEX STARLINK 15-21 primary 12/19 1635Z-2118Z; NAVAREA XII 887/26 / LNM 60385 / CGD-SW BNM 9166-26 191635Z; SpaceX SupGP state-vector epoch 17:37:08.94Z = T+1:02:09 vs published deploy T+1:02:01 (consistent with 16:35Z). CONFLICT recorded, not used: SpaceX launches-page tile sl-15-21 'launchDate 2026-12-18, launchTime 16:14' PT (= 2026-12-19T00:14Z), unchanged since 12 Dec, judged stale. Not a liftoff.",
+ "fitted": {
+  "status": "FITTED",
+  "method": "scipy least_squares (TRF, bounded) vs published knots + target orbit",
+  "params": {
+   "vertical_rise_s": {
+    "value": 9.761686,
+    "bounds": [
+     4,
+     30
+    ],
+    "basis": "ASSUMPTION bound (F9 pitch-over time unpublished)"
+   },
+   "kick_deg": {
+    "value": 3.589894,
+    "bounds": [
+     0.2,
+     10
+    ],
+    "basis": "ASSUMPTION bound"
+   },
+   "payload_kg": {
+    "value": 16354.021233,
+    "bounds": [
+     13000,
+     21600
+    ],
+    "basis": "27 V2 Mini Optimized: ~575 kg each community-reported (spacex.com.pl) = 15.5 t; MaxQ lists 800 kg each = 21.6 t (upper bound). Mass not published by SpaceX"
+   },
+   "tan0": {
+    "value": 0.606526,
+    "bounds": [
+     -2,
+     5
+    ],
+    "basis": "guidance law"
+   },
+   "tan_rate": {
+    "value": 0.001597,
+    "bounds": [
+     -0.05,
+     0.05
+    ],
+    "basis": "guidance law"
+   }
+  },
+  "fixed": {
+   "cd": 0.4
+  },
+  "knot_residuals": [
+   {
+    "event": "MECO (F9 family telemetry, Iridium NEXT-7)",
+    "t_pub": 146,
+    "t_sim": 146.0,
+    "alt_pub": 63.98,
+    "alt_sim": 66.53,
+    "rng_pub": 58.6,
+    "rng_sim": 86.1
+   },
+   {
+    "event": "SES-1 (F9 family telemetry)",
+    "t_pub": 156,
+    "t_sim": 156.0,
+    "alt_pub": 73.78,
+    "alt_sim": 76.55,
+    "rng_pub": 74.8,
+    "rng_sim": 108.0
+   },
+   {
+    "event": "Fairing sep (F9 family telemetry)",
+    "t_pub": 176,
+    "t_sim": 178.0,
+    "alt_pub": 91.15,
+    "alt_sim": 96.46,
+    "rng_pub": 108.7,
+    "rng_sim": 157.6
+   }
+  ],
+  "final": {
+   "alt_km": 189.5041341249533,
+   "fpa_deg": 0.0002600376944552184,
+   "sma_err_km": 0.01821198225580156,
+   "mass_kg": 23795.5
+  },
+  "cost": 23.602535751174493,
+  "mass_budget": {
+   "stages": [
+    {
+     "name": "Stage 1 (9x Merlin 1D)",
+     "loaded_kg": 410900,
+     "burned_kg": 392572,
+     "residual_kg": 18328,
+     "dry_kg": 22200,
+     "flag": null
+    },
+    {
+     "name": "Stage 2 (1x Merlin Vacuum)",
+     "loaded_kg": 107500,
+     "burned_kg": 104059,
+     "residual_kg": 3441,
+     "dry_kg": 4000,
+     "flag": null
+    }
+   ],
+   "glow_kg": 562854
+  }
+ }
+}

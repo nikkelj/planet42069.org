@@ -6,7 +6,7 @@
     },
     "sim": {
       "title": "First-principles 3DOF sim",
-      "summary": "Point-mass ascent simulator: rotating WGS-84 Earth with J2 gravity, US76 atmosphere drag, pressure-dependent thrust, staging/boosters/fairing/coasts; vertical rise, pitch kick, gravity turn then linear-tangent guidance optimized (Nelder-Mead) to reach the target orbit along the launch azimuth. Stage parameters from OSINT, each number sourced, derived or labelled an assumption. ILLUSTRATIVE, not telemetry. Long March vehicles run in timeline mode: published ignition/cutoff/separation times are hard events, burn rates from published thrust/Isp, and remaining free parameters fitted (bounded least squares) to the CALT manual LM-3B profile (altitude within 3.4 km at all events). Falcon 9 also runs in timeline mode: SpaceX's published MECO, stage-separation, SES-1, fairing and SECO-1 times are hard events, Block 5 masses and Merlin thrust/Isp from open sources, and steering and payload are fitted (bounded least squares) to the parking orbit implied by SpaceX's pre-launch state vector (CelesTrak SupGP), along an azimuth tuned so the orbit plane reaches the state vector's inclination (15-16: 155.87° for 70.007°; 15-18: 155.80° for 70.004°), inside the NAVAREA hazard corridor. Sims run through payload deploy: after final cutoff the stage coasts under the same WGS-84/J2/US76-drag model, with any published restart or kick-stage burn modelled from its published timing, to the provider's published deploy time (Starlink 15-16: SES-2/SECO-2 at T+53:01-53:03, deploy T+1:01:53; Starlink 15-18: SES-2/SECO-2 at T+53:07-53:08, deploy T+1:01:59; Kinetica-2 Y2 and LM-2C Xichang: CAS Space / CALT TYPICAL-sequence payload separation at T+514.7 s and T+545.7 s, not flight-specific). Where no deploy time is published (Electron HawkEye 360, Electron iQPS 9, USSF-432, LM-4B, LM-6A, LM-8A) the stage is propagated from insertion for two revolutions on the inferred insertion orbit (same J2 + drag model) and the file ends labelled 'inferred insertion orbit, +2 revs (deploy time unpublished)'. Ariane 64 Block 2 (VA271) also runs in timeline mode: ESA's booster separation, fairing jettison, core MECO, first Vinci cutoff and the 18 s second Vinci burn are hard events, and the file ends at the published deployment start. 2026-12-07 board: LM-4B (Jiuquan, 9 Dec) and LM-12 (Wenchang, 10 Dec) borrow published/typical sequences and prior-flight catalogued inclinations (CelesTrak 2026-241: 45.0 deg; 2026-253: 50.0 deg) and tune the sim input azimuth to those inclinations; low-kick Long March sims bend the ground track south of the NOTAM bearings, and the miss distances are reported per launch. NROL-53 (F9, retrograde) uses SpaceX's own ascent events, a borrowed RTLS SECO-1 and an assumed 200 x 1100 km transfer, deploy unpublished (+2 revs). 2026-12-08 board: LM-4B (Taiyuan, 11 Dec) borrows the Y51 sequence and the previous LM-4B Taiyuan flight's catalogued orbit (CelesTrak 2025-300A: 495 x 509 km, 97.46 deg) and tunes the sim input azimuth to that inclination; Electron (BlackSky Gen-3 6, TBC, 11 Dec) uses the User Guide generic profile with the sim input azimuth tuned to the HYDROPAC 3623/3624 hazard-implied inclination (~41.2 deg); LM-12 SatNet retimed to 14 Dec 07:25Z and re-run. 2026-12-09 board: USSF-321 ('TH-4', 13 Dec 00:20Z) borrows the USSF-380 / Group 15 config (SECO-1 519 s, 177.3 x 266.2 km) on the USCG LNM 59930 southbound hazard azimuth 169.12 deg; NROL-53 retimed -60 s to SpaceX/LL2 14:00Z (utc shift only). 2026-12-10 board: new Angara 1.2 vehicle (published URM-1/RD-191 + Block-I-derived second stage + Aggregate Module burns via deploy_coast) for the 11 Dec Plesetsk Kosmos SSO launch, azimuth from NOTAM ENOB B2006/26; NROL-53 retimed +24 h to 11 Dec 14:00Z (stand-down), Electron BlackSky Gen-3 6 retimed to 13:15Z (utc shift only), LM-4B Jiuquan marked flown. 2026-12-11 board: no new builds; USSF-321 retimed to SpaceX/LL2 14 Dec 00:11Z and Electron BlackSky Gen-3 6 to 12 Dec 12:45Z (utc shift + file rename only, sims not re-run); NROL-53, LM-4B Taiyuan (Gaofen-7 02, actual 03:11Z) and Angara 1.2 (approximate ~12:00Z, MoD gave no time) marked flown. 2026-12-14 board: USSF-491 ('R-8', 17 Dec 02:21Z) borrows the USSF-380/USSF-321 Group 15 config on the USCG LNM 60117 SSE hazard azimuth 153.89 deg; Ariane 62 VA272 / Metop-SGB1 (18 Dec 00:36Z) on the new vehicles/ariane62.json (timeline mode, VA272 launch-kit events); USSF-321, Electron 'Insight In Shining Armor' (sim re-run to Rocket Lab's 470 km) and LM-12 SatNet Group 31 marked flown. 2026-12-16 board: Long March 6A Taiyuan (18 Dec 17:10Z) on the first NOTAM azimuth for a Taiyuan LM-6A (ZLHW A6507/26, 255.12 deg, retrograde) with the orbit borrowed from GCAT Yaogan-50 01; Falcon 9 Amazon Leo LF-04 (19 Dec 08:53Z) in timeline mode with SpaceX's published SECO-1/SES-2/deploy times; Kinetica-1 Yellow Sea marked flown (03:21Z, off Rizhao)."
+      "summary": "Point-mass ascent simulator: rotating WGS-84 Earth with J2 gravity, US76 atmosphere drag, pressure-dependent thrust, staging/boosters/fairing/coasts; vertical rise, pitch kick, gravity turn then linear-tangent guidance optimized (Nelder-Mead) to reach the target orbit along the launch azimuth. Stage parameters from OSINT, each number sourced, derived or labelled an assumption. ILLUSTRATIVE, not telemetry. Long March vehicles run in timeline mode: published ignition/cutoff/separation times are hard events, burn rates from published thrust/Isp, and remaining free parameters fitted (bounded least squares) to the CALT manual LM-3B profile (altitude within 3.4 km at all events). Falcon 9 also runs in timeline mode: SpaceX's published MECO, stage-separation, SES-1, fairing and SECO-1 times are hard events, Block 5 masses and Merlin thrust/Isp from open sources, and steering and payload are fitted (bounded least squares) to the parking orbit implied by SpaceX's pre-launch state vector (CelesTrak SupGP), along an azimuth tuned so the orbit plane reaches the state vector's inclination (15-16: 155.87° for 70.007°; 15-18: 155.80° for 70.004°), inside the NAVAREA hazard corridor. Sims run through payload deploy: after final cutoff the stage coasts under the same WGS-84/J2/US76-drag model, with any published restart or kick-stage burn modelled from its published timing, to the provider's published deploy time (Starlink 15-16: SES-2/SECO-2 at T+53:01-53:03, deploy T+1:01:53; Starlink 15-18: SES-2/SECO-2 at T+53:07-53:08, deploy T+1:01:59; Kinetica-2 Y2 and LM-2C Xichang: CAS Space / CALT TYPICAL-sequence payload separation at T+514.7 s and T+545.7 s, not flight-specific). Where no deploy time is published (Electron HawkEye 360, Electron iQPS 9, USSF-432, LM-4B, LM-6A, LM-8A) the stage is propagated from insertion for two revolutions on the inferred insertion orbit (same J2 + drag model) and the file ends labelled 'inferred insertion orbit, +2 revs (deploy time unpublished)'. Ariane 64 Block 2 (VA271) also runs in timeline mode: ESA's booster separation, fairing jettison, core MECO, first Vinci cutoff and the 18 s second Vinci burn are hard events, and the file ends at the published deployment start. 2026-12-07 board: LM-4B (Jiuquan, 9 Dec) and LM-12 (Wenchang, 10 Dec) borrow published/typical sequences and prior-flight catalogued inclinations (CelesTrak 2026-241: 45.0 deg; 2026-253: 50.0 deg) and tune the sim input azimuth to those inclinations; low-kick Long March sims bend the ground track south of the NOTAM bearings, and the miss distances are reported per launch. NROL-53 (F9, retrograde) uses SpaceX's own ascent events, a borrowed RTLS SECO-1 and an assumed 200 x 1100 km transfer, deploy unpublished (+2 revs). 2026-12-08 board: LM-4B (Taiyuan, 11 Dec) borrows the Y51 sequence and the previous LM-4B Taiyuan flight's catalogued orbit (CelesTrak 2025-300A: 495 x 509 km, 97.46 deg) and tunes the sim input azimuth to that inclination; Electron (BlackSky Gen-3 6, TBC, 11 Dec) uses the User Guide generic profile with the sim input azimuth tuned to the HYDROPAC 3623/3624 hazard-implied inclination (~41.2 deg); LM-12 SatNet retimed to 14 Dec 07:25Z and re-run. 2026-12-09 board: USSF-321 ('TH-4', 13 Dec 00:20Z) borrows the USSF-380 / Group 15 config (SECO-1 519 s, 177.3 x 266.2 km) on the USCG LNM 59930 southbound hazard azimuth 169.12 deg; NROL-53 retimed -60 s to SpaceX/LL2 14:00Z (utc shift only). 2026-12-10 board: new Angara 1.2 vehicle (published URM-1/RD-191 + Block-I-derived second stage + Aggregate Module burns via deploy_coast) for the 11 Dec Plesetsk Kosmos SSO launch, azimuth from NOTAM ENOB B2006/26; NROL-53 retimed +24 h to 11 Dec 14:00Z (stand-down), Electron BlackSky Gen-3 6 retimed to 13:15Z (utc shift only), LM-4B Jiuquan marked flown. 2026-12-11 board: no new builds; USSF-321 retimed to SpaceX/LL2 14 Dec 00:11Z and Electron BlackSky Gen-3 6 to 12 Dec 12:45Z (utc shift + file rename only, sims not re-run); NROL-53, LM-4B Taiyuan (Gaofen-7 02, actual 03:11Z) and Angara 1.2 (approximate ~12:00Z, MoD gave no time) marked flown. 2026-12-14 board: USSF-491 ('R-8', 17 Dec 02:21Z) borrows the USSF-380/USSF-321 Group 15 config on the USCG LNM 60117 SSE hazard azimuth 153.89 deg; Ariane 62 VA272 / Metop-SGB1 (18 Dec 00:36Z) on the new vehicles/ariane62.json (timeline mode, VA272 launch-kit events); USSF-321, Electron 'Insight In Shining Armor' (sim re-run to Rocket Lab's 470 km) and LM-12 SatNet Group 31 marked flown. 2026-12-16 board: Long March 6A Taiyuan (18 Dec 17:10Z) on the first NOTAM azimuth for a Taiyuan LM-6A (ZLHW A6507/26, 255.12 deg, retrograde) with the orbit borrowed from GCAT Yaogan-50 01; Falcon 9 Amazon Leo LF-04 (19 Dec 08:53Z) in timeline mode with SpaceX's published SECO-1/SES-2/deploy times; Kinetica-1 Yellow Sea marked flown (03:21Z, off Rizhao). 2026-12-17 board: Falcon 9 Starlink Group 15-21 (19 Dec 16:35Z) in timeline mode with SpaceX's published SECO-1/SES-2/SECO-2/deploy times and the SpaceX pre-launch state vector (CelesTrak SupGP) as target; USSF-491 marked flown (17 Dec 06:19:16Z)."
     },
     "methods_doc": "/launches/METHODS.md"
   },
@@ -2140,6 +2140,81 @@
       "id": "sn-lf04",
       "title": "space-notices entry: Falcon 9 Amazon Leo (LF-04) (NOTAMs ZJX/ZMA/ZNY/ZWY 12/328-332, YMMM F5117/26, TFRs, NAVAREA IV 2016/26, HYDROPAC 3694/26, Cadena OIS 2939, FAA advisory)",
       "url": "https://space-notices.com/entry/launch-f9-amazon-leo-lf-04"
+    },
+    {
+      "id": "x-spacex-ussf491-liftoff",
+      "title": "SpaceX on X, 17 Dec 2026: USSF-491 'Liftoff!'; SpaceX later reported the payload delivered to orbit; B1093 (19th flight) landed on OCISLY",
+      "url": "https://x.com/SpaceX/status/2133447168891502808"
+    },
+    {
+      "id": "ll2-prev-1217",
+      "title": "Launch Library 2 previous (checked 2026-12-17 ~16:00Z): Falcon 9 Block 5 | USSF-491 (05ffd064) Launch Successful, T-0 2026-12-17T06:19:16Z",
+      "url": "https://ll.thespacedevs.com/2.3.0/launches/previous/?limit=5&mode=list"
+    },
+    {
+      "id": "ll2-up-1217",
+      "title": "Launch Library 2 upcoming (checked 2026-12-17 ~16:00Z): Ariane 62 Metop-SG B1 22e117bf NET 2026-12-18T00:36Z Go; Long March 6A 71b49ac5 NET 2026-12-18T17:10Z Go; Falcon 9 Amazon Leo (LF-04) 9b9db235 NET 2026-12-19T08:53Z Go; Falcon 9 Starlink Group 15-21 3cdb9dee NET 2026-12-19T16:35Z Go (precision Minute, window to 20:35Z)",
+      "url": "https://ll.thespacedevs.com/2.3.0/launches/upcoming/?limit=12&mode=list"
+    },
+    {
+      "id": "spacex-upcoming-1217",
+      "title": "SpaceX launches page tiles (content.spacex.com launches-page-tiles/upcoming, read 2026-12-17 ~16:05Z): sl-15-21 2026-12-18 16:14 (PT; unchanged since 12 Dec, treated stale); lf-04 2026-12-19 03:53 (ET); sl-15-19 2026-12-21 16:30; starship-flight-16 no date",
+      "url": "https://content.spacex.com/api/spacex-website/launches-page-tiles/upcoming"
+    },
+    {
+      "id": "spacex-sl-15-21",
+      "title": "SpaceX: Starlink Mission sl-15-21 (content API content.spacex.com/api/spacex-website/missions/sl-15-21, read 2026-12-16 ~16:00Z): 27 Starlink satellites from SLC-4E; booster 30th flight, OCISLY. No date on the page. Timeline: Max-Q 1:08, MECO 2:26, sep 2:29, SES-1 2:36, fairing 2:58, entry burn 6:01-6:24, landing burn 8:01, landing 8:23, SECO-1 8:38, SES-2 53:09, SECO-2 53:11, Starlink satellites deploy 1:02:01",
+      "url": "https://www.spacex.com/launches/sl-15-21"
+    },
+    {
+      "id": "ll2-sl-15-21",
+      "title": "Launch Library 2: Falcon 9 Block 5 | Starlink Group 15-21 (3cdb9dee), SLC-4E, NET 2026-12-19T16:35:00Z, window 16:35-20:35Z, Go, precision Minute (checked 2026-12-16 and 2026-12-17)",
+      "url": "https://ll.thespacedevs.com/2.3.0/launches/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/"
+    },
+    {
+      "id": "nsf-sl-15-21",
+      "title": "NextSpaceflight: Starlink Group 15-21, Falcon 9, SLC-4E, NET 2026-12-19 16:35 UTC (per board brief; not re-fetched)",
+      "url": "https://nextspaceflight.com/launches/"
+    },
+    {
+      "id": "celestrak-supgp-g15-21",
+      "title": "CelesTrak SupGP 'STARLINK-G15-21 STACK' (2026-290A), DATA_SOURCE SpaceX-SV (pre-launch state vector provided by SpaceX), epoch 2026-12-19T17:37:08.94Z, mean motion 16.05985483 rev/day, e 0.0009047 (251.9 x 263.9 km), i 70.0068 deg, RAAN 52.4844 deg; fetched 2026-12-17 ~16:10Z",
+      "url": "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g15-21&FORMAT=json"
+    },
+    {
+      "id": "navarea-xii-887",
+      "title": "NGA NAVAREA XII 887/26: North Pacific, California, hazardous operations, rocket launching, Areas A/B/C, 191635Z-192118Z Dec (alternates 20-25 Dec); Area B far edge 29-48N 117-39W / 29-35N 118-12W",
+      "url": "https://space-notices.com/notice/nav-warning-NAVAREA%20XII%20887%2F26"
+    },
+    {
+      "id": "lnm-60385",
+      "title": "USCG LNM 60385: 'Hazardous operations will be conducted for Space X, Starlink g15-21 Launch Operations', Hazard Areas A/B/C (same polygons as NAVAREA XII 887/26), primary 191635Z-192118Z DEC",
+      "url": "https://space-notices.com/notice/lnm-60385"
+    },
+    {
+      "id": "bnm-cgdsw-9166",
+      "title": "USCG CGD-SW BNM 9166-26: Launch Hazard Area, SpaceX Starlink g15-21, 19/1635-19/2118 DEC 26 (backups 20-25 Dec)",
+      "url": "https://space-notices.com/notice/bnm-CGD-SW%20BNM%209166-26"
+    },
+    {
+      "id": "faa-adv-sl-15-21",
+      "title": "FAA Operations Advisory: SPACEX STARLINK 15-21, Vandenberg SFB — PRIMARY 12/19/26 1635Z-2118Z, BACKUP 12/20/26 2045Z-0128Z (changed 11 Dec 20:28Z)",
+      "url": "https://space-notices.com/notice/infopage-faa-operations-advisory-spacex-starlink-15-21"
+    },
+    {
+      "id": "notam-zla-12-333-334",
+      "title": "FAA NOTAMs ZLA 12/333 and 12/334: SX STARLINK 15-21 stationary altitude reservations Areas B and A, SFC-UNL, 2612191635-2612192059/2057",
+      "url": "https://space-notices.com/notice/notam-ZLA-12%2F334-26"
+    },
+    {
+      "id": "hydropac-3697",
+      "title": "NGA HYDROPAC 3697/26: South Pacific, hazardous operations, space debris, 191822Z-192300Z Dec (and alternates), 27-60S 95-123W (stage-2 disposal; not modelled)",
+      "url": "https://space-notices.com/notice/nav-warning-HYDROPAC%203697%2F26"
+    },
+    {
+      "id": "sn-sl-15-21",
+      "title": "space-notices entry: Starlink Group 15-21 - Falcon 9 (NOTAMs ZLA 12/333-334, NTTT A1392/A1605, MMFR B3729/B5691, SCIZ R0255/R0256/W3748; BNM 9135/9166; LNM 57067/57527/60385; HYDROPAC 3697/26; NAVAREA XII 887/26; FAA advisory)",
+      "url": "https://space-notices.com/entry/launch-f9-starlink-15-21"
     }
   ],
   "launches": [
@@ -4820,13 +4895,13 @@
       "slug": "ussf491-vsfb-2026-12-17",
       "name": "USSF-491 ('R-8')",
       "vehicle": "Falcon 9 Block 5",
-      "t0_utc": "2026-12-17T02:21:00Z",
-      "t0_kind": "window_open",
+      "t0_utc": "2026-12-17T06:19:16Z",
+      "t0_kind": "actual",
       "window_open_utc": "2026-12-17T02:21:00Z",
       "window_close_utc": "2026-12-17T06:21:00Z",
       "backup_utc": "2026-12-18T02:07:00Z",
-      "status": "Go",
-      "phase": "upcoming",
+      "status": "Success",
+      "phase": "flown",
       "files": {
         "csv": "/launches/ussf491-vsfb-2026-12-17/ussf491-vsfb-2026-12-17_2026-12-17_trajectory.csv",
         "kml": "/launches/ussf491-vsfb-2026-12-17/ussf491-vsfb-2026-12-17_2026-12-17_trajectory.kml",
@@ -4851,11 +4926,12 @@
         "https://space-notices.com/entry/launch-f9-ussf-491",
         "https://fdo.rocketlaunch.live/json/launches/next/5",
         "https://github.com/shahar603/Telemetry-Data/tree/master/Iridium%20NEXT%207",
-        "https://en.wikipedia.org/wiki/Falcon_9"
+        "https://en.wikipedia.org/wiki/Falcon_9",
+        "https://x.com/SpaceX/status/2133447168891502808"
       ],
       "method": {
-        "csv": "event-surrogate: Falcon 9 family webcast telemetry loft (Iridium NEXT-7 altitude and downrange, same rows as USSF-380 / USSF-321 / USSF-317) on a constant-azimuth rhumb at 153.89 deg from the LL2 SLC-4E pad; event knots at SpaceX's ussf491 times (MECO 2:26, sep 2:29, SES-1 2:36, fairing 2:57); file ends T+508 s (family telemetry end). Azimuth 153.89 deg = bearing to the midpoint of the downrange (south) edge of USCG LNM 60117 Hazard Area A (32.0833N 119.1333W - 32.0833N 119.15W; 314.5 km); Area B centroid 154.32 deg, Area C centroid 155.11 deg; non-rotating i 68.77 deg. Surrogate passes LNM 60117 Area A downrange-edge midpoint 4 km; LNM 60117 Area B centroid 13 km. ILLUSTRATIVE",
-        "csv_sim": "first-principles 3DOF sim, TIMELINE mode: MECO 146 s, sep 149 s, SES-1 156 s, fairing 177 s as hard events from SpaceX's ussf491 timeline; SECO-1 519 s and 177.3 x 266.2 km parking orbit BORROWED from the sl-15-16 / USSF-380 / USSF-321 config. Azimuth 153.89 deg from LNM 60117 Area A, not retuned. Result at SECO-1: geodetic 177.23 km (target 177.3), FPA +0.0001 deg, SMA error -0.082 km; osculating 174.5 x 268.5 km, i=68.481 deg, RAAN 196.71 deg. Payload FITTED 16861 kg (bounds 13-21.6 t; NOT an estimate). Cost 21.47. Family-knot residuals (sim vs Iridium NEXT-7 loft): MECO alt 66.40 vs 63.98 km, range 85.8 vs 58.6 km; SES-1 alt 76.39 vs 73.78 km, range 107.7 vs 74.8 km; Fairing sep alt 95.34 vs 91.15 km, range 154.9 vs 108.7 km. Hazard check (sim ground-track closest approach): LNM 60117 Area A downrange-edge midpoint 38 km; LNM 60117 Area B centroid 57 km; the sim track runs east of the commanded azimuth (known F9 sim residual, as on USSF-321/627/317). Deploy unpublished (classified): deploy.t_s null; deploy_coast propagates +2 revs (J2 + drag), file ends T+11190 s at 174.5 x 268.7 km, i=68.482 deg, RAAN 196.30 deg. Booster (OCISLY) entry/landing and stage-2 disposal (NTTT A1594/A1604, SCIZ R0246/R0252 debris areas ~28-30S 120-122W from ~T+1:47) not modelled. ILLUSTRATIVE."
+        "csv": "event-surrogate: Falcon 9 family webcast telemetry loft (Iridium NEXT-7 altitude and downrange, same rows as USSF-380 / USSF-321 / USSF-317) on a constant-azimuth rhumb at 153.89 deg from the LL2 SLC-4E pad; event knots at SpaceX's ussf491 times (MECO 2:26, sep 2:29, SES-1 2:36, fairing 2:57); file ends T+508 s (family telemetry end). Azimuth 153.89 deg = bearing to the midpoint of the downrange (south) edge of USCG LNM 60117 Hazard Area A (32.0833N 119.1333W - 32.0833N 119.15W; 314.5 km); Area B centroid 154.32 deg, Area C centroid 155.11 deg; non-rotating i 68.77 deg. Surrogate passes LNM 60117 Area A downrange-edge midpoint 4 km; LNM 60117 Area B centroid 13 km. ILLUSTRATIVE FLOWN 2026-12-17 (board): liftoff 2026-12-17T06:19:16Z (Wed 16 Dec 10:19:16 p.m. PST), +14296 s from the 02:21Z window open used before (near the end of the 4-hour window, which closed 06:21Z). SpaceX on X: 'Liftoff!' (https://x.com/SpaceX/status/2133447168891502808); SpaceX later reported Falcon 9 delivered USSF-491 to orbit; booster B1093 (19th flight) landed on Of Course I Still Love You. LL2 05ffd064 'Launch Successful', T-0 06:19:16Z (updated 13:42Z 17 Dec). Azimuth unchanged (153.89 deg, LNM 60117 Area A). UTC columns and KML <when> tags shifted +14296 s; ECEF geometry unchanged; sim not re-run, so orbit/RAAN values quoted are for the 02:21Z T0 (inertial RAAN ~ +60 deg higher at 06:19Z, 0.25 deg/min x ~238 min). Orbit/payload classified; orbit remains BORROWED/inferred. ILLUSTRATIVE.",
+        "csv_sim": "first-principles 3DOF sim, TIMELINE mode: MECO 146 s, sep 149 s, SES-1 156 s, fairing 177 s as hard events from SpaceX's ussf491 timeline; SECO-1 519 s and 177.3 x 266.2 km parking orbit BORROWED from the sl-15-16 / USSF-380 / USSF-321 config. Azimuth 153.89 deg from LNM 60117 Area A, not retuned. Result at SECO-1: geodetic 177.23 km (target 177.3), FPA +0.0001 deg, SMA error -0.082 km; osculating 174.5 x 268.5 km, i=68.481 deg, RAAN 196.71 deg. Payload FITTED 16861 kg (bounds 13-21.6 t; NOT an estimate). Cost 21.47. Family-knot residuals (sim vs Iridium NEXT-7 loft): MECO alt 66.40 vs 63.98 km, range 85.8 vs 58.6 km; SES-1 alt 76.39 vs 73.78 km, range 107.7 vs 74.8 km; Fairing sep alt 95.34 vs 91.15 km, range 154.9 vs 108.7 km. Hazard check (sim ground-track closest approach): LNM 60117 Area A downrange-edge midpoint 38 km; LNM 60117 Area B centroid 57 km; the sim track runs east of the commanded azimuth (known F9 sim residual, as on USSF-321/627/317). Deploy unpublished (classified): deploy.t_s null; deploy_coast propagates +2 revs (J2 + drag), file ends T+11190 s at 174.5 x 268.7 km, i=68.482 deg, RAAN 196.30 deg. Booster (OCISLY) entry/landing and stage-2 disposal (NTTT A1594/A1604, SCIZ R0246/R0252 debris areas ~28-30S 120-122W from ~T+1:47) not modelled. ILLUSTRATIVE. FLOWN 2026-12-17 (board): liftoff 2026-12-17T06:19:16Z (Wed 16 Dec 10:19:16 p.m. PST), +14296 s from the 02:21Z window open used before (near the end of the 4-hour window, which closed 06:21Z). SpaceX on X: 'Liftoff!' (https://x.com/SpaceX/status/2133447168891502808); SpaceX later reported Falcon 9 delivered USSF-491 to orbit; booster B1093 (19th flight) landed on Of Course I Still Love You. LL2 05ffd064 'Launch Successful', T-0 06:19:16Z (updated 13:42Z 17 Dec). Azimuth unchanged (153.89 deg, LNM 60117 Area A). UTC columns and KML <when> tags shifted +14296 s; ECEF geometry unchanged; sim not re-run, so orbit/RAAN values quoted are for the 02:21Z T0 (inertial RAAN ~ +60 deg higher at 06:19Z, 0.25 deg/min x ~238 min). Orbit/payload classified; orbit remains BORROWED/inferred. ILLUSTRATIVE."
       },
       "reference_ids": [
         "spacex-ussf491",
@@ -4875,9 +4951,12 @@
         "ll2",
         "kml",
         "ll2-up-1216",
-        "spacex-upcoming-1216"
+        "spacex-upcoming-1216",
+        "x-spacex-ussf491-liftoff",
+        "ll2-prev-1217"
       ],
       "assumptions": [
+        "T0 = ACTUAL liftoff 2026-12-17T06:19:16Z (SpaceX 'Liftoff!' on X; LL2 05ffd064 Launch Successful). Window had opened 02:21Z. RAAN figures below are for the earlier 02:21Z T0 (inertial RAAN ~+60 deg higher at 06:19Z); orbit still BORROWED.",
         "T0 = SpaceX ussf491 four-hour window open 2026-12-17T02:21:00Z (Wed 16 Dec 6:21 p.m. PST), window to 06:21Z; backup Thu 17 Dec 6:07 p.m. PST (2026-12-18T02:07:00Z). LL2 05ffd064 and RocketLaunch.Live agree. FAA advisory primary 0221Z-0704Z. CONFLICT recorded, not used: NextSpaceflight 2026-12-16T02:35Z.",
         "ORBIT ASSUMED: SECO-1 T+519 s and 177.3 x 266.2 km parking orbit BORROWED from the Starlink Group 15 / USSF-380 / USSF-321 config; SpaceX publishes no USSF-491 SECO or orbit (classified).",
         "AZIMUTH 153.89 deg from USCG LNM 60117 Hazard Area A downrange edge (Area B 154.32, Area C 155.11 deg); sim orbit i=68.48 deg is a consequence of that azimuth, not a published inclination.",
@@ -4886,7 +4965,7 @@
         "SURROGATE LOFT is Iridium NEXT-7 family telemetry (droneship profile; MECO 2:26 matches). Booster droneship landing and stage-2 disposal not modelled. Pad elevation 0 m ASSUMED; Cd 0.4 fixed.",
         "No deploy time published: deploy.t_s null, +2 revs on the inferred insertion orbit."
       ],
-      "note": "RECHECKED 2026-12-16 board: unchanged, window opens 2026-12-17T02:21Z (SpaceX: 6:21 p.m. PT Wed 16 Dec, 4 h; backup Thu 6:07 p.m. PT); LL2 Go 02:21Z. No retime. | PRE-FLIGHT, added on the 2026-12-14 board (~66 h before the window opens). ILLUSTRATIVE. Not a liftoff."
+      "note": "FLOWN 2026-12-17 (board): liftoff 2026-12-17T06:19:16Z (Wed 16 Dec 10:19:16 p.m. PST), +14296 s from the 02:21Z window open used before (near the end of the 4-hour window, which closed 06:21Z). SpaceX on X: 'Liftoff!' (https://x.com/SpaceX/status/2133447168891502808); SpaceX later reported Falcon 9 delivered USSF-491 to orbit; booster B1093 (19th flight) landed on Of Course I Still Love You. LL2 05ffd064 'Launch Successful', T-0 06:19:16Z (updated 13:42Z 17 Dec). Azimuth unchanged (153.89 deg, LNM 60117 Area A). UTC columns and KML <when> tags shifted +14296 s; ECEF geometry unchanged; sim not re-run, so orbit/RAAN values quoted are for the 02:21Z T0 (inertial RAAN ~ +60 deg higher at 06:19Z, 0.25 deg/min x ~238 min). Orbit/payload classified; orbit remains BORROWED/inferred. ILLUSTRATIVE. | RECHECKED 2026-12-16 board: unchanged, window opens 2026-12-17T02:21Z (SpaceX: 6:21 p.m. PT Wed 16 Dec, 4 h; backup Thu 6:07 p.m. PT); LL2 Go 02:21Z. No retime. | PRE-FLIGHT, added on the 2026-12-14 board (~66 h before the window opens). ILLUSTRATIVE. Not a liftoff."
     },
     {
       "slug": "metop-sgb1-kourou-2026-12-18",
@@ -4957,7 +5036,8 @@
         "esa-ariane6-made-of",
         "ll2",
         "kml",
-        "ll2-up-1216"
+        "ll2-up-1216",
+        "ll2-up-1217"
       ],
       "assumptions": [
         "T0 = Arianespace VA272 liftoff 'at exactly' 2026-12-18T00:36:00Z (Thu 17 Dec 4:36 p.m. PST), instantaneous; LL2, RocketLaunch.Live and NextSpaceflight agree.",
@@ -4968,7 +5048,7 @@
         "RAAN is a consequence of T0 and the assumed orbit: 44.36 deg at separation (instantaneous window, so no in-window drift).",
         "Kit altitude lines (60/110/245 km) are from a not-to-scale graphic; the sim misses the 110/245 km lines by ~51/~103 km with a single gravity-turn + linear-tangent law."
       ],
-      "note": "RECHECKED 2026-12-16 board: unchanged, LL2 Go NET 2026-12-18T00:36Z. No retime. | PRE-FLIGHT, added on the 2026-12-14 board (~89 h before liftoff; built early per the daily-board brief). Ariane 62 VA272, 11th Ariane 6 flight. ILLUSTRATIVE. Not a liftoff."
+      "note": "RECHECKED 2026-12-17 board: unchanged, NET 2026-12-18T00:36Z (ESA/EUMETSAT: liftoff 01:36 CET 18 Dec; launch readiness review passed; LL2 22e117bf Go 00:36Z). Files already at 00:36Z; no retime. | RECHECKED 2026-12-16 board: unchanged, LL2 Go NET 2026-12-18T00:36Z. No retime. | PRE-FLIGHT, added on the 2026-12-14 board (~89 h before liftoff; built early per the daily-board brief). Ariane 62 VA272, 11th Ariane 6 flight. ILLUSTRATIVE. Not a liftoff."
     },
     {
       "slug": "lm6a-taiyuan-2026-12-18",
@@ -5012,7 +5092,8 @@
         "calt-lm3a",
         "wp-lm6a",
         "ll2",
-        "kml"
+        "kml",
+        "ll2-up-1217"
       ],
       "assumptions": [
         "T0 = LL2 NET 2026-12-18T17:10:00Z (Fri 18 Dec 9:10 a.m. PST), window 17:04-17:25Z, net precision Hour; NOTAM ZLHW A6507/26 window 1704-1725Z matches. Not a liftoff; no CASC/Xinhua time.",
@@ -5022,7 +5103,7 @@
         "SURROGATE LOFT is the LM-3B manual's (three-stage GTO vehicle), not LM-6A. Pad elevation 0 m ASSUMED.",
         "No deploy time published: deploy.t_s null, +2 revs on the inferred insertion orbit."
       ],
-      "note": "PRE-FLIGHT, added on the 2026-12-16 board (~57 h before NET). ILLUSTRATIVE. Not a liftoff."
+      "note": "RECHECKED 2026-12-17 board: unchanged, LL2 71b49ac5 Go NET 2026-12-18T17:10Z (no payload/orbit update). No retime. | PRE-FLIGHT, added on the 2026-12-16 board (~57 h before NET). ILLUSTRATIVE. Not a liftoff."
     },
     {
       "slug": "amazon-leo-lf04-2026-12-19",
@@ -5073,7 +5154,9 @@
         "shahar603-tel",
         "wp-falcon9",
         "ll2",
-        "kml"
+        "kml",
+        "ll2-up-1217",
+        "spacex-upcoming-1217"
       ],
       "assumptions": [
         "T0 = SpaceX lf-04 liftoff target 2026-12-19T08:53:00Z (3:53 a.m. ET Sat 19 Dec; Sat 12:53 a.m. PST), opportunities until 6:18 a.m. ET (11:18Z); backup Sun 20 Dec 3:32 a.m. ET (2026-12-20T08:32:00Z). LL2 and FAA advisory (0849Z-1216Z) agree. Not a liftoff.",
@@ -5084,7 +5167,86 @@
         "SURROGATE LOFT is Iridium NEXT-7 family telemetry (droneship profile). Booster landing and stage-2 disposal not modelled. Pad elevation 0 m ASSUMED; Cd 0.4 fixed.",
         "File ends at the published deployment-sequence start T+3507 s; RAAN 114.22 deg is a consequence of T0 08:53Z (shifts ~0.25 deg/min within the window)."
       ],
-      "note": "PRE-FLIGHT, added on the 2026-12-16 board (~65 h before T0). ILLUSTRATIVE. Not a liftoff."
+      "note": "RECHECKED 2026-12-17 board: unchanged, SpaceX tile lf-04 2026-12-19 03:53 ET = 08:53Z; LL2 9b9db235 Go 08:53Z. No retime. | PRE-FLIGHT, added on the 2026-12-16 board (~65 h before T0). ILLUSTRATIVE. Not a liftoff."
+    },
+    {
+      "slug": "starlink-15-21-vsfb-2026-12-19",
+      "name": "Starlink Group 15-21 (27 sats) (Falcon 9, SLC-4E)",
+      "vehicle": "Falcon 9 Block 5",
+      "t0_utc": "2026-12-19T16:35:00Z",
+      "t0_kind": "net",
+      "window_open_utc": "2026-12-19T16:35:00Z",
+      "window_close_utc": "2026-12-19T20:35:00Z",
+      "backup_utc": "2026-12-20T20:45:00Z",
+      "status": "Go",
+      "phase": "upcoming",
+      "t0_conflict": {
+        "source": "SpaceX launches-page tile sl-15-21",
+        "value_local": "2026-12-18 16:14:00 PT",
+        "value_utc": "2026-12-19T00:14:00Z",
+        "status": "stale (unchanged since 2026-12-12); not used",
+        "checked": "2026-12-17 ~16:05Z"
+      },
+      "files": {
+        "csv": "/launches/starlink-15-21-vsfb-2026-12-19/starlink-15-21-vsfb-2026-12-19_2026-12-19_trajectory.csv",
+        "kml": "/launches/starlink-15-21-vsfb-2026-12-19/starlink-15-21-vsfb-2026-12-19_2026-12-19_trajectory.kml",
+        "csv_sim": "/launches/starlink-15-21-vsfb-2026-12-19/starlink-15-21-vsfb-2026-12-19_2026-12-19_trajectory_sim.csv",
+        "kml_sim": "/launches/starlink-15-21-vsfb-2026-12-19/starlink-15-21-vsfb-2026-12-19_2026-12-19_trajectory_sim.kml",
+        "track_lite": "/launches/starlink-15-21-vsfb-2026-12-19/track_lite.json"
+      },
+      "illustrative": true,
+      "confidence": "medium",
+      "sources": [
+        "https://www.spacex.com/launches/sl-15-21",
+        "https://content.spacex.com/api/spacex-website/missions/sl-15-21",
+        "https://ll.thespacedevs.com/2.3.0/launches/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/",
+        "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g15-21&FORMAT=json",
+        "https://space-notices.com/notice/nav-warning-NAVAREA%20XII%20887%2F26",
+        "https://space-notices.com/notice/lnm-60385",
+        "https://space-notices.com/notice/bnm-CGD-SW%20BNM%209166-26",
+        "https://space-notices.com/notice/infopage-faa-operations-advisory-spacex-starlink-15-21",
+        "https://space-notices.com/notice/notam-ZLA-12%2F334-26",
+        "https://space-notices.com/notice/nav-warning-HYDROPAC%203697%2F26",
+        "https://space-notices.com/entry/launch-f9-starlink-15-21",
+        "https://content.spacex.com/api/spacex-website/launches-page-tiles/upcoming",
+        "https://github.com/shahar603/Telemetry-Data/tree/master/Iridium%20NEXT%207",
+        "https://en.wikipedia.org/wiki/Falcon_9"
+      ],
+      "method": {
+        "csv": "event-surrogate: Falcon 9 family webcast telemetry loft (Iridium NEXT-7 altitude and downrange, the same rows as starlink-15-18, altitude held from the T+508 s data end to SECO-1) on a constant-azimuth rhumb at 154.56 deg from the LL2 SLC-4E pad; event knots at SpaceX's sl-15-21 times (MECO 2:26, sep 2:29, SES-1 2:36, fairing 2:58, SECO-1 8:38); file ends at SECO-1 T+518 s. Azimuth 154.56 deg = bearing to the midpoint of the far (S) edge of NGA NAVAREA XII 887/26 Area B (= USCG LNM 60385 Area B; 605 km; edge bearings 151.79-157.33 deg), same polygon/convention as starlink-15-16/15-18. Surrogate passes within 10 km of the NAVAREA XII 887/26 Area B far-edge midpoint (T+370 s). ILLUSTRATIVE",
+        "csv_sim": "first-principles 3DOF sim, TIMELINE mode: MECO 146 s, sep 149 s, SES-1 156 s, fairing 178 s, SECO-1 518 s, all from SpaceX's sl-15-21 timeline. TARGET from the SpaceX pre-launch state vector (CelesTrak SupGP starlink-g15-21, DATA_SOURCE SpaceX-SV): deploy 251.9 x 263.9 km, i 70.0068 deg; SECO-1 parking orbit 189.5 x 263.9 km DERIVED (SECO-1 at perigee, SES-2 T+53:09 at apogee -> half period 2671 s -> a 6604.8 km; same method as starlink-15-18). Azimuth 155.85 deg TUNED to the SupGP inclination (155.80 deg from 15-18 gave 69.934 deg; +0.05 deg), inside the NAVAREA XII 887/26 Area B far-edge bearings 151.79-157.33 deg. Fit (least_squares; free vertical rise, kick, payload, linear-tangent): vertical rise 9.76 s, kick 3.590 deg, payload FITTED 16354 kg (bounds 13-21.6 t; NOT an estimate), cost 23.60; SECO-1 geodetic 189.50 km (target 189.5), FPA +0.0003 deg, SMA error +0.018 km; osculating 186.8 x 266.2 km, i=70.007 deg, RAAN 51.54 deg. Knot residuals vs F9 family telemetry (not this flight): MECO alt 66.53 vs 63.98 km, range 86.1 vs 58.6 km; SES-1 alt 76.55 vs 73.78 km, range 108.0 vs 74.8 km; Fairing sep alt 96.46 vs 91.15 km, range 157.6 vs 108.7 km. Post-cutoff (deploy_coast): SES-2 at the published T+3189 s for the published 2 s (SECO-2 T+53:11), thrust SOLVED to raise perigee to the SupGP 251.9 km: 218.5 kN needed (throttle unpublished); after SECO-2 251.9 x 263.6 km, i=70.007 deg, RAAN 51.44 deg; coast to the published deploy T+3721 s (1:02:01): 254.7 x 264.0 km, i=70.010 deg, RAAN 51.44 deg. RESIDUALS vs SpaceX state vector (mean elements 251.9 x 263.9 km, i 70.0068, RAAN 52.4844 at T+3729 s): perigee +2.8 km, apogee +0.1 km (osculating vs mean), i +0.003 deg, RAAN -1.04 deg. Sim track passes within 81 km of the NAVAREA XII 887/26 Area B far-edge midpoint (T+330 s): at T+330 s (178 km altitude) it is at 29.49N 118.73W, ~50 km WEST of the Area B west vertex 29-35N 118-12W, because the inertial-plane ground track bends west of the pad-azimuth rhumb; starlink-15-18 (same pad, same inclination) passed the same point (29.48N 118.73W), so this is a geometry/model residual, not evidence against the 70.0 deg plane. Booster (OCISLY) entry/landing and stage-2 disposal (HYDROPAC 3697/26) not modelled. ILLUSTRATIVE."
+      },
+      "reference_ids": [
+        "spacex-sl-15-21",
+        "ll2-sl-15-21",
+        "nsf-sl-15-21",
+        "celestrak-supgp-g15-21",
+        "navarea-xii-887",
+        "lnm-60385",
+        "bnm-cgdsw-9166",
+        "faa-adv-sl-15-21",
+        "notam-zla-12-333-334",
+        "hydropac-3697",
+        "sn-sl-15-21",
+        "ll2-up-1217",
+        "spacex-upcoming-1217",
+        "spacex-sl-15-18",
+        "celestrak-supgp-g15-18",
+        "shahar603-tel",
+        "wp-falcon9",
+        "ll2",
+        "kml"
+      ],
+      "assumptions": [
+        "T0 = LL2 3cdb9dee / nextspaceflight NET 2026-12-19T16:35:00Z (Sat 19 Dec 8:35 a.m. PST), window to 20:35Z (LL2), FAA backup 12/20 2045Z. Not a liftoff. CONFLICT (recorded, not used): SpaceX launches-page tile sl-15-21 (content.spacex.com launches-page-tiles/upcoming, re-read 2026-12-17 ~16:05Z) still says launchDate 2026-12-18, launchTime 16:14:00 (PT) = 2026-12-19T00:14:00Z; unchanged since 12 Dec and the mission page carries no date, so judged stale. T0 16:35Z is supported by LL2 3cdb9dee (Go, precision Minute), nextspaceflight, the FAA advisory (primary 1635Z-2118Z), NAVAREA XII 887/26 / LNM 60385 / BNM 9166-26 (191635Z) and the SpaceX pre-launch state vector (CelesTrak SupGP epoch 17:37:08.94Z = T+1:02:09, 8 s after the published deploy T+1:02:01).",
+        "AZIMUTH: surrogate 154.56 deg from NAVAREA XII 887/26 Area B far-edge midpoint (sourced); sim 155.85 deg tuned to the SpaceX state-vector inclination 70.0068 deg (sourced target; tuning is ours); the sim ground track runs ~50 km west of the NAVAREA Area B polygon at T+330 s (same as starlink-15-18).",
+        "ORBIT: deploy orbit from the SpaceX pre-launch state vector (CelesTrak SupGP); SECO-1 parking perigee 189.5 km is DERIVED by us from the published SECO-1/SES-2 times (half-period assumption, as starlink-15-18), not published.",
+        "PAYLOAD mass FITTED 16354 kg within 13-21.6 t; 27 satellites per SpaceX; mass unpublished; NOT an estimate.",
+        "SES-2 thrust solved (218.5 kN) for SpaceX's ~2 s burn; real throttle/duration unpublished (SpaceX times are approximate, whole seconds).",
+        "SURROGATE LOFT is Iridium NEXT-7 family telemetry (droneship profile), altitude held after T+508 s. Booster landing and stage-2 disposal not modelled. Pad elevation 0 m ASSUMED; Cd 0.4 fixed.",
+        "RAAN 51.44 deg at deploy is a consequence of T0 16:35Z (SpaceX vector 52.48 deg; shifts ~0.25 deg/min of slip within the window)."
+      ],
+      "note": "PRE-FLIGHT, added on the 2026-12-17 board (~57 h before T0). ILLUSTRATIVE. Not a liftoff. CONFLICT (recorded, not used): SpaceX launches-page tile sl-15-21 (content.spacex.com launches-page-tiles/upcoming, re-read 2026-12-17 ~16:05Z) still says launchDate 2026-12-18, launchTime 16:14:00 (PT) = 2026-12-19T00:14:00Z; unchanged since 12 Dec and the mission page carries no date, so judged stale. T0 16:35Z is supported by LL2 3cdb9dee (Go, precision Minute), nextspaceflight, the FAA advisory (primary 1635Z-2118Z), NAVAREA XII 887/26 / LNM 60385 / BNM 9166-26 (191635Z) and the SpaceX pre-launch state vector (CelesTrak SupGP epoch 17:37:08.94Z = T+1:02:09, 8 s after the published deploy T+1:02:01)."
     }
   ],
   "globe": {

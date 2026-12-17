@@ -2,7 +2,7 @@
  "slug": "ussf491-vsfb-2026-12-17",
  "title": "Falcon 9 USSF-491 (SLC-4E)",
  "vehicle": "falcon9",
- "t0_utc": "2026-12-17T02:21:00Z",
+ "t0_utc": "2026-12-17T06:19:16Z",
  "pad": {
   "lat": 34.632,
   "lon": -120.611,
@@ -108,7 +108,7 @@
    }
   }
  },
- "t0_note": "PRE-FLIGHT. T0 = SpaceX ussf491 four-hour window open 2026-12-17T02:21:00Z (Wed 16 Dec 6:21 p.m. PST), backup Thu 17 Dec 6:07 p.m. PST (2026-12-18T02:07:00Z). LL2 05ffd064 Go, window 02:21-06:21Z; RocketLaunch.Live 02:21Z. CONFLICT recorded, not used: NextSpaceflight 2026-12-16T02:35Z (matches the superseded first FAA/USCG primary day). Not a liftoff.",
+ "t0_note": "FLOWN. T0 = actual liftoff 2026-12-17T06:19:16Z (SpaceX 'Liftoff!' on X; LL2 Launch Successful). Retimed 2026-12-17 from 02:21Z window open.",
  "fitted": {
   "status": "FITTED",
   "method": "scipy least_squares (TRF, bounded) vs published knots + target orbit",
@@ -214,5 +214,8 @@
    ],
    "glow_kg": 563361
   }
- }
+ },
+ "retime_log": [
+  "FLOWN 2026-12-17 (board): liftoff 2026-12-17T06:19:16Z (Wed 16 Dec 10:19:16 p.m. PST), +14296 s from the 02:21Z window open used before (near the end of the 4-hour window, which closed 06:21Z). SpaceX on X: 'Liftoff!' (https://x.com/SpaceX/status/2133447168891502808); SpaceX later reported Falcon 9 delivered USSF-491 to orbit; booster B1093 (19th flight) landed on Of Course I Still Love You. LL2 05ffd064 'Launch Successful', T-0 06:19:16Z (updated 13:42Z 17 Dec). Azimuth unchanged (153.89 deg, LNM 60117 Area A). UTC columns and KML <when> tags shifted +14296 s; ECEF geometry unchanged; sim not re-run, so orbit/RAAN values quoted are for the 02:21Z T0 (inertial RAAN ~ +60 deg higher at 06:19Z, 0.25 deg/min x ~238 min). Orbit/payload classified; orbit remains BORROWED/inferred. ILLUSTRATIVE."
+ ]
 }
