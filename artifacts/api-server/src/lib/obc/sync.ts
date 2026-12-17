@@ -3,8 +3,7 @@ import { obcObjects, obcLaunches, obcSyncLog, type InsertObcObject } from "@work
 import { sql } from "drizzle-orm";
 import { logger } from "../logger";
 import { fetchGcatCatalog } from "./gcat";
-import { fetchSpacetrackSatcat, type SpacetrackRow } from "./spacetrack";
-import { isSpacetrackEnabled } from "./spacetrackGate";
+import { loadStoredSatcat, type SpacetrackRow } from "./spacetrack";
 import { parseTsv, type SatcatRawEntry } from "../satcat";
 import { parseLaunchTsv, type LaunchEntry } from "../launch";
 import { buildMassModel, type EstimatableRow } from "./estimate";
@@ -167,7 +166,7 @@ export async function reconcileStDuplicates(): Promise<void> {
 }
 
 /**
- * Full sync: GCAT satcat+launch, space-track satcat, merge, estimate, upsert.
+ * Full sync: GCAT satcat+launch, stored space-track satcat, merge, estimate, upsert.
  * Each source is isolated — one failing does not abort the other.
  * Concurrent callers share the same in-flight run.
  */
@@ -221,20 +220,14 @@ async function doSync(): Promise<void> {
   }
 
   // ── 2. space-track ────────────────────────────────────────────────────
+  // Read the locally stored SATCAT (daily 17:42 UTC incremental job). The
+  // catalog sync never calls space-track itself.
   let stRows: SpacetrackRow[] | null = null;
-  if (!isSpacetrackEnabled()) {
-    // Kill switch: no satcat download, no error row. Merge runs off GCAT and
-    // keeps existing space-track-derived rows (inSpacetrack is sticky).
-    logger.info("obc-sync: space-track disabled, skipping satcat download");
-  } else {
-    const started = new Date();
-    try {
-      stRows = await fetchSpacetrackSatcat();
-      await logSync("spacetrack", "success", started, stRows.length);
-    } catch (err) {
-      await logSync("spacetrack", "error", started, null, String(err));
-      logger.warn({ err }, "obc-sync: spacetrack failed");
-    }
+  try {
+    stRows = await loadStoredSatcat();
+    if (!stRows) logger.info("obc-sync: no stored space-track satcat yet; merging GCAT only");
+  } catch (err) {
+    logger.warn({ err }, "obc-sync: reading stored satcat failed");
   }
 
   if (!gcatEntries && !stRows) {

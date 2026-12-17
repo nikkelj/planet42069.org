@@ -215,6 +215,17 @@ export const obcStarlinkEphem = pgTable("obc_starlink_ephem", {
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
 });
 
+/**
+ * Locally stored space-track SATCAT (one row per NORAD id). Filled only by the
+ * daily 17:42 UTC incremental job; the catalog merge reads it from here.
+ */
+export const obcSpacetrackSatcat = pgTable("obc_spacetrack_satcat", {
+  norad: integer("norad").primaryKey(),
+  file: integer("file"),
+  row: jsonb("row").$type<Record<string, unknown>>().notNull(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
 export const obcWorkerState = pgTable("obc_worker_state", {
   key: text("key").primaryKey(),
   value: jsonb("value").$type<Record<string, unknown>>().notNull(),

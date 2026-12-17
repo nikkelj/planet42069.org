@@ -1,9 +1,13 @@
+import { db } from "@workspace/db";
+import { obcSpacetrackSatcat } from "@workspace/db/schema";
+import { sql } from "drizzle-orm";
 import { logger } from "../logger";
-import { assertSpacetrackEnabled } from "./spacetrackGate";
 
-const BASE = "https://www.space-track.org";
-const FETCH_TIMEOUT_MS = 120_000;
-
+/**
+ * Locally stored space-track SATCAT. Filled only by the daily 17:42 UTC job
+ * (spacetrackJobs.runDailySatcat); the catalog merge reads it from here and
+ * never calls space-track itself.
+ */
 export interface SpacetrackRow {
   NORAD_CAT_ID: string;
   OBJECT_ID: string | null;   // intl designator "2026-160A"
@@ -17,44 +21,40 @@ export interface SpacetrackRow {
   PERIGEE: string | null;
   INCLINATION: string | null;
   CURRENT: string | null;     // "Y"/"N"
+  FILE?: string | null;       // space-track upload file number
 }
 
-async function login(): Promise<string> {
-  assertSpacetrackEnabled("satcat login");
-  const user = process.env["SPACETRACK_USERNAME"];
-  const pass = process.env["SPACETRACK_PASSWORD"];
-  if (!user || !pass) throw new Error("SPACETRACK_USERNAME / SPACETRACK_PASSWORD not set");
+const CHUNK = 1000;
 
-  const res = await fetch(`${BASE}/ajaxauth/login`, {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({ identity: user, password: pass }).toString(),
-    signal: AbortSignal.timeout(30_000),
+/** Upsert satcat rows in one transaction. Returns the number of rows stored. */
+export async function storeSatcatRows(rows: SpacetrackRow[]): Promise<number> {
+  const values = rows
+    .map((r) => {
+      const norad = parseInt(r.NORAD_CAT_ID, 10);
+      const file = parseInt(String(r.FILE ?? ""), 10);
+      return Number.isFinite(norad)
+        ? { norad, file: Number.isFinite(file) ? file : null, row: r as unknown as Record<string, unknown> }
+        : null;
+    })
+    .filter((v): v is { norad: number; file: number | null; row: Record<string, unknown> } => v != null);
+  await db.transaction(async (tx) => {
+    for (let i = 0; i < values.length; i += CHUNK) {
+      await tx
+        .insert(obcSpacetrackSatcat)
+        .values(values.slice(i, i + CHUNK))
+        .onConflictDoUpdate({
+          target: obcSpacetrackSatcat.norad,
+          set: { file: sql`excluded.file`, row: sql`excluded.row`, updatedAt: sql`now()` },
+        });
+    }
   });
-  if (!res.ok) throw new Error(`space-track login failed: ${res.status}`);
-  const cookie = res.headers.get("set-cookie");
-  if (!cookie) throw new Error("space-track login: no session cookie returned");
-  return cookie.split(";")[0];
+  return values.length;
 }
 
-/**
- * Fetch the full space-track satellite catalog (current + decayed).
- * One request per day; well within space-track rate limits.
- */
-export async function fetchSpacetrackSatcat(): Promise<SpacetrackRow[]> {
-  assertSpacetrackEnabled("satcat download");
-  const cookie = await login();
-  const url = `${BASE}/basicspacedata/query/class/satcat/orderby/NORAD_CAT_ID%20asc/format/json`;
-  logger.info({ url }, "spacetrack: fetching satcat");
-  const res = await fetch(url, {
-    headers: { Cookie: cookie },
-    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
-  });
-  if (!res.ok) throw new Error(`space-track satcat fetch failed: ${res.status}`);
-  const rows = (await res.json()) as SpacetrackRow[];
-  if (!Array.isArray(rows) || rows.length < 10_000) {
-    throw new Error(`space-track satcat suspiciously small: ${Array.isArray(rows) ? rows.length : typeof rows} rows`);
-  }
-  logger.info({ count: rows.length }, "spacetrack: satcat fetched");
-  return rows;
+/** Every stored satcat row, or null when nothing has been stored yet. Local DB only. */
+export async function loadStoredSatcat(): Promise<SpacetrackRow[] | null> {
+  const rows = await db.select({ row: obcSpacetrackSatcat.row }).from(obcSpacetrackSatcat);
+  if (rows.length === 0) return null;
+  logger.info({ count: rows.length }, "spacetrack: loaded stored satcat");
+  return rows.map((r) => r.row as unknown as SpacetrackRow);
 }

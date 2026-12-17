@@ -3,7 +3,6 @@ import { obcTleHistory, obcWorkerState, obcSyncLog, type InsertObcTleHistory } f
 import { sql, asc, and, gte, eq, inArray, type SQL } from "drizzle-orm";
 import { PgDialect } from "drizzle-orm/pg-core";
 import { logger } from "../logger";
-import { assertSpacetrackEnabled, isSpacetrackEnabled } from "./spacetrackGate";
 import { activeLockClient, failLockClient, runLockedSession, waitForLockRecovery } from "./advisorySession";
 import {
   ensureLatestElsetReady,
@@ -29,12 +28,14 @@ export {
  * TLE history archive — samples space-track's public elset history into
  * Postgres so huge time ranges can be queried instantly.
  *
- *  - Recent watcher: polls the gp class for elsets PUBLISHED (CREATION_DATE) after a
+ *  - Ingest: the hourly HH:18 UTC bulk gp job (spacetrackJobs.ts, through the
+ *    single client in spacetrackClient.ts) hands its rows to ingestGpRows().
+ *    Formerly a 20-minute watcher polling CREATION_DATE after a
  *    persisted watermark. This is the "recent elsets" tip-off feed — newly
  *    published objects (fresh launches, uncatalogued birds, maneuvers) show
  *    up here first.
- *  - Backfill: walks gp_history BACKWARD from the present in bounded
- *    epoch-range chunks, persisting a cursor so restarts resume.
+ *  - Backfill: finished in 2026 and retired (no history-class queries); the
+ *    tick that ran it now only prunes for retention.
  *
  * space-track etiquette (account-preserving, non-negotiable):
  *  - one shared serialized queue, ≥2s between requests
@@ -43,7 +44,6 @@ export {
  *  - hard per-run request budgets (callers never loop unbounded)
  */
 
-const BASE = "https://www.space-track.org";
 const MIN_GAP_MS = 2500;
 const COOKIE_TTL_MS = 2 * 3600_000;
 const FETCH_TIMEOUT_MS = 120_000;
@@ -101,67 +101,6 @@ export interface GpRow {
   BSTAR?: string | null;
   TLE_LINE1: string | null;
   TLE_LINE2: string | null;
-}
-
-// ── shared throttled client ────────────────────────────────────────────────
-
-let cookie: { value: string; expires: number } | null = null;
-let queue: Promise<unknown> = Promise.resolve();
-let lastRequestAt = 0;
-
-async function throttled<T>(fn: () => Promise<T>): Promise<T> {
-  const run = queue.then(async () => {
-    const wait = lastRequestAt + MIN_GAP_MS - Date.now();
-    if (wait > 0) await new Promise((r) => setTimeout(r, wait));
-    try {
-      return await fn();
-    } finally {
-      lastRequestAt = Date.now();
-    }
-  });
-  queue = run.catch(() => undefined);
-  return run;
-}
-
-async function getCookie(): Promise<string> {
-  assertSpacetrackEnabled("tle-archive login");
-  if (cookie && cookie.expires > Date.now()) return cookie.value;
-  const user = process.env["SPACETRACK_USERNAME"];
-  const pass = process.env["SPACETRACK_PASSWORD"];
-  if (!user || !pass) throw new Error("SPACETRACK_USERNAME / SPACETRACK_PASSWORD not set");
-  const res = await fetch(`${BASE}/ajaxauth/login`, {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({ identity: user, password: pass }).toString(),
-    signal: AbortSignal.timeout(30_000),
-  });
-  if (!res.ok) throw new Error(`space-track login failed: ${res.status}`);
-  const raw = res.headers.get("set-cookie");
-  if (!raw) throw new Error("space-track login: no session cookie returned");
-  cookie = { value: raw.split(";")[0], expires: Date.now() + COOKIE_TTL_MS };
-  return cookie.value;
-}
-
-async function fetchJson<T>(path: string): Promise<T> {
-  assertSpacetrackEnabled("tle-archive query");
-  return throttled(async () => {
-    const c = await getCookie();
-    const res = await fetch(`${BASE}${path}`, {
-      headers: { Cookie: c },
-      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
-    });
-    if (res.status === 401 || res.status === 403) {
-      cookie = null;
-      throw new Error(`space-track unauthorized: ${res.status}`);
-    }
-    if (res.status === 429 || res.status >= 500) {
-      const err = new Error(`space-track throttling/unavailable: ${res.status}`);
-      (err as Error & { retryable?: boolean }).retryable = true;
-      throw err;
-    }
-    if (!res.ok) throw new Error(`space-track fetch failed: ${res.status} ${path}`);
-    return (await res.json()) as T;
-  });
 }
 
 // ── cross-instance exclusion ───────────────────────────────────────────────
@@ -407,6 +346,10 @@ export async function upsertTleHistory(rows: InsertObcTleHistory[]): Promise<num
   return written;
 }
 
+export async function logSyncRow(source: string, status: "success" | "error", startedAt: Date, rowCount: number | null, error?: string) {
+  return logSync(source, status, startedAt, rowCount, error);
+}
+
 async function logSync(source: string, status: "success" | "error", startedAt: Date, rowCount: number | null, error?: string) {
   try {
     await db.insert(obcSyncLog).values({
@@ -427,14 +370,27 @@ function stFmt(ms: number): string {
 // ── recent watcher ─────────────────────────────────────────────────────────
 
 /**
- * Pull elsets published with EPOCH newer than the watermark from the gp
- * class (the current-catalog feed — where fresh launches and newly tracked
- * objects appear first). One request per run.
+ * Store one bulk gp response (from the hourly HH:18 UTC job). Local DB only;
+ * the network request happens in spacetrackClient.ts.
  */
-export async function runRecentElsetWatch(): Promise<void> {
-  if (!isSpacetrackEnabled()) return; // kill switch: no gp CREATION_DATE poll
-  if (await backoffActive()) return;
-  return withAdvisoryLock(LOCK_TLE_RECENT, "tle-recent", doRecentElsetWatch);
+export async function ingestGpRows(raw: GpRow[], started: Date = new Date()): Promise<number> {
+  try {
+    await maintainLatestElsetTable();
+    const rows = raw.map((r) => toRow(r, "recent")).filter((r): r is InsertObcTleHistory => r != null);
+    const sampled = sampleRows(rows);
+    const written = await upsertTleHistory(sampled);
+    const s = await getWorkerState<{ epochMs: number }>(STATE_WATERMARK);
+    await setWorkerState(STATE_WATERMARK, {
+      epochMs: nextRecentWatermarkMs(s?.epochMs ?? 0, raw.map((r) => r.CREATION_DATE)),
+    });
+    await logSync("tle-recent", "success", started, written);
+    logger.info({ fetched: raw.length, sampled: sampled.length, written }, "tle-archive: gp ingest ok");
+    return written;
+  } catch (err) {
+    await logSync("tle-recent", "error", started, null, String(err));
+    logger.warn({ err }, "tle-archive: gp ingest failed");
+    throw err;
+  }
 }
 
 function parseStUtc(v: string | null | undefined): number {
@@ -472,41 +428,11 @@ async function maintainLatestElsetTable(): Promise<void> {
   });
 }
 
-async function doRecentElsetWatch(): Promise<void> {
-  const started = new Date();
-  try {
-    await maintainLatestElsetTable();
-    const s = await getWorkerState<{ epochMs: number }>(STATE_WATERMARK);
-    const sinceMs = s?.epochMs ?? Date.now() - RECENT_INITIAL_LOOKBACK_MS;
-    const path =
-      `/basicspacedata/query/class/gp/CREATION_DATE/%3E${stFmt(sinceMs)}` +
-      `/orderby/CREATION_DATE%20asc/limit/${GP_HISTORY_ROW_LIMIT}/format/json`;
-    const raw = await fetchJson<GpRow[]>(path);
-    const rows = raw.map((r) => toRow(r, "recent")).filter((r): r is InsertObcTleHistory => r != null);
-    const sampled = sampleRows(rows);
-    const written = await upsertTleHistory(sampled);
-    await setWorkerState(STATE_WATERMARK, { epochMs: nextRecentWatermarkMs(sinceMs, raw.map((r) => r.CREATION_DATE)) });
-    await clearFailure();
-    await logSync("tle-recent", "success", started, written);
-    logger.info({ fetched: raw.length, sampled: sampled.length, written }, "tle-archive: recent watch ok");
-  } catch (err) {
-    await recordFailure(err);
-    await logSync("tle-recent", "error", started, null, String(err));
-    logger.warn({ err }, "tle-archive: recent watch failed");
-    throw err;
-  }
-}
-
 // ── backward-walking backfill ──────────────────────────────────────────────
 
-/**
- * Fetch gp_history in bounded chunks, walking backward from "now" toward the
- * past. The cursor (epoch ms of the oldest already-covered instant) persists
- * across restarts. Budgeted to a handful of requests per run.
- */
-export async function runTleBackfill(): Promise<void> {
-  if (await backoffActive()) return;
-  return withAdvisoryLock(LOCK_TLE_BACKFILL, "tle-backfill", doTleBackfill);
+/** Retention-only tick (the history backfill is retired). Local DB only. */
+export async function runTlePrune(): Promise<void> {
+  return withAdvisoryLock(LOCK_TLE_BACKFILL, "tle-prune", doTlePrune);
 }
 
 /** Oldest instant the backfill is allowed to cover (ms since epoch). */
@@ -514,56 +440,17 @@ export function backfillHorizonMs(nowMs: number = Date.now()): number {
   return nowMs - BACKFILL_HORIZON_DAYS * 86_400_000;
 }
 
-async function doTleBackfill(): Promise<void> {
+async function doTlePrune(): Promise<void> {
   const started = new Date();
-  let totalWritten = 0;
   try {
     await maintainLatestElsetTable();
     const horizonMs = backfillHorizonMs();
-    const s = await getWorkerState<{ cursorMs: number }>(STATE_BACKFILL);
-    let cursorMs = s?.cursorMs ?? Date.now();
-    if (cursorMs <= horizonMs || !isSpacetrackEnabled()) {
-      // Horizon reached: backfill is done. Keep pruning so retention holds
-      // as the horizon slides forward with time.
-      const pruned = await pruneTleHistory(horizonMs);
-      await clearFailure();
-      await logSync("tle-backfill", "success", started, pruned);
-      logger.info({ pruned, horizonDays: BACKFILL_HORIZON_DAYS }, "tle-archive: backfill at horizon, prune-only run");
-      return;
-    }
-    for (let i = 0; i < BACKFILL_REQUESTS_PER_RUN && cursorMs > horizonMs; i++) {
-      const endMs = cursorMs;
-      const startMs = Math.max(endMs - BACKFILL_CHUNK_HOURS * 3600_000, horizonMs);
-      // Descending epoch order: the walker moves backward in time, so on a
-      // capped response the rows we HAVE are the newest of the interval and
-      // everything already covered is contiguous with the previous chunk.
-      const path =
-        `/basicspacedata/query/class/gp_history/EPOCH/${stFmt(startMs)}--${stFmt(endMs)}` +
-        `/orderby/EPOCH%20desc/limit/${GP_HISTORY_ROW_LIMIT}/format/json`;
-      const raw = await fetchJson<GpRow[]>(path);
-      const rows = raw.map((r) => toRow(r, "backfill")).filter((r): r is InsertObcTleHistory => r != null);
-      const sampled = sampleRows(rows);
-      totalWritten += await upsertTleHistory(sampled);
-      if (raw.length >= GP_HISTORY_ROW_LIMIT) {
-        // Overflow: only [oldestReceived, end] is fully covered. Resume just
-        // below the oldest row we actually got so the remainder of this
-        // interval is drained next iteration (minus 1s to skip that exact
-        // epoch; the unique index absorbs any boundary duplicate anyway).
-        const oldest = rows.reduce((m, r) => Math.min(m, new Date(r.epoch as Date).getTime()), endMs);
-        cursorMs = Math.min(oldest - 1000, endMs - 60_000);
-      } else {
-        cursorMs = startMs;
-      }
-      await setWorkerState(STATE_BACKFILL, { cursorMs });
-    }
-    await pruneTleHistory(horizonMs);
-    await clearFailure();
-    await logSync("tle-backfill", "success", started, totalWritten);
-    logger.info({ written: totalWritten, cursor: new Date((await getWorkerState<{ cursorMs: number }>(STATE_BACKFILL))!.cursorMs).toISOString() }, "tle-archive: backfill step ok");
+    const pruned = await pruneTleHistory(horizonMs);
+    await logSync("tle-backfill", "success", started, pruned);
+    logger.info({ pruned, horizonDays: BACKFILL_HORIZON_DAYS }, "tle-archive: prune run");
   } catch (err) {
-    await recordFailure(err);
-    await logSync("tle-backfill", "error", started, totalWritten, String(err));
-    logger.warn({ err }, "tle-archive: backfill failed");
+    await logSync("tle-backfill", "error", started, null, String(err));
+    logger.warn({ err }, "tle-archive: prune failed");
     throw err;
   }
 }
