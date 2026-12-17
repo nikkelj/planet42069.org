@@ -8,7 +8,7 @@
     "build": "node ./build.mjs",
     "start": "node --enable-source-maps ./dist/index.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "pnpm run test:spacetrack-gate && pnpm run test:db-reliability && pnpm run test:upsert && pnpm run test:dedupe && pnpm run test:gunter && pnpm run test:passes && pnpm run test:starlink-ephem && pnpm run test:gcat-sync && pnpm run test:provisional",
+    "test": "pnpm run test:spacetrack-gate && pnpm run test:spacetrack-policy && pnpm run test:db-reliability && pnpm run test:upsert && pnpm run test:dedupe && pnpm run test:gunter && pnpm run test:passes && pnpm run test:starlink-ephem && pnpm run test:gcat-sync && pnpm run test:provisional",
     "test:provisional": "tsx ./src/tests/provisional-manifest.test.ts",
     "test:gcat-sync": "LOG_LEVEL=silent tsx ./src/tests/gcat-sync-recovery.test.ts",
     "test:passes": "tsx ./src/tests/pass-accuracy.test.ts",
@@ -20,7 +20,8 @@
     "test:rpod": "tsx ./src/tests/rpod-alert-queue.test.ts && tsx ./src/tests/rpod-alert-policy.test.ts && tsx ./src/tests/rpod-screen.test.ts && tsx ./src/tests/rpod-station-keeping.test.ts && tsx ./src/tests/rpod-interest.test.ts && tsx ./src/tests/rpod-api.test.ts && tsx ./src/tests/rpod-search.test.ts && tsx ./src/tests/rpod-reopen.test.ts && tsx ./src/tests/rpod-stale-reopen.test.ts && tsx ./src/tests/rpod-flip.test.ts && tsx ./src/tests/rpod-reopened-filter.test.ts && tsx ./src/tests/rpod-alert.test.ts && tsx ./src/tests/tle-retention.test.ts && tsx ./src/tests/tle-recent-watermark.test.ts && tsx ./src/tests/rpod-scan-resilience.test.ts && tsx ./src/tests/rpod-scan-schedule.test.ts && tsx ./src/tests/rpod-elset-client.test.ts && tsx ./src/tests/store-off-scan-socket.test.ts",
     "test:store-cold-start": "tsx ./src/tests/store-cold-start.test.ts",
     "test:db-reliability": "tsx ./src/tests/db-worker-reliability.test.ts",
-    "test:spacetrack-gate": "tsx ./src/tests/spacetrack-kill-switch.test.ts"
+    "test:spacetrack-gate": "tsx ./src/tests/spacetrack-kill-switch.test.ts",
+    "test:spacetrack-policy": "tsx ./src/tests/spacetrack-policy.test.ts"
   },
   "dependencies": {
     "@resvg/resvg-js": "^2.6.2",

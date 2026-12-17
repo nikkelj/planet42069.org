@@ -3,10 +3,11 @@ import { runObcSync } from "./sync";
 import { runGunterSync } from "./gunter";
 import { getFreshness, primeCache, CatalogLoadingError, getSatcatFromStore } from "./store";
 import { catalogNeedsSync, CATALOG_SYNC_INTERVAL_MS } from "./catalogPolicy";
-import { runRecentElsetWatch, runTleBackfill } from "./tleArchive";
+import { runTlePrune } from "./tleArchive";
+import { runHourlyGp, runDailySatcat } from "./spacetrackJobs";
+import { nextGpSlotMs, nextSatcatSlotMs } from "./spacetrackPolicy";
 import { syncStarlinkManifest } from "./starlinkEphem";
 import { createWorkerGuard } from "./workerGuard";
-import { isSpacetrackEnabled } from "./spacetrackGate";
 import { startDbDiagnostics } from "../dbDiagnostics";
 import {
   runRpodScan, latestRpodScanFreshness, rpodScanIsDue,
@@ -17,8 +18,7 @@ export { catalogNeedsSync, CATALOG_SYNC_INTERVAL_MS, RPOD_SCAN_INTERVAL_MS, rpod
 
 const SYNC_INTERVAL_MS = CATALOG_SYNC_INTERVAL_MS;
 const CHECK_INTERVAL_MS = 60 * 60 * 1000;     // hourly staleness check
-const TLE_RECENT_INTERVAL_MS = 20 * 60 * 1000;   // recent-elsets watch cadence
-const TLE_BACKFILL_INTERVAL_MS = 30 * 60 * 1000; // backfill step cadence
+const TLE_PRUNE_INTERVAL_MS = 30 * 60 * 1000;    // local retention prune cadence
 
 /**
  * Retry delays for a failed catalog-sync tick. Shorter than the hourly
@@ -39,7 +39,9 @@ async function syncIfStale(): Promise<void> {
     try {
       const f = await getFreshness();
       const nowMs = Date.now();
-      if (!catalogNeedsSync(f, nowMs, SYNC_INTERVAL_MS, isSpacetrackEnabled())) {
+      // Space-Track staleness never triggers a catalog sync: the satcat has its
+      // own daily 17:42 UTC job, and the merge only reads the stored copy.
+      if (!catalogNeedsSync(f, nowMs, SYNC_INTERVAL_MS, false)) {
         logger.info(
           {
             mergeAgeHours: ageHours(f.mergeSyncedAt, nowMs),
@@ -123,11 +125,20 @@ function safeTick(label: string, fn: () => Promise<void>): void {
 }
 
 /**
- * Retry delays for failed TLE worker ticks. The recent watcher runs every
- * 20 min and the backfill every 30 min, so keep retries short enough to fit
- * a second attempt inside the same interval on a transient blip.
+ * Arm a clock-aligned job: fire at nextSlot(now) (strictly in the future, so
+ * a boot never fetches), then re-arm. No retries; the shared budget in
+ * spacetrackClient.ts enforces the limits across every instance.
  */
-const TLE_RETRY_DELAYS_MS = [2 * 60_000, 5 * 60_000]; // 2 min, then 5 min
+function scheduleClock(label: string, nextSlot: (nowMs: number) => number, fn: () => Promise<void>): void {
+  const arm = (): void => {
+    const delay = Math.max(1_000, nextSlot(Date.now()) - Date.now());
+    setTimeout(() => {
+      safeTick(label, fn);
+      arm();
+    }, delay).unref();
+  };
+  arm();
+}
 
 /**
  * Retry delays for a failed RPOD scan tick. After each failure we wait this
@@ -136,54 +147,6 @@ const TLE_RETRY_DELAYS_MS = [2 * 60_000, 5 * 60_000]; // 2 min, then 5 min
  * tick gives up and waits for the next hourly interval.
  */
 const RPOD_RETRY_DELAYS_MS = [5 * 60_000, 10 * 60_000]; // 5 min, then 10 min
-
-/**
- * Run the recent-elset watcher with retry. doRecentElsetWatch() re-throws
- * after logging so retries here actually fire.
- */
-async function runRecentElsetWatchWithRetry(): Promise<void> {
-  for (let attempt = 0; ; attempt++) {
-    try {
-      await runRecentElsetWatch();
-      return;
-    } catch (err) {
-      const delay = TLE_RETRY_DELAYS_MS[attempt];
-      if (delay == null) {
-        logger.error({ err: String(err), attempts: attempt + 1 }, "obc-scheduler: tle-recent exhausted all retries");
-        return;
-      }
-      logger.warn(
-        { err: String(err), attempt: attempt + 1, retryInMs: delay },
-        "obc-scheduler: tle-recent failed, scheduling retry",
-      );
-      await new Promise<void>((resolve) => setTimeout(resolve, delay));
-    }
-  }
-}
-
-/**
- * Run the TLE backfill with retry. doTleBackfill() re-throws after logging
- * so retries here actually fire.
- */
-async function runTleBackfillWithRetry(): Promise<void> {
-  for (let attempt = 0; ; attempt++) {
-    try {
-      await runTleBackfill();
-      return;
-    } catch (err) {
-      const delay = TLE_RETRY_DELAYS_MS[attempt];
-      if (delay == null) {
-        logger.error({ err: String(err), attempts: attempt + 1 }, "obc-scheduler: tle-backfill exhausted all retries");
-        return;
-      }
-      logger.warn(
-        { err: String(err), attempt: attempt + 1, retryInMs: delay },
-        "obc-scheduler: tle-backfill failed, scheduling retry",
-      );
-      await new Promise<void>((resolve) => setTimeout(resolve, delay));
-    }
-  }
-}
 
 /**
  * Run the RPOD scan when lastScanAt is older than RPOD_SCAN_INTERVAL_MS.
@@ -263,25 +226,18 @@ export function startObcScheduler(): void {
   setTimeout(() => safeTick("sync", syncIfStale), 2000);
   setInterval(() => safeTick("sync", syncIfStale), CHECK_INTERVAL_MS).unref();
 
-  // TLE archive workers. The recent watcher runs first and often (it is the
-  // tip-off feed); the backfill is deliberately offset so the two never
-  // contend for the shared request queue at the same instant. The RPOD scan
-  // is purely local (DB + CPU). It re-checks lastScanAt every few minutes
-  // so a stale board recovers on the next tick instead of waiting for a
-  // 60-minute timer that started at this process's boot.
-  // Kill switch: the 20-minute space-track recent watcher is not scheduled at
-  // all unless SPACETRACK_ENABLED === "true" (default off since the
-  // 2026-12-16 suspension).
-  if (isSpacetrackEnabled()) {
-    setTimeout(() => safeTick("tle-recent", runRecentElsetWatchWithRetry), 10_000);
-    setInterval(() => safeTick("tle-recent", runRecentElsetWatchWithRetry), TLE_RECENT_INTERVAL_MS).unref();
-  } else {
-    logger.warn("obc-scheduler: space-track disabled (SPACETRACK_ENABLED != \"true\"); tle-recent watcher not scheduled");
-  }
+  // Space-Track: exactly two clock-aligned jobs, both through the single
+  // client (spacetrackClient.ts): bulk gp at HH:18 UTC and incremental satcat
+  // at 17:42 UTC. Nothing at boot, no retries inside a slot.
+  scheduleClock("spacetrack-gp", nextGpSlotMs, runHourlyGp);
+  scheduleClock("spacetrack-satcat", nextSatcatSlotMs, runDailySatcat);
 
-  setTimeout(() => safeTick("tle-backfill", runTleBackfillWithRetry), 3 * 60_000);
-  setInterval(() => safeTick("tle-backfill", runTleBackfillWithRetry), TLE_BACKFILL_INTERVAL_MS).unref();
+  // Local retention prune of the TLE archive (no network).
+  setTimeout(() => safeTick("tle-prune", runTlePrune), 3 * 60_000);
+  setInterval(() => safeTick("tle-prune", runTlePrune), TLE_PRUNE_INTERVAL_MS).unref();
 
+  // The RPOD scan is purely local (DB + CPU). It re-checks lastScanAt every
+  // few minutes so a stale board recovers on the next tick.
   setTimeout(() => safeTick("rpod-scan", runRpodScanIfDue), RPOD_SCAN_BOOT_DELAY_MS);
   setInterval(() => safeTick("rpod-scan", runRpodScanIfDue), RPOD_SCAN_CHECK_INTERVAL_MS).unref();
 

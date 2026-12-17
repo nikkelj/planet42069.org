@@ -1,6 +1,7 @@
 /**
  * Space-Track kill switch (2026-12-16 suspension). Nothing may contact
- * space-track.org unless SPACETRACK_ENABLED is exactly "true".
+ * space-track.org unless SPACETRACK_ENABLED is exactly "true", and only the
+ * single client module may build a space-track request at all.
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -30,11 +31,8 @@ if (prev !== undefined) process.env["SPACETRACK_ENABLED"] = prev;
 const NOW = Date.parse("2026-12-16T22:00:00Z");
 const h = (n: number) => new Date(NOW - n * 3600_000).toISOString();
 const f = { mergeSyncedAt: h(1), gcatSyncedAt: h(1), spacetrackSyncedAt: h(200) };
-check("stale space-track triggers sync when enabled", catalogNeedsSync(f, NOW) === true);
-check("stale space-track does NOT trigger sync when disabled", catalogNeedsSync(f, NOW, undefined, false) === false);
+check("catalogNeedsSync can ignore space-track staleness", catalogNeedsSync(f, NOW, undefined, false) === false);
 
-// Source contract: every module that builds a space-track.org request must
-// import the gate, and every login/query entry point must assert it.
 const here = dirname(fileURLToPath(import.meta.url));
 const srcRoot = join(here, "..");
 function walk(d: string, out: string[] = []): string[] {
@@ -45,22 +43,18 @@ function walk(d: string, out: string[] = []): string[] {
   }
   return out;
 }
-const callers = walk(srcRoot).filter((p) => /https:\/\/www\.space-track\.org/.test(readFileSync(p, "utf8")));
-check("found the space-track caller modules", callers.length >= 3, callers.map((p) => p.slice(srcRoot.length)).join(", "));
-for (const p of callers) {
-  const s = readFileSync(p, "utf8");
-  const logins = (s.match(/ajaxauth\/login/g) ?? []).length;
-  const asserts = (s.match(/assertSpacetrackEnabled\(/g) ?? []).length;
-  check(`${p.slice(srcRoot.length)} asserts the gate before login/query`, asserts >= logins && asserts > 0, `logins=${logins} asserts=${asserts}`);
-}
-const sched = readFileSync(join(srcRoot, "lib/obc/scheduler.ts"), "utf8");
-check("scheduler only schedules tle-recent behind the gate", /if \(isSpacetrackEnabled\(\)\) \{\s*setTimeout\(\(\) => safeTick\("tle-recent"/.test(sched));
-const tle = readFileSync(join(srcRoot, "lib/tle.ts"), "utf8");
-check("getTle returns local data when disabled", tle.includes("if (!isSpacetrackEnabled()) return getLocalTle(norad);"));
-const sync = readFileSync(join(srcRoot, "lib/obc/sync.ts"), "utf8");
-check("doSync skips satcat download when disabled", /if \(!isSpacetrackEnabled\(\)\) \{[\s\S]{0,300}skipping satcat download/.test(sync));
-const arch = readFileSync(join(srcRoot, "lib/obc/tleArchive.ts"), "utf8");
-check("backfill is prune-only when disabled", arch.includes("cursorMs <= horizonMs || !isSpacetrackEnabled()"));
+const files = walk(srcRoot);
+const rel = (p: string) => p.slice(srcRoot.length);
+const fetchers = files.filter((p) => /ajaxauth|basicspacedata|SPACETRACK_BASE\}/.test(readFileSync(p, "utf8").replace(/^\s*(\*|\/\/).*$/gm, "")));
+const allowed = new Set(["/lib/obc/spacetrackClient.ts", "/lib/obc/spacetrackPolicy.ts"]);
+check("only spacetrackClient/spacetrackPolicy mention space-track endpoints",
+  fetchers.every((p) => allowed.has(rel(p))), fetchers.map(rel).join(", "));
+const client = readFileSync(join(srcRoot, "lib/obc/spacetrackClient.ts"), "utf8");
+check("client checks the kill switch before the lock", /if \(!isSpacetrackEnabled\(\)\) \{[\s\S]{0,200}return false;/.test(client));
+check("client asserts the gate in login and in every query", (client.match(/assertSpacetrackEnabled\(/g) ?? []).length >= 2);
+const urlFiles = files.filter((p) => /https:\/\/www\.space-track\.org/.test(readFileSync(p, "utf8")));
+check("the space-track base URL lives only in spacetrackPolicy.ts",
+  urlFiles.length === 1 && rel(urlFiles[0]!) === "/lib/obc/spacetrackPolicy.ts", urlFiles.map(rel).join(", "));
 
 if (failed) { console.error(`${failed} check(s) failed`); process.exit(1); }
 console.log("all spacetrack kill-switch checks passed");

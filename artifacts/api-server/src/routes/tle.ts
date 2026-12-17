@@ -20,7 +20,7 @@ router.get("/satcat/tle/:norad", async (req, res): Promise<void> => {
     res.json(tle);
   } catch (err) {
     req.log.error({ err, norad }, "TLE fetch failed");
-    res.status(502).json({ error: "space-track.org unavailable" });
+    res.status(502).json({ error: "element set lookup failed" });
   }
 });
 
@@ -84,7 +84,7 @@ router.get("/satcat/passes", async (req, res): Promise<void> => {
     res.json({ norad, lat, lon, days, epoch: tle.epoch, source: "tle", passes });
   } catch (err) {
     req.log.error({ err, norad, name: nameQuery }, "pass prediction failed");
-    res.status(502).json({ error: "space-track.org unavailable" });
+    res.status(502).json({ error: "element set lookup failed" });
   }
 });
 
