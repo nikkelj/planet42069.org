@@ -30,10 +30,13 @@ export function catalogNeedsSync(
   freshness: CatalogSyncTimestamps,
   nowMs = Date.now(),
   intervalMs = CATALOG_SYNC_INTERVAL_MS,
+  includeSpacetrack = true,
 ): boolean {
+  // With space-track disabled its timestamp never advances; counting it would
+  // re-run the whole sync (and re-download GCAT) every hour.
   return isStale(freshness.mergeSyncedAt, nowMs, intervalMs)
     || isStale(freshness.gcatSyncedAt, nowMs, intervalMs)
-    || isStale(freshness.spacetrackSyncedAt, nowMs, intervalMs);
+    || (includeSpacetrack && isStale(freshness.spacetrackSyncedAt, nowMs, intervalMs));
 }
 
 /** Map the newest gcat obc_sync_log row to a public, secret-free error string. */

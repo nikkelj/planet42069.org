@@ -6,6 +6,7 @@ import { getSatcat } from "../lib/satcat";
 import { getArchiveStatus, retryTransientConnection } from "../lib/obc/tleArchive";
 import { formatRpodScanStatus } from "../lib/rpod/scan";
 import { getTle } from "../lib/tle";
+import { isSpacetrackEnabled } from "../lib/obc/spacetrackGate";
 import { approveQueuedAlert, rejectQueuedAlert } from "../lib/rpod/alert";
 import { adminTokenMatches, presentedAdminToken } from "../lib/rpod/alertMode";
 import { buildCommit } from "../lib/buildInfo";
@@ -417,6 +418,7 @@ router.get("/rpod/status", async (_req, res): Promise<void> => {
     archive,
     activeEvents: active,
     buildCommit: buildCommit(),
+    spacetrackEnabled: isSpacetrackEnabled(),
     ...formatRpodScanStatus(lastScan),
   });
 });

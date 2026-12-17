@@ -4,6 +4,7 @@ import { sql } from "drizzle-orm";
 import { logger } from "../logger";
 import { fetchGcatCatalog } from "./gcat";
 import { fetchSpacetrackSatcat, type SpacetrackRow } from "./spacetrack";
+import { isSpacetrackEnabled } from "./spacetrackGate";
 import { parseTsv, type SatcatRawEntry } from "../satcat";
 import { parseLaunchTsv, type LaunchEntry } from "../launch";
 import { buildMassModel, type EstimatableRow } from "./estimate";
@@ -221,7 +222,11 @@ async function doSync(): Promise<void> {
 
   // ── 2. space-track ────────────────────────────────────────────────────
   let stRows: SpacetrackRow[] | null = null;
-  {
+  if (!isSpacetrackEnabled()) {
+    // Kill switch: no satcat download, no error row. Merge runs off GCAT and
+    // keeps existing space-track-derived rows (inSpacetrack is sticky).
+    logger.info("obc-sync: space-track disabled, skipping satcat download");
+  } else {
     const started = new Date();
     try {
       stRows = await fetchSpacetrackSatcat();

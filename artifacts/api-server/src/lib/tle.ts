@@ -1,4 +1,8 @@
 import { logger } from "./logger";
+import { db } from "@workspace/db";
+import { obcTleHistory } from "@workspace/db/schema";
+import { desc, eq, and, lte } from "drizzle-orm";
+import { assertSpacetrackEnabled, isSpacetrackEnabled } from "./obc/spacetrackGate";
 
 /**
  * Per-NORAD TLE fetch + cache against space-track.org's GP class.
@@ -85,6 +89,7 @@ async function throttled<T>(fn: () => Promise<T>): Promise<T> {
 }
 
 async function getCookie(): Promise<string> {
+  assertSpacetrackEnabled("tle login");
   if (cookie && cookie.expires > Date.now()) return cookie.value;
   const user = process.env["SPACETRACK_USERNAME"];
   const pass = process.env["SPACETRACK_PASSWORD"];
@@ -103,7 +108,41 @@ async function getCookie(): Promise<string> {
 }
 
 /** Fetch the latest GP element set for a NORAD id. Returns null when none exists. */
+/** Future-epoch slack: space-track publishes elsets days ahead; never prefer those. */
+const LOCAL_FUTURE_SLACK_MS = 6 * 3600_000;
+
+/**
+ * Latest archived elset for a NORAD id from obc_tle_history. Local DB only,
+ * never the network. Returns null when the archive has nothing for it.
+ */
+export async function getLocalTle(norad: number): Promise<TleData | null> {
+  const [row] = await db
+    .select()
+    .from(obcTleHistory)
+    .where(and(eq(obcTleHistory.norad, norad), lte(obcTleHistory.epoch, new Date(Date.now() + LOCAL_FUTURE_SLACK_MS))))
+    .orderBy(desc(obcTleHistory.epoch))
+    .limit(1);
+  if (!row) return null;
+  return {
+    norad,
+    name: null,
+    line1: row.line1,
+    line2: row.line2,
+    epoch: row.epoch.toISOString(),
+    incDeg: row.incDeg,
+    raanDeg: row.raanDeg,
+    argPerigeeDeg: row.argPerigeeDeg,
+    meanAnomalyDeg: row.meanAnomalyDeg,
+    eccentricity: row.eccentricity,
+    meanMotionRevPerDay: row.meanMotionRevPerDay,
+    fetchedAt: row.createdAt.toISOString(),
+  };
+}
+
 export async function getTle(norad: number): Promise<TleData | null> {
+  // Kill switch: with space-track disabled (the default) serve only what the
+  // local archive holds. No login, no per-object GP query.
+  if (!isSpacetrackEnabled()) return getLocalTle(norad);
   const hit = cache.get(norad);
   const cachedFresh = hit !== undefined && hit.expires > Date.now();
   if (cachedFresh) {
