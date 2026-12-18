@@ -2,7 +2,7 @@
  "slug": "starlink-15-21-vsfb-2026-12-19",
  "title": "Falcon 9 Starlink Group 15-21 (27 Starlink, SLC-4E)",
  "vehicle": "falcon9",
- "t0_utc": "2026-12-19T16:35:00Z",
+ "t0_utc": "2026-12-20T20:45:00Z",
  "pad": {
   "lat": 34.63211069532254,
   "lon": -120.6106592531192,
@@ -140,7 +140,10 @@
    }
   }
  },
- "t0_note": "PRE-FLIGHT. T0 = LL2 3cdb9dee NET 2026-12-19T16:35:00Z (Sat 19 Dec 8:35 a.m. PST; Go, precision Minute, window to 20:35Z) = nextspaceflight; FAA advisory SPACEX STARLINK 15-21 primary 12/19 1635Z-2118Z; NAVAREA XII 887/26 / LNM 60385 / CGD-SW BNM 9166-26 191635Z; SpaceX SupGP state-vector epoch 17:37:08.94Z = T+1:02:09 vs published deploy T+1:02:01 (consistent with 16:35Z). CONFLICT recorded, not used: SpaceX launches-page tile sl-15-21 'launchDate 2026-12-18, launchTime 16:14' PT (= 2026-12-19T00:14Z), unchanged since 12 Dec, judged stale. Not a liftoff.",
+ "t0_note": "RETIMED 2026-12-18: T0 = 2026-12-20T20:45:00Z (Sun 20 Dec 12:45 p.m. PST), window to 2026-12-21T00:45:00Z. SpaceX sl-15-21, NextSpaceflight and RocketLaunch.Live agree. The 17 Dec stale-tile conflict (2026-12-19T00:14:00Z) is cleared. utc shifted +101400 s; ECEF unchanged; sim not re-run. Not a liftoff.",
+ "retime_log": [
+  "RETIMED 2026-12-18 (board): T0 moved 2026-12-19T16:35:00Z -> 2026-12-20T20:45:00Z (+101400 s). SpaceX https://www.spacex.com/launches/sl-15-21 , NextSpaceflight and RocketLaunch.Live now show 20 Dec 20:45Z, window to 21 Dec 00:45Z. The 17 Dec t0_conflict (SpaceX tile 2026-12-19T00:14:00Z, judged stale) is cleared. Public CSV/KML utc_iso and when tags shifted; ECEF geometry unchanged; sim NOT re-run. Inertial RAAN of the fixed ECEF track moves about -63.7 deg. The CelesTrak SupGP epoch 2026-12-19T17:37:08.94Z was T+1:02:09 only for the old T0."
+ ],
  "fitted": {
   "status": "FITTED",
   "method": "scipy least_squares (TRF, bounded) vs published knots + target orbit",
