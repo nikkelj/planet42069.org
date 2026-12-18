@@ -1,0 +1,203 @@
+{
+ "slug": "starship-flight-16-starbase-2026-12-20",
+ "title": "Starship Flight 16 / Starlink Group 31-3 (Pad 2, Starbase)",
+ "vehicle": "starship_v3",
+ "t0_utc": "2026-12-20T21:00:00Z",
+ "t0_note": "SpaceX Flight 16 page: 75-minute window opens 3:00 p.m. CT = 2026-12-20T21:00:00Z, closes 4:15 p.m. CT = 22:15Z, pending regulatory approval. Attempts also 21 and 22 Dec, then a stand-down to 4 Jan. https://www.spacex.com/launches/starship-flight-16",
+ "pad": {
+  "lat": 25.99677,
+  "lon": -97.15799,
+  "alt_m": 0,
+  "src": "https://ll.thespacedevs.com/2.2.0/launch/0f867f0c-5422-4d44-93b8-d7faaae7019b/ (Orbital Launch Pad 2, Starbase, TX; same pad point as starship-flight-15). Elevation 0 m ASSUMED."
+ },
+ "azimuth_deg": {
+  "value": 107.4,
+  "derived": "great-circle bearing from the Pad 2 point (25.99677N, 97.15799W) to the midpoint (20.8500N, 82.1667W) of the furthest edge of NAVAREA IV 2021/26 Area A (20-59.00N 082-38.00W to 20-43.00N 081-42.00W; edge bearings 107.61 and 107.20 deg; 1632 km). Non-rotating inclination acos(cos(lat)*sin(az)) = 30.94 deg. Area A centroid bears 110.01 deg (780 km); high-risk Area B centroid bears 108.50 deg (199 km). Hazard-area azimuth kept (NOTAM-first), same convention as Flight 15.",
+  "src": "https://www.sealagom.com/navarea/4/message/26562/2021-26-gulf-america/ NAVAREA IV 2021/26, rocket launching, 202100Z-202255Z DEC, alternate 2100-2255Z daily 21-22 Dec and 04-07 Jan 27. USCG LNM 50/2026 repeats the same polygons and names Starship Flight 16."
+ },
+ "payload_kg": {
+  "fit": true,
+  "value": null,
+  "note": "FITTED within the vehicle-file bounds 20-80 t (those bounds were written for Flight 15's 26 Starlink V3). Flight 16 carries 24 Starlink V3; mass unpublished. The fitted payload is a steering parameter, NOT an estimate of the real stack."
+ },
+ "target": {
+  "insertion_alt_km": {
+   "value": 164.938,
+   "derived": "Two-body equatorial-radius altitude on a -40 x 275 km ellipse, 1068 s before apogee. 1068 s is the published interval from Starship engine cutoff T+488 s (00:08:08) to insertion-burn start T+1556 s (00:25:56). Mid-arc, not perigee."
+  },
+  "apoapsis_alt_km": {
+   "value": 275,
+   "assumption": "BORROWED from SpaceX Flight 15: 'orbit the Earth at an altitude of ~275 km'. The Flight 16 page does not state an altitude. It says the 24 Starlink V3 satellites raise their own orbits after deploy. Apogee of the pre-insertion ellipse is set to that same 275 km so the published 20 s insertion can circularize there. https://www.spacex.com/launches/starship-flight-15"
+  },
+  "fpa_deg": {
+   "value": 1.325,
+   "derived": "Two-body flight-path angle 1068 s before apogee on the -40 x 275 km ellipse (equatorial radius 6378.137 km, a=6495.637 km, e=0.024247)."
+  },
+  "sma_km": {
+   "value": 6495.637,
+   "derived": "Absolute SMA of the -40 x 275 km passively safe stand-in (A=6378.137). Overrides the default (hp+ha)/2+R construction, because insertion_alt_km is a mid-arc altitude, not perigee."
+  },
+  "cutoff": "energy",
+  "sma_sigma_km": 8,
+  "altitude_reference": "equatorial-radius (r - 6378.137 km) for SMA and the 164.938 km cutoff altitude target",
+  "note": "Pre-insertion perigee is unpublished for Flight 16. -40 km is the Flight 15 labelled stand-in in the passively-safe class (not a Flight 16 element). The 275 km apogee is BORROWED from the Flight 15 page because Flight 16 does not publish one."
+ },
+ "header_notes": [
+  "PRE-FLIGHT ILLUSTRATIVE. Starship Flight 16 / Starlink Group 31-3, 24 V3 sats, Pad 2 Starbase. T0 2026-12-20T21:00:00Z (Sun 20 Dec 3:00 p.m. CT / 1:00 p.m. PST), 75-minute window to 22:15Z, pending regulatory approval. Backups 21 and 22 Dec, then 4 Jan. Double catch attempt (booster and ship at Pad 2). Catch, boostback and deorbit are not in this file.",
+  "Ascent event times are SpaceX's published Flight 16 timeline (https://www.spacex.com/launches/starship-flight-16): Max Q 00:00:58, Super Heavy MECO 00:02:18 (138 s), hot-staging 00:02:20 (140 s), Starship engine cutoff 00:08:08 (488 s). Orbital insertion burn 00:25:56-00:26:16 (1556-1576 s, 20 s). Payload deploy start 00:34:47 (2087 s), complete 01:15:10 (4510 s). File ends at deploy complete.",
+  "Ascent target is a passively safe suborbital ellipse (-40 x 275 km stand-in, 275 km BORROWED from Flight 15) at T+488 s, 1068 s before apogee, so the published insertion epoch is at first apogee. Vehicle figures from the shared vehicles/starship_v3.json (Flight 15 sources). Stage times for this flight override those defaults."
+ ],
+ "final_cutoff_s": {
+  "value": 488,
+  "src": "https://www.spacex.com/launches/starship-flight-16 Starship engine cutoff T+00:08:08"
+ },
+ "fairing_jettison_s": {
+  "value": 140,
+  "assumption": "no fairing; dummy time at hot-staging, mass 0"
+ },
+ "knots": [],
+ "stage_event_overrides": {
+  "0": {
+   "cutoff_s": {
+    "value": 138,
+    "src": "https://www.spacex.com/launches/starship-flight-16 Super Heavy MECO T+00:02:18"
+   },
+   "separation_s": {
+    "value": 140,
+    "src": "https://www.spacex.com/launches/starship-flight-16 Hot-staging T+00:02:20"
+   }
+  },
+  "1": {
+   "ignition_s": {
+    "value": 140,
+    "src": "https://www.spacex.com/launches/starship-flight-16 Hot-staging (Starship Raptor ignition) T+00:02:20"
+   }
+  }
+ },
+ "post_cutoff": {
+  "drag": {
+   "cd": {
+    "value": 0.4,
+    "assumption": "same Cd as the ascent (fixed 0.4)"
+   },
+   "area_m2": {
+    "value": 63.62,
+    "derived": "pi*(9 m/2)^2, Starship diameter"
+   }
+  },
+  "burns": [
+   {
+    "name": "Orbital insertion burn",
+    "t_ign_s": {
+     "value": 1556,
+     "src": "https://www.spacex.com/launches/starship-flight-16 Starship orbital insertion burn start T+00:25:56"
+    },
+    "duration_s": {
+     "value": 20,
+     "src": "https://www.spacex.com/launches/starship-flight-16 shutdown T+00:26:16 (20 s)"
+    },
+    "thrust_N": {
+     "value": 1017060,
+     "derived": "Open-loop thrust for the published 20 s that supplies the 90.1 m/s from the post-coast apogee speed to circular speed there. At T+1556 s the stage is at osculating -31.2 x 269.5 km, v=7.6534 km/s; circular speed at that apogee radius (6378.137+269.5 km) is 7.7435 km/s. With m0=228,693.8 kg and Isp 350 s, the rocket equation gives 1,017,060 N = 103.7 tf = 41.5% of the 250 tf Raptor 3 sea-level rating. The perigee-solver in deploy_coast.py saturates at its 5 MN search bound on this coast (a 5 MN x 20 s burn lofts apogee to ~1745 km and still leaves perigee at 269 km), so the burn is flown open-loop at this labelled throttle instead. Not a published Flight 16 throttle."
+    },
+    "isp_s": {
+     "value": 350,
+     "src": "https://web.archive.org/web/20190925065050/https://twitter.com/elonmusk/status/1171118891671490560",
+     "note": "Sea-level Raptor vacuum Isp ~350 s (Musk, 9 Sep 2019). Flight 15's official analog was a single sea-level Raptor. Flight 16 does not say how many engines restart."
+    },
+    "target_perigee_km": null,
+    "basis": "Open-loop: published 20 s insertion, throttled to 1,017,060 N (41.5% of one 250 tf sea-level Raptor 3) so the burn supplies the 90.1 m/s that circularizes the post-coast -31.2 x 269.5 km ellipse. The 275 km figure is BORROWED from Flight 15; the coast arrives at 269.5 km apogee because of J2 and drag. Full 250 tf x 20 s would be ~200 m/s and would loft apogee."
+   }
+  ],
+  "deploy": {
+   "t_s": {
+    "value": 4510,
+    "src": "https://www.spacex.com/launches/starship-flight-16 Payload deploy complete T+01:15:10"
+   },
+   "src": "SpaceX Flight 16 timeline: deploy start T+00:34:47 (2087 s), complete T+01:15:10 (4510 s)",
+   "label": "Starlink V3 deploy complete (24 sats; start T+2087 s)"
+  },
+  "notes": [
+   "Coast covers the published deploy window from insertion shutdown through deploy start T+2087 s to deploy complete T+4510 s.",
+   "Super Heavy boostback (T+2:25-3:02), landing burn and catch (T+6:04-6:29), and the ship's deorbit (T+21:35:27) and catch (T+22:32:09) are on the SpaceX timeline and are not modelled. File ends at deploy complete."
+  ]
+ },
+ "fitted": {
+  "status": "FITTED",
+  "method": "scipy least_squares (TRF, bounded) vs published knots + target orbit",
+  "params": {
+   "vertical_rise_s": {
+    "value": 9.556509,
+    "bounds": [
+     3,
+     20
+    ],
+    "basis": "ASSUMPTION bound (pitch-over unpublished)"
+   },
+   "kick_deg": {
+    "value": 0.728644,
+    "bounds": [
+     0.2,
+     12
+    ],
+    "basis": "ASSUMPTION bound"
+   },
+   "payload_kg": {
+    "value": 48702.581878,
+    "bounds": [
+     20000,
+     80000
+    ],
+    "basis": "Vehicle-file bound written for Flight 15's 26 Starlink V3. This flight is 24 V3, mass unpublished. Fitted payload is a steering parameter, NOT an estimate of the real stack."
+   },
+   "tan0": {
+    "value": -0.30137,
+    "bounds": [
+     -2,
+     5
+    ],
+    "basis": "guidance law"
+   },
+   "tan_rate": {
+    "value": -0.001934,
+    "bounds": [
+     -0.05,
+     0.05
+    ],
+    "basis": "guidance law"
+   }
+  },
+  "fixed": {
+   "cd": 0.4
+  },
+  "knot_residuals": [],
+  "final": {
+   "alt_km": 164.93799949800317,
+   "fpa_deg": 1.324999995732339,
+   "sma_err_km": 1.4470499008893967e-06,
+   "mass_kg": 228693.8
+  },
+  "cost": 1.4600200941487065e-13,
+  "mass_budget": {
+   "stages": [
+    {
+     "name": "Super Heavy V3 (33\u00d7 Raptor 3)",
+     "loaded_kg": 3650000,
+     "burned_kg": 3422006,
+     "residual_kg": 227994,
+     "dry_kg": 275000,
+     "flag": null
+    },
+    {
+     "name": "Starship V3 (3\u00d7 Raptor 3 SL + 3\u00d7 RVac)",
+     "loaded_kg": 1600000,
+     "burned_kg": 1540009,
+     "residual_kg": 59991,
+     "dry_kg": 120000,
+     "flag": null
+    }
+   ],
+   "glow_kg": 5693703
+  }
+ }
+}

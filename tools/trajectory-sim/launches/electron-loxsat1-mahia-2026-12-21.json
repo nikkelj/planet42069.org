@@ -1,0 +1,91 @@
+{
+ "slug": "electron-loxsat1-mahia-2026-12-21",
+ "title": "Electron/Photon LOXSAT-1 (Eta Space, Rocket Lab LC-1 Mahia)",
+ "vehicle": "electron",
+ "t0_utc": "2026-12-21T01:45:00Z",
+ "t0_note": "Payload operator Eta Space, 17 Dec 2026: NET 12/20/26 at 8:45 p.m. EST = 2026-12-21T01:45:00Z. CONFLICT, not used as T0: NextSpaceflight 6824 and Flight Atlas list 2026-12-22T01:45:00Z (LL2 update 18 Dec 'Delayed to NET December 22'). Rocket Lab's own LOXSAT page still says Launch Date 2026, Launch Time TBC, and publishes no minute. HYDROPAC 3750/26 and 3751/26 cover 202345Z DEC to 030615Z JAN, which contains both instants.",
+ "pad": {
+  "lat": -39.260881,
+  "lon": 177.865826,
+  "alt_m": 0,
+  "src": "https://ll.thespacedevs.com/2.3.0/launches/548df42c-ae26-4cc9-921a-f0042941911a/ (LL2 Rocket Lab LC-1 Mahia point used by electron-blacksky; LOXSAT pad is the same complex, pad letter unpublished). Elevation 0 m ASSUMED."
+ },
+ "azimuth_deg": {
+  "value": 107.5,
+  "derived": "SIM INPUT azimuth 107.5 deg, TUNED to the hazard-implied inclination 40.08 deg. Scan (energy-cutoff, same target): 98.78 deg (the hazard bearing) -> i 38.42; 104.0 -> 39.17; 110.0 -> 40.72; 116.0 -> 42.85. Linear interpolation between 104 and 110 puts 40.08 deg at 107.5 deg. Hazard bearing 98.78 deg = mean of great-circle bearings from the pad to HYDROPAC 3751/26 area A centroid (39.972S 174.376W, 669 km, 99.254 deg) and area B centroid (39.677S 160.593W, 1845 km, 98.311 deg). Non-rotating inclination of that bearing is 40.08 deg. The Electron energy-cutoff sim bends off the commanded heading (same behavior as electron-blacksky), so the input azimuth is higher than the hazard bearing. Near-field HYDROPAC 3750/26 centroid bears 104.26 deg at only 23 km and is not the downrange azimuth.",
+  "src": "https://space-notices.com/notice/nav-warning-HYDROPAC%203751%2F26"
+ },
+ "payload_kg": {
+  "value": 190,
+  "assumption": "ASSUMED stack: payload in the ~100 kg class + Kick Stage dry 40 kg (Electron user guide) + ~50 kg kick propellant = 190 kg, the same stack accounting as electron-blacksky / electron-iqps10. LOXSAT-1 plus Photon mass is not on the Rocket Lab LOXSAT page. Not fitted, not an estimate of this flight."
+ },
+ "target": {
+  "insertion_alt_km": {
+   "value": 230,
+   "assumption": "S2 inserts the Kick Stage into a 'low elliptical orbit' (Electron Payload User Guide 8.0). Perigee ASSUMED 230 km, the same assumption as electron-blacksky / iqps10 / strix14. Not a LOXSAT element."
+  },
+  "apoapsis_alt_km": {
+   "value": 500,
+   "assumption": "BORROWED altitude only from a NASA STMD briefing (Trudy Kortes, '500 km Sun synchronous orbit' for LOXSAT-1 on Photon). The sun-synchronous inclination in that briefing CONFLICTS with HYDROPAC 3751/26, which is an eastbound ~40 deg corridor, not ~97 deg. Altitude kept, inclination not. Used as the S2 apogee; the Kick Stage raises perigee toward 500 km."
+  },
+  "cutoff": "energy"
+ },
+ "header_notes": [
+  "ILLUSTRATIVE. PRE-FLIGHT. Electron/Photon LOXSAT-1 for Eta Space and NASA, LC-1 Mahia. T0 = Eta Space 17 Dec 2026 'NET 12/20/26, at 8:45 PM EST' = 2026-12-21T01:45:00Z (Sun 20 Dec 5:45 p.m. PST). CONFLICT recorded, not used: NextSpaceflight 6824 / Flight Atlas / LL2 as of 18 Dec list 2026-12-22T01:45:00Z. Rocket Lab LOXSAT page: date 2026, time TBC. Not a liftoff.",
+  "Rocket Lab LOXSAT mission page publishes a timeline (not the User Guide generic profile): supersonic +0:56, Max Q +1:07, MECO +2:37, stage sep +2:40, S2 ignition +2:43, fairing +3:41, battery hot swap +6:35, SECO +9:07, S2/Kick separation +9:11, Curie ignition +51:13, Curie cutoff +53:08, payload deployment ~+53:58. https://rocketlabcorp.com/missions/launches/loxsat/",
+  "The shared vehicles/electron.json is energy-cutoff mode on the User Guide burn times (S1 cutoff 155 s, S2 cutoff 535 s), not this page's 157 s / 547 s. Insertion time is whatever the optimizer reaches; the residual versus SECO +9:07 is reported. Kick Stage burn and deploy use the published times in post_cutoff.",
+  "Azimuth from HYDROPAC 3751/26. Perigee 230 km ASSUMED. Apogee 500 km BORROWED from the NASA briefing altitude only (SSO inclination in that briefing is not used). Payload stack 190 kg ASSUMED."
+ ],
+ "post_cutoff": {
+  "drag": {
+   "cd": {
+    "value": 2.2,
+    "assumption": "free-molecular Cd 2.2, the same coast drag as electron-blacksky / electron-iqps10"
+   },
+   "area_m2": {
+    "value": 1.13,
+    "derived": "pi*(1.2 m/2)^2, Electron diameter"
+   }
+  },
+  "burns": [
+   {
+    "name": "Kick Stage Curie",
+    "t_ign_s": {
+     "value": 3073,
+     "src": "https://rocketlabcorp.com/missions/launches/loxsat/ Kick Stage Curie engine ignition +00:51:13"
+    },
+    "duration_s": {
+     "value": 115,
+     "src": "https://rocketlabcorp.com/missions/launches/loxsat/ Curie cutoff +00:53:08, so 115 s"
+    },
+    "mass_after_drop_kg": {
+     "value": 190,
+     "assumption": "Kick Stage + payload stack, equal to the ASSUMED payload_kg, applied at Curie ignition. Rocket Lab separates Stage 2 at +00:09:11; this model drops the spent stage's mass at ignition rather than at +551 s. Coast drag at these altitudes is negligible, so the late drop does not move the ground track."
+    },
+    "thrust_N": {
+     "value": 120,
+     "src": "https://en.wikipedia.org/wiki/Rocket_Lab_Electron",
+     "note": "Curie maximum thrust 0.12 kN. Flown open-loop at that rating for the published 115 s. Solving thrust to a 500 km perigee at the published ignition (T+3073 s, still ~230 s before osculating apogee on the energy-cutoff ellipse) saturated near 4 MN and drove the stack mass negative, which is not a Curie burn."
+    },
+    "isp_s": {
+     "value": 310,
+     "assumption": "Curie Isp unpublished. 310 s is HyperCurie's published figure, the same assumption as the electron-hawkeye360 Curie draft. Wikipedia lists Curie max thrust 0.12 kN; solved thrust is compared with that 120 N, not forced to it."
+    },
+    "target_perigee_km": null,
+    "basis": "Ignition and duration from the Rocket Lab LOXSAT timeline. Thrust is the published Curie maximum, 120 N, flown open-loop. A solved burn to the borrowed 500 km perigee is not physical at this epoch (the energy-cutoff apogee is ~530 km and T+3073 s is still before it)."
+   }
+  ],
+  "deploy": {
+   "t_s": {
+    "value": 3238,
+    "src": "https://rocketlabcorp.com/missions/launches/loxsat/ Payload deployment ~+00:53:58 (tilde in the original; 3238 s used)"
+   },
+   "src": "Rocket Lab LOXSAT timeline: payload deployment ~+00:53:58",
+   "label": "LOXSAT-1 deploy (~T+53:58)"
+  },
+  "notes": [
+   "The Rocket Lab page marks only the deploy time with a tilde. Curie ignition and cutoff are printed without one.",
+   "A 230 km perigee and 500 km apogee put apogee about T+3290 to T+3302 s if SECO is at perigee, ~220 s after the published Curie ignition at T+3073 s. The burn is flown at the published time anyway, not recentered on apogee."
+  ]
+ }
+}
