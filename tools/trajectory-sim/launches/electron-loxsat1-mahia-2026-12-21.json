@@ -3,7 +3,7 @@
  "title": "Electron/Photon LOXSAT-1 (Eta Space, Rocket Lab LC-1 Mahia)",
  "vehicle": "electron",
  "t0_utc": "2026-12-21T01:45:00Z",
- "t0_note": "Payload operator Eta Space, 17 Dec 2026: NET 12/20/26 at 8:45 p.m. EST = 2026-12-21T01:45:00Z. CONFLICT, not used as T0: NextSpaceflight 6824 and Flight Atlas list 2026-12-22T01:45:00Z (LL2 update 18 Dec 'Delayed to NET December 22'). Rocket Lab's own LOXSAT page still says Launch Date 2026, Launch Time TBC, and publishes no minute. HYDROPAC 3750/26 and 3751/26 cover 202345Z DEC to 030615Z JAN, which contains both instants.",
+ "t0_note": "SLIPPED, status TBD (board 2026-12-19). Trajectory files keep the previous T0 2026-12-21T01:45:00Z and were not retimed. LL2 599ba2df Electron | LOXSAT 1 is To Be Determined, net 2026-12-31T00:00:00Z, month precision, last_updated 2026-12-18T21:41:38Z ('Reverted back to NET December pending Launch Readiness Review'). NextSpaceflight 6824: NET December 2026. NASA 18 Dec: launch scheduled for late December. The 21 Dec 01:45Z files remain the illustrative geometry only.",
  "pad": {
   "lat": -39.260881,
   "lon": 177.865826,
