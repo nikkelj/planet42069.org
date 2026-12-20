@@ -1,0 +1,221 @@
+{
+ "id": "vegac",
+ "name": "Vega-C (P120C, Zefiro-40, Zefiro-9, AVUM+) — TIMELINE mode",
+ "timeline": true,
+ "stages": [
+  {
+   "name": "P120C",
+   "propellant_kg": {
+    "value": 143634,
+    "src": "https://sky-brokers.com/wp-content/uploads/2026/04/AVIO-Vega-C-User-s-Manual.pdf Avio Vega C User's Manual Issue 1 Rev 0 (Sept 2025) Fig. 1.4.1.a: 1st stage P120, 143 634 kg of HTPB. Wikipedia P120C lists 141,634 kg; the 2025 Avio manual is used."
+   },
+   "dry_kg": {
+    "value": 11393,
+    "derived": "User-manual gross 155 027 kg minus propellant 143 634 kg = 11 393 kg. Wikipedia P120C empty mass 11,200 kg is 193 kg lower; the manual pair is used so GLOW closes."
+   },
+   "thrust_vac_N": {
+    "value": 2767186,
+    "derived": "Average thrust that consumes the published 143 634 kg load in the TYPICAL 142 s burn: 143634 * 279 s * 9.80665 / 142 = 2,767,186 N. The manual's 4 650 kN is Max Vac thrust; at Isp 279 s that peak would burn the load in well under 142 s."
+   },
+   "thrust_sl_N": {
+    "value": 2767186,
+    "assumption": "P120C sea-level thrust not published separately; constant-thrust model uses the same average for SL and vacuum (nozzle back-pressure loss not modelled), as for P120C in ariane62.json."
+   },
+   "isp_vac_s": {
+    "value": 279,
+    "src": "https://sky-brokers.com/wp-content/uploads/2026/04/AVIO-Vega-C-User-s-Manual.pdf Fig. 1.4.1.a: P120 Isp 279 s. Wikipedia Vega C also lists 279 s."
+   },
+   "diameter_m": {
+    "value": 3.4,
+    "src": "https://sky-brokers.com/wp-content/uploads/2026/04/AVIO-Vega-C-User-s-Manual.pdf Fig. 1.4.1.a: 3.40 m diameter"
+   },
+   "ignition_s": {
+    "value": 0,
+    "src": "Vega C User's Manual Issue 0 Rev 0 Table 2.3.1.a (typical): P120C ignition & lift-off T+0. https://www.ariane.group/app/uploads/sites/4/2024/10/Vega-C-users-manual-Issue-0-Revision-0.pdf"
+   },
+   "cutoff_s": {
+    "value": 142,
+    "src": "Vega C User's Manual Table 2.3.1.a (TYPICAL, not VV31-specific): P120C burn-out & separation, Z40 ignition T+142 s. Manual burn time 135.7 s is the motor rating; the typical flight sequence uses 142 s."
+   },
+   "separation_s": {
+    "value": 142,
+    "src": "Vega C User's Manual Table 2.3.1.a: P120C burn-out & separation T+142 s"
+   },
+   "note": "TIMELINE: constant average thrust over the TYPICAL 142 s burn. VV31-specific event times are unpublished."
+  },
+  {
+   "name": "Zefiro-40",
+   "propellant_kg": {
+    "value": 36239,
+    "src": "https://sky-brokers.com/wp-content/uploads/2026/04/AVIO-Vega-C-User-s-Manual.pdf Fig. 1.4.1.a: 2nd stage Z40, 36 239 kg of HTPB"
+   },
+   "dry_kg": {
+    "value": 4238,
+    "derived": "User-manual gross 40 477 kg minus propellant 36 239 kg = 4 238 kg. Wikipedia empty 3,230 kg conflicts; the manual pair is used."
+   },
+   "thrust_vac_N": {
+    "value": 1012668,
+    "derived": "Average thrust that consumes 36 239 kg in the TYPICAL 103 s burn (ignition 142 s to burnout 245 s): 36239 * 293.5 * 9.80665 / 103 = 1,012,668 N. Manual Max Vac 1 304 kN and burn time 92.9 s are ratings, not the typical sequence interval."
+   },
+   "thrust_sl_N": {
+    "value": 1012668,
+    "assumption": "Z40 ignites near 60 km; sea-level thrust set equal to the average vacuum value (Ae ~ 0)."
+   },
+   "isp_vac_s": {
+    "value": 293.5,
+    "src": "https://sky-brokers.com/wp-content/uploads/2026/04/AVIO-Vega-C-User-s-Manual.pdf Fig. 1.4.1.a: Zefiro 40 Isp 293.5 s Vac"
+   },
+   "diameter_m": {
+    "value": 2.4,
+    "src": "https://sky-brokers.com/wp-content/uploads/2026/04/AVIO-Vega-C-User-s-Manual.pdf Fig. 1.4.1.a: 2.40 m diameter"
+   },
+   "ignition_s": {
+    "value": 142,
+    "src": "Vega C User's Manual Table 2.3.1.a TYPICAL: Z40 ignition T+142 s"
+   },
+   "cutoff_s": {
+    "value": 245,
+    "src": "Vega C User's Manual Table 2.3.1.a TYPICAL: Z40 burn-out & separation T+245 s"
+   },
+   "separation_s": {
+    "value": 245,
+    "src": "Vega C User's Manual Table 2.3.1.a TYPICAL: Z40 burn-out & separation T+245 s"
+   }
+  },
+  {
+   "name": "Zefiro-9",
+   "propellant_kg": {
+    "value": 10567,
+    "src": "https://sky-brokers.com/wp-content/uploads/2026/04/AVIO-Vega-C-User-s-Manual.pdf Fig. 1.4.1.a: 3rd stage Z9, 10 567 kg of HTPB"
+   },
+   "dry_kg": {
+    "value": 1433,
+    "derived": "User-manual gross 12 000 kg minus propellant 10 567 kg = 1 433 kg. Wikipedia empty 929 kg conflicts; the manual pair is used."
+   },
+   "thrust_vac_N": {
+    "value": 182512,
+    "derived": "Average thrust that consumes 10 567 kg between TYPICAL Z9 ignition T+249 s and Z9 separation T+417 s (168 s): 10567 * 295.9 * 9.80665 / 168 = 182,512 N. The 119.6 s / 317 kN figures are motor ratings; a 119.6 s burn left the stack ~50 km low and ~0.3 km/s fast versus the typical table, and AVUM+ then overshot SMA by ~550 km."
+   },
+   "thrust_sl_N": {
+    "value": 182512,
+    "assumption": "Z9 ignites above 120 km; sea-level thrust set equal to the average vacuum value."
+   },
+   "isp_vac_s": {
+    "value": 295.9,
+    "src": "https://sky-brokers.com/wp-content/uploads/2026/04/AVIO-Vega-C-User-s-Manual.pdf Fig. 1.4.1.a: Zefiro 9 Isp 295.9 s"
+   },
+   "diameter_m": {
+    "value": 1.9,
+    "src": "https://sky-brokers.com/wp-content/uploads/2026/04/AVIO-Vega-C-User-s-Manual.pdf Fig. 1.4.1.a: 1.90 m diameter"
+   },
+   "ignition_s": {
+    "value": 249,
+    "src": "Vega C User's Manual Table 2.3.1.a TYPICAL: Z9 ignition T+249 s"
+   },
+   "cutoff_s": {
+    "value": 417,
+    "assumption": "Z9 cutoff ASSUMED at the TYPICAL separation T+417 s. The 119.6 s rating would cut off at 368.6 s; that shorter burn oversped the stack versus Table 2.3.1.a. VV31-specific Z9 cutoff is unpublished."
+   },
+   "separation_s": {
+    "value": 417,
+    "src": "Vega C User's Manual Table 2.3.1.a TYPICAL: Z9 separation T+417 s"
+   }
+  },
+  {
+   "name": "AVUM+",
+   "propellant_kg": {
+    "value": 740,
+    "derived": "User-manual AVUM+ propellant 492 kg NTO + 248 kg UDMH = 740 kg. https://sky-brokers.com/wp-content/uploads/2026/04/AVIO-Vega-C-User-s-Manual.pdf Fig. 1.4.1.a"
+   },
+   "dry_kg": {
+    "value": 695,
+    "src": "https://sky-brokers.com/wp-content/uploads/2026/04/AVIO-Vega-C-User-s-Manual.pdf Fig. 1.4.1.a: AVUM+ dry mass 695 kg"
+   },
+   "thrust_vac_N": {
+    "value": 2450,
+    "src": "https://sky-brokers.com/wp-content/uploads/2026/04/AVIO-Vega-C-User-s-Manual.pdf Fig. 1.4.1.a: MEA thrust 2.45 kN Vacuum"
+   },
+   "thrust_sl_N": {
+    "value": 2450,
+    "assumption": "AVUM+ ignites after Z9 separation, above the atmosphere. Sea-level thrust set equal to vacuum so Ae is 0."
+   },
+   "isp_vac_s": {
+    "value": 315.8,
+    "src": "https://sky-brokers.com/wp-content/uploads/2026/04/AVIO-Vega-C-User-s-Manual.pdf Fig. 1.4.1.a: MEA Isp 315.8 s Vacuum"
+   },
+   "diameter_m": {
+    "value": 2.18,
+    "src": "https://sky-brokers.com/wp-content/uploads/2026/04/AVIO-Vega-C-User-s-Manual.pdf Fig. 1.4.1.a: AVUM+ 2.18 m diameter"
+   },
+   "ignition_s": {
+    "value": 448,
+    "src": "Vega C User's Manual Table 2.3.1.a TYPICAL: AVUM+ 1st ignition T+448 s. VV31-specific AVUM+ times unpublished."
+   },
+   "cutoff_s": {
+    "value": null,
+    "assumption": "VV31 AVUM+ 1st cutoff is unpublished; set per launch by final_cutoff_s. Typical SSO profile uses T+1090 s."
+   }
+  }
+ ],
+ "fairing": {
+  "mass_kg": {
+   "value": 860,
+   "src": "https://sky-brokers.com/wp-content/uploads/2026/04/AVIO-Vega-C-User-s-Manual.pdf Fig. 1.4.1.a: payload fairing mass 860 kg, diameter 3.317 m, length 9.374 m"
+  },
+  "jettison_time_s": {
+   "value": 254,
+   "src": "Vega C User's Manual Table 2.3.1.a TYPICAL: fairing jettison T+254 s. VV31-specific fairing time unpublished."
+  }
+ },
+ "guidance": {
+  "kick_duration_s": {
+   "value": 10,
+   "assumption": "pitch-kick duration not published"
+  },
+  "linear_tangent_from_stage": 3
+ },
+ "header_notes": [
+  "Vega-C created 2026-12-20 for VV31 / IRIDE Nimbus SAR. Stage masses, Isp, diameters, fairing 860 kg and AVUM+ 2.45 kN / 315.8 s / 740 kg from the Avio Vega C User's Manual Issue 1 Rev 0 (Sept 2025). Event times are the TYPICAL Table 2.3.1.a sequence from Issue 0 Rev 0, not a VV31 flight timeline.",
+  "Solid-stage thrusts are AVERAGES that consume the published loads in the modelled burn intervals (P120C 142 s typical; Z40 103 s typical; Z9 168 s from typical ignition 249 s to typical separation 417 s). Peak thrusts in the manual (4 650 / 1 304 / 317 kN) are not used. Z9 cutoff at separation is an ASSUMPTION; the 119.6 s rating is not used as the flight cutoff.",
+  "TIMELINE mode: ignition, cutoff, separation and fairing times are hard events from the typical manual sequence. AVUM+ 1st cutoff is per launch. mdot = F_vac/(Isp_vac*g0)."
+ ],
+ "fixed_params": {
+  "cd": {
+   "value": 0.4,
+   "assumption": "drag coefficient not published; same generic slender-launcher Cd used for Ariane 62 / Falcon 9 in this repo. Not fitted."
+  }
+ },
+ "fit": {
+  "vertical_rise_s": {
+   "x0": 12,
+   "bounds": [4, 25],
+   "basis": "ASSUMPTION bound (pitch-over time unpublished)"
+  },
+  "kick_deg": {
+   "x0": 4,
+   "bounds": [0.2, 12],
+   "basis": "ASSUMPTION bound"
+  },
+  "payload_kg": {
+   "x0": 2400,
+   "bounds": [600, 3500],
+   "basis": "FITTED steering parameter, NOT an estimate. ESA factsheet: 6 x <300 kg wet = <1800 kg plus unpublished IRIDE adapter. Upper bound 3500 kg lets the fit soak the TYPICAL-sequence excess energy; Vega-C LEO capacity is >3000 kg."
+  },
+  "tan0": {
+   "x0": 0.6,
+   "bounds": [-4, 5],
+   "basis": "guidance law"
+  },
+  "tan_rate": {
+   "x0": 0.002,
+   "bounds": [-0.05, 0.05],
+   "basis": "guidance law"
+  }
+ },
+ "sources": [
+  "https://sky-brokers.com/wp-content/uploads/2026/04/AVIO-Vega-C-User-s-Manual.pdf",
+  "https://www.ariane.group/app/uploads/sites/4/2024/10/Vega-C-users-manual-Issue-0-Revision-0.pdf",
+  "https://en.wikipedia.org/wiki/Vega_C",
+  "https://www.avio.com/vega-c"
+ ]
+}

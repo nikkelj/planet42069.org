@@ -2,8 +2,8 @@
  "slug": "electron-loxsat1-mahia-2026-12-21",
  "title": "Electron/Photon LOXSAT-1 (Eta Space, Rocket Lab LC-1 Mahia)",
  "vehicle": "electron",
- "t0_utc": "2026-12-21T01:45:00Z",
- "t0_note": "SLIPPED, status TBD (board 2026-12-19). Trajectory files keep the previous T0 2026-12-21T01:45:00Z and were not retimed. LL2 599ba2df Electron | LOXSAT 1 is To Be Determined, net 2026-12-31T00:00:00Z, month precision, last_updated 2026-12-18T21:41:38Z ('Reverted back to NET December pending Launch Readiness Review'). NextSpaceflight 6824: NET December 2026. NASA 18 Dec: launch scheduled for late December. The 21 Dec 01:45Z files remain the illustrative geometry only.",
+ "t0_utc": "2026-12-22T01:45:00Z",
+ "t0_note": "RETIMED 2026-12-20, status Go. T0 = Rocket Lab LOXSAT page: NET 22 December 2026, 2:45 p.m. NZDT = 2026-12-22T01:45:00Z (5:45 p.m. PST 21 Dec). Orbit 450 km LEO, 40 deg. Files utc-shifted +86400 s from 2026-12-21T01:45:00Z; ECEF unchanged; sim not re-run. Not a liftoff.",
  "pad": {
   "lat": -39.260881,
   "lon": 177.865826,
@@ -87,5 +87,8 @@
    "The Rocket Lab page marks only the deploy time with a tilde. Curie ignition and cutoff are printed without one.",
    "A 230 km perigee and 500 km apogee put apogee about T+3290 to T+3302 s if SECO is at perigee, ~220 s after the published Curie ignition at T+3073 s. The burn is flown at the published time anyway, not recentered on apogee."
   ]
- }
+ },
+ "retime_log": [
+  "RETIMED 2026-12-20. T0 moved from 2026-12-21T01:45:00Z to Rocket Lab NET 2026-12-22T01:45:00Z (+86400 s). Status TBD -> Go. UTC only; sim not re-run."
+ ]
 }
