@@ -1,8 +1,8 @@
 {
  "slug": "lm6a-taiyuan-2026-12-18",
- "title": "Long March 6A / Unknown Payload (Taiyuan LC-9A)",
+ "title": "Long March 6A Y34 / Yaogan-50 05 (Taiyuan LC-9A)",
  "vehicle": "lm6a",
- "t0_utc": "2026-12-18T17:10:00Z",
+ "t0_utc": "2026-12-18T17:12:00Z",
  "pad": {
   "lat": 38.8583,
   "lon": 111.5802,
@@ -48,5 +48,8 @@
    "basis": "ASSUMPTION: free-molecular Cd 2.2, frontal area of the 3.35 m-diameter upper stage, the same coast drag as lm6a-yaogan50-03"
   }
  },
- "t0_note": "PRE-FLIGHT. T0 = LL2 71b49ac5 NET 2026-12-18T17:10:00Z (Fri 18 Dec 9:10 a.m. PST; 01:10 BJT 19 Dec), window 17:04-17:25Z, net precision Hour, Go, last_updated 2026-12-14T07:36Z ('Added launch per NOTAMs ... probably with Yaogan-50 series'). NextSpaceflight NET 17:10Z (as reported to the board). NOTAM ZLHW A6507/26 window 1704-1725Z matches. Not a liftoff."
+ "t0_note": "FLOWN. T0 = actual liftoff 2026-12-18T17:12:00Z (Fri 18 Dec 9:12 a.m. PST; 01:12 BJT 19 Dec; +120 s from the 17:10Z NET). Xinhua/CGTN: Yaogan-50 05, Long March 6A (modified Long March-6), Taiyuan, complete success, Long March flight 687. LL2 71b49ac5 'Long March 6A | Yaogan 50-05' Launch Successful, net 17:12Z, last_updated 2026-12-18T18:11:20Z. @CNSpaceflight: Liftoff at 17:12UTC December 18. @planet4589 JSR draft: Dec 18 1712 Chang Zheng 6A Yaogan 50-05. China-in-space: Y34, LC-9A, retrograde LEO. Upper stage later reported venting residual fuel over southern Africa ~90 min post-launch (board brief; not modelled). Files utc-shifted +120 s; ECEF unchanged; sim not re-run.",
+ "retime_log": [
+  "FLOWN 2026-12-18. T0 is the actual liftoff 2026-12-18T17:12:00Z (+120 s from the pre-flight NET 17:10Z). UTC columns and KML when tags shifted; elapsed times and ECEF unchanged. Sim not re-run."
+ ]
 }

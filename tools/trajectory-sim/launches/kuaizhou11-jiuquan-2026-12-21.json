@@ -1,0 +1,144 @@
+{
+ "slug": "kuaizhou11-jiuquan-2026-12-21",
+ "title": "Kuaizhou-11 / Unknown Payload (Jiuquan LA-95A, 21 Dec 2026)",
+ "vehicle": "kz11",
+ "t0_utc": "2026-12-21T18:35:00Z",
+ "t0_note": "PRE-FLIGHT. T0 = LL2 ee7f3050-0123-4b3b-a7c7-514a9745f8fb NET 2026-12-21T18:35:00Z (Mon 21 Dec 10:35 a.m. PST; 22 Dec 02:35 BJT), window 18:28-18:50Z, hour precision, Go, last_updated 2026-12-17T19:06:39Z. NextSpaceflight 8492 lists 18:35:00, window 18:28-18:50. NOTAM ZLHW A6576/26 is 2612211828-2612211850, the same window. Cosmic_Penguin / LL2 update 17 Dec: 'Added launch per NOTAMs; Payload and launch vehicle identities extremely uncertain.' Not a liftoff. No ExPace/Xinhua confirmation found 2026-12-19.",
+ "pad": {
+  "lat": 40.969117,
+  "lon": 100.343333,
+  "alt_m": 0,
+  "src": "https://ll.thespacedevs.com/2.3.0/launches/ee7f3050-0123-4b3b-a7c7-514a9745f8fb/",
+  "note": "LL2 'Launch Area 95A', Jiuquan; same pad point as kz11-jiuquan-2026-12-02. Elevation ASSUMED 0 m."
+ },
+ "azimuth_deg": {
+  "value": 138.38,
+  "src": "https://space-notices.com/notice/notam-ZLHW-A6576%2F26",
+  "note": "Great-circle bearing from the LL2 LA-95A pad (40.969117N 100.343333E) to the vertex-average centroid (39.7208N 101.7750E) of NOTAM ZLHW A6576/26 ('A TEMPORARY DANGER AREA ESTABLISHED', 21 Dec 1828-1850Z, SFC-UNL; vertices 39-47N 101-29E, 39-57N 101-45E, 39-40N 102-04E, 39-29N 101-48E). Bearing 138.38 deg, 184 km; vertex bearings 133.14-143.41 deg, 163-206 km. Q-line centre 39-43N 101-46E / 14 NM bears 138.64 deg. Read as a lower-stage drop area (ASSUMPTION); no downrange ocean notices retrieved. Non-rotating inclination from 138.38 deg at this pad is 59.90 deg, NOT sun-synchronous. NextSpaceflight 8492 lists 'General Trajectory E / Launching Southeast', consistent with this corridor. The SSO default (~192-195 deg) was not used because a NOTAM azimuth is published. Not retuned after the sim."
+ },
+ "payload_kg": {
+  "fit": true,
+  "value": null,
+  "note": "FITTED to reach the assumed orbit at the assumed S4 cutoff; payload unannounced (LL2 'Unknown Payload'); fitted value is NOT an estimate. Same treatment as kz11-jiuquan-2026-12-02."
+ },
+ "target": {
+  "insertion_alt_km": {
+   "value": 500,
+   "assumption": "orbit unpublished (LL2 'Unknown'). 500 km circular ASSUMED (inside KZ-11's published 400-1500 km mission range, huijiwiki). NOT an SSO target: the NOTAM azimuth implies ~60 deg, not 97-98 deg."
+  },
+  "cutoff": "energy",
+  "sma_sigma_km": 5
+ },
+ "header_notes": [
+  "ILLUSTRATIVE. PRE-FLIGHT. Kuaizhou-11, unknown payload, Jiuquan LA-95A. LL2 id ee7f3050-0123-4b3b-a7c7-514a9745f8fb status Go, NET 2026-12-21T18:35:00Z (Mon 21 Dec 10:35 a.m. PST), window 18:28-18:50Z. Cosmic_Penguin 17 Dec: 'Added launch per NOTAMs; Payload and launch vehicle identities extremely uncertain.' NextSpaceflight 8492 agrees on the time and notes Southeast. Not a liftoff.",
+  "Hazard area: NOTAM ZLHW A6576/26 (FAA copy via space-notices), temporary danger area SFC-UNL, 21 Dec 18:28-18:50Z (exactly LL2's window), quadrilateral ~184 km SE of the pad, centroid bearing 138.38 deg. INFERRED to be a KZ-11 lower-stage drop area because space-notices lists it under this launch. No downrange Pacific/ocean notices retrieved. A constant ground bearing of 138.38 deg implies i~59.9 deg (non-rotating), not SSO."
+ ],
+ "post_cutoff": {
+  "deploy": {
+   "t_s": null,
+   "src": "No KZ-11 flight sequence or payload-separation time is published for this flight (ExPace, huijiwiki, LL2 checked 2026-12-19).",
+   "label": "inferred insertion orbit, +2 revs (deploy time unpublished)",
+   "note": "deploy.t_s null: deploy_coast.py propagates two revolutions on the inferred insertion orbit."
+  },
+  "drag": {
+   "cd": {
+    "value": 2.2,
+    "assumption": "free-molecular Cd 2.2, same as other post-cutoff blocks and kz11-jiuquan-2026-12-02"
+   },
+   "area_m2": {
+    "value": 1.539,
+    "derived": "pi*(1.4 m/2)^2, ASSUMED S4 diameter (same as kz11-jiuquan-2026-12-02)"
+   }
+  },
+  "notes": [
+   "No provider restart/kick burn published; S4 liquid upper modelled as a single burn ending at the assumed cutoff."
+  ]
+ },
+ "fitted": {
+  "status": "FITTED",
+  "method": "scipy least_squares (TRF, bounded) vs published knots + target orbit",
+  "params": {
+   "kick_deg": {
+    "value": 4.015274,
+    "bounds": [
+     4,
+     15
+    ],
+    "basis": "ASSUMPTION bound; lower bound 4 deg because with 0.3 deg the fit flew S1 near-vertical (S1 impact 8 km from the pad); the fit still pins at 4 deg (lofted solid ascent)"
+   },
+   "payload_kg": {
+    "value": 608.353411,
+    "bounds": [
+     100,
+     1500
+    ],
+    "basis": "upper bound 1500 kg LEO capability (huijiwiki; Gunter's Space Page says 1000 kg LEO / 700 kg SSO, conflict noted)"
+   },
+   "tan0": {
+    "value": 0.418004,
+    "bounds": [
+     -2,
+     5
+    ],
+    "basis": "guidance law"
+   },
+   "tan_rate": {
+    "value": 0.003071,
+    "bounds": [
+     -0.05,
+     0.05
+    ],
+    "basis": "guidance law"
+   }
+  },
+  "fixed": {
+   "vertical_rise_s": 8.79153,
+   "cd": 0.66658
+  },
+  "knot_residuals": [],
+  "final": {
+   "alt_km": 499.8584718705984,
+   "fpa_deg": 0.013425018876615456,
+   "sma_err_km": -0.04020005734451115,
+   "mass_kg": 1008.4
+  },
+  "cost": 0.046093652965666684,
+  "mass_budget": {
+   "stages": [
+    {
+     "name": "Stage 1 (2.2 m carbon-composite solid motor)",
+     "loaded_kg": 45000,
+     "burned_kg": 45000,
+     "residual_kg": 0,
+     "dry_kg": 3913,
+     "flag": "published load 45000 kg < burned 45000 kg; load raised to burned"
+    },
+    {
+     "name": "Stage 2 (solid)",
+     "loaded_kg": 18000,
+     "burned_kg": 18000,
+     "residual_kg": 0,
+     "dry_kg": 1565,
+     "flag": "published load 18000 kg < burned 18000 kg; load raised to burned"
+    },
+    {
+     "name": "Stage 3 (solid)",
+     "loaded_kg": 5900,
+     "burned_kg": 5900,
+     "residual_kg": 0,
+     "dry_kg": 513,
+     "flag": null
+    },
+    {
+     "name": "Stage 4 (liquid upper stage with integrated attitude-control propulsion)",
+     "loaded_kg": 500,
+     "burned_kg": 500,
+     "residual_kg": 0,
+     "dry_kg": 400,
+     "flag": null
+    }
+   ],
+   "glow_kg": 76899
+  }
+ }
+}

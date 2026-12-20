@@ -2,8 +2,12 @@
  "slug": "metop-sgb1-kourou-2026-12-18",
  "title": "Ariane 62 VA272 / Metop-SGB1 (ELA-4)",
  "vehicle": "ariane62",
- "t0_utc": "2026-12-18T00:36:00Z",
- "t0_note": "PRE-FLIGHT. T0 = Arianespace VA272 liftoff 'at exactly' 2026-12-18T00:36:00Z (17 Dec 21:36 Kourou; 17 Dec 4:36 p.m. PST); instantaneous. LL2 22e117bf Go; RocketLaunch.Live and NextSpaceflight agree. Not a liftoff.",
+ "t0_utc": "2026-12-22T00:36:00Z",
+ "t0_note": "PRE-FLIGHT, RESCHEDULED 2026-12-20. T0 = Arianespace VA272 2026-12-22T00:36:00Z (21 Dec 21:36 Kourou; 19:36 EST; 16:36 PST; 01:36 Paris/Berlin 22 Dec). Arianespace 19 Dec: 19/20 Dec attempt scrubbed for high-altitude winds. ESA: Tuesday 22 Dec 01:36 CET. Files utc-shifted +172800 s from 2026-12-20T00:36:00Z; ECEF unchanged; sim not re-run. Status Go. Not a liftoff.",
+ "retime_log": [
+  "RETIMED 2026-12-19. T0 moved from the scrubbed 2026-12-18T00:36:00Z attempt to the rescheduled 2026-12-20T00:36:00Z (+172800 s). UTC columns and KML when tags shifted; elapsed times and ECEF unchanged. Sim not re-run.",
+  "RETIMED 2026-12-20. T0 moved from 2026-12-20T00:36:00Z to 2026-12-22T00:36:00Z (+172800 s) after the high-altitude-wind scrub. UTC columns and KML when tags shifted; elapsed times and ECEF unchanged. Sim not re-run."
+ ],
  "pad": {
   "lat": 5.256319,
   "lon": -52.786838,
@@ -49,7 +53,7 @@
    "t_s": 135,
    "alt_km": 60,
    "alt_sigma_km": 15,
-   "src": "https://www.ariane.group/app/uploads/2026/12/launch-kit-va272-fr_final.pdf 'Les \u00e9tapes du vol': 60 KM line at 'S\u00e9paration des boosters H0 +2 min 15 s' (schematic, not to scale)"
+   "src": "https://www.ariane.group/app/uploads/2026/12/launch-kit-va272-fr_final.pdf 'Les étapes du vol': 60 KM line at 'Séparation des boosters H0 +2 min 15 s' (schematic, not to scale)"
   },
   {
    "event": "Fairing separation (kit altitude line)",
@@ -63,7 +67,7 @@
    "t_s": 465,
    "alt_km": 245,
    "alt_sigma_km": 15,
-   "src": "https://www.ariane.group/app/uploads/2026/12/launch-kit-va272-fr_final.pdf 245 KM line at 'S\u00e9paration de l'\u00e9tage principal H0 +7 min 45 s' (schematic)"
+   "src": "https://www.ariane.group/app/uploads/2026/12/launch-kit-va272-fr_final.pdf 245 KM line at 'Séparation de l'étage principal H0 +7 min 45 s' (schematic)"
   }
  ],
  "fairing_jettison_s": {

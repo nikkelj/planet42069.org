@@ -2,7 +2,7 @@
  "slug": "amazon-leo-lf04-2026-12-19",
  "title": "Falcon 9 Amazon Leo LF-04 (SLC-40)",
  "vehicle": "falcon9",
- "t0_utc": "2026-12-19T08:53:00Z",
+ "t0_utc": "2026-12-19T11:18:00Z",
  "pad": {
   "lat": 28.56194122,
   "lon": -80.57735736,
@@ -135,7 +135,10 @@
    }
   }
  },
- "t0_note": "PRE-FLIGHT. T0 = SpaceX lf-04 liftoff target 3:53 a.m. ET Sat 19 Dec = 2026-12-19T08:53:00Z (Sat 19 Dec 12:53 a.m. PST), opportunities until 6:18 a.m. ET (11:18Z); backup Sun 20 Dec from 3:32 a.m. ET (2026-12-20T08:32:00Z). LL2 9b9db235 Go, NET 08:53Z, window 08:53-11:18Z. FAA advisory SPACEX KF-4 primary 12/19 0849Z-1216Z; NAVAREA IV 2016/26 190849Z-191216Z. Not a liftoff.",
+ "t0_note": "FLOWN. T0 = actual liftoff 2026-12-19T11:18:00Z (Sat 19 Dec 3:18 a.m. PST; 6:18 a.m. ET), the end of the window after weather delays (+8700 s from the 08:53Z window open). SpaceX lf-04 page: launched Saturday December 19 at 6:18 a.m. ET; B1080 30th flight landed on ASOG. Amazon: 24 Leo satellites deployed at ~465 km. Spaceflight Now: weather delays pushed T-0 to the end of the window. LL2 9b9db235 net 11:18Z, still In Flight as of last_updated 2026-12-19T11:40:12Z (lag). Files utc-shifted +8700 s; ECEF unchanged; sim not re-run.",
+ "retime_log": [
+  "FLOWN 2026-12-19. T0 is the actual liftoff 2026-12-19T11:18:00Z (+8700 s from the 08:53Z window open). UTC columns and KML when tags shifted; elapsed times and ECEF unchanged. Sim not re-run."
+ ],
  "fitted": {
   "status": "FITTED",
   "method": "scipy least_squares (TRF, bounded) vs published knots + target orbit",
