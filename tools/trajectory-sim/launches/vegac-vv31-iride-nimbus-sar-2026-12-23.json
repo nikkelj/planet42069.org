@@ -1,0 +1,294 @@
+{
+ "slug": "vegac-vv31-iride-nimbus-sar-2026-12-23",
+ "title": "Vega-C VV31 / IRIDE Nimbus SAR 1-6 (ELV Kourou, 23 Dec 2026)",
+ "vehicle": "vegac",
+ "t0_utc": "2026-12-23T09:44:00Z",
+ "t0_note": "PRE-FLIGHT. T0 = Avio 15 Dec 2026: 23 Dec 06:44 Kourou / 09:44 UTC / 10:44 CET. CNES CSG watch page agrees. LL2 912a8aee Vega-C | IRIDE 1 Go, NET 2026-12-23T09:44:25Z second precision, last_updated 2026-12-15T14:23:58Z. Board T0 is the published 09:44:00Z; LL2's +25 s is recorded and not used. Window/NOTAMs off French Guiana 08:44-10:14Z (backup 24 Dec 08:44-10:14Z). Not a liftoff.",
+ "pad": {
+  "lat": 5.236,
+  "lon": -52.775,
+  "alt_m": 0,
+  "src": "https://ll.thespacedevs.com/2.3.0/pads/34/ Ariane Launch Area 1 (ELV / ELA-1), 5.236 N 52.775 W. Elevation 0 m ASSUMED."
+ },
+ "azimuth_deg": {
+  "value": 40.2,
+  "assumption": "SIM azimuth TUNED (not published) so the 3DOF orbit reaches the ESA Nimbus SAR Batch 1 inclination 49 deg. Non-rotating azimuth for 49 deg at this pad is 41.21 deg. First run at 41.2 deg gave i=48.015 deg at AVUM+ 2nd ignition (-0.985 deg); retuned -1.0 deg to 40.2 deg. Surrogate uses 49.90 deg, the bearing to NOTAM SOOO G0423/26 ZA/VV31 centroid. The board brief's northerly SSO / 97.6 deg is NOT used: ESA factsheet Nov 2026 and ESA IRIDE satellites page put Nimbus SAR Batch 1 in a mid-inclination orbit (~555 km, 49 +/- 1 deg), and the VV31 fallout areas lie ENE of ELV, not north."
+ },
+ "payload_kg": {
+  "fit": true,
+  "value": null,
+  "note": "FITTED to reach the assumed transfer at the TYPICAL AVUM+ 1st cutoff; 6 x Nimbus SAR wet mass <300 kg each (ESA factsheet) plus unpublished IRIDE dedicated adapter. Fitted value is NOT an estimate."
+ },
+ "target": {
+  "insertion_alt_km": {
+   "value": 300,
+   "src": "Vega C User's Manual Table 2.3.1.a TYPICAL: AVUM+ 1st cut-off altitude 300 km. VV31-specific insertion unpublished."
+  },
+  "apoapsis_alt_km": {
+   "value": 550,
+   "src": "https://www.avio.com/press-release/avio-to-launch-six-nimbus-sar-satellites-for-the-iride-program-on-december-23rd-2026-on-vega-c about 550 km. ESA factsheet Batch 1 ~555 km; Avio 550 km is used as the flight figure."
+  },
+  "sma_km": {
+   "value": 6803.137,
+   "derived": "(2*6378.137 + 300 + 550)/2 km for the ASSUMED 300 x 550 km transfer (typical first-cutoff altitude, Avio final altitude)"
+  },
+  "fpa_deg": {
+   "value": 0.0,
+   "assumption": "AVUM+ 1st cutoff ASSUMED at perigee of the 300 x 550 km transfer (FPA 0). VV31 transfer geometry unpublished."
+  },
+  "cutoff": "energy",
+  "sma_sigma_km": 5,
+  "altitude_reference": "equatorial-radius (r - 6378.137 km) for SMA; insertion altitude residual uses geodetic altitude"
+ },
+ "final_cutoff_s": {
+  "value": 1090.0,
+  "src": "Vega C User's Manual Table 2.3.1.a TYPICAL: AVUM+ 1st cut-off T+1090 s. VV31-specific cutoff unpublished; TYPICAL stand-in."
+ },
+ "knots": [
+  {
+   "event": "P120C burnout / Z40 ignition (typical)",
+   "t_s": 142,
+   "alt_km": 60,
+   "alt_sigma_km": 10,
+   "src": "Vega C User's Manual Table 2.3.1.a TYPICAL: 60 km at T+142 s"
+  },
+  {
+   "event": "Z40 burnout / separation (typical)",
+   "t_s": 245,
+   "alt_km": 121,
+   "alt_sigma_km": 10,
+   "src": "Vega C User's Manual Table 2.3.1.a TYPICAL: 121 km at T+245 s"
+  },
+  {
+   "event": "Fairing jettison (typical)",
+   "t_s": 254,
+   "alt_km": 126,
+   "alt_sigma_km": 10,
+   "src": "Vega C User's Manual Table 2.3.1.a TYPICAL: 126 km at T+254 s"
+  },
+  {
+   "event": "Z9 separation (typical)",
+   "t_s": 417,
+   "alt_km": 190,
+   "alt_sigma_km": 10,
+   "src": "Vega C User's Manual Table 2.3.1.a TYPICAL: 190 km at T+417 s"
+  },
+  {
+   "event": "AVUM+ 1st ignition (typical)",
+   "t_s": 448,
+   "alt_km": 199,
+   "alt_sigma_km": 10,
+   "src": "Vega C User's Manual Table 2.3.1.a TYPICAL: 199 km at T+448 s"
+  },
+  {
+   "event": "AVUM+ 1st cutoff (typical)",
+   "t_s": 1090,
+   "alt_km": 300,
+   "alt_sigma_km": 10,
+   "src": "Vega C User's Manual Table 2.3.1.a TYPICAL: 300 km at T+1090 s"
+  }
+ ],
+ "fairing_jettison_s": {
+  "value": 254,
+  "src": "Vega C User's Manual Table 2.3.1.a TYPICAL: fairing jettison T+254 s"
+ },
+ "post_cutoff": {
+  "drag": {
+   "cd": {
+    "value": 2.2,
+    "assumption": "free-molecular Cd 2.2, same as other post-cutoff blocks"
+   },
+   "area_m2": {
+    "value": 3.733,
+    "derived": "pi*(2.18 m/2)^2, AVUM+ diameter from the Vega C User's Manual"
+   }
+  },
+  "burns": [
+   {
+    "name": "AVUM+ boost 2 (circularization)",
+    "t_ign_s": "apoapsis",
+    "thrust_N": {
+     "value": 2450,
+     "src": "Vega C User's Manual MEA 2.45 kN vacuum"
+    },
+    "isp_s": {
+     "value": 315.8,
+     "src": "Vega C User's Manual MEA Isp 315.8 s"
+    },
+    "target_perigee_km": {
+     "value": 550.0,
+     "assumption": "burn duration SOLVED so perigee rises to Avio's ~550 km; VV31 restart time and duration unpublished. Typical SSO profile uses T+3151 s for a higher orbit; apoapsis of this flight's inferred transfer is used instead."
+    },
+    "basis": "MEA rated thrust; ignition at the coast apoapsis (ASSUMED; VV31 restart unpublished); duration solved to circularize at 550 km."
+   }
+  ],
+  "deploy": {
+   "t_s": {
+    "value": 6420,
+    "src": "https://www.avionews.it/item/1271971-avio-to-launch-six-nimbus-sar-satellites-for-the-iride-program.html Avio via Avionews 15 Dec 2026: mission duration from liftoff to separation of the last (6th) satellite about 107 minutes (6420 s). Same figure on the Avio press release."
+   },
+   "src": "Avio: about 107 minutes from liftoff to separation of the last satellite",
+   "label": "6th Nimbus SAR separation"
+  },
+  "notes": [
+   "Individual satellite separation times between first and last deploy are unpublished; the file ends at the published last-separation time T+6420 s.",
+   "AVUM+ deorbit burn after payload separation is unpublished for VV31 and not modelled. NTTT A1633/26 / HYDROPAC 3753/26 B are the Tahiti FIR reentry areas.",
+   "AVUM+ 2nd ignition at apoapsis and the 300 x 550 km transfer are ASSUMED; only ~550 km, ~107 min, and the typical Vega-C two-burn profile are published."
+  ]
+ },
+ "header_notes": [
+  "ILLUSTRATIVE. PRE-FLIGHT. Vega-C flight VV31, six IRIDE Nimbus SAR satellites (Thales Alenia Space Italy, ASI/ESA), ELV/ELA-1 Kourou. T0 2026-12-23T09:44:00Z (06:44 Kourou / 10:44 CET / 01:44 PST). Avio 15 Dec 2026. First flight of the IRIDE dedicated payload adapter. Not a liftoff.",
+  "Orbit: Avio ~550 km LEO. ESA Nimbus SAR factsheet Nov 2026: Batch 1 ~555 km, 49 +/- 1 deg mid-inclination (NOT SSO). ESA IRIDE satellites page: Nimbus SAR mid-inclined ~550 km. LL2 912a8aee orbit LEO. The board brief's SSO / 97.6 deg / northerly azimuth is not used.",
+  "Hazard: NOTAM SOOO G0423/26 ZA/VV31 centroid bearing 49.90 deg, 451 km; NAVAREA IV 2028/26 Area B centroid 43.95 deg, 1846 km. Sim azimuth 41.2 deg tuned to 49 deg. Surrogate rhumb 49.90 deg.",
+  "ASSUMED/TYPICAL: solid and AVUM+ 1st-burn times from the Vega C typical table; 300 x 550 km transfer; AVUM+ 2nd ignition at apoapsis; payload fitted; pad elevation 0 m; Cd 0.4."
+ ],
+ "fitted": {
+  "status": "FITTED",
+  "method": "scipy least_squares (TRF, bounded) vs published knots + target orbit",
+  "params": {
+   "vertical_rise_s": {
+    "value": 12.045463,
+    "bounds": [
+     4,
+     25
+    ],
+    "basis": "ASSUMPTION bound (pitch-over time unpublished)"
+   },
+   "kick_deg": {
+    "value": 3.827168,
+    "bounds": [
+     0.2,
+     12
+    ],
+    "basis": "ASSUMPTION bound"
+   },
+   "payload_kg": {
+    "value": 2687.505861,
+    "bounds": [
+     600,
+     3500
+    ],
+    "basis": "FITTED steering parameter, NOT an estimate. ESA factsheet: 6 x <300 kg wet = <1800 kg plus unpublished IRIDE adapter. Upper bound 3500 kg lets the fit soak the TYPICAL-sequence excess energy; Vega-C LEO capacity is >3000 kg."
+   },
+   "tan0": {
+    "value": 1.984643,
+    "bounds": [
+     -4,
+     5
+    ],
+    "basis": "guidance law"
+   },
+   "tan_rate": {
+    "value": 0.026184,
+    "bounds": [
+     -0.05,
+     0.05
+    ],
+    "basis": "guidance law"
+   }
+  },
+  "fixed": {
+   "cd": 0.4
+  },
+  "knot_residuals": [
+   {
+    "event": "P120C burnout / Z40 ignition (typical)",
+    "t_pub": 142,
+    "t_sim": 142.0,
+    "alt_pub": 60,
+    "alt_sim": 52.73,
+    "rng_pub": null,
+    "rng_sim": 64.6
+   },
+   {
+    "event": "Z40 burnout / separation (typical)",
+    "t_pub": 245,
+    "t_sim": 245.0,
+    "alt_pub": 121,
+    "alt_sim": 126.68,
+    "rng_pub": null,
+    "rng_sim": 358.6
+   },
+   {
+    "event": "Fairing jettison (typical)",
+    "t_pub": 254,
+    "t_sim": 254.0,
+    "alt_pub": 126,
+    "alt_sim": 132.52,
+    "rng_pub": null,
+    "rng_sim": 398.5
+   },
+   {
+    "event": "Z9 separation (typical)",
+    "t_pub": 417,
+    "t_sim": 417.0,
+    "alt_pub": 190,
+    "alt_sim": 191.18,
+    "rng_pub": null,
+    "rng_sim": 1315.9
+   },
+   {
+    "event": "AVUM+ 1st ignition (typical)",
+    "t_pub": 448,
+    "t_sim": 448.0,
+    "alt_pub": 199,
+    "alt_sim": 198.09,
+    "rng_pub": null,
+    "rng_sim": 1542.2
+   },
+   {
+    "event": "AVUM+ 1st cutoff (typical)",
+    "t_pub": 1090,
+    "t_sim": 1090.0,
+    "alt_pub": 300,
+    "alt_sim": 299.99,
+    "rng_pub": null,
+    "rng_sim": 6169.0
+   }
+  ],
+  "final": {
+   "alt_km": 299.98684545097404,
+   "fpa_deg": 0.002870796211997617,
+   "sma_err_km": -0.039335772040300074,
+   "mass_kg": 3614.6
+  },
+  "cost": 0.6509972613174433,
+  "mass_budget": {
+   "stages": [
+    {
+     "name": "P120C",
+     "loaded_kg": 143634,
+     "burned_kg": 143616,
+     "residual_kg": 18,
+     "dry_kg": 11393,
+     "flag": null
+    },
+    {
+     "name": "Zefiro-40",
+     "loaded_kg": 36239,
+     "burned_kg": 36239,
+     "residual_kg": 0,
+     "dry_kg": 4238,
+     "flag": null
+    },
+    {
+     "name": "Zefiro-9",
+     "loaded_kg": 10567,
+     "burned_kg": 10567,
+     "residual_kg": 0,
+     "dry_kg": 1433,
+     "flag": null
+    },
+    {
+     "name": "AVUM+",
+     "loaded_kg": 740,
+     "burned_kg": 508,
+     "residual_kg": 232,
+     "dry_kg": 695,
+     "flag": null
+    }
+   ],
+   "glow_kg": 212487
+  }
+ }
+}
