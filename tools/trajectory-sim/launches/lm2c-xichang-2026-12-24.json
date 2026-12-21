@@ -1,0 +1,128 @@
+{
+ "slug": "lm2c-xichang-2026-12-24",
+ "title": "Long March 2C / Unknown Payload (Xichang LC-3 / LA-1)",
+ "vehicle": "lm2c",
+ "t0_utc": "2026-12-24T14:25:00Z",
+ "t0_note": "PRE-FLIGHT. T0 = LL2 113d7d42-1e9d-4431-87a7-ccdf61580f4e NET 2026-12-24T14:25:00Z (Thu 24 Dec 6:25 a.m. PST; 22:25 BJT), window 14:21-14:46Z, hour precision, Go, last_updated 2026-12-17T19:06:47Z. NextSpaceflight 8493 lists 14:25:00, window 14:21-14:46, Southeast. NOTAM ZJSA A6577/26 is 2612241421-2612241446, the same window. Not a liftoff.",
+ "pad": {
+  "lat": 28.247059,
+  "lon": 102.029008,
+  "alt_m": 0,
+  "src": "https://ll.thespacedevs.com/2.3.0/launches/113d7d42-1e9d-4431-87a7-ccdf61580f4e/ Launch Complex 3 (LC-3/LA-1), latitude 28.247059, longitude 102.029008. Same pad point as lm2c-xichang. Elevation 0 m ASSUMED."
+ },
+ "azimuth_deg": {
+  "value": 136.38,
+  "src": "https://space-notices.com/notice/notam-ZJSA-A6577%2F26",
+  "note": "Great-circle bearing from the LL2 LC-3 pad (28.247059N 102.029008E) to the vertex-average centroid (18.3792N 111.5750E, 1466 km) of NOTAM ZJSA A6577/26 (temporary danger area, 24 Dec 1421-1446Z; vertices N182700E1110200, N185300E1113900, N181900E1120800, N175200E1112900). Bearing 136.38 deg; vertex bearings 134.68-138.07 deg. Q-line 1822N11134E032 bears 136.44 deg. Same corridor as the 5 Nov LM-2C NOTAM ZJSA A5624/26 (centroid 18.379N 111.575E, 136.38 deg). Non-rotating inclination 52.58 deg. Read as a downrange danger area (ASSUMPTION). space-notices lists A6577/26 under this launch. The daily-board brief said no public NOTAM polygon was published; A6577/26 was found on 21 Dec and is used (NOTAM-first). Target orbit remains unpublished."
+ },
+ "payload_kg": {
+  "fit": true,
+  "value": null,
+  "note": "FITTED to reach the assumed orbit at the published typical vernier cutoff; payload unknown (LL2 Unknown Payload). Fitted value is NOT an estimate. Same treatment as lm2c-xichang. Mass bounds borrowed from vehicles/lm2c.json / lm2c-xichang (LM-2C Ph.3 LEO capability 4.7 t)."
+ },
+ "target": {
+  "insertion_alt_km": {
+   "value": 500,
+   "assumption": "orbit unknown (LL2 Unknown); 500 km circular ASSUMED, borrowed from lm2c-xichang when that orbit was unknown. Not a published mission altitude."
+  },
+  "cutoff": "energy",
+  "sma_sigma_km": 5
+ },
+ "header_notes": [
+  "ILLUSTRATIVE. PRE-FLIGHT. Long March 2C, Unknown Payload, Xichang LC-3 / LA-1. LL2 id 113d7d42-1e9d-4431-87a7-ccdf61580f4e status Go, NET 2026-12-24T14:25:00Z (Thu 24 Dec 6:25 a.m. PST; 22:25 BJT), window 14:21-14:46Z, hour precision, last_updated 2026-12-17T19:06:47Z. Cosmic_Penguin / LL2 17 Dec: 'Added launch per NOTAMs; Payload and launch vehicle identities uncertain, probably with Yaogan 51 series of reconnaissance satellites.' NextSpaceflight 8493 agrees on the time and lists Southeast. Not a liftoff.",
+  "Vehicle and stage data reused unchanged from vehicles/lm2c.json and the lm2c-xichang config: Ph.3 stage data (World Launch Vehicles 2007 via huijiwiki), CALT TYPICAL sequence (not this flight's), S1 vac via YF-20 ratio, verniers to 542.7 s, fairing mass 1000 kg ASSUMED, Cd from LM-3B fit (UNTUNED: no altitude/range knots published).",
+  "AZIMUTH 136.38 deg from NOTAM ZJSA A6577/26 danger-area centroid (same corridor as lm2c-xichang / A5624/26). TARGET ASSUMED: 500 km circular. Payload and deploy time unpublished. Mass/orbit/sequence assumptions borrowed from lm2c-xichang and labelled as assumptions."
+ ],
+ "post_cutoff": {
+  "deploy": {
+   "t_s": null,
+   "src": "Payload identity and deploy time unpublished (LL2 Unknown Payload; CASC has not published a separation time). The CALT typical sequence lists payload separation at T+545.7 s, but that time is not this flight's, so it is not used.",
+   "label": "inferred insertion orbit, +2 revs (deploy time unpublished)",
+   "note": "payload and deploy time are unpublished. deploy.t_s null: deploy_coast.py propagates two revolutions on the inferred insertion orbit."
+  },
+  "drag": {
+   "cd": {
+    "value": 2.2,
+    "assumption": "free-molecular Cd 2.2, BORROWED from the lm2c-xichang post-cutoff block"
+   },
+   "area_m2": {
+    "value": 8.8,
+    "assumption": "frontal area of a 3.35 m-diameter stage 2, BORROWED from lm2c-xichang"
+   }
+  },
+  "notes": [
+   "Upper-stage residual venting after cutoff is not modelled. The A6577/26 polygon is a downrange danger area; stage drops are not separate tracks."
+  ]
+ },
+ "fitted": {
+  "status": "FITTED",
+  "method": "scipy least_squares (TRF, bounded) vs published knots + target orbit",
+  "params": {
+   "kick_deg": {
+    "value": 0.92812,
+    "bounds": [
+     0.3,
+     15
+    ],
+    "basis": "ASSUMPTION bound"
+   },
+   "payload_kg": {
+    "value": 322.297257,
+    "bounds": [
+     300,
+     4700
+    ],
+    "basis": "upper bound LM-2C Ph.3 LEO capability 4.7 t (huijiwiki); payload unknown"
+   },
+   "tan0": {
+    "value": 1.126903,
+    "bounds": [
+     -2,
+     5
+    ],
+    "basis": "guidance law"
+   },
+   "tan_rate": {
+    "value": 0.00699,
+    "bounds": [
+     -0.05,
+     0.05
+    ],
+    "basis": "guidance law"
+   }
+  },
+  "fixed": {
+   "vertical_rise_s": 15.0,
+   "cd": 0.66658
+  },
+  "knot_residuals": [],
+  "final": {
+   "alt_km": 499.9999999991618,
+   "fpa_deg": 1.3784807104222211e-10,
+   "sma_err_km": -2.794899046421051e-09,
+   "mass_kg": 4840.3
+  },
+  "cost": 4.307928855491313e-18,
+  "mass_budget": {
+   "stages": [
+    {
+     "name": "Stage 1",
+     "loaded_kg": 173000,
+     "burned_kg": 169668,
+     "residual_kg": 3332,
+     "dry_kg": 10000,
+     "flag": null
+    },
+    {
+     "name": "Stage 2",
+     "loaded_kg": 55000,
+     "burned_kg": 54482,
+     "residual_kg": 518,
+     "dry_kg": 4000,
+     "flag": null
+    }
+   ],
+   "glow_kg": 243322
+  }
+ }
+}

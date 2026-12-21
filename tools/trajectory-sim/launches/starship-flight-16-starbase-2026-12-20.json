@@ -2,8 +2,8 @@
  "slug": "starship-flight-16-starbase-2026-12-20",
  "title": "Starship Flight 16 / Starlink Group 31-3 (Pad 2, Starbase)",
  "vehicle": "starship_v3",
- "t0_utc": "2026-12-20T21:00:00Z",
- "t0_note": "SpaceX Flight 16 page: 75-minute window opens 3:00 p.m. CT = 2026-12-20T21:00:00Z, closes 4:15 p.m. CT = 22:15Z, pending regulatory approval. Attempts also 21 and 22 Dec, then a stand-down to 4 Jan. https://www.spacex.com/launches/starship-flight-16",
+ "t0_utc": "2026-12-21T21:00:00Z",
+ "t0_note": "RETIMED 2026-12-21. SpaceX Flight 16 page: preparing to launch Monday December 21, 75-minute window opens 3:00 p.m. CT = 2026-12-21T21:00:00Z, closes 22:15Z. After the Sun 20 Dec ground-side propellant leak scrub. LL2 82873f6f Go, net 2026-12-21T21:01:35Z inside the window (recorded, not used as T0). Files utc-shifted +86400 s; ECEF unchanged; sim not re-run. https://www.spacex.com/launches/starship-flight-16",
  "pad": {
   "lat": 25.99677,
   "lon": -97.15799,

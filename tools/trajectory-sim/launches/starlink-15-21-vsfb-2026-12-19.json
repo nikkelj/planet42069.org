@@ -2,7 +2,8 @@
  "slug": "starlink-15-21-vsfb-2026-12-19",
  "title": "Falcon 9 Starlink Group 15-21 (27 Starlink, SLC-4E)",
  "vehicle": "falcon9",
- "t0_utc": "2026-12-20T20:59:29Z",
+ "t0_utc": "2026-12-23T20:02:00Z",
+ "t0_note": "RETIMED 2026-12-21. SpaceX sl-15-21: December 23, 2026 15:02-19:02 ET = 20:02-00:02 UTC; 27 Starlink; booster flight 10; OCISLY. LL2 3cdb9dee Go, net 2026-12-23T20:02:00Z. Files utc-shifted +255751 s from 2026-12-20T20:59:29Z; ECEF unchanged; sim not re-run. Not a liftoff.",
  "pad": {
   "lat": 34.63211069532254,
   "lon": -120.6106592531192,
