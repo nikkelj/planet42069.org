@@ -2,8 +2,8 @@
  "slug": "electron-loxsat1-mahia-2026-12-21",
  "title": "Electron/Photon LOXSAT-1 (Eta Space, Rocket Lab LC-1 Mahia)",
  "vehicle": "electron",
- "t0_utc": "2026-12-22T01:45:00Z",
- "t0_note": "RETIMED 2026-12-20, status Go. T0 = Rocket Lab LOXSAT page: NET 22 December 2026, 2:45 p.m. NZDT = 2026-12-22T01:45:00Z (5:45 p.m. PST 21 Dec). Orbit 450 km LEO, 40 deg. Files utc-shifted +86400 s from 2026-12-21T01:45:00Z; ECEF unchanged; sim not re-run. Not a liftoff.",
+ "t0_utc": "2026-12-23T01:45:00Z",
+ "t0_note": "RETIMED 2026-12-21, status Go. T0 = Rocket Lab LOXSAT page: NET 23 December 2026, 2:45 p.m. NZDT = 2026-12-23T01:45:00Z. Weather slip from 22 Dec. LL2 599ba2df Go, update 2026-12-21T01:24:00Z Delayed to December 23 due to weather. Files utc-shifted +86400 s from 2026-12-22T01:45:00Z; ECEF unchanged; sim not re-run. Not a liftoff.",
  "pad": {
   "lat": -39.260881,
   "lon": 177.865826,

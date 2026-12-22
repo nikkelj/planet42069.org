@@ -1,9 +1,9 @@
 {
  "slug": "lm8a-wenchang-2026-12-21",
- "title": "Long March 8A (SatNet LEO Group TBD, Wenchang Commercial LC-1)",
+ "title": "Long March 8A Y14 (SatNet LEO Group 32, Wenchang Commercial LC-1)",
  "vehicle": "lm8a",
- "t0_utc": "2026-12-21T00:40:00Z",
- "t0_note": "NextSpaceflight launch 8488 NET 2026-12-21T00:40:00Z, window 00:35-01:00Z. NOTAM RPHI B6683/26 is active 2612210035-0100, matching that window. https://nextspaceflight.com/launches/details/8488/",
+ "t0_utc": "2026-12-21T00:46:00Z",
+ "t0_note": "FLOWN 2026-12-21. Actual liftoff 2026-12-21T00:46:00Z (Sun 20 Dec 4:46 p.m. PST; 08:46 BJT). LL2 b6d8c3ba Launch Successful, last_updated 2026-12-21T02:29:28Z. Xinhua 08:46 BJT; SatNet LEO Group 32; LM-8A Y14. Pre-flight NET was 00:40:00Z. Files utc-shifted +360 s; ECEF unchanged; sim not re-run.",
  "pad": {
   "lat": 19.597275,
   "lon": 110.930753,
@@ -27,7 +27,7 @@
   "cutoff": "energy"
  },
  "header_notes": [
-  "ILLUSTRATIVE. PRE-FLIGHT. Long March 8A, SatNet LEO Group TBD, Commercial LC-1, Wenchang / Hainan. NET 2026-12-21T00:40:00Z (Sun 20 Dec 4:40 p.m. PST), window 00:35-01:00Z (NextSpaceflight 8488; NOTAM RPHI B6683/26 0035-0100Z). Not a liftoff. Payload identity uncertain.",
+  "ILLUSTRATIVE. FLOWN. Long March 8A Y14, SatNet LEO Group 32, Commercial LC-1, Wenchang / Hainan. Actual liftoff 2026-12-21T00:46:00Z (Sun 20 Dec 4:46 p.m. PST; 08:46 BJT). Pre-flight geometry, not telemetry.",
   "Vehicle and stage data reused unchanged from vehicles/lm8a.json (Wikipedia Long March 8 thrusts/Isp/GLOW; stage masses DERIVED with ASSUMED propellant fractions; fairing 1500 kg ASSUMED; 3 s pre-S2 coast ASSUMED; Cd 0.667 transferred from the LM-3B fit, aero only). Energy-cutoff mode: no published LM-8A ignition/cutoff/separation sequence, so this is not timeline mode.",
   "TARGET ASSUMED: 700 km circular, borrowed from the November Hainan LM-8A config. Azimuth 140.39 deg from NOTAM RPHI B6683/26 and B6685/26 fall-area centroids. No deploy time is published."
  ],
