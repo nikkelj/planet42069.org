@@ -3,7 +3,7 @@
  "title": "Ariane 62 VA272 / Metop-SGB1 (ELA-4)",
  "vehicle": "ariane62",
  "t0_utc": "2026-12-22T00:36:00Z",
- "t0_note": "PRE-FLIGHT, RESCHEDULED 2026-12-20. T0 = Arianespace VA272 2026-12-22T00:36:00Z (21 Dec 21:36 Kourou; 19:36 EST; 16:36 PST; 01:36 Paris/Berlin 22 Dec). Arianespace 19 Dec: 19/20 Dec attempt scrubbed for high-altitude winds. ESA: Tuesday 22 Dec 01:36 CET. Files utc-shifted +172800 s from 2026-12-20T00:36:00Z; ECEF unchanged; sim not re-run. Status Go. Not a liftoff.",
+ "t0_note": "POSTPONED 2026-12-22, status TBD. Arianespace 22 Dec: VA272 chronology interrupted before mobile gantry removal due to a technical event affecting ground support means; vehicle and satellite safe; new date TBD. The 2026-12-22T00:36:00Z instant is the interrupted attempt, not a new liftoff. Trajectory files unchanged.",
  "retime_log": [
   "RETIMED 2026-12-19. T0 moved from the scrubbed 2026-12-18T00:36:00Z attempt to the rescheduled 2026-12-20T00:36:00Z (+172800 s). UTC columns and KML when tags shifted; elapsed times and ECEF unchanged. Sim not re-run.",
   "RETIMED 2026-12-20. T0 moved from 2026-12-20T00:36:00Z to 2026-12-22T00:36:00Z (+172800 s) after the high-altitude-wind scrub. UTC columns and KML when tags shifted; elapsed times and ECEF unchanged. Sim not re-run."
