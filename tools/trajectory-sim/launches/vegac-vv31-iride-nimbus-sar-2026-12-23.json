@@ -2,8 +2,8 @@
  "slug": "vegac-vv31-iride-nimbus-sar-2026-12-23",
  "title": "Vega-C VV31 / IRIDE Nimbus SAR 1-6 (ELV Kourou, 23 Dec 2026)",
  "vehicle": "vegac",
- "t0_utc": "2026-12-23T09:44:00Z",
- "t0_note": "POSTPONED 2026-12-22, status TBD. Avio / AVIONEWS 22 Dec: VV31 postponed from 23 Dec due to Ariane 6 VA272 rescheduling; new date TBD. Space Launch Now tentatively lists 26 Dec (recorded, not used). The 2026-12-23T09:44:00Z instant is the postponed attempt. Trajectory files unchanged.",
+ "t0_utc": "2026-12-28T09:44:00Z",
+ "t0_note": "RETIMED 2026-12-23, status Go. Avio: new launch date for Vega C VV31 is 28 December 2026, 06:44 local Kourou / 09:44 UTC / 10:44 CET. LL2 912a8aee Go, net 2026-12-28T09:44:25Z (09:44:00Z used). Files utc-shifted +432000 s from 2026-12-23T09:44:00Z; ECEF unchanged; sim not re-run. Not a liftoff.",
  "pad": {
   "lat": 5.236,
   "lon": -52.775,
