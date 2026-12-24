@@ -2,8 +2,8 @@
  "slug": "electron-blacksky-gen3-7-mahia-2026-12-26",
  "title": "Electron / BlackSky Gen-3 7 (Rocket Lab LC-1, Mahia)",
  "vehicle": "electron",
- "t0_utc": "2026-12-26T05:15:00Z",
- "t0_note": "PRE-FLIGHT, status TBC. T0 = LL2 5aa3575e NET 2026-12-26T05:15:00Z, window 05:15-15:00Z, hour precision, last_updated 2026-12-22T03:01:44Z. RocketLaunch.Live agrees Saturday 26 December 2026 05:15 UTC. NextSpaceflight listing still showed NET Q4 2026 on 23 Dec; the details page 8175 lists 05:15 UTC. Rocket Lab has not announced this mission on rocketlabcorp.com/missions (checked 2026-12-23). Not a liftoff.",
+ "t0_utc": "2026-12-26T12:45:00Z",
+ "t0_note": "RETIMED 2026-12-24, status Go. T0 = LL2 5aa3575e NET 2026-12-26T12:45:00Z, window 12:45-15:00Z, hour precision, last_updated 2026-12-23T19:57:00Z 'Updated launch window per NOTAMs'. NextSpaceflight details 8175 lists 12:45 UTC with window 12:45-15:00. CONFLICT recorded: NextSpaceflight listing still showed NET Q4 2026 on 23 Dec. Rocket Lab Flight 105 NOTAM active for ~36 deg inclination per the daily-board brief; tracks keep the NAVAREA XIV 367/26 northeast corridor. Files utc-shifted +27000 s; ECEF unchanged; sim not re-run. Not a liftoff.",
  "pad": {
   "lat": -39.260881,
   "lon": 177.865826,

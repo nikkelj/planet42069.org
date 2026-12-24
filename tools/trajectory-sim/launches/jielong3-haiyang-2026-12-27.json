@@ -1,0 +1,146 @@
+{
+ "slug": "jielong3-haiyang-2026-12-27",
+ "title": "Smart Dragon 3 / Jielong-3 | Geely Constellation Group 07? (Haiyang Oriental Spaceport offshore sea launch)",
+ "vehicle": "jielong3",
+ "t0_utc": "2026-12-27T00:50:00Z",
+ "t0_note": "PRE-FLIGHT, status Go. T0 = LL2 fa12ae06 NET 2026-12-27T00:50:00Z (Sun 27 Dec 8:50 a.m. BJT; Sat 26 Dec 4:50 p.m. PST), window 00:41-01:02Z, hour precision, last_updated 2026-12-22T05:14:11Z 'Tweaked launch window per NOTAMs.' NextSpaceflight 8496 details page lists 00:50:00 with window 00:41-01:02 (fetched 2026-12-24). CONFLICT recorded: en.wikipedia Jielong 3 list still shows Y13 27 December 2026 00:00; the daily-board brief also recorded a NextSpaceflight placeholder 2026-12-27 00:00 UTC. T0 00:50Z used. Not a liftoff.",
+ "pad": {
+  "lat": 36.631333,
+  "lon": 121.198361,
+  "alt_m": 0,
+  "src": "https://ll.thespacedevs.com/2.3.0/launches/fa12ae06-9a43-447b-836b-977e5a3fdc97/ pad 'Haiyang offshore launch location', latitude 36.631333, longitude 121.198361. Sea platform; position is LL2's nominal point, not a surveyed barge fix. Daily-board brief ~36.68N 121.21E is 5.5 km away and is recorded, not used. Elevation 0 m ASSUMED."
+ },
+ "azimuth_deg": {
+  "value": 127.6,
+  "derived": "SIM INPUT azimuth 127.60 deg TUNED so the orbit plane reaches the borrowed Geely shell inclination 50.0 deg. Scan at the first-fit steering: 126.80 -> i 49.505; 127.20 -> 49.746; 127.60 -> 49.988; 128.00 -> 50.232; 128.51 -> 50.544. HYDROPAC 3826/26 centroid bearing 128.51 deg is the surrogate/downrange hazard azimuth, not the sim input.",
+  "src": "https://space-notices.com/notice/nav-warning-HYDROPAC%203826%2F26",
+  "note": "Surrogate azimuth 131.62 deg = mean of great-circle bearings from the LL2 pad to HYDROPAC 3826/26 centroid (128.51 deg, 6198 km), RJJJ P6410/26 Area 1 centroid (133.34 deg, 1474 km) and Area 2 centroid (133.00 deg, 1529 km). Near-pad NOTAM ZSHA A6660/26 centroid bearing 140.98 deg (88 km) is the pad danger area and is not the downrange azimuth. Non-rotating inclination of 126.78 deg at this pad is 50.0 deg. Geely Constellation Groups 04-06 flew 600 km / 50 deg."
+ },
+ "payload_kg": {
+  "fit": true,
+  "value": null,
+  "note": "FITTED to reach the borrowed 600 km orbit at the derived S4 cutoff. Payload identity tentative (LL2 'Geely Constellation Group 07?'; NSF forum identification). 12 LEO comms sats per LL2; Skybrokers lists 11 GeeSAT. Fitted value is NOT an estimate."
+ },
+ "target": {
+  "insertion_alt_km": {
+   "value": 600,
+   "assumption": "This flight's orbit is unpublished (LL2 LEO). 600 km circular BORROWED from Geely Constellation Groups 04-06 (huijiwiki \u6377\u9f99\u4e09\u53f7: LEO 600 km, 50 deg). Not a published Group 07 orbit."
+  },
+  "cutoff": "energy",
+  "sma_sigma_km": 5
+ },
+ "header_notes": [
+  "ILLUSTRATIVE. PRE-FLIGHT. Smart Dragon 3 / Jielong-3, Geely Constellation Group 07? (tentative), Haiyang Oriental Spaceport offshore sea launch. LL2 id fa12ae06-9a43-447b-836b-977e5a3fdc97 status Go, NET 2026-12-27T00:50:00Z, window 00:41-01:02Z. Cosmic_Penguin 18 Dec: 'Added launch per NOTAMs; Payload and launch vehicle identities uncertain.' 22 Dec: window tweaked per NOTAMs; NSF forum cited for payload identification. Not a liftoff.",
+  "NOTAMs (space-notices): ZSHA A6660/26 temporary danger area 27 Dec 0041-0102Z, polygon N360700E1213000 / N361700E1214600 / N355500E1220700 / N354500E1215200; RJJJ P6410/26 aerospace flight activity 27-31 Dec 0000-0400Z, two areas near 26-27N 131-133E; HYDROPAC 3826/26 space debris 27 Dec 0001-0600Z, South Pacific ~03-06S 160-163E.",
+  "Vehicle: new vehicles/jielong3.json. S1 SP70 published; S2-S4 BORROWED from Kinetica-1; event times DERIVED/BORROWED. TARGET BORROWED: 600 km circular, 50 deg Geely shell. Payload fitted. Deploy unpublished: +2 revs."
+ ],
+ "post_cutoff": {
+  "deploy": {
+   "t_s": null,
+   "src": "Provider has not published a deploy time for this flight (China Rocket / Geespace / LL2 checked 2026-12-24).",
+   "label": "inferred insertion orbit, +2 revs (deploy time unpublished)",
+   "note": "deploy.t_s null: deploy_coast.py propagates two revolutions on the inferred insertion orbit."
+  },
+  "drag": {
+   "cd": {
+    "value": 2.2,
+    "assumption": "free-molecular Cd 2.2, same as other post-cutoff blocks"
+   },
+   "area_m2": {
+    "value": 1.131,
+    "derived": "pi*(1.2 m/2)^2, Jielong-3 S4 diameter (huijiwiki)"
+   }
+  },
+  "notes": [
+   "No provider restart/kick burn published; S4 is modelled as a single-burn solid. Liquid verniers / \u672b\u4fee\u59ff\u63a7 not modelled.",
+   "Stage drops are not separate tracks. A6660/26 is the near-pad danger area."
+  ]
+ },
+ "fitted": {
+  "status": "FITTED",
+  "method": "scipy least_squares (TRF, bounded) vs published knots + target orbit",
+  "params": {
+   "kick_deg": {
+    "value": 4.814108,
+    "bounds": [
+     2,
+     15
+    ],
+    "basis": "ASSUMPTION bound; lower bound 2 deg because a 0.3 deg kick flew a lofted solid ascent (S4 ignition above 600 km)"
+   },
+   "payload_kg": {
+    "value": 2046.001621,
+    "bounds": [
+     100,
+     3500
+    ],
+    "basis": "Published LEO capability is 1600 kg (en.wikipedia / huijiwiki). Bound widened to 3500 kg because the BORROWED Kinetica-1 upper-stage motors over-perform that figure in this model; the fitted payload is a steering/mass-budget parameter, NOT an estimate of the Geely stack. 12 x ~120 kg ~ 1440 kg is recorded as a community figure and is not the fit bound."
+   },
+   "tan0": {
+    "value": 0.69471,
+    "bounds": [
+     -2,
+     5
+    ],
+    "basis": "guidance law"
+   },
+   "tan_rate": {
+    "value": 0.002261,
+    "bounds": [
+     -0.05,
+     0.05
+    ],
+    "basis": "guidance law"
+   }
+  },
+  "fixed": {
+   "vertical_rise_s": 8.79153,
+   "cd": 0.66658
+  },
+  "knot_residuals": [],
+  "final": {
+   "alt_km": 599.9999999956591,
+   "fpa_deg": 6.73776934066496e-11,
+   "sma_err_km": -3.4049153327941897e-08,
+   "mass_kg": 2243.0
+  },
+  "cost": 3.351653017886441e-17,
+  "mass_budget": {
+   "stages": [
+    {
+     "name": "Stage 1 (SP70 solid)",
+     "loaded_kg": 71000,
+     "burned_kg": 71000,
+     "residual_kg": 0,
+     "dry_kg": 6174,
+     "flag": null
+    },
+    {
+     "name": "Stage 2 (solid)",
+     "loaded_kg": 35090,
+     "burned_kg": 35090,
+     "residual_kg": 0,
+     "dry_kg": 3051,
+     "flag": "published load 35090 kg < burned 35090 kg; load raised to burned"
+    },
+    {
+     "name": "Stage 3 (FG-108A solid)",
+     "loaded_kg": 9990,
+     "burned_kg": 9990,
+     "residual_kg": 0,
+     "dry_kg": 869,
+     "flag": null
+    },
+    {
+     "name": "Stage 4 (solid motor)",
+     "loaded_kg": 1990,
+     "burned_kg": 1990,
+     "residual_kg": 0,
+     "dry_kg": 197,
+     "flag": "published load 1990 kg < burned 1990 kg; load raised to burned"
+    }
+   ],
+   "glow_kg": 131408
+  }
+ }
+}
