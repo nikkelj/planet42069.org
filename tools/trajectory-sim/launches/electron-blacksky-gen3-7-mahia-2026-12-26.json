@@ -1,0 +1,49 @@
+{
+ "slug": "electron-blacksky-gen3-7-mahia-2026-12-26",
+ "title": "Electron / BlackSky Gen-3 7 (Rocket Lab LC-1, Mahia)",
+ "vehicle": "electron",
+ "t0_utc": "2026-12-26T05:15:00Z",
+ "t0_note": "PRE-FLIGHT, status TBC. T0 = LL2 5aa3575e NET 2026-12-26T05:15:00Z, window 05:15-15:00Z, hour precision, last_updated 2026-12-22T03:01:44Z. RocketLaunch.Live agrees Saturday 26 December 2026 05:15 UTC. NextSpaceflight listing still showed NET Q4 2026 on 23 Dec; the details page 8175 lists 05:15 UTC. Rocket Lab has not announced this mission on rocketlabcorp.com/missions (checked 2026-12-23). Not a liftoff.",
+ "pad": {
+  "lat": -39.260881,
+  "lon": 177.865826,
+  "alt_m": 0,
+  "src": "https://ll.thespacedevs.com/2.3.0/launches/5aa3575e-f3ff-48ec-969f-e7e4c669f866/ (LL2 'Unknown Pad', Rocket Lab LC-1 Mahia). Elevation 0 m ASSUMED."
+ },
+ "azimuth_deg": {
+  "value": 70.8,
+  "derived": "SIM INPUT azimuth 70.8 deg, TUNED so the energy-cutoff orbit plane reaches the hazard-implied inclination 43.62 deg. Scan: 69.24 deg -> i 44.303; 70.8 -> 43.630; 70.9 -> 43.589; 71.0 -> 43.547; 73.0 -> 42.744. Surrogate azimuth 69.24 deg = mean of great-circle bearings from the pad to the vertex-average centroids of NAVAREA XIV 367/26 / NZ Coastal 346/26 Space Debris Hazard Area 1 (centroid 36.225S 174.500W, 751 km, bearing 65.68 deg) and Area 2 (centroid 32.300S 162.213W, 1951 km, bearing 72.80 deg). Non-rotating inclination of 69.24 deg is 43.62 deg. HYDROPAC 3782/26 is the near-pad launch box (centroid 16.5 km, bearing 74.07 deg) and is not the downrange azimuth. BlackSky Gen-3 6's eastbound 103.61 / 111.5 deg corridor is not used: Gen-3 7 debris areas lie northeast of Mahia.",
+  "src": "https://maritimenz.govt.nz/navigational-warnings/"
+ },
+ "payload_kg": {
+  "value": 190,
+  "assumption": "ASSUMED stack: payload ~100 kg class + Kick Stage dry 40 kg (Electron user guide) + ~50 kg kick propellant = 190 kg, reused from electron-blacksky-gen3-6. NextSpaceflight 8175 lists 138 kg for the Gen-3 satellite; that figure is recorded and not used as the sim stack. Not fitted, not an estimate of this flight."
+ },
+ "target": {
+  "insertion_alt_km": {
+   "value": 230,
+   "assumption": "S2 inserts the Kick Stage into a 'low elliptical orbit' (Electron user guide). Perigee ASSUMED 230 km, the same assumption as electron-blacksky-gen3-6."
+  },
+  "apoapsis_alt_km": {
+   "value": 470,
+   "assumption": "BORROWED from Rocket Lab's BlackSky Gen-3 6 / Insight In Shining Armor mission-success release (470 km LEO). Gen-3 7's own altitude is unpublished. Used as the S2 apogee; Kick Stage circularization is not modelled."
+  },
+  "cutoff": "energy"
+ },
+ "header_notes": [
+  "ILLUSTRATIVE. PRE-FLIGHT. Electron / BlackSky Gen-3 7, Rocket Lab LC-1 Mahia. T0 = LL2 / RocketLaunch.Live 2026-12-26T05:15:00Z (Sat 26 Dec 6:15 p.m. NZDT; Fri 25 Dec 9:15 p.m. PST), window 05:15-15:00Z, status TBC. NextSpaceflight listing conflict (NET Q4 2026) recorded. Rocket Lab has not announced the mission. Not a liftoff.",
+  "Event times: Electron User Guide 8.0 GENERIC profile (S1 cutoff 155 s, S2 ignition 162 s, fairing 184 s, S2 cutoff 535 s), not this flight's; Rocket Lab published no timeline.",
+  "Azimuth from NAVAREA XIV 367/26 and NZ Coastal 346/26 debris-area centroids (northeast corridor; NextSpaceflight 'Launching Northeast'). Sim input 70.8 deg TUNED to the hazard-implied 43.62 deg. Orbit 470 km and payload stack 190 kg BORROWED/ASSUMED from BlackSky Gen-3 6. Perigee 230 km ASSUMED. Kick Stage circularization and deploy time unpublished: +2 revs on the inferred S2 orbit."
+ ],
+ "post_cutoff": {
+  "deploy": {
+   "t_s": null,
+   "note": "Rocket Lab has not published a deploy time or Kick Stage burn time for Gen-3 7. BlackSky Gen-3 6 also had no published deploy time. Propagated 2 revs on the inferred S2 insertion orbit; Kick Stage circularization to 470 km not modelled."
+  },
+  "drag": {
+   "cd": 2.2,
+   "area_m2": 1.13,
+   "basis": "ASSUMPTION: free-molecular Cd 2.2, frontal area of the 1.2 m-diameter upper stage, the same coast drag as electron-blacksky-gen3-6"
+  }
+ }
+}
