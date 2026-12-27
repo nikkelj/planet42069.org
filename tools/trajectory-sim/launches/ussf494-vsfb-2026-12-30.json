@@ -1,0 +1,220 @@
+{
+ "slug": "ussf494-vsfb-2026-12-30",
+ "title": "Falcon 9 USSF-494 (SLC-4E)",
+ "vehicle": "falcon9",
+ "t0_utc": "2026-12-30T01:20:00Z",
+ "pad": {
+  "lat": 34.63211069532254,
+  "lon": -120.6106592531192,
+  "alt_m": 0,
+  "src": "SLC-4E, Vandenberg SFB; coordinates as used for ussf491-vsfb-2026-12-17 (https://ll.thespacedevs.com/2.3.0/launches/b0d27def-0a88-44c3-a947-1fd5b8503e2c/); elevation 0 m ASSUMED"
+ },
+ "azimuth_deg": {
+  "value": 153.89,
+  "derived": "Great-circle bearing from the SLC-4E pad (34.63211N 120.61066W) to the midpoint of the downrange (south) edge of NAVAREA XII 907/26 Area A (32-05.00N 119-08.00W and 32-05.00N 119-09.00W; same edge in USCG LNM 60824): 153.89 deg, 314.5 km. Area B vertex centroid bears 154.32 deg. FAA CARF ZLA 12/445 (30 Dec 01:20-05:42Z) Area A downrange edge midpoint bears 153.57 deg. Non-rotating inclination from 153.89 deg is 68.77 deg. Actual USSF-494 orbit and inclination are unpublished.",
+  "src": "https://space-notices.com/notice/nav-warning-NAVAREA%20XII%20907%2F26"
+ },
+ "payload_kg": {
+  "fit": true,
+  "value": null,
+  "note": "FITTED inside the Falcon 9 config bounds (13.0-21.6 t, a Starlink V2 Mini band) so the ASSUMED SECO-1 time reaches the BORROWED parking altitude. USSF-494 mass is unpublished. NOT an estimate of the payload."
+ },
+ "target": {
+  "insertion_alt_km": {
+   "value": 177.3,
+   "assumption": "USSF-494 orbit is unpublished. 177.3 km perigee BORROWED from USSF-491 / Starlink Group 15 parking orbit. Not a USSF-494 element."
+  },
+  "apoapsis_alt_km": {
+   "value": 266.2,
+   "assumption": "266.2 km apogee BORROWED from USSF-491 / Starlink Group 15 parking orbit. Not a USSF-494 element."
+  },
+  "cutoff": "energy",
+  "sma_sigma_km": 2,
+  "altitude_reference": "equatorial-radius (r - 6378.137 km) for SMA; insertion altitude residual uses geodetic altitude"
+ },
+ "header_notes": [
+  "ILLUSTRATIVE. PRE-FLIGHT. T0 = window open 2026-12-30T01:20:00Z (Tue 29 Dec 5:20 p.m. PST / 8:20 p.m. EST), closing 05:20Z; backup 2026-12-31T01:06:00Z. Not a liftoff. USSF-494 ('R-9'), Falcon 9, SLC-4E Vandenberg. OCISLY droneship landing.",
+  "CONFLICT: SpaceX mission text says 'Sunday, December 29' at 5:20 p.m. PT (29 Dec 2026 is a Tuesday); the clock time and date correspond to 2026-12-30T01:20Z, matching SFN, RocketLaunch.Live, NextSpaceflight, the FAA advisory and ZLA 12/445-446. SpaceX launches-page tile lists 2026-12-27 20:48, and SFN's descriptive text and the original LNM 60824 / NAVAREA XII 907/26 primary window give 2026-12-28T01:48Z (5:48 p.m. PST 27 Dec); in those earlier notices 30 Dec 01:20Z is a backup day. Booster flight count also differs: SpaceX mission text says 16th flight; SFN description says 28th.",
+  "Published timeline (SpaceX ussf491, https://www.spacex.com/launches/ussf494): Max-Q 1:07, MECO 2:26, stage sep 2:30, SES-1 2:36, fairing 2:56, entry burn 6:04-6:26, landing burn 8:01, landing 8:23. SECO, orbit and deploy not published.",
+  "Azimuth: Great-circle bearing from the SLC-4E pad (34.63211N 120.61066W) to the midpoint of the downrange (south) edge of NAVAREA XII 907/26 Area A (32-05.00N 119-08.00W and 32-05.00N 119-09.00W; same edge in USCG LNM 60824): 153.89 deg, 314.5 km. Area B vertex centroid bears 154.32 deg. FAA CARF ZLA 12/445 (30 Dec 01:20-05:42Z) Area A downrange edge midpoint bears 153.57 deg. Non-rotating inclination from 153.89 deg is 68.77 deg. Actual USSF-494 orbit and inclination are unpublished. Sources: https://space-notices.com/notice/nav-warning-NAVAREA%20XII%20907%2F26 ; https://space-notices.com/notice/lnm-60824 ; https://space-notices.com/notice/notam-ZLA-12%2F445-26",
+  "INFERRED/ASSUMED: SECO-1 at T+519 s and a 177.3 x 266.2 km parking orbit borrowed from USSF-491. File ends 2 revs after cutoff (deploy unpublished). Booster landing and stage-2 disposal (HYDROPAC 3836/26, South Pacific) not modelled."
+ ],
+ "final_cutoff_s": {
+  "value": 519,
+  "assumption": "USSF-494 SECO-1 is unpublished (SpaceX timeline ends at booster landing 8:23). T+8:39 BORROWED from USSF-491, which has the same MECO and SES-1 times."
+ },
+ "knots": [
+  {
+   "event": "MECO (F9 family telemetry, Iridium NEXT-7)",
+   "t_s": 146,
+   "alt_km": 63.98,
+   "range_km": 58.6,
+   "alt_sigma_km": 3,
+   "range_sigma_km": 10,
+   "src": "https://github.com/shahar603/Telemetry-Data/tree/master/Iridium%20NEXT%207 (SpaceX webcast telemetry; FAMILY stand-in, not this flight). USSF-494 published times: MECO T+146 s, SES-1 T+156 s, fairing T+176 s (https://www.spacex.com/launches/ussf494)."
+  },
+  {
+   "event": "SES-1 (F9 family telemetry)",
+   "t_s": 156,
+   "alt_km": 73.78,
+   "range_km": 74.8,
+   "alt_sigma_km": 3,
+   "range_sigma_km": 10,
+   "src": "https://github.com/shahar603/Telemetry-Data/tree/master/Iridium%20NEXT%207 (SpaceX webcast telemetry; FAMILY stand-in, not this flight). USSF-494 published times: MECO T+146 s, SES-1 T+156 s, fairing T+176 s (https://www.spacex.com/launches/ussf494)."
+  },
+  {
+   "event": "Fairing sep (F9 family telemetry)",
+   "t_s": 176,
+   "alt_km": 91.15,
+   "range_km": 108.7,
+   "alt_sigma_km": 3,
+   "range_sigma_km": 10,
+   "src": "https://github.com/shahar603/Telemetry-Data/tree/master/Iridium%20NEXT%207 (SpaceX webcast telemetry; FAMILY stand-in, not this flight). USSF-494 published times: MECO T+146 s, SES-1 T+156 s, fairing T+176 s (https://www.spacex.com/launches/ussf494)."
+  }
+ ],
+ "post_cutoff": {
+  "drag": {
+   "cd": {
+    "value": 0.4,
+    "assumption": "same Cd as the ascent fit (fixed 0.4)"
+   },
+   "area_m2": {
+    "value": 10.75,
+    "derived": "pi*(3.7 m/2)^2, Falcon 9 diameter (vehicle config)"
+   }
+  },
+  "deploy": {
+   "t_s": null,
+   "note": "SpaceX publishes no SECO, restart or deploy time for USSF-494 (https://www.spacex.com/launches/ussf494). Propagated 2 revs on the inferred insertion orbit, which is borrowed from USSF-491."
+  }
+ },
+ "fairing_jettison_s": {
+  "value": 176,
+  "src": "https://www.spacex.com/launches/ussf494 fairing deployment T+00:02:56"
+ },
+ "stage_event_overrides": {
+  "0": {
+   "cutoff_s": {
+    "value": 146,
+    "src": "https://www.spacex.com/launches/ussf494 MECO T+00:02:26"
+   },
+   "separation_s": {
+    "value": 150,
+    "src": "https://www.spacex.com/launches/ussf494 stage separation T+00:02:30"
+   }
+  },
+  "1": {
+   "ignition_s": {
+    "value": 156,
+    "src": "https://www.spacex.com/launches/ussf494 SES-1 T+00:02:36"
+   }
+  }
+ },
+ "t0_note": "PRE-FLIGHT. T0 = window open 2026-12-30T01:20:00Z (Tue 29 Dec 5:20 p.m. PST / 8:20 p.m. EST), closing 05:20Z; backup 2026-12-31T01:06:00Z. Not a liftoff. CONFLICT: SpaceX mission text says 'Sunday, December 29' at 5:20 p.m. PT (29 Dec 2026 is a Tuesday); the clock time and date correspond to 2026-12-30T01:20Z, matching SFN, RocketLaunch.Live, NextSpaceflight, the FAA advisory and ZLA 12/445-446. SpaceX launches-page tile lists 2026-12-27 20:48, and SFN's descriptive text and the original LNM 60824 / NAVAREA XII 907/26 primary window give 2026-12-28T01:48Z (5:48 p.m. PST 27 Dec); in those earlier notices 30 Dec 01:20Z is a backup day. Booster flight count also differs: SpaceX mission text says 16th flight; SFN description says 28th.",
+ "fitted": {
+  "status": "FITTED",
+  "method": "scipy least_squares (TRF, bounded) vs published knots + target orbit",
+  "params": {
+   "vertical_rise_s": {
+    "value": 9.690477,
+    "bounds": [
+     4,
+     30
+    ],
+    "basis": "ASSUMPTION bound (F9 pitch-over time unpublished)"
+   },
+   "kick_deg": {
+    "value": 3.478521,
+    "bounds": [
+     0.2,
+     10
+    ],
+    "basis": "ASSUMPTION bound"
+   },
+   "payload_kg": {
+    "value": 16833.115441,
+    "bounds": [
+     13000,
+     21600
+    ],
+    "basis": "27 V2 Mini Optimized: ~575 kg each community-reported (spacex.com.pl) = 15.5 t; MaxQ lists 800 kg each = 21.6 t (upper bound). Mass not published by SpaceX"
+   },
+   "tan0": {
+    "value": 0.53312,
+    "bounds": [
+     -2,
+     5
+    ],
+    "basis": "guidance law"
+   },
+   "tan_rate": {
+    "value": 0.001293,
+    "bounds": [
+     -0.05,
+     0.05
+    ],
+    "basis": "guidance law"
+   }
+  },
+  "fixed": {
+   "cd": 0.4
+  },
+  "knot_residuals": [
+   {
+    "event": "MECO (F9 family telemetry, Iridium NEXT-7)",
+    "t_pub": 146,
+    "t_sim": 146.0,
+    "alt_pub": 63.98,
+    "alt_sim": 66.83,
+    "rng_pub": 58.6,
+    "rng_sim": 85.4
+   },
+   {
+    "event": "SES-1 (F9 family telemetry)",
+    "t_pub": 156,
+    "t_sim": 156.0,
+    "alt_pub": 73.78,
+    "alt_sim": 76.95,
+    "rng_pub": 74.8,
+    "rng_sim": 107.1
+   },
+   {
+    "event": "Fairing sep (F9 family telemetry)",
+    "t_pub": 176,
+    "t_sim": 176.0,
+    "alt_pub": 91.15,
+    "alt_sim": 95.27,
+    "rng_pub": 108.7,
+    "rng_sim": 151.8
+   }
+  ],
+  "final": {
+   "alt_km": 177.2937445613509,
+   "fpa_deg": 0.00035402376407020047,
+   "sma_err_km": 0.0074203659547492865,
+   "mass_kg": 23987.1
+  },
+  "cost": 20.048295958994757,
+  "mass_budget": {
+   "stages": [
+    {
+     "name": "Stage 1 (9x Merlin 1D)",
+     "loaded_kg": 410900,
+     "burned_kg": 392572,
+     "residual_kg": 18328,
+     "dry_kg": 22200,
+     "flag": null
+    },
+    {
+     "name": "Stage 2 (1x Merlin Vacuum)",
+     "loaded_kg": 107500,
+     "burned_kg": 104346,
+     "residual_kg": 3154,
+     "dry_kg": 4000,
+     "flag": null
+    }
+   ],
+   "glow_kg": 563333
+  }
+ }
+}

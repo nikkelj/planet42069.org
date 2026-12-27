@@ -1,3 +1,4 @@
+# FLOWN 2026-12-26 board: actual liftoff 2026-12-26T11:40:00Z (19:40 BJT), same as the pre-flight NET, so UTC and ECEF are unchanged. Xinhua: Long March 4B from Jiuquan launched Yaogan 56-04 to 09; all six satellites entered planned orbit; 690th Long March flight. LL2 517a5db1 Launch Successful. ILLUSTRATIVE pre-flight geometry, not telemetry.
 # ILLUSTRATIVE ASCENT ECEF — Long March 4B / Unknown Payload (Jiuquan LA-94, SLS-2/603) — NOT OFFICIAL TELEMETRY
 # Method: first-principles 3DOF sim (/workspace/trajectory-deck/sim/ascent3dof.py): WGS-84 rotating Earth, J2, US76 drag,
 #   TIMELINE mode: every ignition/cutoff/separation/fairing time is a published hard event; mdot=F_vac/(Isp_vac*g0); thrust SL/vac on ambient pressure.

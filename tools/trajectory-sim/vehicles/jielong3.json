@@ -1,0 +1,225 @@
+{
+ "id": "jielong3",
+ "name": "Jielong-3 / Smart Dragon 3 (China Rocket / CALT; 4 solid stages)",
+ "timeline": true,
+ "cd": {
+  "value": null,
+  "note": "aero only: LM-3B family fitted Cd transferred, see fixed_params; ASSUMPTION"
+ },
+ "glow_kg": {
+  "value": 140000,
+  "src": "https://sat.huijiwiki.com/wiki/捷龙三号",
+  "note": "140 t (huijiwiki / CNSA maiden-flight note). en.wikipedia gives 145 t. CHECK only (sim GLOW reported in mass_budget)."
+ },
+ "stages": [
+  {
+   "name": "Stage 1 (SP70 solid)",
+   "diameter_m": {
+    "value": 2.65,
+    "src": "https://sat.huijiwiki.com/wiki/捷龙三号"
+   },
+   "propellant_kg": {
+    "value": 71000,
+    "src": "https://sat.huijiwiki.com/wiki/捷龙三号",
+    "note": "SP70 装药量 71 t; same figure in the CNSA 2022-12-09 maiden-flight note"
+   },
+   "dry_kg": {
+    "value": 6174,
+    "derived": "71000 x (1/0.92 - 1); huijiwiki SP70 质量比 0.92 applied to the whole stage = ASSUMPTION"
+   },
+   "thrust_sl_N": {
+    "value": 1961330,
+    "derived": "200 tf x g0 (huijiwiki / CNSA: 推力达到200吨). Used at both ends (Ae=0) = ASSUMPTION; vacuum thrust unpublished."
+   },
+   "thrust_vac_N": {
+    "value": 1961330,
+    "derived": "same as thrust_sl_N; vacuum thrust unpublished"
+   },
+   "isp_vac_s": {
+    "value": 254,
+    "src": "https://sat.huijiwiki.com/wiki/捷龙三号",
+    "note": "SP70 比冲 254 s (unlabelled SL/vac)"
+   },
+   "ignition_s": {
+    "value": 0,
+    "assumption": "liftoff ignition; no Jielong-3 flight sequence is published"
+   },
+   "cutoff_s": {
+    "value": 90.17,
+    "derived": "71000 kg / mdot 787.40 kg/s (1961.33 kN / (254 s g0)) = 90.17 s (burn to depletion)"
+   },
+   "separation_s": {
+    "value": 91.17,
+    "assumption": "1.00 s after derived S1 cutoff; gap BORROWED from the Kinetica-1 typical sequence (S1 cutoff 83.81, sep 84.810). Jielong-3 event times unpublished."
+   }
+  },
+  {
+   "name": "Stage 2 (solid)",
+   "diameter_m": {
+    "value": 2.65,
+    "src": "https://sat.huijiwiki.com/wiki/捷龙三号"
+   },
+   "propellant_kg": {
+    "value": 35090,
+    "assumption": "BORROWED from Kinetica-1 S2 装药量 35.09 t (https://sat.huijiwiki.com/wiki/力箭一号). Wikipedia: Jielong-3 uses the same rocket motors as Kinetica-1. Jielong-3 S2 load unpublished. A secondary snippet of ~20 t / ~60 tf is recorded and not used."
+   },
+   "dry_kg": {
+    "value": 3051,
+    "derived": "35090 x (1/0.92 - 1); S1 mass ratio 0.92 borrowed = ASSUMPTION"
+   },
+   "thrust_vac_N": {
+    "value": 1081200,
+    "assumption": "BORROWED from Kinetica-1 S2 1081.2 kN (huijiwiki 力箭一号). Jielong-3 S2 thrust unpublished."
+   },
+   "thrust_sl_N": {
+    "value": 1081200,
+    "assumption": "unlabelled borrowed thrust used at both ends = ASSUMPTION"
+   },
+   "isp_vac_s": {
+    "value": 290,
+    "assumption": "unpublished; 290 s generic HTPB upper-stage vacuum Isp ASSUMED, same as vehicles/kinetica1.json"
+   },
+   "ignition_s": {
+    "value": 92.17,
+    "assumption": "1.00 s after derived S1/S2 separation; gap BORROWED from Kinetica-1 typical sequence"
+   },
+   "cutoff_s": {
+    "value": 184.47,
+    "derived": "ignition 92.17 + 35090 kg / mdot 380.18 kg/s (1081.2 kN / (290 s g0)) = 184.47 s (burn to depletion)"
+   },
+   "separation_s": {
+    "value": 186.79,
+    "assumption": "2.32 s after derived S2 cutoff; gap BORROWED from Kinetica-1 typical sequence (sep 180.430 vs derived cutoff 178.11)"
+   }
+  },
+  {
+   "name": "Stage 3 (FG-108A solid)",
+   "diameter_m": {
+    "value": 2.0,
+    "src": "https://sat.huijiwiki.com/wiki/捷龙三号",
+    "note": "三级直径 2 m, 代号 FG-108A"
+   },
+   "propellant_kg": {
+    "value": 9990,
+    "assumption": "BORROWED from Kinetica-1 S3 装药量 9.99 t. Jielong-3 S3 load unpublished. Wikipedia: same motors as Kinetica-1."
+   },
+   "dry_kg": {
+    "value": 869,
+    "derived": "9990 x (1/0.92 - 1) = ASSUMPTION (S1 ratio)"
+   },
+   "thrust_vac_N": {
+    "value": 439300,
+    "assumption": "BORROWED from Kinetica-1 S3 439.3 kN. Jielong-3 S3 thrust unpublished."
+   },
+   "thrust_sl_N": {
+    "value": 439300,
+    "assumption": "unlabelled borrowed thrust used at both ends = ASSUMPTION"
+   },
+   "isp_vac_s": {
+    "value": 290,
+    "assumption": "unpublished; 290 s ASSUMED (same as S2)"
+   },
+   "ignition_s": {
+    "value": 231.79,
+    "assumption": "20.00 s after derived fairing jettison; gap BORROWED from Kinetica-1 typical sequence (S3 ign 225.430 vs fairing 205.430)"
+   },
+   "cutoff_s": {
+    "value": 296.46,
+    "derived": "ignition 231.79 + 9990 kg / 154.47 kg/s (439.3 kN / (290 s g0)) = 296.46 s"
+   },
+   "separation_s": {
+    "value": 311.23,
+    "assumption": "14.77 s after derived S3 cutoff; gap BORROWED from Kinetica-1 typical sequence (sep 304.865 vs derived cutoff 290.1)"
+   }
+  },
+  {
+   "name": "Stage 4 (solid motor)",
+   "diameter_m": {
+    "value": 1.2,
+    "src": "https://sat.huijiwiki.com/wiki/捷龙三号",
+    "note": "四级直径 1.2 m. Kinetica-1 S4 is 1.32 m; the Jielong-3 published diameter is used for drag area."
+   },
+   "propellant_kg": {
+    "value": 1990,
+    "assumption": "BORROWED from Kinetica-1 S4 装药量 1.99 t. Jielong-3 S4 load unpublished. Liquid verniers / 末修姿控 not modelled."
+   },
+   "dry_kg": {
+    "value": 197,
+    "derived": "1990 x (1/0.91 - 1); Kinetica-1 S4 质量比 0.91 borrowed = ASSUMPTION"
+   },
+   "thrust_vac_N": {
+    "value": 78000,
+    "assumption": "BORROWED from Kinetica-1 S4 78 kN. Jielong-3 S4 thrust unpublished."
+   },
+   "thrust_sl_N": {
+    "value": 78000,
+    "assumption": "borrowed thrust used at both ends = ASSUMPTION"
+   },
+   "isp_vac_s": {
+    "value": 290,
+    "assumption": "unpublished; 290 s ASSUMED"
+   },
+   "ignition_s": {
+    "value": 540.00,
+    "assumption": "ASSUMED S4 ignition T+540 s (coast 228.77 s after derived S3/S4 separation 311.23 s). The Kinetica-1 typical 300 s coast put S4 ignition above 600 km on this borrowed-motor model, so the coast is shortened to keep insertion near the borrowed 600 km target. Not a published Jielong-3 time."
+   },
+   "cutoff_s": {
+    "value": 612.56,
+    "derived": "ignition 540.00 + 1990 kg / 27.43 kg/s (78 kN / (290 s g0)) = 612.56 s"
+   }
+  }
+ ],
+ "fairing": {
+  "mass_kg": {
+   "value": 1000,
+   "assumption": "not published (2.9 m and 3.35 m fairings offered, huijiwiki); 1000 kg ASSUMED, same as kinetica1.json"
+  },
+  "jettison_time_s": {
+   "value": 211.79,
+   "assumption": "25.00 s after derived S2/S3 separation; gap BORROWED from Kinetica-1 typical sequence (fairing 205.430 vs S2/S3 sep 180.430). Jielong-3 fairing time unpublished."
+  }
+ },
+ "guidance": {
+  "kick_duration_s": {
+   "value": 10,
+   "assumption": "not published"
+  },
+  "linear_tangent_from_stage": 1
+ },
+ "fixed_params": {
+  "vertical_rise_s": {
+   "value": null,
+   "derived": "FITTED LM-3B family value transferred; ASSUMPTION (Jielong-3 programme-turn time unpublished)"
+  },
+  "cd": {
+   "value": null,
+   "derived": "FITTED LM-3B value transferred (aero only); ASSUMPTION"
+  }
+ },
+ "fit": {
+  "kick_deg": {
+   "x0": 4,
+   "bounds": [2, 15],
+   "basis": "ASSUMPTION bound; lower bound 2 deg because a 0.3 deg kick flew a lofted solid ascent (S4 ignition above 600 km)"
+  },
+  "payload_kg": {
+   "x0": 2200,
+   "bounds": [100, 3500],
+   "basis": "Published LEO capability is 1600 kg (en.wikipedia / huijiwiki). Bound widened to 3500 kg because the BORROWED Kinetica-1 upper-stage motors over-perform that figure in this model; the fitted payload is a steering/mass-budget parameter, NOT an estimate of the Geely stack. 12 x ~120 kg ~ 1440 kg is recorded as a community figure and is not the fit bound."
+  },
+  "tan0": {
+   "x0": 0.4,
+   "bounds": [-2, 5],
+   "basis": "guidance law"
+  },
+  "tan_rate": {
+   "x0": 0.001,
+   "bounds": [-0.05, 0.05],
+   "basis": "guidance law"
+  }
+ },
+ "header_notes": [
+  "Jielong-3 TIMELINE mode: S1 SP70 load/thrust/Isp/mass ratio and stage diameters from huijiwiki 捷龙三号. S2-S4 loads, thrusts, Isp, dry masses, fairing mass and ALL event times are ASSUMED/DERIVED or BORROWED from the Kinetica-1 typical sequence because Wikipedia states the two vehicles use the same motors and no Jielong-3 flight sequence is published. S4 ignition ASSUMED T+540 s so the borrowed-motor coast stays near the 600 km target. UNTUNED: no altitude/range knots published; LOW confidence."
+ ],
+ "family_from": "lm3b"
+}

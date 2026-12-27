@@ -1,9 +1,9 @@
 {
  "slug": "lm4b-jiuquan-2026-12-26",
- "title": "Long March 4B / Unknown Payload (Jiuquan LA-94, SLS-2/603)",
+ "title": "Yaogan 56-04 to 09 (Long March 4B, Jiuquan LA-94 / SLS-2)",
  "vehicle": "lm4b",
  "t0_utc": "2026-12-26T11:40:00Z",
- "t0_note": "PRE-FLIGHT, status Go. T0 = LL2 517a5db1 NET 2026-12-26T11:40:00Z (Sat 26 Dec 3:40 a.m. PST; 19:40 BJT), window 11:32-11:54Z, hour precision, last_updated 2026-12-19T10:26:05Z 'Refined launch window per new NOTAMs.' NextSpaceflight lists Saturday 11:40. Not a liftoff.",
+ "t0_note": "FLOWN 2026-12-26. Actual liftoff 2026-12-26T11:40:00Z (Sat 26 Dec 3:40 a.m. PST; 19:40 BJT), same as the pre-flight NET. Xinhua: Long March 4B from Jiuquan launched Yaogan 56-04 to 09; all six satellites entered planned orbit; 690th Long March flight. LL2 517a5db1 Launch Successful. UTC and ECEF unchanged; sim not re-run.",
  "pad": {
   "lat": 40.960482,
   "lon": 100.298059,
