@@ -2,8 +2,8 @@
  "slug": "jielong3-haiyang-2026-12-27",
  "title": "Smart Dragon 3 / Jielong-3 | Geely Constellation Group 07? (Haiyang Oriental Spaceport offshore sea launch)",
  "vehicle": "jielong3",
- "t0_utc": "2026-12-27T00:50:00Z",
- "t0_note": "PRE-FLIGHT, status Go. T0 = LL2 fa12ae06 NET 2026-12-27T00:50:00Z (Sun 27 Dec 8:50 a.m. BJT; Sat 26 Dec 4:50 p.m. PST), window 00:41-01:02Z, hour precision, last_updated 2026-12-22T05:14:11Z 'Tweaked launch window per NOTAMs.' NextSpaceflight 8496 details page lists 00:50:00 with window 00:41-01:02 (fetched 2026-12-24). CONFLICT recorded: en.wikipedia Jielong 3 list still shows Y13 27 December 2026 00:00; the daily-board brief also recorded a NextSpaceflight placeholder 2026-12-27 00:00 UTC. T0 00:50Z used. Not a liftoff.",
+ "t0_utc": "2026-12-27T00:51:00Z",
+ "t0_note": "FLOWN 2026-12-27 board: Success. Actual T0 2026-12-27T00:51:00Z (previous NET 2026-12-27T00:50:00Z). Xinhua and CGTN report 12 Geely-07 satellites entered planned orbit after the 08:51 Beijing time launch off Haiyang. UTC columns and KML <when> tags shifted +60 s; ECEF geometry unchanged; sim not re-run. Inertial RAAN of this fixed ECEF track changes by about -0.25 deg relative to the previous T0. ILLUSTRATIVE.",
  "pad": {
   "lat": 36.631333,
   "lon": 121.198361,
@@ -24,7 +24,7 @@
  "target": {
   "insertion_alt_km": {
    "value": 600,
-   "assumption": "This flight's orbit is unpublished (LL2 LEO). 600 km circular BORROWED from Geely Constellation Groups 04-06 (huijiwiki \u6377\u9f99\u4e09\u53f7: LEO 600 km, 50 deg). Not a published Group 07 orbit."
+   "assumption": "This flight's orbit is unpublished (LL2 LEO). 600 km circular BORROWED from Geely Constellation Groups 04-06 (huijiwiki 捷龙三号: LEO 600 km, 50 deg). Not a published Group 07 orbit."
   },
   "cutoff": "energy",
   "sma_sigma_km": 5
@@ -52,7 +52,7 @@
    }
   },
   "notes": [
-   "No provider restart/kick burn published; S4 is modelled as a single-burn solid. Liquid verniers / \u672b\u4fee\u59ff\u63a7 not modelled.",
+   "No provider restart/kick burn published; S4 is modelled as a single-burn solid. Liquid verniers / 末修姿控 not modelled.",
    "Stage drops are not separate tracks. A6660/26 is the near-pad danger area."
   ]
  },
@@ -142,5 +142,8 @@
    ],
    "glow_kg": 131408
   }
- }
+ },
+ "retime_log": [
+  "FLOWN 2026-12-27 board: Success. Actual T0 2026-12-27T00:51:00Z (previous NET 2026-12-27T00:50:00Z). Xinhua and CGTN report 12 Geely-07 satellites entered planned orbit after the 08:51 Beijing time launch off Haiyang. UTC columns and KML <when> tags shifted +60 s; ECEF geometry unchanged; sim not re-run. Inertial RAAN of this fixed ECEF track changes by about -0.25 deg relative to the previous T0. ILLUSTRATIVE."
+ ]
 }
