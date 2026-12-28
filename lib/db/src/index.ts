@@ -15,6 +15,12 @@ if (!process.env.DATABASE_URL) {
 
 export const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
+  // Driver default is 10. Keep it explicit: the RPOD scan, TLE prune,
+  // Gunter crawl, and Space-Track job each hold a session advisory-lock
+  // client, and latest-elset / catalog / HTTP share the rest. Raising max
+  // on a wedged host only opens more handshakes that then die at
+  // connectionTimeoutMillis.
+  max: 10,
   // Retire idle connections after 60 s so the driver beats Postgres's own
   // idle-connection timeout to the punch. Without this, Postgres terminates
   // long-idle sockets with "terminating connection due to administrator

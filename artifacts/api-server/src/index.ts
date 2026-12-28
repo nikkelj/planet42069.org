@@ -27,9 +27,14 @@ const TRANSIENT_CODES = new Set([
 const TRANSIENT_PATTERNS = [
   /socket disconnected before secure TLS/i,
   /Connection terminated unexpectedly/i,
+  /Connection terminated due to connection timeout/i,
   /Client has encountered a connection error/i,
   /terminating connection/i,
   /timeout expired/i,
+  // Latest-elset client deadline destroys a hung socket. That error must
+  // fail the scan softly; it must never take the process down (live
+  // 27–28 Dec 2026: deadline then SIGKILL).
+  /latest-elset fetch exceeded \d+ms client deadline/i,
 ];
 
 function isTransientInfraError(err: unknown): boolean {

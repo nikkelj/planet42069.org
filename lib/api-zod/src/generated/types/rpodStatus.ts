@@ -17,4 +17,12 @@ export interface RpodStatus {
   lastScanError?: string | null;
   /** Git commit SHA of the running server, or "unknown" when it could not be resolved. Computed once at startup; not a database read. */
   buildCommit: string;
+  /** spacetrack_budget.satcatLastAttemptMs (epoch ms), or null if never attempted */
+  satcatLastAttemptMs?: number | null;
+  /** spacetrack_budget.satcatLastSuccessMs (epoch ms), or null if never succeeded */
+  satcatLastSuccessMs?: number | null;
+  /** spacetrack_budget.satcatLastFile high-water mark, or null if the satcat has never been stored */
+  satcatLastFile?: number | null;
+  /** spacetrack_budget.standDown; only a manual reset clears it */
+  standDown?: { atMs: number; reason: string } | null;
 }

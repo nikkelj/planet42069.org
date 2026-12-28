@@ -444,7 +444,7 @@ async function withGunterLock(): Promise<void> {
     try {
       await doGunterSync();
     } finally {
-      await client.query("select pg_advisory_unlock($1)", [GUNTER_ADVISORY_LOCK_KEY]);
+      await client.query("select pg_advisory_unlock($1)", [GUNTER_ADVISORY_LOCK_KEY]).catch(() => undefined);
     }
   } finally {
     client.release();

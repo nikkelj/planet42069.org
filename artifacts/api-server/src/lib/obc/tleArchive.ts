@@ -1,4 +1,4 @@
-import { currentPoolClient, db, pool, rebindDbClient, runOnSharedPool, type DbPoolClient } from "@workspace/db";
+import { currentPoolClient, db, pool, rebindDbClient, runOnSharedPool, runWithDbClient, type DbPoolClient } from "@workspace/db";
 import { obcTleHistory, obcWorkerState, obcSyncLog, type InsertObcTleHistory } from "@workspace/db/schema";
 import { sql, asc, and, gte, eq, inArray, type SQL } from "drizzle-orm";
 import { PgDialect } from "drizzle-orm/pg-core";
@@ -352,13 +352,46 @@ export async function logSyncRow(source: string, status: "success" | "error", st
 
 async function logSync(source: string, status: "success" | "error", startedAt: Date, rowCount: number | null, error?: string) {
   try {
-    await db.insert(obcSyncLog).values({
-      source, status, rowCount,
-      error: error ? error.slice(0, 2000) : null,
-      startedAt,
-    });
+    await retryTransientConnection(`sync log ${source}`, () =>
+      db.insert(obcSyncLog).values({
+        source, status, rowCount,
+        error: error ? error.slice(0, 2000) : null,
+        startedAt,
+      }),
+    );
   } catch (err) {
     logger.error({ err }, "tle-archive: failed to write sync log");
+  }
+}
+
+/**
+ * Persist a spacetrack error even when the shared pool / scan client cannot
+ * check out. Uses a short-lived dedicated connection and a few handshake
+ * retries so a pre-fetch SATCAT failure still shows up on
+ * /api/satcat/summary as spacetrackLastError.
+ */
+export async function logSpacetrackSyncError(startedAt: Date, error: string): Promise<void> {
+  const text = error.slice(0, 2000);
+  try {
+    await retryTransientConnection(
+      "spacetrack error log",
+      async () => {
+        const client = await pool.connect();
+        try {
+          await client.query(
+            `insert into obc_sync_log (source, status, row_count, error, started_at)
+             values ('spacetrack', 'error', null, $1, $2)`,
+            [text, startedAt],
+          );
+        } finally {
+          client.release();
+        }
+      },
+      3,
+      [500, 1_500],
+    );
+  } catch (err) {
+    logger.error({ err: formatDbError(err) }, "tle-archive: failed to write spacetrack error log");
   }
 }
 
@@ -432,7 +465,11 @@ async function maintainLatestElsetTable(): Promise<void> {
 
 /** Retention-only tick (the history backfill is retired). Local DB only. */
 export async function runTlePrune(): Promise<void> {
-  return withAdvisoryLock(LOCK_TLE_BACKFILL, "tle-prune", doTlePrune);
+  return withAdvisoryLock(LOCK_TLE_BACKFILL, "tle-prune", async (client) => {
+    // Reuse the lock session so latest-elset maintenance borrows this
+    // client instead of holding a second pool checkout for the prune.
+    await runWithDbClient(client, () => doTlePrune());
+  });
 }
 
 /** Oldest instant the backfill is allowed to cover (ms since epoch). */
@@ -967,8 +1004,18 @@ export function attachLatestElsetClientDeadline(
       // socket error that destroy raises a moment later.
       reject(err);
       try {
-        const stream = (client as { connection?: { stream?: { destroy: (e?: Error) => void } } }).connection?.stream;
-        stream?.destroy(err);
+        const held = client as {
+          on?: (event: "error", listener: (e: Error) => void) => void;
+          connection?: { stream?: { destroy: (e?: Error) => void } };
+        };
+        // destroy(err) emits 'error' on the socket. A checked-out client
+        // with no listener becomes an uncaught exception and, because the
+        // deadline string is not a transient TLS/reset message, used to
+        // exit the process (live 27–28 Dec 2026). Swallow that event and
+        // destroy without an error argument; the deadline promise already
+        // carries the failure to the scan, which skips softly.
+        held.on?.("error", () => undefined);
+        held.connection?.stream?.destroy();
       } catch {
         // Socket already gone.
       }
