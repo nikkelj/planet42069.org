@@ -609,7 +609,9 @@ export async function ensureLatestElsetReady(
       if (locked) {
         await client.query("SELECT pg_advisory_unlock($1)", [LOCK_LATEST_ELSET_BACKFILL]).catch(() => undefined);
       }
-      if (!borrowed) client.release();
+      if (!borrowed) {
+        try { client.release(); } catch { /* already released or dead */ }
+      }
     }
   } catch (err) {
     if (isUndefinedLatestTable(err)) return false;

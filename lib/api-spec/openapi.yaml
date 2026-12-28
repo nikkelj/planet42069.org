@@ -946,6 +946,27 @@ components:
         buildCommit:
           type: string
           description: Git commit SHA of the running server, or "unknown" when it could not be resolved. Computed once at startup; not a database read.
+        satcatLastAttemptMs:
+          type: integer
+          nullable: true
+          description: spacetrack_budget.satcatLastAttemptMs (epoch ms), or null if never attempted
+        satcatLastSuccessMs:
+          type: integer
+          nullable: true
+          description: spacetrack_budget.satcatLastSuccessMs (epoch ms), or null if never succeeded
+        satcatLastFile:
+          type: integer
+          nullable: true
+          description: spacetrack_budget.satcatLastFile high-water mark, or null if the satcat has never been stored
+        standDown:
+          type: object
+          nullable: true
+          description: spacetrack_budget.standDown; only a manual reset clears it
+          properties:
+            atMs:
+              type: integer
+            reason:
+              type: string
       required: [archive, activeEvents, buildCommit]
 
     ConstellationSeries:

@@ -6,8 +6,12 @@
  *  - gp class: ONE bulk request per hour, at HH:18 UTC (5-25 / 35-55 min
  *    window), CREATION_DATE > now-0.042, stored locally. A one-time full
  *    current-catalog load replaces the first slot's incremental pull.
- *  - satcat: ONE request per UTC day, at 17:42 UTC (after the ~17:00 upload),
+ *  - satcat: ONE real pull per UTC day, at 17:42 UTC (after the ~17:00 upload),
  *    incremental by FILE. If no FILE is stored yet, one full pull seeds it.
+ *    A run that dies before any Space-Track request is sent (DB checkout,
+ *    login timeout) may retry later the same UTC day, after 17:42, inside
+ *    the 5-25 / 35-55 windows, and not sooner than 20 minutes after the
+ *    last attempt. A pull that was actually sent spends the day.
  *  - one login per run; no per-object queries; no gp_history; no retries
  *    inside a slot; no fetch on boot.
  */
@@ -19,6 +23,8 @@ export const GP_SLOT_MINUTE_UTC = 18;
 export const SATCAT_SLOT_UTC = { hour: 17, minute: 42 } as const;
 /** Second guard beside "one per UTC hour": attempts are at least this far apart. */
 export const GP_MIN_SPACING_MS = 55 * 60_000;
+/** Same-day satcat retry after a pre-request failure: wait out the slot. */
+export const SATCAT_RETRY_MIN_SPACING_MS = 20 * 60_000;
 
 export const GP_INCREMENTAL_PATH =
   "/basicspacedata/query/class/gp/decay_date/null-val/CREATION_DATE/%3Enow-0.042/format/json";
@@ -47,6 +53,12 @@ export interface SpacetrackBudget {
   gpInitialLoadDone: boolean;
   satcatLastAttemptMs: number | null;
   satcatLastSuccessMs: number | null;
+  /**
+   * When a satcat query was actually sent to Space-Track. Null means the
+   * last attempt died before the request (DB / login) and a same-day retry
+   * is still allowed.
+   */
+  satcatLastRequestMs: number | null;
   /** Highest satcat FILE number fully stored. Advanced only after a committed store. */
   satcatLastFile: number | null;
   /** Set on 401/403 or a rejected login. Only a manual reset clears it. */
@@ -59,6 +71,7 @@ export const EMPTY_BUDGET: SpacetrackBudget = {
   gpInitialLoadDone: false,
   satcatLastAttemptMs: null,
   satcatLastSuccessMs: null,
+  satcatLastRequestMs: null,
   satcatLastFile: null,
   standDown: null,
 };
@@ -75,6 +88,7 @@ export function coerceBudget(v: unknown): SpacetrackBudget {
     gpInitialLoadDone: o["gpInitialLoadDone"] === true,
     satcatLastAttemptMs: num(o["satcatLastAttemptMs"]),
     satcatLastSuccessMs: num(o["satcatLastSuccessMs"]),
+    satcatLastRequestMs: num(o["satcatLastRequestMs"]),
     satcatLastFile: num(o["satcatLastFile"]),
     standDown: sd && typeof sd === "object" && num(sd.atMs) != null
       ? { atMs: num(sd.atMs)!, reason: typeof sd.reason === "string" ? sd.reason : "stand-down" }
@@ -103,12 +117,31 @@ export function gpDecision(b: SpacetrackBudget, nowMs: number): Decision {
   return { ok: true };
 }
 
+/** Today's 17:42:00 UTC slot, whether or not it is still in the future. */
+export function satcatPrimarySlotMs(nowMs: number): number {
+  const d = new Date(nowMs);
+  d.setUTCHours(SATCAT_SLOT_UTC.hour, SATCAT_SLOT_UTC.minute, 0, 0);
+  return d.getTime();
+}
+
 export function satcatDecision(b: SpacetrackBudget, nowMs: number): Decision {
   if (b.standDown) return { ok: false, reason: `stand-down since ${new Date(b.standDown.atMs).toISOString()}: ${b.standDown.reason}` };
   if (new Date(nowMs).getUTCHours() < SATCAT_SLOT_UTC.hour) return { ok: false, reason: "before the 17:00 UTC satcat upload" };
   if (!minuteAllowed(nowMs)) return { ok: false, reason: "outside the 5-25/35-55 minute window" };
-  if (b.satcatLastAttemptMs != null && dayBucket(b.satcatLastAttemptMs) === dayBucket(nowMs)) {
-    return { ok: false, reason: "satcat already attempted this UTC day" };
+  const attemptedToday = b.satcatLastAttemptMs != null && dayBucket(b.satcatLastAttemptMs) === dayBucket(nowMs);
+  // Extra ticks after 17:00 must not pull before the daily 17:42 slot.
+  if (!attemptedToday && nowMs < satcatPrimarySlotMs(nowMs)) {
+    return { ok: false, reason: "before the 17:42 UTC satcat slot" };
+  }
+  if (b.satcatLastSuccessMs != null && dayBucket(b.satcatLastSuccessMs) === dayBucket(nowMs)) {
+    return { ok: false, reason: "satcat already succeeded this UTC day" };
+  }
+  // A real Space-Track satcat query spends the day, success or failure.
+  if (b.satcatLastRequestMs != null && dayBucket(b.satcatLastRequestMs) === dayBucket(nowMs)) {
+    return { ok: false, reason: "satcat already requested this UTC day" };
+  }
+  if (attemptedToday && b.satcatLastAttemptMs != null && nowMs - b.satcatLastAttemptMs < SATCAT_RETRY_MIN_SPACING_MS) {
+    return { ok: false, reason: "satcat retry too soon after the last attempt" };
   }
   return { ok: true };
 }

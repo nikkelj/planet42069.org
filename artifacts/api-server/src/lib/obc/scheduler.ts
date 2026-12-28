@@ -226,11 +226,15 @@ export function startObcScheduler(): void {
   setTimeout(() => safeTick("sync", syncIfStale), 2000);
   setInterval(() => safeTick("sync", syncIfStale), CHECK_INTERVAL_MS).unref();
 
-  // Space-Track: exactly two clock-aligned jobs, both through the single
-  // client (spacetrackClient.ts): bulk gp at HH:18 UTC and incremental satcat
-  // at 17:42 UTC. Nothing at boot, no retries inside a slot.
+  // Space-Track: clock-aligned jobs through the single client
+  // (spacetrackClient.ts): bulk gp at HH:18 UTC and incremental satcat at
+  // 17:42 UTC. Nothing at boot. Satcat may retry later the same UTC day
+  // only when the budget says no request was sent; the 10-minute check
+  // never fires immediately on boot, and satcatDecision enforces the
+  // windows, 20-minute spacing, stand-down, and one real pull per day.
   scheduleClock("spacetrack-gp", nextGpSlotMs, runHourlyGp);
   scheduleClock("spacetrack-satcat", nextSatcatSlotMs, runDailySatcat);
+  setInterval(() => safeTick("spacetrack-satcat", runDailySatcat), 10 * 60_000).unref();
 
   // Local retention prune of the TLE archive (no network).
   setTimeout(() => safeTick("tle-prune", runTlePrune), 3 * 60_000);

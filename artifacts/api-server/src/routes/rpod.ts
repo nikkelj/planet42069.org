@@ -3,10 +3,12 @@ import { db } from "@workspace/db";
 import { rpodEvents, rpodEventMembers, obcTleHistory, obcSyncLog, rpodAlertQueue } from "@workspace/db/schema";
 import { eq, desc, asc, inArray, sql, and, type SQL } from "drizzle-orm";
 import { getSatcat } from "../lib/satcat";
-import { getArchiveStatus, retryTransientConnection } from "../lib/obc/tleArchive";
+import { getArchiveStatus } from "../lib/obc/tleArchive";
 import { formatRpodScanStatus } from "../lib/rpod/scan";
 import { getTle } from "../lib/tle";
 import { isSpacetrackEnabled } from "../lib/obc/spacetrackGate";
+import { readSpacetrackBudget } from "../lib/obc/spacetrackClient";
+import type { SpacetrackBudget } from "../lib/obc/spacetrackPolicy";
 import { approveQueuedAlert, rejectQueuedAlert } from "../lib/rpod/alert";
 import { adminTokenMatches, presentedAdminToken } from "../lib/rpod/alertMode";
 import { buildCommit } from "../lib/buildInfo";
@@ -399,28 +401,101 @@ router.post("/rpod/alert-queue/:id/reject", async (req, res): Promise<void> => {
 });
 
 // ── archive status ─────────────────────────────────────────────────────────
-router.get("/rpod/status", async (_req, res): Promise<void> => {
-  const [archive, [lastScan]] = await Promise.all([
+/** Status must stay off the scan and off the 5-attempt handshake retry. */
+const RPOD_STATUS_DEADLINE_MS = 5_000;
+const RPOD_STATUS_CACHE_MS = 5_000;
+
+interface RpodStatusPayload {
+  archive: Awaited<ReturnType<typeof getArchiveStatus>>;
+  activeEvents: number;
+  buildCommit: string;
+  spacetrackEnabled: boolean;
+  satcatLastAttemptMs: number | null;
+  satcatLastSuccessMs: number | null;
+  satcatLastFile: number | null;
+  standDown: SpacetrackBudget["standDown"];
+  lastScanAt: string | null;
+  lastScanStatus: string | null;
+  lastScanEvents: number | null;
+  lastScanError: string | null;
+}
+
+let rpodStatusCache: { at: number; value: RpodStatusPayload } | null = null;
+let rpodStatusInflight: Promise<RpodStatusPayload> | null = null;
+
+function budgetFields(b: SpacetrackBudget | null): Pick<RpodStatusPayload, "satcatLastAttemptMs" | "satcatLastSuccessMs" | "satcatLastFile" | "standDown"> {
+  return {
+    satcatLastAttemptMs: b?.satcatLastAttemptMs ?? null,
+    satcatLastSuccessMs: b?.satcatLastSuccessMs ?? null,
+    satcatLastFile: b?.satcatLastFile ?? null,
+    standDown: b?.standDown ?? null,
+  };
+}
+
+async function loadRpodStatus(): Promise<RpodStatusPayload> {
+  const [archive, lastScanRows, activeRows, budget] = await Promise.all([
     getArchiveStatus(),
-    retryTransientConnection("rpod status", async () =>
-      db.select({ finishedAt: obcSyncLog.finishedAt, status: obcSyncLog.status, rowCount: obcSyncLog.rowCount, error: obcSyncLog.error })
-        .from(obcSyncLog)
-        .where(eq(obcSyncLog.source, "rpod-scan"))
-        .orderBy(desc(obcSyncLog.finishedAt))
-        .limit(1),
-    ),
+    db.select({ finishedAt: obcSyncLog.finishedAt, status: obcSyncLog.status, rowCount: obcSyncLog.rowCount, error: obcSyncLog.error })
+      .from(obcSyncLog)
+      .where(eq(obcSyncLog.source, "rpod-scan"))
+      .orderBy(desc(obcSyncLog.finishedAt))
+      .limit(1),
+    db
+      .select({ active: sql<number>`count(*)::int` })
+      .from(rpodEvents)
+      .where(eq(rpodEvents.status, "active")),
+    readSpacetrackBudget().catch((err: unknown) => {
+      logger.warn({ err, ...dbErrorFields(err) }, "GET /api/rpod/status: spacetrack budget unavailable");
+      return null;
+    }),
   ]);
-  const [{ active }] = await db
-    .select({ active: sql<number>`count(*)::int` })
-    .from(rpodEvents)
-    .where(eq(rpodEvents.status, "active"));
-  res.json({
+  return {
     archive,
-    activeEvents: active,
+    activeEvents: activeRows[0]?.active ?? 0,
     buildCommit: buildCommit(),
     spacetrackEnabled: isSpacetrackEnabled(),
-    ...formatRpodScanStatus(lastScan),
+    ...budgetFields(budget),
+    ...formatRpodScanStatus(lastScanRows[0]),
+  };
+}
+
+function withStatusDeadline<T>(work: Promise<T>, ms: number): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error(`rpod status exceeded ${ms}ms`)), ms);
+    timer.unref?.();
+    work.then(
+      (value) => { clearTimeout(timer); resolve(value); },
+      (err) => { clearTimeout(timer); reject(err); },
+    );
   });
+}
+
+router.get("/rpod/status", async (_req, res): Promise<void> => {
+  if (rpodStatusCache && Date.now() - rpodStatusCache.at < RPOD_STATUS_CACHE_MS) {
+    res.json(rpodStatusCache.value);
+    return;
+  }
+  if (!rpodStatusInflight) {
+    rpodStatusInflight = loadRpodStatus()
+      .then((value) => {
+        rpodStatusCache = { at: Date.now(), value };
+        return value;
+      })
+      .finally(() => {
+        rpodStatusInflight = null;
+      });
+  }
+  try {
+    const payload = await withStatusDeadline(rpodStatusInflight, RPOD_STATUS_DEADLINE_MS);
+    res.json(payload);
+  } catch (err) {
+    logger.warn({ err, ...dbErrorFields(err) }, "GET /api/rpod/status failed or timed out");
+    if (rpodStatusCache) {
+      res.json(rpodStatusCache.value);
+      return;
+    }
+    res.status(503).json({ error: "status_unavailable" });
+  }
 });
 
 export default router;

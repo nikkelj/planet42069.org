@@ -800,7 +800,14 @@ export const GetRpodStatusResponse = zod.object({
   "lastScanStatus": zod.string().nullish(),
   "lastScanEvents": zod.number().nullish(),
   "lastScanError": zod.string().nullish().describe('Short reason from the latest rpod-scan sync-log row (null when the scan stored none)'),
-  "buildCommit": zod.string().describe('Git commit SHA of the running server, or \"unknown\" when it could not be resolved. Computed once at startup; not a database read.')
+  "buildCommit": zod.string().describe('Git commit SHA of the running server, or \"unknown\" when it could not be resolved. Computed once at startup; not a database read.'),
+  "satcatLastAttemptMs": zod.number().nullish().describe('spacetrack_budget.satcatLastAttemptMs (epoch ms), or null if never attempted'),
+  "satcatLastSuccessMs": zod.number().nullish().describe('spacetrack_budget.satcatLastSuccessMs (epoch ms), or null if never succeeded'),
+  "satcatLastFile": zod.number().nullish().describe('spacetrack_budget.satcatLastFile high-water mark, or null if the satcat has never been stored'),
+  "standDown": zod.object({
+    "atMs": zod.number(),
+    "reason": zod.string()
+  }).nullish().describe('spacetrack_budget.standDown; only a manual reset clears it')
 })
 
 

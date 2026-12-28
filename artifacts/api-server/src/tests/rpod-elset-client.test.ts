@@ -59,6 +59,12 @@ class FakePg extends EventEmitter {
       assert.equal(configOrText.query_timeout, 10_000);
     }
     if (this.dead || this._queryable === false) {
+      // Unlock / heartbeat after the test marks the lock socket dead must
+      // not crash the process: production discards that session, and this
+      // file is about the pointer read using a side client.
+      if (text.includes("pg_advisory_unlock") || text.includes("select 1")) {
+        return { rows: [] };
+      }
       this.blocked += 1;
       throw new Error("Client has encountered a connection error and is not queryable");
     }
@@ -136,7 +142,7 @@ async function withScanClient<T>(first: FakePg, reconnect: () => Promise<FakePg>
   assert.equal(lock.blocked, 0, "dead lock client was not queried");
   assert.equal(readsPointer(lock), false);
   assert.equal(readsPointer(side), true);
-  assert.equal(lock.destroyed, undefined, "lock session stays up");
+  assert.equal(lock.destroyed, false, "lock session stays up");
   assert.equal(side.released, 1);
   assert.equal(pgClientIsQueryable(side), true);
   assert.equal(currentPoolClient(), null, "binding ends with the scan callback");
@@ -171,7 +177,7 @@ async function withScanClient<T>(first: FakePg, reconnect: () => Promise<FakePg>
   assert.equal(readsPointer(lock), false, "lock client was not used for the pointer read");
   assert.equal(readsPointer(second), true);
   assert.equal(first.destroyed, true, "deadline discards the side client");
-  assert.equal(lock.destroyed, undefined, "deadline does not destroy the lock session");
+  assert.equal(lock.destroyed, false, "deadline does not destroy the lock session");
   assert.equal(second.destroyed, false);
 }
 
@@ -204,7 +210,7 @@ async function withScanClient<T>(first: FakePg, reconnect: () => Promise<FakePg>
   assert.equal(side.blocked, 0);
   assert.equal(side.destroyed, false, "live side client returns to the pool");
   assert.equal(side.released, 1);
-  assert.equal(lock.destroyed, undefined);
+  assert.equal(lock.destroyed, false);
   assert.equal(readsPointer(lock), false);
 }
 

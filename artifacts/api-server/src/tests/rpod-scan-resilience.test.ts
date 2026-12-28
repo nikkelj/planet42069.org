@@ -822,8 +822,9 @@ async function main(): Promise<void> {
         && /rpodScanIsDue\(fresh\.finishedAtMs, Date\.now\(\), RPOD_SCAN_INTERVAL_MS, fresh\.status\)/.test(dueBody),
     );
     check(
-      "GET /rpod/status retries the scan-log read",
-      /retryTransientConnection\(\s*"rpod status"/.test(statusSrc),
+      "GET /rpod/status stays off the long handshake retry",
+      !/retryTransientConnection\(\s*"rpod status"/.test(statusSrc)
+        && /RPOD_STATUS_DEADLINE_MS/.test(statusSrc),
     );
     check(
       "pool connectionTimeoutMillis stays a 10s handshake cap",
@@ -865,12 +866,14 @@ async function main(): Promise<void> {
       latestElsetClientIsDead(new Error("canceling statement due to statement timeout")) === false,
     );
 
-    let destroyed: Error | undefined;
+    let destroyed: boolean | undefined;
+    let destroyArg: unknown = "unset";
     const hung = attachLatestElsetClientDeadline({
-      connection: { stream: { destroy: (err?: Error) => { destroyed = err; } } },
+      connection: { stream: { destroy: (err?: Error) => { destroyed = true; destroyArg = err; } } },
     }, 40);
     await new Promise((r) => setTimeout(r, 80));
-    check("deadline destroys the socket", destroyed instanceof Error && /client deadline/.test(destroyed.message), String(destroyed));
+    check("deadline destroys the socket", destroyed === true);
+    check("deadline destroy does not emit an error argument that can crash the process", destroyArg == null, String(destroyArg));
     check("deadline promise rejects", await hung.promise.then(() => false, () => true));
 
     let destroyedLate = false;

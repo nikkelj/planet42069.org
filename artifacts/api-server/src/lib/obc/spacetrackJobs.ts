@@ -22,20 +22,15 @@ export async function runDailySatcat(): Promise<void> {
   await runSpacetrackJob("satcat", satcatDecision, async (session, budget) => {
     const path = satcatPathFor(budget);
     const started = new Date();
-    try {
-      const raw = await session.get<SpacetrackRow[]>(path);
-      if (!Array.isArray(raw)) throw new Error("satcat response is not an array");
-      if (budget.satcatLastFile == null && raw.length < 10_000) {
-        throw new Error(`satcat seed suspiciously small: ${raw.length} rows`);
-      }
-      const stored = await storeSatcatRows(raw); // commits before the FILE mark moves
-      const nextFile = maxFileNumber(budget.satcatLastFile, raw);
-      await logSyncRow("spacetrack", "success", started, stored);
-      logger.info({ fetched: raw.length, stored, prevFile: budget.satcatLastFile, nextFile }, "spacetrack: satcat stored");
-      return { satcatLastSuccessMs: Date.now(), satcatLastFile: nextFile };
-    } catch (err) {
-      await logSyncRow("spacetrack", "error", started, null, String(err));
-      throw err;
+    const raw = await session.get<SpacetrackRow[]>(path);
+    if (!Array.isArray(raw)) throw new Error("satcat response is not an array");
+    if (budget.satcatLastFile == null && raw.length < 10_000) {
+      throw new Error(`satcat seed suspiciously small: ${raw.length} rows`);
     }
+    const stored = await storeSatcatRows(raw); // commits before the FILE mark moves
+    const nextFile = maxFileNumber(budget.satcatLastFile, raw);
+    await logSyncRow("spacetrack", "success", started, stored);
+    logger.info({ fetched: raw.length, stored, prevFile: budget.satcatLastFile, nextFile }, "spacetrack: satcat stored");
+    return { satcatLastSuccessMs: Date.now(), satcatLastFile: nextFile };
   });
 }
