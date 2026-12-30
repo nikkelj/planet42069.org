@@ -1,11 +1,10 @@
+import { runOnSharedPool, runWithDbClient } from "@workspace/db";
 import { logger } from "../logger";
-import { runSpacetrackJob, readSpacetrackBudget, writeSpacetrackBudget } from "./spacetrackClient";
+import { runSpacetrackJob, readSpacetrackBudget, writeSpacetrackBudget, LOCK_SPACETRACK_FETCH } from "./spacetrackClient";
 import { gpDecision, gpPathFor, satcatDecision, satcatPathFor, satcatPersistPending, maxFileNumber, GP_INITIAL_PATH } from "./spacetrackPolicy";
 import { ingestGpRows, logSyncRow, withAdvisoryLock, formatDbError, logSpacetrackSyncError, type GpRow } from "./tleArchive";
 import { storeSatcatRows, type SpacetrackRow } from "./spacetrack";
 import { clearPendingSatcat, getPendingSatcat, setPendingSatcat } from "./satcatPending";
-import { LOCK_SPACETRACK_FETCH } from "./spacetrackClient";
-import { runWithDbClient } from "@workspace/db";
 
 const STORE_RETRY_DELAYS_MS = [1_000, 2_000, 4_000];
 
@@ -22,21 +21,35 @@ export async function runHourlyGp(): Promise<void> {
   });
 }
 
-async function storePendingSatcat(): Promise<boolean> {
+async function commitSatcatBudget(nextFile: number | null, requestMs: number | null): Promise<void> {
+  // Always re-read on the shared pool. A stale snapshot from a lost lock
+  // session must not overwrite gpLastAttemptMs, satcatLastRequestMs, or standDown.
+  await runOnSharedPool(async () => {
+    const latest = await readSpacetrackBudget();
+    if (requestMs != null && latest.satcatLastRequestMs !== requestMs) {
+      throw new Error("satcat budget request mark changed; refusing to overwrite");
+    }
+    await writeSpacetrackBudget({
+      ...latest,
+      satcatLastSuccessMs: Date.now(),
+      satcatLastFile: nextFile,
+    });
+  });
+}
+
+async function storePendingSatcat(): Promise<void> {
   const held = getPendingSatcat();
-  if (!held) return false;
-  const started = held.started;
+  if (!held) throw new Error("satcat store retry failed: no held payload");
   let lastErr: unknown;
   for (let attempt = 0; attempt <= STORE_RETRY_DELAYS_MS.length; attempt++) {
     try {
-      const stored = await storeSatcatRows(held.rows);
+      const stored = await storeSatcatRows(held.rows, held.prevFile == null);
       const nextFile = maxFileNumber(held.prevFile, held.rows);
-      await logSyncRow("spacetrack", "success", started, stored);
-      const latest = await readSpacetrackBudget();
-      await writeSpacetrackBudget({ ...latest, satcatLastSuccessMs: Date.now(), satcatLastFile: nextFile });
+      await logSyncRow("spacetrack", "success", held.started, stored);
+      await commitSatcatBudget(nextFile, held.requestMs);
       clearPendingSatcat();
       logger.info({ fetched: held.rows.length, stored, prevFile: held.prevFile, nextFile, attempt: attempt + 1 }, "spacetrack: satcat stored");
-      return true;
+      return;
     } catch (err) {
       lastErr = err;
       const delay = STORE_RETRY_DELAYS_MS[attempt];
@@ -45,12 +58,11 @@ async function storePendingSatcat(): Promise<boolean> {
       await new Promise((resolve) => setTimeout(resolve, delay));
     }
   }
-  void lastErr;
-  return false;
+  throw lastErr instanceof Error ? lastErr : new Error(formatDbError(lastErr));
 }
 
 async function persistHeldSatcat(): Promise<void> {
-  const budget = await readSpacetrackBudget();
+  const budget = await runOnSharedPool(() => readSpacetrackBudget());
   if (!satcatPersistPending(budget, Date.now()) || !getPendingSatcat()) {
     if (!satcatPersistPending(budget, Date.now())) clearPendingSatcat();
     return;
@@ -58,9 +70,10 @@ async function persistHeldSatcat(): Promise<void> {
   const started = getPendingSatcat()?.started ?? new Date();
   try {
     await withAdvisoryLock(LOCK_SPACETRACK_FETCH, "spacetrack-satcat-store", async (client) => {
+      // Hold the lock so another instance cannot download, but store and
+      // budget writes use the shared pool so a dead lock socket can recover.
       await runWithDbClient(client, async () => {
-        const ok = await storePendingSatcat();
-        if (!ok) throw new Error("satcat store retry failed; payload still held");
+        await storePendingSatcat();
       });
     });
   } catch (err) {
@@ -83,10 +96,15 @@ export async function runDailySatcat(): Promise<void> {
     if (budget.satcatLastFile == null && raw.length < 10_000) {
       throw new Error(`satcat seed suspiciously small: ${raw.length} rows`);
     }
-    setPendingSatcat({ rows: raw, started, prevFile: budget.satcatLastFile });
-    const storedOk = await storePendingSatcat();
-    if (!storedOk) throw new Error("satcat downloaded but store failed; payload held for a local retry");
-    const latest = await readSpacetrackBudget();
-    return { satcatLastSuccessMs: latest.satcatLastSuccessMs, satcatLastFile: latest.satcatLastFile };
+    const latest = await runOnSharedPool(() => readSpacetrackBudget());
+    setPendingSatcat({
+      rows: raw,
+      started,
+      prevFile: budget.satcatLastFile,
+      requestMs: latest.satcatLastRequestMs,
+    });
+    await storePendingSatcat();
+    const done = await runOnSharedPool(() => readSpacetrackBudget());
+    return { satcatLastSuccessMs: done.satcatLastSuccessMs, satcatLastFile: done.satcatLastFile };
   });
 }

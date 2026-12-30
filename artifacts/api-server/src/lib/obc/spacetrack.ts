@@ -1,8 +1,8 @@
-import { db } from "@workspace/db";
+import { db, runOnSharedPool } from "@workspace/db";
 import { obcSpacetrackSatcat } from "@workspace/db/schema";
 import { sql } from "drizzle-orm";
 import { logger } from "../logger";
-import { retryTransientConnection } from "./tleArchive";
+import { getWorkerState, retryTransientConnection, setWorkerState } from "./tleArchive";
 
 /**
  * Locally stored space-track SATCAT. Filled only by the daily 17:42 UTC job
@@ -25,7 +25,14 @@ export interface SpacetrackRow {
   FILE?: string | null;       // space-track upload file number
 }
 
-const CHUNK = 1000;
+export const SATCAT_STORE_CHUNK = 1000;
+const STATE_SATCAT_STORE = "spacetrack_satcat_store";
+
+export interface SatcatStoreState {
+  complete: boolean;
+  committedRows: number;
+  seed: boolean;
+}
 
 function satcatValues(rows: SpacetrackRow[]) {
   return rows
@@ -37,6 +44,25 @@ function satcatValues(rows: SpacetrackRow[]) {
         : null;
     })
     .filter((v): v is { norad: number; file: number | null; row: Record<string, unknown> } => v != null);
+}
+
+export async function readSatcatStoreState(): Promise<SatcatStoreState | null> {
+  const raw = await getWorkerState<Record<string, unknown>>(STATE_SATCAT_STORE);
+  if (!raw) return null;
+  return {
+    complete: raw["complete"] === true,
+    committedRows: typeof raw["committedRows"] === "number" ? raw["committedRows"] : 0,
+    seed: raw["seed"] === true,
+  };
+}
+
+async function writeSatcatStoreState(state: SatcatStoreState): Promise<void> {
+  await setWorkerState(STATE_SATCAT_STORE, state as unknown as Record<string, unknown>);
+}
+
+/** Test helper: mark the store incomplete without writing catalog rows. */
+export async function markSatcatStoreIncomplete(committedRows = 0, seed = true): Promise<void> {
+  await runOnSharedPool(() => writeSatcatStoreState({ complete: false, committedRows, seed }));
 }
 
 async function upsertSatcatChunk(chunk: { norad: number; file: number | null; row: Record<string, unknown> }[]): Promise<void> {
@@ -52,22 +78,45 @@ async function upsertSatcatChunk(chunk: { norad: number; file: number | null; ro
 }
 
 /**
- * Upsert satcat rows in committed chunks so a mid-store handshake timeout
- * does not roll back rows already written. FILE high-water is advanced by
- * the caller only after this returns. Returns the number of rows stored.
+ * Upsert satcat rows on the shared pool so a dead advisory-lock socket
+ * cannot pin every retry to the same connection. Chunks commit separately.
+ * A retry resumes after committedRows instead of rewriting those chunks.
+ * Readers see nothing until the store is marked complete.
  */
-export async function storeSatcatRows(rows: SpacetrackRow[]): Promise<number> {
-  const values = satcatValues(rows);
-  for (let i = 0; i < values.length; i += CHUNK) {
-    await upsertSatcatChunk(values.slice(i, i + CHUNK));
-  }
-  return values.length;
+export async function storeSatcatRows(rows: SpacetrackRow[], seed = false): Promise<number> {
+  return runOnSharedPool(async () => {
+    const values = satcatValues(rows);
+    const prev = await readSatcatStoreState();
+    const resumeFrom = prev && prev.complete === false ? Math.min(prev.committedRows, values.length) : 0;
+    await writeSatcatStoreState({ complete: false, committedRows: resumeFrom, seed: seed || prev?.seed === true });
+    for (let i = resumeFrom; i < values.length; i += SATCAT_STORE_CHUNK) {
+      await upsertSatcatChunk(values.slice(i, i + SATCAT_STORE_CHUNK));
+      await writeSatcatStoreState({
+        complete: false,
+        committedRows: Math.min(i + SATCAT_STORE_CHUNK, values.length),
+        seed: seed || prev?.seed === true,
+      });
+    }
+    await writeSatcatStoreState({ complete: true, committedRows: values.length, seed: false });
+    return values.length;
+  });
 }
 
-/** Every stored satcat row, or null when nothing has been stored yet. Local DB only. */
+/**
+ * Every stored satcat row, or null when nothing complete has been stored.
+ * An in-progress or failed seed/store is invisible so a partial chunk
+ * commit cannot be merged as a finished catalog.
+ */
 export async function loadStoredSatcat(): Promise<SpacetrackRow[] | null> {
-  const rows = await db.select({ row: obcSpacetrackSatcat.row }).from(obcSpacetrackSatcat);
-  if (rows.length === 0) return null;
-  logger.info({ count: rows.length }, "spacetrack: loaded stored satcat");
-  return rows.map((r) => r.row as unknown as SpacetrackRow);
+  return runOnSharedPool(async () => {
+    const state = await readSatcatStoreState();
+    if (state && state.complete === false) {
+      logger.info({ committedRows: state.committedRows, seed: state.seed }, "spacetrack: stored satcat is incomplete");
+      return null;
+    }
+    const rows = await db.select({ row: obcSpacetrackSatcat.row }).from(obcSpacetrackSatcat);
+    if (rows.length === 0) return null;
+    logger.info({ count: rows.length }, "spacetrack: loaded stored satcat");
+    return rows.map((r) => r.row as unknown as SpacetrackRow);
+  });
 }

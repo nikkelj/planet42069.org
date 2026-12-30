@@ -202,10 +202,16 @@ const st = read("lib/obc/spacetrack.ts");
 check("spacetrack.ts has no network code", !/\bfetch\(/.test(st));
 const jobs = read("lib/obc/spacetrackJobs.ts");
 check("satcat FILE commits only after the rows are stored",
-  jobs.includes("await storeSatcatRows(held.rows)")
-    && jobs.indexOf("await storeSatcatRows(held.rows)") < jobs.indexOf("satcatLastFile: nextFile"));
+  jobs.includes("await storeSatcatRows(held.rows, held.prevFile == null)")
+    && jobs.indexOf("await storeSatcatRows(held.rows, held.prevFile == null)") < jobs.indexOf("await commitSatcatBudget(nextFile, held.requestMs)"));
 check("a downloaded satcat payload is held for a local store retry",
   jobs.includes("setPendingSatcat(") && jobs.includes("persistHeldSatcat"));
+check("satcat store retries use the shared pool, not the lock client",
+  st.includes("runOnSharedPool") && jobs.includes("runOnSharedPool"));
+check("incomplete satcat store is hidden from readers",
+  st.includes("stored satcat is incomplete") && st.includes("state.complete === false"));
+check("satcat store failure keeps the underlying DB error",
+  jobs.includes("throw lastErr instanceof Error ? lastErr : new Error(formatDbError(lastErr))"));
 check("scheduler skips prune and catalog sync during the satcat quiet window",
   sched.includes("satcatQuietPeriod") && sched.includes("tle-prune deferred during the satcat window"));
 const client = read("lib/obc/spacetrackClient.ts");

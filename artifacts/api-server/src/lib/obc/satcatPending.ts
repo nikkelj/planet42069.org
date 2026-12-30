@@ -10,6 +10,8 @@ export interface PendingSatcat {
   rows: SpacetrackRow[];
   started: Date;
   prevFile: number | null;
+  /** satcatLastRequestMs written before the GET; budget writes must match it. */
+  requestMs: number | null;
 }
 
 let pending: PendingSatcat | null = null;
