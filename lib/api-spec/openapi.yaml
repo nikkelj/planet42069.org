@@ -954,10 +954,35 @@ components:
           type: integer
           nullable: true
           description: spacetrack_budget.satcatLastSuccessMs (epoch ms), or null if never succeeded
+        satcatLastRequestMs:
+          type: integer
+          nullable: true
+          description: spacetrack_budget.satcatLastRequestMs (epoch ms) when a SATCAT query was sent, or null if none was sent
         satcatLastFile:
           type: integer
           nullable: true
           description: spacetrack_budget.satcatLastFile high-water mark, or null if the satcat has never been stored
+        generatedAt:
+          type: string
+          description: When this status payload was assembled
+        statusAgeMs:
+          type: integer
+          description: Age of this status payload in milliseconds
+        statusStale:
+          type: boolean
+          description: True when a refresh failed and a cache older than 60s is being served
+        db:
+          type: object
+          description: In-process pool counters only; not a database query
+          properties:
+            poolTotal:
+              type: integer
+            poolIdle:
+              type: integer
+            poolWaiting:
+              type: integer
+            poolCheckedOut:
+              type: integer
         standDown:
           type: object
           nullable: true

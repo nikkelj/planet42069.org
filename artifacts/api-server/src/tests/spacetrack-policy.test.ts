@@ -12,6 +12,7 @@ import {
   coerceBudget, gpDecision, gpPathFor, isAllowedPath, maxFileNumber, minuteAllowed,
   nextGpSlotMs, nextSatcatSlotMs, satcatDecision, satcatIncrementalPath, satcatPathFor,
   satcatPrimarySlotMs, SATCAT_RETRY_MIN_SPACING_MS,
+  satcatPersistPending, satcatQuietPeriod,
   type SpacetrackBudget,
 } from "../lib/obc/spacetrackPolicy";
 
@@ -136,6 +137,22 @@ check("satcat success today blocks a retry even if request mark is missing",
   }, Date.parse("2026-12-20T18:12:00Z")).ok);
 check("satcatLastRequestMs survives a budget round-trip",
   coerceBudget({ satcatLastRequestMs: 1_700_000_000_000 }).satcatLastRequestMs === 1_700_000_000_000);
+check("persist is pending after a request with no success today",
+  satcatPersistPending({
+    ...EMPTY_BUDGET,
+    satcatLastRequestMs: Date.parse("2026-12-20T17:47:42Z"),
+  }, Date.parse("2026-12-20T18:12:00Z")));
+check("persist is not pending after success",
+  !satcatPersistPending({
+    ...EMPTY_BUDGET,
+    satcatLastRequestMs: Date.parse("2026-12-20T17:47:42Z"),
+    satcatLastSuccessMs: Date.parse("2026-12-20T17:49:00Z"),
+  }, Date.parse("2026-12-20T18:12:00Z")));
+check("satcat quiet period covers 17:42 and not 18:10",
+  satcatQuietPeriod(Date.parse("2026-12-20T17:42:00Z"))
+    && satcatQuietPeriod(Date.parse("2026-12-20T17:35:00Z"))
+    && !satcatQuietPeriod(Date.parse("2026-12-20T18:10:00Z"))
+    && !satcatQuietPeriod(Date.parse("2026-12-20T17:18:00Z")));
 
 // stand-down
 const sd: SpacetrackBudget = { ...EMPTY_BUDGET, standDown: { atMs: T0, reason: "HTTP 401" } };
@@ -185,16 +202,39 @@ const st = read("lib/obc/spacetrack.ts");
 check("spacetrack.ts has no network code", !/\bfetch\(/.test(st));
 const jobs = read("lib/obc/spacetrackJobs.ts");
 check("satcat FILE commits only after the rows are stored",
-  jobs.indexOf("await storeSatcatRows(raw)") > 0 && jobs.indexOf("await storeSatcatRows(raw)") < jobs.indexOf("satcatLastFile: nextFile"));
+  jobs.includes("await storeSatcatRows(held.rows, {")
+    && jobs.indexOf("await storeSatcatRows(held.rows, {") < jobs.indexOf("await patchSatcatSuccessBudget("));
+check("download is held before any later budget read",
+  jobs.indexOf("await session.get<SpacetrackRow[]>(path)") < jobs.indexOf("setPendingSatcat(")
+    && jobs.includes("session.satcatRequestMs"));
+check("satcat success budget patch is a single conditional UPDATE",
+  st.includes("UPDATE obc_worker_state") && st.includes("satcatLastSuccessMs") && st.includes("satcatLastRequestMs"));
+check("only an incomplete seed is hidden from readers",
+  st.includes("state.complete === false && state.seed === true"));
+check("a downloaded satcat payload is held for a local store retry",
+  jobs.includes("setPendingSatcat(") && jobs.includes("persistHeldSatcat"));
+check("satcat store retries use the shared pool, not the lock client",
+  st.includes("runOnSharedPool") && jobs.includes("runOnSharedPool"));
+check("incomplete satcat seed is hidden from readers",
+  st.includes("stored satcat seed is incomplete"));
+check("satcat store failure keeps the underlying DB error",
+  jobs.includes("throw lastErr instanceof Error ? lastErr : new Error(formatDbError(lastErr))"));
+check("scheduler skips prune and catalog sync during the satcat quiet window",
+  sched.includes("satcatQuietPeriod") && sched.includes("tle-prune deferred during the satcat window"));
 const client = read("lib/obc/spacetrackClient.ts");
+check("satcat job success does not rewrite the whole budget on the lock client",
+  client.includes("satcatJobOk = true") && client.includes("SATCAT success/FILE are patched atomically"));
 check("client records the attempt before the first request",
   client.indexOf("gpLastAttemptMs: nowMs") > 0 && client.indexOf("gpLastAttemptMs: nowMs") < client.indexOf("const session"));
 check("client records satcatLastRequestMs before the satcat GET",
-  client.indexOf("satcatLastRequestMs: Date.now()") > 0
-    && client.indexOf("satcatLastRequestMs: Date.now()") < client.indexOf("spacetrack: request"));
+  client.indexOf("satcatLastRequestMs: requestMs") > 0
+    && client.indexOf("satcatLastRequestMs: requestMs") < client.indexOf("spacetrack: request"));
 check("client logs in at most once per run", /if \(cookie == null\) cookie = await login\(\)/.test(client) && (client.match(/await login\(\)/g) ?? []).length === 1);
 check("client enforces the path allowlist", client.includes("if (!isAllowedPath(path)) throw"));
 check("client runs under the shared advisory lock", client.includes("withAdvisoryLock(LOCK_SPACETRACK_FETCH"));
+check("client refuses from the budget before taking the advisory lock",
+  client.indexOf("const preview = await readSpacetrackBudget()") > 0
+    && client.indexOf("const preview = await readSpacetrackBudget()") < client.indexOf("withAdvisoryLock(LOCK_SPACETRACK_FETCH"));
 check("client reuses the advisory-lock session for budget queries", client.includes("runWithDbClient(client"));
 check("client writes a spacetrack error row on pre-fetch and lock failures",
   (client.match(/logSpacetrackSyncError\(/g) ?? []).length >= 2);
@@ -209,6 +249,9 @@ check("GET /rpod/status exposes satcat budget fields",
   status.includes("satcatLastAttemptMs")
     && status.includes("satcatLastSuccessMs")
     && status.includes("satcatLastFile")
+    && status.includes("satcatLastRequestMs")
+    && status.includes("statusAgeMs")
+    && status.includes("poolWaiting")
     && status.includes("standDown"));
 check("GET /rpod/status does not use the long handshake retry",
   !/retryTransientConnection\(\s*"rpod status"/.test(status));

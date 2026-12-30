@@ -21,8 +21,14 @@ export interface RpodStatus {
   satcatLastAttemptMs?: number | null;
   /** spacetrack_budget.satcatLastSuccessMs (epoch ms), or null if never succeeded */
   satcatLastSuccessMs?: number | null;
+  /** spacetrack_budget.satcatLastRequestMs (epoch ms) when a SATCAT query was sent, or null if none was sent */
+  satcatLastRequestMs?: number | null;
   /** spacetrack_budget.satcatLastFile high-water mark, or null if the satcat has never been stored */
   satcatLastFile?: number | null;
   /** spacetrack_budget.standDown; only a manual reset clears it */
   standDown?: { atMs: number; reason: string } | null;
+  generatedAt?: string;
+  statusAgeMs?: number;
+  statusStale?: boolean;
+  db?: { poolTotal: number; poolIdle: number; poolWaiting: number; poolCheckedOut: number };
 }

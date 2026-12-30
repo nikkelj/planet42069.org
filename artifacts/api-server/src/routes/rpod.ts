@@ -1,5 +1,5 @@
 import { Router, type IRouter, type Request, type Response } from "express";
-import { db } from "@workspace/db";
+import { db, pool } from "@workspace/db";
 import { rpodEvents, rpodEventMembers, obcTleHistory, obcSyncLog, rpodAlertQueue } from "@workspace/db/schema";
 import { eq, desc, asc, inArray, sql, and, type SQL } from "drizzle-orm";
 import { getSatcat } from "../lib/satcat";
@@ -404,6 +404,8 @@ router.post("/rpod/alert-queue/:id/reject", async (req, res): Promise<void> => {
 /** Status must stay off the scan and off the 5-attempt handshake retry. */
 const RPOD_STATUS_DEADLINE_MS = 5_000;
 const RPOD_STATUS_CACHE_MS = 5_000;
+/** Do not keep serving a failed refresh for an hour without saying so. */
+const RPOD_STATUS_STALE_MS = 60_000;
 
 interface RpodStatusPayload {
   archive: Awaited<ReturnType<typeof getArchiveStatus>>;
@@ -412,23 +414,53 @@ interface RpodStatusPayload {
   spacetrackEnabled: boolean;
   satcatLastAttemptMs: number | null;
   satcatLastSuccessMs: number | null;
+  satcatLastRequestMs: number | null;
   satcatLastFile: number | null;
   standDown: SpacetrackBudget["standDown"];
   lastScanAt: string | null;
   lastScanStatus: string | null;
   lastScanEvents: number | null;
   lastScanError: string | null;
+  generatedAt: string;
+  statusAgeMs: number;
+  statusStale: boolean;
+  db: {
+    poolTotal: number;
+    poolIdle: number;
+    poolWaiting: number;
+    poolCheckedOut: number;
+  };
 }
 
 let rpodStatusCache: { at: number; value: RpodStatusPayload } | null = null;
 let rpodStatusInflight: Promise<RpodStatusPayload> | null = null;
 
-function budgetFields(b: SpacetrackBudget | null): Pick<RpodStatusPayload, "satcatLastAttemptMs" | "satcatLastSuccessMs" | "satcatLastFile" | "standDown"> {
+function budgetFields(b: SpacetrackBudget | null): Pick<RpodStatusPayload, "satcatLastAttemptMs" | "satcatLastSuccessMs" | "satcatLastRequestMs" | "satcatLastFile" | "standDown"> {
   return {
     satcatLastAttemptMs: b?.satcatLastAttemptMs ?? null,
     satcatLastSuccessMs: b?.satcatLastSuccessMs ?? null,
+    satcatLastRequestMs: b?.satcatLastRequestMs ?? null,
     satcatLastFile: b?.satcatLastFile ?? null,
     standDown: b?.standDown ?? null,
+  };
+}
+
+function poolHealth(): RpodStatusPayload["db"] {
+  return {
+    poolTotal: pool.totalCount,
+    poolIdle: pool.idleCount,
+    poolWaiting: pool.waitingCount,
+    poolCheckedOut: pool.totalCount - pool.idleCount,
+  };
+}
+
+function withStatusMeta(payload: RpodStatusPayload, cachedAt: number, stale: boolean): RpodStatusPayload {
+  return {
+    ...payload,
+    generatedAt: new Date(cachedAt).toISOString(),
+    statusAgeMs: Math.max(0, Date.now() - cachedAt),
+    statusStale: stale,
+    db: poolHealth(),
   };
 }
 
@@ -456,6 +488,10 @@ async function loadRpodStatus(): Promise<RpodStatusPayload> {
     spacetrackEnabled: isSpacetrackEnabled(),
     ...budgetFields(budget),
     ...formatRpodScanStatus(lastScanRows[0]),
+    generatedAt: new Date().toISOString(),
+    statusAgeMs: 0,
+    statusStale: false,
+    db: poolHealth(),
   };
 }
 
@@ -472,7 +508,7 @@ function withStatusDeadline<T>(work: Promise<T>, ms: number): Promise<T> {
 
 router.get("/rpod/status", async (_req, res): Promise<void> => {
   if (rpodStatusCache && Date.now() - rpodStatusCache.at < RPOD_STATUS_CACHE_MS) {
-    res.json(rpodStatusCache.value);
+    res.json(withStatusMeta(rpodStatusCache.value, rpodStatusCache.at, false));
     return;
   }
   if (!rpodStatusInflight) {
@@ -487,11 +523,13 @@ router.get("/rpod/status", async (_req, res): Promise<void> => {
   }
   try {
     const payload = await withStatusDeadline(rpodStatusInflight, RPOD_STATUS_DEADLINE_MS);
-    res.json(payload);
+    const cachedAt = rpodStatusCache?.at ?? Date.now();
+    res.json(withStatusMeta(payload, cachedAt, false));
   } catch (err) {
     logger.warn({ err, ...dbErrorFields(err) }, "GET /api/rpod/status failed or timed out");
     if (rpodStatusCache) {
-      res.json(rpodStatusCache.value);
+      const age = Date.now() - rpodStatusCache.at;
+      res.json(withStatusMeta(rpodStatusCache.value, rpodStatusCache.at, age >= RPOD_STATUS_STALE_MS));
       return;
     }
     res.status(503).json({ error: "status_unavailable" });
