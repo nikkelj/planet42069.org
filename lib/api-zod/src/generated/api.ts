@@ -803,7 +803,17 @@ export const GetRpodStatusResponse = zod.object({
   "buildCommit": zod.string().describe('Git commit SHA of the running server, or \"unknown\" when it could not be resolved. Computed once at startup; not a database read.'),
   "satcatLastAttemptMs": zod.number().nullish().describe('spacetrack_budget.satcatLastAttemptMs (epoch ms), or null if never attempted'),
   "satcatLastSuccessMs": zod.number().nullish().describe('spacetrack_budget.satcatLastSuccessMs (epoch ms), or null if never succeeded'),
+  "satcatLastRequestMs": zod.number().nullish().describe('spacetrack_budget.satcatLastRequestMs (epoch ms) when a SATCAT query was sent, or null if none was sent'),
   "satcatLastFile": zod.number().nullish().describe('spacetrack_budget.satcatLastFile high-water mark, or null if the satcat has never been stored'),
+  "generatedAt": zod.string().optional(),
+  "statusAgeMs": zod.number().optional(),
+  "statusStale": zod.boolean().optional(),
+  "db": zod.object({
+    "poolTotal": zod.number(),
+    "poolIdle": zod.number(),
+    "poolWaiting": zod.number(),
+    "poolCheckedOut": zod.number()
+  }).optional(),
   "standDown": zod.object({
     "atMs": zod.number(),
     "reason": zod.string()

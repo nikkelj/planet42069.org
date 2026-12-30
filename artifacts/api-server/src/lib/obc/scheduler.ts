@@ -5,7 +5,7 @@ import { getFreshness, primeCache, CatalogLoadingError, getSatcatFromStore } fro
 import { catalogNeedsSync, CATALOG_SYNC_INTERVAL_MS } from "./catalogPolicy";
 import { runTlePrune } from "./tleArchive";
 import { runHourlyGp, runDailySatcat } from "./spacetrackJobs";
-import { nextGpSlotMs, nextSatcatSlotMs } from "./spacetrackPolicy";
+import { nextGpSlotMs, nextSatcatSlotMs, satcatQuietPeriod } from "./spacetrackPolicy";
 import { syncStarlinkManifest } from "./starlinkEphem";
 import { createWorkerGuard } from "./workerGuard";
 import { startDbDiagnostics } from "../dbDiagnostics";
@@ -50,6 +50,8 @@ async function syncIfStale(): Promise<void> {
           },
           "obc-scheduler: catalog fresh, skipping sync",
         );
+      } else if (satcatQuietPeriod(nowMs)) {
+        logger.info("obc-scheduler: catalog sync deferred during the satcat window");
       } else {
         logger.info(
           {
@@ -236,9 +238,18 @@ export function startObcScheduler(): void {
   scheduleClock("spacetrack-satcat", nextSatcatSlotMs, runDailySatcat);
   setInterval(() => safeTick("spacetrack-satcat", runDailySatcat), 10 * 60_000).unref();
 
-  // Local retention prune of the TLE archive (no network).
-  setTimeout(() => safeTick("tle-prune", runTlePrune), 3 * 60_000);
-  setInterval(() => safeTick("tle-prune", runTlePrune), TLE_PRUNE_INTERVAL_MS).unref();
+  // Local retention prune of the TLE archive (no network). Skip the
+  // 17:35-18:10 UTC satcat window so horizon deletes are not competing
+  // with the daily seed store. Horizon and per-tick delete limits stay.
+  const pruneTick = async (): Promise<void> => {
+    if (satcatQuietPeriod(Date.now())) {
+      logger.info("obc-scheduler: tle-prune deferred during the satcat window");
+      return;
+    }
+    await runTlePrune();
+  };
+  setTimeout(() => safeTick("tle-prune", pruneTick), 3 * 60_000);
+  setInterval(() => safeTick("tle-prune", pruneTick), TLE_PRUNE_INTERVAL_MS).unref();
 
   // The RPOD scan is purely local (DB + CPU). It re-checks lastScanAt every
   // few minutes so a stale board recovers on the next tick.

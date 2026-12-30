@@ -136,7 +136,8 @@ export function satcatDecision(b: SpacetrackBudget, nowMs: number): Decision {
   if (b.satcatLastSuccessMs != null && dayBucket(b.satcatLastSuccessMs) === dayBucket(nowMs)) {
     return { ok: false, reason: "satcat already succeeded this UTC day" };
   }
-  // A real Space-Track satcat query spends the day, success or failure.
+  // A real Space-Track satcat query spends the download for the day.
+  // A later tick may still persist an already-downloaded payload.
   if (b.satcatLastRequestMs != null && dayBucket(b.satcatLastRequestMs) === dayBucket(nowMs)) {
     return { ok: false, reason: "satcat already requested this UTC day" };
   }
@@ -152,6 +153,28 @@ export function gpPathFor(b: SpacetrackBudget): string {
 
 export function satcatPathFor(b: SpacetrackBudget): string {
   return b.satcatLastFile == null ? SATCAT_SEED_PATH : satcatIncrementalPath(b.satcatLastFile);
+}
+
+/**
+ * True when today's SATCAT download was marked sent but the store never
+ * committed. A later tick may persist a held payload; it must not download
+ * again.
+ */
+export function satcatPersistPending(b: SpacetrackBudget, nowMs: number): boolean {
+  if (b.standDown) return false;
+  if (b.satcatLastRequestMs == null || dayBucket(b.satcatLastRequestMs) !== dayBucket(nowMs)) return false;
+  if (b.satcatLastSuccessMs != null && dayBucket(b.satcatLastSuccessMs) === dayBucket(nowMs)) return false;
+  return true;
+}
+
+/**
+ * Keep retention deletes and catalog merge off the small DB while the daily
+ * SATCAT seed/store is due. Horizon and prune limits stay unchanged.
+ */
+export function satcatQuietPeriod(nowMs: number): boolean {
+  const d = new Date(nowMs);
+  const minutes = d.getUTCHours() * 60 + d.getUTCMinutes();
+  return minutes >= 17 * 60 + 35 && minutes < 18 * 60 + 10;
 }
 
 /** Next HH:18:00 UTC strictly after nowMs. A boot never fetches immediately. */

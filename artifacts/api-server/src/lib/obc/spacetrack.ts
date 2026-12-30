@@ -2,6 +2,7 @@ import { db } from "@workspace/db";
 import { obcSpacetrackSatcat } from "@workspace/db/schema";
 import { sql } from "drizzle-orm";
 import { logger } from "../logger";
+import { retryTransientConnection } from "./tleArchive";
 
 /**
  * Locally stored space-track SATCAT. Filled only by the daily 17:42 UTC job
@@ -26,9 +27,8 @@ export interface SpacetrackRow {
 
 const CHUNK = 1000;
 
-/** Upsert satcat rows in one transaction. Returns the number of rows stored. */
-export async function storeSatcatRows(rows: SpacetrackRow[]): Promise<number> {
-  const values = rows
+function satcatValues(rows: SpacetrackRow[]) {
+  return rows
     .map((r) => {
       const norad = parseInt(r.NORAD_CAT_ID, 10);
       const file = parseInt(String(r.FILE ?? ""), 10);
@@ -37,17 +37,30 @@ export async function storeSatcatRows(rows: SpacetrackRow[]): Promise<number> {
         : null;
     })
     .filter((v): v is { norad: number; file: number | null; row: Record<string, unknown> } => v != null);
-  await db.transaction(async (tx) => {
-    for (let i = 0; i < values.length; i += CHUNK) {
-      await tx
-        .insert(obcSpacetrackSatcat)
-        .values(values.slice(i, i + CHUNK))
-        .onConflictDoUpdate({
-          target: obcSpacetrackSatcat.norad,
-          set: { file: sql`excluded.file`, row: sql`excluded.row`, updatedAt: sql`now()` },
-        });
-    }
-  });
+}
+
+async function upsertSatcatChunk(chunk: { norad: number; file: number | null; row: Record<string, unknown> }[]): Promise<void> {
+  await retryTransientConnection("satcat store chunk", () =>
+    db
+      .insert(obcSpacetrackSatcat)
+      .values(chunk)
+      .onConflictDoUpdate({
+        target: obcSpacetrackSatcat.norad,
+        set: { file: sql`excluded.file`, row: sql`excluded.row`, updatedAt: sql`now()` },
+      }),
+  );
+}
+
+/**
+ * Upsert satcat rows in committed chunks so a mid-store handshake timeout
+ * does not roll back rows already written. FILE high-water is advanced by
+ * the caller only after this returns. Returns the number of rows stored.
+ */
+export async function storeSatcatRows(rows: SpacetrackRow[]): Promise<number> {
+  const values = satcatValues(rows);
+  for (let i = 0; i < values.length; i += CHUNK) {
+    await upsertSatcatChunk(values.slice(i, i + CHUNK));
+  }
   return values.length;
 }
 

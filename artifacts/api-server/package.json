@@ -21,7 +21,8 @@
     "test:store-cold-start": "tsx ./src/tests/store-cold-start.test.ts",
     "test:db-reliability": "tsx ./src/tests/db-worker-reliability.test.ts",
     "test:spacetrack-gate": "tsx ./src/tests/spacetrack-kill-switch.test.ts",
-    "test:spacetrack-policy": "tsx ./src/tests/spacetrack-policy.test.ts"
+    "test:spacetrack-policy": "tsx ./src/tests/spacetrack-policy.test.ts",
+    "test:satcat-store": "tsx ./src/tests/satcat-store.test.ts"
   },
   "dependencies": {
     "@resvg/resvg-js": "^2.6.2",

@@ -46,6 +46,10 @@ async function writeBudget(b: SpacetrackBudget): Promise<void> {
   await setWorkerState(STATE_BUDGET, b as unknown as Record<string, unknown>);
 }
 
+export async function writeSpacetrackBudget(b: SpacetrackBudget): Promise<void> {
+  await writeBudget(b);
+}
+
 async function login(): Promise<string> {
   assertSpacetrackEnabled("space-track login");
   const user = process.env["SPACETRACK_USERNAME"];
@@ -83,6 +87,15 @@ export async function runSpacetrackJob(
   const started = new Date();
   let attempted = false;
   try {
+    // Refused ticks must not checkout the shared Space-Track lock. The
+    // 10-minute satcat check runs all day; taking the lock each time added
+    // handshake load on a database that was already missing 10s connects.
+    const preview = await readSpacetrackBudget();
+    const previewDecision = decide(preview, Date.now());
+    if (!previewDecision.ok) {
+      logger.info({ kind, reason: previewDecision.reason }, "spacetrack: run refused by budget");
+      return false;
+    }
     await withAdvisoryLock(LOCK_SPACETRACK_FETCH, `spacetrack-${kind}`, async (client) => {
       // Reuse the lock session for budget / store queries so this job does
       // not hold the lock client idle while dialing a second handshake.
