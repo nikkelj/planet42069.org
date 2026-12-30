@@ -202,24 +202,33 @@ const st = read("lib/obc/spacetrack.ts");
 check("spacetrack.ts has no network code", !/\bfetch\(/.test(st));
 const jobs = read("lib/obc/spacetrackJobs.ts");
 check("satcat FILE commits only after the rows are stored",
-  jobs.includes("await storeSatcatRows(held.rows, held.prevFile == null)")
-    && jobs.indexOf("await storeSatcatRows(held.rows, held.prevFile == null)") < jobs.indexOf("await commitSatcatBudget(nextFile, held.requestMs)"));
+  jobs.includes("await storeSatcatRows(held.rows, {")
+    && jobs.indexOf("await storeSatcatRows(held.rows, {") < jobs.indexOf("await patchSatcatSuccessBudget("));
+check("download is held before any later budget read",
+  jobs.indexOf("await session.get<SpacetrackRow[]>(path)") < jobs.indexOf("setPendingSatcat(")
+    && jobs.includes("session.satcatRequestMs"));
+check("satcat success budget patch is a single conditional UPDATE",
+  st.includes("UPDATE obc_worker_state") && st.includes("satcatLastSuccessMs") && st.includes("satcatLastRequestMs"));
+check("only an incomplete seed is hidden from readers",
+  st.includes("state.complete === false && state.seed === true"));
 check("a downloaded satcat payload is held for a local store retry",
   jobs.includes("setPendingSatcat(") && jobs.includes("persistHeldSatcat"));
 check("satcat store retries use the shared pool, not the lock client",
   st.includes("runOnSharedPool") && jobs.includes("runOnSharedPool"));
-check("incomplete satcat store is hidden from readers",
-  st.includes("stored satcat is incomplete") && st.includes("state.complete === false"));
+check("incomplete satcat seed is hidden from readers",
+  st.includes("stored satcat seed is incomplete"));
 check("satcat store failure keeps the underlying DB error",
   jobs.includes("throw lastErr instanceof Error ? lastErr : new Error(formatDbError(lastErr))"));
 check("scheduler skips prune and catalog sync during the satcat quiet window",
   sched.includes("satcatQuietPeriod") && sched.includes("tle-prune deferred during the satcat window"));
 const client = read("lib/obc/spacetrackClient.ts");
+check("satcat job success does not rewrite the whole budget on the lock client",
+  client.includes("satcatJobOk = true") && client.includes("SATCAT success/FILE are patched atomically"));
 check("client records the attempt before the first request",
   client.indexOf("gpLastAttemptMs: nowMs") > 0 && client.indexOf("gpLastAttemptMs: nowMs") < client.indexOf("const session"));
 check("client records satcatLastRequestMs before the satcat GET",
-  client.indexOf("satcatLastRequestMs: Date.now()") > 0
-    && client.indexOf("satcatLastRequestMs: Date.now()") < client.indexOf("spacetrack: request"));
+  client.indexOf("satcatLastRequestMs: requestMs") > 0
+    && client.indexOf("satcatLastRequestMs: requestMs") < client.indexOf("spacetrack: request"));
 check("client logs in at most once per run", /if \(cookie == null\) cookie = await login\(\)/.test(client) && (client.match(/await login\(\)/g) ?? []).length === 1);
 check("client enforces the path allowlist", client.includes("if (!isAllowedPath(path)) throw"));
 check("client runs under the shared advisory lock", client.includes("withAdvisoryLock(LOCK_SPACETRACK_FETCH"));

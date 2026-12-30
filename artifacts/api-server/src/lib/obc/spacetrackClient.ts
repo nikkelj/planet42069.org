@@ -1,4 +1,4 @@
-import { runWithDbClient } from "@workspace/db";
+import { runOnSharedPool, runWithDbClient } from "@workspace/db";
 import { logger } from "../logger";
 import { assertSpacetrackEnabled, isSpacetrackEnabled } from "./spacetrackGate";
 import {
@@ -6,6 +6,7 @@ import {
   type Decision, type SpacetrackBudget,
 } from "./spacetrackPolicy";
 import { withAdvisoryLock, getWorkerState, setWorkerState, formatDbError, logSpacetrackSyncError } from "./tleArchive";
+import { patchSpacetrackStandDown } from "./spacetrack";
 
 /**
  * The ONLY module in this server that talks to space-track.org.
@@ -36,6 +37,8 @@ export class SpacetrackPathRefusedError extends Error {
 
 export interface SpacetrackSession {
   get<T>(path: string): Promise<T>;
+  /** satcatLastRequestMs written immediately before the SATCAT GET. */
+  satcatRequestMs?: number | null;
 }
 
 export async function readSpacetrackBudget(): Promise<SpacetrackBudget> {
@@ -86,6 +89,7 @@ export async function runSpacetrackJob(
   }
   const started = new Date();
   let attempted = false;
+  let satcatJobOk = false;
   try {
     // Refused ticks must not checkout the shared Space-Track lock. The
     // 10-minute satcat check runs all day; taking the lock each time added
@@ -113,6 +117,7 @@ export async function runSpacetrackJob(
         let cookie: string | null = null;
         let requests = 0;
         const session: SpacetrackSession = {
+          satcatRequestMs: null,
           async get<T>(path: string): Promise<T> {
             if (!isAllowedPath(path)) throw new SpacetrackPathRefusedError(path);
             assertSpacetrackEnabled("space-track query");
@@ -120,7 +125,9 @@ export async function runSpacetrackJob(
             if (kind === "satcat") {
               // Persist before the GET so a crash after send still spends the day.
               const latest = await readSpacetrackBudget();
-              await writeBudget({ ...latest, satcatLastRequestMs: Date.now() });
+              const requestMs = Date.now();
+              await writeBudget({ ...latest, satcatLastRequestMs: requestMs });
+              session.satcatRequestMs = requestMs;
             }
             requests++;
             logger.info({ kind, path, requests }, "spacetrack: request");
@@ -136,16 +143,20 @@ export async function runSpacetrackJob(
 
         try {
           const patch = await job(session, budget);
-          const latest = await readSpacetrackBudget();
-          await writeBudget({ ...latest, ...patch });
+          if (kind === "satcat") {
+            // SATCAT success/FILE are patched atomically on the shared pool.
+            satcatJobOk = true;
+          } else {
+            const latest = await readSpacetrackBudget();
+            await writeBudget({ ...latest, ...patch });
+          }
           logger.info({ kind, requests }, "spacetrack: run ok");
         } catch (err) {
           if (kind === "satcat") {
             await logSpacetrackSyncError(started, formatDbError(err));
           }
           if (err instanceof SpacetrackStandDownError) {
-            const latest = await readSpacetrackBudget();
-            await writeBudget({ ...latest, standDown: { atMs: Date.now(), reason: err.message } });
+            await patchSpacetrackStandDown(Date.now(), err.message);
             logger.error({ kind, err: String(err) }, "spacetrack: STAND-DOWN set; no further requests until manually cleared");
           } else {
             logger.warn({ kind, err: String(err) }, "spacetrack: run failed; no in-run retry");
@@ -154,6 +165,11 @@ export async function runSpacetrackJob(
       });
     });
   } catch (err) {
+    // A dead lock socket after a successful SATCAT store must not undo it.
+    if (kind === "satcat" && satcatJobOk) {
+      logger.warn({ err: formatDbError(err) }, "spacetrack: satcat stored; lock release failed");
+      return attempted;
+    }
     // Lock checkout / handshake failures never enter the job try/catch.
     if (kind === "satcat") {
       await logSpacetrackSyncError(started, formatDbError(err));
