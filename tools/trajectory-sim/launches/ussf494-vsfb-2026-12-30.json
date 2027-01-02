@@ -2,7 +2,7 @@
  "slug": "ussf494-vsfb-2026-12-30",
  "title": "Falcon 9 USSF-494 (SLC-4E)",
  "vehicle": "falcon9",
- "t0_utc": "2027-01-04T00:11:00Z",
+ "t0_utc": "2027-01-08T23:02:00Z",
  "pad": {
   "lat": 34.63211069532254,
   "lon": -120.6106592531192,
@@ -33,9 +33,9 @@
   "altitude_reference": "equatorial-radius (r - 6378.137 km) for SMA; insertion altitude residual uses geodetic altitude"
  },
  "header_notes": [
-  "ILLUSTRATIVE. RETIMED 2026-12-30 after the 29 Dec weather scrub. T0 = window open 2027-01-04T00:11:00Z (Sun 3 Jan 4:11 p.m. PST / 7:11 p.m. EST), closing 04:11Z. SpaceX mission page backup Mon 4 Jan 3:57 p.m. PT = 2027-01-04T23:57:00Z. Not a liftoff. USSF-494 ('R-9'), Falcon 9, SLC-4E Vandenberg. OCISLY droneship landing.",
-  "CONFLICT: Spaceflight Now live-coverage article (29 Dec) still says liftoff 5:20 p.m. PST / 0120 UTC on Jan. 3, 2027; SpaceX launches/mission pages, SFN upcoming.json, RocketLaunch.Live, NextSpaceflight and NAVAREA XII 916/26 give 2027-01-04T00:11:00Z. SpaceX published timeline now lists MECO 2:25 and stage sep 2:29 (files keep the previous 2:26 / 2:30 knots).",
-  "Published timeline (SpaceX ussf491, https://www.spacex.com/launches/ussf494): Max-Q 1:07, MECO 2:26, stage sep 2:30, SES-1 2:36, fairing 2:56, entry burn 6:04-6:26, landing burn 8:01, landing 8:23. SECO, orbit and deploy not published.",
+  "ILLUSTRATIVE. RETIMED 2027-01-02. T0 = window open 2027-01-08T23:02:00Z (Fri 8 Jan 3:02 p.m. PT), four-hour window closing 2027-01-09T03:02:00Z. SpaceX mission page backup Sat 9 Jan 2:48 p.m. PT = 2027-01-09T22:48:00Z. Not a liftoff. USSF-494 ('R-9'), Falcon 9, SLC-4E Vandenberg. OCISLY droneship landing. Timing: https://www.spacex.com/launches/ussf494 checked 2 Jan 2027 15:55Z.",
+  "SpaceX published timeline (checked 2 Jan 2027): Max-Q 1:07, MECO 2:25, stage sep 2:29, SES-1 2:36, fairing 2:56, entry burn 6:03-6:27, landing burn 7:58, landing 8:21. Files keep the previous MECO 2:26 / stage sep 2:30 knots; only the epoch changed. SECO, orbit and deploy not published.",
+  "Published timeline used by the existing knots (SpaceX ussf494, https://www.spacex.com/launches/ussf494): Max-Q 1:07, MECO 2:26, stage sep 2:30, SES-1 2:36, fairing 2:56. SECO, orbit and deploy not published.",
   "Azimuth: Great-circle bearing from the SLC-4E pad (34.63211N 120.61066W) to the midpoint of the downrange (south) edge of NAVAREA XII 907/26 Area A (32-05.00N 119-08.00W and 32-05.00N 119-09.00W; same edge in USCG LNM 60824): 153.89 deg, 314.5 km. Area B vertex centroid bears 154.32 deg. FAA CARF ZLA 12/445 (30 Dec 01:20-05:42Z) Area A downrange edge midpoint bears 153.57 deg. Non-rotating inclination from 153.89 deg is 68.77 deg. Actual USSF-494 orbit and inclination are unpublished. Sources: https://space-notices.com/notice/nav-warning-NAVAREA%20XII%20907%2F26 ; https://space-notices.com/notice/lnm-60824 ; https://space-notices.com/notice/notam-ZLA-12%2F445-26. NAVAREA XII 916/26 lists the same Area A downrange edge; azimuth kept at 153.89 deg.",
   "INFERRED/ASSUMED: SECO-1 at T+519 s and a 177.3 x 266.2 km parking orbit borrowed from USSF-491. File ends 2 revs after cutoff (deploy unpublished). Booster landing and stage-2 disposal (HYDROPAC 3877/26, South Pacific, 4-10 Jan 2027) not modelled."
  ],
@@ -110,7 +110,7 @@
    }
   }
  },
- "t0_note": "RETIMED 2026-12-30 after the 29 Dec weather scrub. T0 = window open 2027-01-04T00:11:00Z (Sun 3 Jan 4:11 p.m. PST / 7:11 p.m. EST), closing 04:11Z. SpaceX mission page backup Mon 4 Jan 3:57 p.m. PT = 2027-01-04T23:57:00Z. Previous T0 2026-12-30T01:20:00Z. utc shifted +427860 s; ECEF unchanged; sim not re-run. Not a liftoff.",
+ "t0_note": "RETIMED 2027-01-02. T0 = window open 2027-01-08T23:02:00Z (Fri 8 Jan 3:02 p.m. PT), closing 2027-01-09T03:02:00Z. SpaceX mission page backup Sat 9 Jan 2:48 p.m. PT = 2027-01-09T22:48:00Z. Previous T0 2027-01-04T00:11:00Z. Epoch only; azimuth, target orbit and deploy assumptions unchanged. Not a liftoff.",
  "fitted": {
   "status": "FITTED",
   "method": "scipy least_squares (TRF, bounded) vs published knots + target orbit",
@@ -218,6 +218,7 @@
   }
  },
  "retime_log": [
-  "RETIMED 2026-12-30: T0 moved 2026-12-30T01:20:00Z -> 2027-01-04T00:11:00Z (+427860 s) after the 29 Dec weather scrub. SpaceX launches page: January 3, 2027 19:11-23:11 ET. SpaceX mission page backup Mon 4 Jan 3:57 p.m. PT. NAVAREA XII 916/26 primary 040011Z-040434Z JAN 27, same Area A edge. utc_iso and KML when tags shifted +427860 s; elapsed times and ECEF geometry unchanged; sim not re-run (inertial RAAN ~+4.88 deg). Files renamed _2026-12-30_ -> _2027-01-04_. Folder slug keeps its name. Not a liftoff."
+  "RETIMED 2026-12-30: T0 moved 2026-12-30T01:20:00Z -> 2027-01-04T00:11:00Z (+427860 s) after the 29 Dec weather scrub. SpaceX launches page: January 3, 2027 19:11-23:11 ET. SpaceX mission page backup Mon 4 Jan 3:57 p.m. PT. NAVAREA XII 916/26 primary 040011Z-040434Z JAN 27, same Area A edge. utc_iso and KML when tags shifted +427860 s; elapsed times and ECEF geometry unchanged; sim not re-run (inertial RAAN ~+4.88 deg). Files renamed _2026-12-30_ -> _2027-01-04_. Folder slug keeps its name. Not a liftoff.",
+  "RETIMED 2027-01-02: T0 moved 2027-01-04T00:11:00Z -> 2027-01-08T23:02:00Z (+427860 s). SpaceX mission page https://www.spacex.com/launches/ussf494 checked 2 Jan 2027 15:55Z: Friday 8 Jan, four-hour window opens 3:02 p.m. PT = 2027-01-08T23:02:00Z, closes 2027-01-09T03:02:00Z; backup Saturday 9 Jan 2:48 p.m. PT = 2027-01-09T22:48:00Z. NextSpaceflight also lists 8 Jan 23:02Z. Surrogate utc_iso and KML when tags shifted +427860 s; ECEF unchanged. Sim re-run at the new T0 with existing azimuth/target-orbit/deploy assumptions, then deploy_coast.py +2 revs. Files renamed _2027-01-04_ -> _2027-01-08_. Folder slug keeps its name. Not a liftoff."
  ]
 }
